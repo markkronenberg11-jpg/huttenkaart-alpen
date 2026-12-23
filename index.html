@@ -73,6 +73,13 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .dl span{font-size:12px;color:var(--mute)}
 #legend{position:absolute;left:12px;bottom:34px;z-index:1;background:color-mix(in srgb,var(--panel) 92%,transparent);border-radius:10px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:calc(100% - 80px)}
 #legend span{display:inline-flex;gap:5px;align-items:center}
+.lyr{display:flex;flex-direction:column;gap:0;overflow:hidden}
+.lyr button{width:auto!important;min-width:76px;height:34px!important;padding:0 10px;font:600 13px/1 system-ui,sans-serif;color:#333;text-align:left;display:flex;align-items:center;gap:6px}
+.lyr button[aria-pressed=true]{background:#c8261e;color:#fff}
+.lyr button[aria-pressed=true]:hover{background:#a81f18}
+#slg{position:absolute;right:12px;bottom:58px;z-index:1;background:color-mix(in srgb,var(--panel) 92%,transparent);border-radius:10px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:12px;display:none}
+#slg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#slg div{white-space:nowrap}
 .ln{width:20px;height:4px;border-radius:2px;flex:none}
 #load{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:4;background:var(--panel);padding:8px 14px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:14px;font-weight:600}
 .maplibregl-popup-content{font:14px/1.35 Barlow,sans-serif;padding:8px 10px;border-radius:8px;color:#1b1f22}
@@ -101,6 +108,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
  <div id="map" role="region" aria-label="Kaart"></div>
  <div id="load">Kaart laden…</div>
  <div id="legend"></div>
+ <div id="slg" aria-label="Legenda hellingshoek"><b>Hellingshoek</b><div><i style="background:#f2e84b"></i>27–30°</div><div><i style="background:#f5a623"></i>30–35°</div><div><i style="background:#e0362c"></i>35–40°</div><div><i style="background:#9b3fb5"></i>40–45°</div><div><i style="background:#555"></i>&gt; 45°</div></div>
  <aside id="side" aria-live="polite">
   <div class="top"><span class="muted" id="sidet"></span><button class="x" id="close" aria-label="Paneel sluiten">×</button></div>
   <div class="sec" id="hut" hidden></div>
@@ -123,7 +131,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
    </div>
    <div class="sec note">
     <details><summary>Over deze kaart</summary>
-    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapzen Terrain Tiles op AWS).</p>
+    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata van ongeveer 30 meter nauwkeurig: gebruik hem als hulpmiddel, niet als lawinebeoordeling. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapzen Terrain Tiles op AWS).</p>
     <p>Huttenroutes zijn automatisch berekend als kortste wandelverbinding tussen buurhutten. De moeilijkheid is het zwaarste stuk van minstens 40 meter. Looptijden volgen de DIN-regel (4 km/u, 300 m stijgen of 500 m dalen per uur), zonder pauzes. Controleer een tocht altijd met een actuele wandelkaart, het weer en de hut zelf.</p>
     <p>Gletsjers: beweeg of tik op een gletsjer om te zien in welk jaar hij voor het laatst in OpenStreetMap is bewerkt. Dat zegt wanneer iemand er iets aan veranderde, niet altijd dat de hele omtrek opnieuw is nagetekend. De meeste gletsjers zijn tussen 2021 en 2026 bijgewerkt, een deel is ouder.</p>
     <p>Wat je eenmaal bekeken hebt, blijft werken zonder bereik zolang het tabblad open blijft.</p>
@@ -154,6 +162,28 @@ const OFM='https://tiles.openfreemap.org/planet';
 const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const demSource=new mlcontour.DemSource({url:DEM,encoding:'terrarium',maxzoom:12,worker:true,cacheSize:120});
 demSource.setupMaplibre(maplibregl);
+// slope tiles computed in the browser from the terrarium DEM
+const SLC=[[45,[85,85,85]],[40,[155,63,181]],[35,[224,54,44]],[30,[245,166,35]],[27,[242,232,75]]];
+maplibregl.addProtocol('slope',async(p,ac)=>{
+ const [z,x,y]=p.url.slice(8).split('/').map(Number);
+ const r=await fetch(DEM.replace('{z}',z).replace('{x}',x).replace('{y}',y),{signal:ac.signal});
+ if(!r.ok)throw new Error('dem '+r.status);
+ const bmp=await createImageBitmap(await r.blob());
+ const cv=new OffscreenCanvas(256,256),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
+ const im=g.getImageData(0,0,256,256),d=im.data,h=new Float32Array(65536);
+ for(let i=0;i<65536;i++)h[i]=d[4*i]*256+d[4*i+1]+d[4*i+2]/256-32768;
+ const lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/2**z)));
+ const px=40075016.7*Math.cos(lat)/(256*2**z);
+ for(let j=0;j<256;j++)for(let i=0;i<256;i++){
+  const l=h[j*256+Math.max(i-1,0)],rr=h[j*256+Math.min(i+1,255)],u=h[Math.max(j-1,0)*256+i],dd=h[Math.min(j+1,255)*256+i];
+  const dx=(rr-l)/((Math.min(i+1,255)-Math.max(i-1,0))*px),dy=(dd-u)/((Math.min(j+1,255)-Math.max(j-1,0))*px);
+  const a=Math.atan(Math.hypot(dx,dy))*57.2958,k=4*(j*256+i);
+  const c=SLC.find(q=>a>=q[0]);
+  if(c){d[k]=c[1][0];d[k+1]=c[1][1];d[k+2]=c[1][2];d[k+3]=255}else d[k+3]=0;
+ }
+ g.putImageData(im,0,0);
+ return {data:await (await cv.convertToBlob({type:'image/png'})).arrayBuffer()};
+});
 const NM=['coalesce',['get','name:latin'],['get','name']];
 const Z=(...a)=>['interpolate',['linear'],['zoom'],...a];
 const ZE=(...a)=>['interpolate',['exponential',1.5],['zoom'],...a];
@@ -166,6 +196,9 @@ const style={version:8,glyphs:BASE+'fonts/{fontstack}/{range}.pbf',
   b:{type:'vector',url:OFM,attribution:'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a>'},
   o:{type:'vector',tiles:[BASE+'o/{z}/{x}/{y}.pbf'],minzoom:10,maxzoom:13,bounds:BB},
   dem:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'reliëf: Mapzen Terrain Tiles'},
+  dem3d:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:12},
+  slope:{type:'raster',tiles:['slope://{z}/{x}/{y}'],tileSize:256,minzoom:8,maxzoom:14,bounds:BB},
+  sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Luchtfoto: Esri, Maxar, Earthstar Geographics'},
   ct:{type:'vector',tiles:[demSource.contourProtocolUrl({thresholds:{10:[200,1000],11:[100,500],12:[50,250],13:[20,100],14:[20,100]},elevationKey:'ele',levelKey:'level',contourLayer:'c',buffer:1})],maxzoom:15}
  },
  layers:[
@@ -177,6 +210,8 @@ const style={version:8,glyphs:BASE+'fonts/{fontstack}/{range}.pbf',
   {id:'hill',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':Z(6,.45,13,.3),'hillshade-shadow-color':'#5c5240','hillshade-highlight-color':'#fffdf5','hillshade-accent-color':'#6d6250','hillshade-illumination-direction':315}},
   {id:'water',type:'fill',source:'b','source-layer':'water',paint:{'fill-color':'#9fcdee'}},
   {id:'waterway',type:'line',source:'b','source-layer':'waterway',paint:{'line-color':'#7db6e4','line-width':Z(8,['match',['get','class'],'river',.8,.2],12,['match',['get','class'],'river',2,.6],16,['match',['get','class'],'river',5,1.8])}},
+  {id:'sat',type:'raster',source:'sat',layout:{visibility:'none'},paint:{'raster-fade-duration':150}},
+  {id:'slope',type:'raster',source:'slope',layout:{visibility:'none'},paint:{'raster-opacity':.5}},
   {id:'contour',type:'line',source:'ct','source-layer':'c',paint:{'line-color':'#b88d5c','line-opacity':['match',['get','level'],1,.6,.35],'line-width':Z(10,['match',['get','level'],1,.6,.3],15,['match',['get','level'],1,1.1,.6])}},
   {id:'building',type:'fill',source:'b','source-layer':'building',minzoom:13,paint:{'fill-color':'#d6ccc4','fill-outline-color':'#b9aca2'}},
   {id:'border',type:'line',source:'b','source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#9a3d7a','line-opacity':.55,'line-width':Z(5,1,13,3),'line-dasharray':[3,2]}},
@@ -204,9 +239,32 @@ const placeLayers=[
   {id:'country',type:'symbol',source:'b','source-layer':'place',maxzoom:8,filter:['==',['get','class'],'country'],layout:{'text-field':NM,'text-font':font('m'),'text-size':14,'text-transform':'uppercase','text-letter-spacing':.15},paint:{'text-color':'#7a5a75','text-halo-color':'#fff','text-halo-width':1.5}}
 ];
 
-const map=new maplibregl.Map({container:'map',style,bounds:[[5.6,43.8],[16.2,48.2]],fitBoundsOptions:{padding:10},minZoom:5.5,maxZoom:17.5,maxBounds:[[2.5,42.0],[19.5,50.0]],attributionControl:{compact:true,customAttribution:'© OpenStreetMap-bijdragers'},dragRotate:false,pitchWithRotate:false});
-map.touchZoomRotate.disableRotation();
-map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+const map=new maplibregl.Map({container:'map',style,bounds:[[5.6,43.8],[16.2,48.2]],fitBoundsOptions:{padding:10},minZoom:5.5,maxZoom:17.5,maxBounds:[[2.5,42.0],[19.5,50.0]],attributionControl:{compact:true,customAttribution:'© OpenStreetMap-bijdragers'},dragRotate:false,pitchWithRotate:false,maxPitch:75});
+map.touchZoomRotate.disableRotation();map.touchPitch.disable();
+map.addControl(new maplibregl.NavigationControl({showCompass:true,visualizePitch:true}),'top-left');
+// ---------- layer switcher: luchtfoto, helling, 3D ----------
+const view={sat:0,slope:0,d3:0};
+try{Object.assign(view,JSON.parse(localStorage.getItem('hk4-v')||'{}'),{d3:0})}catch(e){}
+class LayerCtl{onAdd(){const e=document.createElement('div');e.className='maplibregl-ctrl maplibregl-ctrl-group lyr';
+ e.innerHTML='<button type="button" data-v="sat" title="Wissel tussen wandelkaart en luchtfoto">Luchtfoto</button><button type="button" data-v="slope" title="Toon steile hellingen (lawinegevaar)">Helling</button><button type="button" data-v="d3" title="Kantel de kaart in 3D. Rechts slepen of met twee vingers draaien en kantelen">3D</button>';
+ e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;view[b.dataset.v]=view[b.dataset.v]?0:1;applyView(true)};this.e=e;return e}onRemove(){this.e.remove()}}
+map.addControl(new LayerCtl(),'top-left');
+function applyView(anim){
+ try{localStorage.setItem('hk4-v',JSON.stringify(view))}catch(e){}
+ document.querySelectorAll('.lyr button').forEach(b=>b.setAttribute('aria-pressed',!!view[b.dataset.v]));
+ if(!map.isStyleLoaded()&&!map.getLayer('sat'))return;
+ const vis=(id,on)=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',on?'visible':'none');
+ vis('sat',view.sat);['contour','contour-lbl','building','landuse','landcover','hill','ice-line'].forEach(id=>vis(id,!view.sat));
+ vis('slope',view.slope);$('slg').style.display=view.slope?'block':'none';
+ if(view.d3){
+  map.setTerrain({source:'dem3d',exaggeration:1.3});map.dragRotate.enable();map.touchZoomRotate.enableRotation();map.touchPitch.enable();
+  if(map.setSky)map.setSky({'sky-color':'#9cc7ef','horizon-color':'#eef4f8','fog-color':'#f2efe6','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.4});
+  if(map.getPitch()<10)map.easeTo({pitch:60,bearing:map.getBearing()||-20,duration:anim?900:0});
+ }else{
+  map.setTerrain(null);map.dragRotate.disable();map.touchZoomRotate.disableRotation();map.touchPitch.disable();
+  if(map.getPitch()||map.getBearing())map.easeTo({pitch:0,bearing:0,duration:anim?700:0});
+ }
+}
 map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right');
 map.on('error',e=>{const m=e?.error?.message||'';if(!/404|Not Found|Failed to fetch/i.test(m))console.warn(m)});
 map.on('dataloading',()=>{$('load').style.display='block'});map.on('idle',()=>{$('load').style.display='none'});
@@ -254,7 +312,7 @@ function hutIcon(col='#c8261e'){
 }
 
 map.on('load',async()=>{
- map.addImage('hut',hutIcon(),{pixelRatio:2});map.addImage('biv',hutIcon('#5f6b75'),{pixelRatio:2});
+ applyView(false);map.addImage('hut',hutIcon(),{pixelRatio:2});map.addImage('biv',hutIcon('#5f6b75'),{pixelRatio:2});
  map.addSource('routes',{type:'geojson',data:{type:'FeatureCollection',features:[]},promoteId:'id'});
  map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addSource('huts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
@@ -348,7 +406,7 @@ function openHut(id,fly){
  map.getSource('sel').setData({type:'FeatureCollection',features:[]});
  if(fly||!map.getBounds().contains([h.lo,h.la])){
   const b=new maplibregl.LngLatBounds([h.lo,h.la],[h.lo,h.la]);rs.forEach(x=>b.extend([x.o.lo,x.o.la]));
-  map.fitBounds(b,{padding:pad(),maxZoom:13,duration:700});
+  map.fitBounds(b,{padding:pad(),maxZoom:view.d3?12.3:13,duration:700,pitch:map.getPitch(),bearing:map.getBearing()});
  }
 }
 const pad=()=>innerWidth>820?{top:50,bottom:50,left:50,right:420}:{top:40,bottom:Math.round(innerHeight*.62)+20,left:30,right:30};
@@ -364,7 +422,7 @@ function showRoute(id,fly){
  <svg id="pf" role="img" aria-label="Hoogteprofiel"></svg>`;
  map.getSource('sel').setData({type:'Feature',properties:{c:TC[r.T]},geometry:{type:'LineString',coordinates:r.g.map(q=>[q[1],q[0]])}});
  const b=new maplibregl.LngLatBounds();r.g.forEach(q=>b.extend([q[1],q[0]]));
- map.fitBounds(b,{padding:pad(),maxZoom:14.5,duration:700});
+ map.fitBounds(b,{padding:pad(),maxZoom:view.d3?13:14.5,duration:700,pitch:map.getPitch(),bearing:map.getBearing()});
  drawProf(p);
  if(fly)$('prof').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
