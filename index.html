@@ -92,6 +92,10 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .tl .to{font-weight:600}
 .tl .meta{grid-column:2/4;font-size:13px;color:var(--mute)}
 .tl .start{grid-column:1/4;font-weight:600}
+.seg{display:flex;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin:6px 0}
+.seg button{flex:1;min-height:38px;border:0;background:transparent;color:var(--ink);font-weight:600;cursor:pointer;padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.flag.fc{background:#e7e1f5;color:#4b3a7a}
 .tbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tbar button{min-height:40px;padding:0 12px;border-radius:8px;border:0;background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer}
 .tbar button.pri{background:var(--red);color:#fff}
@@ -161,6 +165,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 </main>
 <script src="maplibre-gl.js"></script>
 <script src="mlcontour.js"></script>
+<script src="router.js"></script>
 <script>
 {
 const TC=['#8a8f94','#e9b400','#f07c12','#d62f22','#8f2a8c','#2f55b8','#16181a'];
@@ -173,7 +178,7 @@ const $=id=>document.getElementById(id);
 const side=$('side');
 const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 
-const BASE=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
+const BASE=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');window.__BASE=BASE;
 // ---------- style ----------
 const font=w=>[w==='m'?'Noto Sans Bold':w==='i'?'Noto Sans Italic':'Noto Sans Regular'];
 const BB=[5.0,43.4,16.6,48.5];
@@ -374,7 +379,7 @@ map.on('load',async()=>{
   map.getSource('peaks').setData({type:'FeatureCollection',features:PK.map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))});
   $('names').innerHTML=[...H,...PK].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${esc(h.n)}">${h.pk?'top '+h.e+' m':'hut'}</option>`).join('');
   buildFilters();apply();
-  const hs=location.hash.slice(1);if(hs.startsWith('tocht=')){tour=hs.slice(6).split(',').filter(x=>NODE(x));tourEnter(true)}else if(HM[hs])openHut(hs,true);else if(PM[hs])openPeak(hs,true);
+  const hs=location.hash.slice(1);if(hs.startsWith('tocht=')){tour=splitT(hs.slice(6)).filter(validId);tourEnter(true)}else if(HM[hs])openHut(hs,true);else if(PM[hs])openPeak(hs,true);
  }catch(e){$('stat').textContent='Laden mislukt, herlaad de pagina';console.error(e)}
 });
 
@@ -399,7 +404,7 @@ map.on('click',e=>{
  const f=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:['huts','huts-lo','r','peaks','c-line']});
  const pk=f.find(x=>x.layer.id==='peaks'),cl=f.find(x=>x.layer.id==='c-line');
  const h=f.find(x=>['huts','huts-lo'].includes(x.layer.id));
- if(tmode){const rr=f.find(x=>x.layer.id==='r')||cl;if(h)tourAdd(h.properties.i);else if(pk)tourAdd(pk.properties.i);else if(rr&&tour.length){const R0=RM[rr.properties.id],l=tour[tour.length-1];if(R0.a===l)tourAdd(R0.b);else if(R0.b===l)tourAdd(R0.a)}return}
+ if(tmode){const rr=f.find(x=>x.layer.id==='r')||cl;if(h)tourAdd(h.properties.i);else if(pk)tourAdd(pk.properties.i);else if(tsel==='free')tourAdd('@'+e.lngLat.lat.toFixed(5)+','+e.lngLat.lng.toFixed(5));else if(rr&&tour.length){const R0=RM[rr.properties.id],l=raw(tour[tour.length-1]);if(R0.a===l)tourAdd(R0.b);else if(R0.b===l)tourAdd(R0.a)}return}
  if(h){openHut(h.properties.i,false);return}
  if(pk){openPeak(pk.properties.i,false);return}
  if(cl&&sel){showRoute(cl.properties.id,false);return}
@@ -521,39 +526,62 @@ function drawProf(p){
 }
 
 // ---------- tocht ----------
-let tour=[],tmode=false,tmsg='';
-try{if(!tour.length)tour=JSON.parse(localStorage.getItem('hk4-t')||'[]')}catch(e){}
+let tour=[],tmode=false,tmsg='',tsel='std',tbusy=false;
+try{if(!tour.length)tour=JSON.parse(localStorage.getItem('hk4-t')||'[]');tsel=localStorage.getItem('hk4-ts')||'std'}catch(e){}
 const links=id=>HM[id]?[...HM[id].rs,...HM[id].cs]:PM[id]?PM[id].cs:[];
 const legOf=(a,b)=>links(a).find(r=>(r.a===a&&r.b===b)||(r.a===b&&r.b===a));
-function tourLegs(){const L=[];for(let i=0;i+1<tour.length;i++){const r=legOf(tour[i],tour[i+1]);if(!r)continue;const fw=r.a===tour[i];
- L.push({r,fw,a:NODE(tour[i]),b:NODE(tour[i+1]),km:r.km,up:fw?r.up:r.dn,dn:fw?r.dn:r.up,t:fw?r.tab:r.tba,T:r.T,
-  g:fw?r.g:r.g.slice().reverse(),p:fw?r.p:r.p.map(([d,e])=>[r.km-d,e]).reverse()})}return L}
-function tourEnter(fit){tour=tour.filter(x=>NODE(x));if(tour.length&&!HM[tour[0]])tour=[];for(let i=tour.length-1;i>0;i--)if(!legOf(tour[i-1],tour[i]))tour=tour.slice(0,i);
+const raw=id=>id[0]==='~'?id.slice(1):id;
+const splitT=h=>{h=decodeURIComponent(h);return (h.includes('|')||h.includes('@'))?h.split('|'):h.split(',')};
+const isCustom=id=>id[0]==='~'||id[0]==='@';
+const PTE={};
+const TNODE=id=>{const r=raw(id);if(r[0]==='@'){const [la,lo]=r.slice(1).split(',').map(Number);return {i:r,n:'Eigen punt',la,lo,pt:1,e:PTE[r]??''}}return NODE(r)};
+const validId=id=>{const r=raw(id);return r[0]==='@'?/^@-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(r):!!NODE(r)};
+const dinT=(km,up,dn)=>{const h=km/4,v=up/300+dn/500;return Math.max(h,v)+Math.min(h,v)/2};
+const CR={};
+function customLeg(a,b){const k=a.i+'>'+b.i;if(!CR[k])CR[k]=(async()=>{const r=await PathRouter.route([a.lo,a.la],[b.lo,b.la]);const pr=await PathRouter.profile(r.g,r.km);return {...r,...pr}})();CR[k].catch(()=>delete CR[k]);return CR[k]}
+const RERR={ver:'Dit punt ligt te ver van het vorige punt (meer dan 12 km). Klik eerst een punt daartussen.',geenpad:'Er ligt geen pad of weg vlak bij dit punt. Klik dichter bij een pad.',geenverbinding:'Ik vind geen verbinding over de paden tussen deze twee punten.',geen:'Hier zijn geen paden gevonden.'};
+async function tourLegs(){const L=[];
+ for(let i=0;i+1<tour.length;i++){const a=TNODE(tour[i]),b=TNODE(tour[i+1]);
+  if(isCustom(tour[i+1])){let c;try{c=await customLeg(a,b)}catch(e){return {L,err:RERR[e.message]||'De route kon niet berekend worden.',at:i+1}}
+   if(b.pt)PTE[b.i]=c.p[c.p.length-1][1];
+   L.push({r:{gl:0,vf:c.vf,custom:1,T:c.T,unk:c.unk},fw:true,a:TNODE(tour[i]),b:TNODE(tour[i+1]),km:c.km,up:c.up,dn:c.dn,t:dinT(c.km,c.up,c.dn),T:c.T,g:c.g,p:c.p});continue}
+  const r=legOf(raw(tour[i]),tour[i+1]);if(!r)continue;const fw=r.a===raw(tour[i]);
+  L.push({r,fw,a,b,km:r.km,up:fw?r.up:r.dn,dn:fw?r.dn:r.up,t:fw?r.tab:r.tba,T:r.T,
+   g:fw?r.g:r.g.slice().reverse(),p:fw?r.p:r.p.map(([d,e])=>[r.km-d,e]).reverse()})}
+ return {L}}
+function tourEnter(fit){tour=tour.filter(validId);if(tour.length&&!(HM[tour[0]]||tour[0][0]==='@'))tour=[];
+ for(let i=1;i<tour.length;i++)if(!isCustom(tour[i])&&!legOf(raw(tour[i-1]),tour[i]))tour[i]='~'+tour[i];
  tmode=true;tmsg='';openPanel('tour');renderTour(fit)}
 function tourExit(){tmode=false;showClimbs([]);map.getSource('tour')?.setData({type:'FeatureCollection',features:[]});setDim(null);
  if(location.hash.startsWith('#tocht='))history.replaceState(null,'',location.pathname+location.search)}
 function tourAdd(id){
- if(!NODE(id))return;const l=tour[tour.length-1];tmsg='';
- if(!tour.length){if(HM[id])tour.push(id);else tmsg='Begin je tocht bij een hut. Daarna kun je toppen toevoegen.'}
- else if(id===l)return;
- else if(legOf(l,id))tour.push(id);
- else tmsg=`Er is geen directe route van <b>${esc(NODE(l).n)}</b> naar <b>${esc(NODE(id).n)}</b>. Kies een gemarkeerde buurhut of een top met een stippellijn.`;
+ if(tbusy||!validId(id))return;const l=tour[tour.length-1];tmsg='';
+ if(!tour.length){if(HM[id]||id[0]==='@')tour.push(id);else tmsg='Begin je tocht bij een hut, of zet "Zelf kiezen" aan en klik een startpunt.'}
+ else if(id===raw(l))return;
+ else if(id[0]==='@')tour.push(id);
+ else if(tsel==='std'&&legOf(raw(l),id))tour.push(id);
+ else{tour.push('~'+id);if(tsel==='std')tmsg='Hier is geen standaardroute, dus ik heb hem over de paden berekend.'}
  renderTour(false)}
 async function renderTour(fit){
- {const ls=[];for(let i=0;i+1<tour.length;i++){const r=legOf(tour[i],tour[i+1]);if(r)ls.push(r)}await geo(ls)}
+ {const ls=[];for(let i=0;i+1<tour.length;i++){if(isCustom(tour[i+1]))continue;const r=legOf(raw(tour[i]),tour[i+1]);if(r)ls.push(r)}await geo(ls)}
+ tbusy=true;const busy=setTimeout(()=>{const e=$('tstat');if(e)e.textContent='Route over de paden berekenen…'},150);
+ let res;try{res=await tourLegs()}finally{tbusy=false;clearTimeout(busy)}
+ if(res.err){tour=tour.slice(0,res.at);tmsg=res.err;res=await tourLegs()}
  try{localStorage.setItem('hk4-t',JSON.stringify(tour))}catch(e){}
- if(tour.length)history.replaceState(null,'','#tocht='+tour.join(','));else if(location.hash)history.replaceState(null,'',location.pathname+location.search);
- const L=tourLegs(),last=NODE(tour[tour.length-1]);
- const D=[];let cur=null;L.forEach(x=>{if(!cur){cur={legs:[],km:0,up:0,dn:0,t:0,T:0};D.push(cur)}cur.legs.push(x);cur.km+=x.km;cur.up+=x.up;cur.dn+=x.dn;cur.t+=x.t;cur.T=Math.max(cur.T,x.T);if(!x.b.pk)cur=null});
+ if(tour.length)history.replaceState(null,'','#tocht='+tour.join('|'));else if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ const L=res.L,last=tour.length?TNODE(tour[tour.length-1]):null;
+ const D=[];let cur=null;L.forEach(x=>{if(!cur){cur={legs:[],km:0,up:0,dn:0,t:0,T:0};D.push(cur)}cur.legs.push(x);cur.km+=x.km;cur.up+=x.up;cur.dn+=x.dn;cur.t+=x.t;cur.T=Math.max(cur.T,x.T);if(!x.b.pk&&!x.b.pt)cur=null});
  const tot=L.reduce((s,x)=>({km:s.km+x.km,up:s.up+x.up,dn:s.dn+x.dn,t:s.t+x.t,T:Math.max(s.T,x.T)}),{km:0,up:0,dn:0,t:0,T:0});
  const gl=L.some(x=>x.r.gl),vf=L.some(x=>x.r.vf);
  $('tour').innerHTML=`<h2>Tocht plannen</h2>
- ${!tour.length?`<p>Klik op de kaart de hut waar je begint. Daarna klik je steeds de volgende hut aan, of een top (een rondje bij de top-naam). Een dag eindigt zodra je bij een hut aankomt, dus hut → top → hut is één dag.</p>`:
- `<p class="muted" style="margin:4px 0">Klik een gemarkeerde buurhut, of een top met een stippellijn, om verder te gaan.</p>`}
+ <div class="seg" role="group" aria-label="Hoe wil je de route kiezen"><button type="button" data-ts="std" aria-pressed="${tsel==='std'}">Standaardroutes</button><button type="button" data-ts="free" aria-pressed="${tsel==='free'}">Zelf kiezen over paden</button></div>
+ <p class="muted" style="margin:6px 0">${tsel==='free'?'Klik waar je langs wilt: een hut, een top of een punt op een pad. De route volgt de paden naar dat punt. Zoom ver genoeg in om de paden te zien.':'Klik een gemarkeerde buurhut of een top. Heeft een hut geen standaardroute, dan bereken ik hem over de paden.'}</p>
+ <div id="tstat" class="muted"></div>
+ ${!tour.length?`<p>Klik op de kaart de hut waar je begint (of in "Zelf kiezen" een willekeurig punt). Daarna klik je steeds de volgende hut aan, of een top (een rondje bij de top-naam). Een dag eindigt zodra je bij een hut aankomt, dus hut → top → hut is één dag.</p>`:''}
  ${tmsg?`<div class="tmsg">${tmsg}</div>`:''}
  ${L.length?`<div class="tsum"><div><b>${D.length}</b><span>${D.length===1?'dag':'dagen'}</span></div><div><b>${tot.km.toFixed(1)}</b><span>km</span></div><div><b>${Math.round(tot.up)}</b><span>m stijgen</span></div><div><b>${fmtT(tot.t).replace(' u','')}</b><span>uur lopen</span></div></div>
  <p class="muted" style="margin:0">Zwaarste etappe: <b style="color:var(--ink)">${TN[tot.T]}</b> · ${Math.round(tot.dn)} m dalen${gl?' · <span class="flag fg">gletsjer</span>':''}${vf?' · <span class="flag fv">klettersteig</span>':''}</p>`:''}
- ${tour.length?`<ul class="tl"><li><span class="start">Start: ${esc(HM[tour[0]].n)} <span class="muted">(${HM[tour[0]].e} m)</span></span></li>${D.map((d,i)=>`<li><span class="day">Dag ${i+1} · ${fmtT(d.t)} · ${d.km.toFixed(1)} km · ↑ ${d.up} m · ↓ ${d.dn} m${d.legs[d.legs.length-1].b.pk?' · nog niet bij een hut':''}</span></li>${d.legs.map(x=>`<li style="border-top:0;padding-top:2px"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">${x.b.pk?'▲ ':''}${esc(x.b.n)}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.km.toFixed(1)} km · ↑ ${x.up} m · ↓ ${x.dn} m · ${x.b.pk?'top':'naar'} ${x.b.e} m</span></li>`).join('')}`).join('')}</ul>`:''}
+ ${tour.length?`<ul class="tl"><li><span class="start">Start: ${esc(TNODE(tour[0]).n)} <span class="muted">${TNODE(tour[0]).e!==''?'('+TNODE(tour[0]).e+' m)':''}</span></span></li>${D.map((d,i)=>`<li><span class="day">Dag ${i+1} · ${fmtT(d.t)} · ${d.km.toFixed(1)} km · ↑ ${d.up} m · ↓ ${d.dn} m${(d.legs[d.legs.length-1].b.pk||d.legs[d.legs.length-1].b.pt)?' · nog niet bij een hut':''}</span></li>${d.legs.map(x=>`<li style="border-top:0;padding-top:2px"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">${x.b.pk?'▲ ':''}${esc(x.b.n)}${x.r.custom?'<span class="flag fc">eigen route</span>':''}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.km.toFixed(1)} km · ↑ ${x.up} m · ↓ ${x.dn} m · ${x.b.pk?'top':'naar'} ${x.b.e} m</span></li>`).join('')}`).join('')}</ul>`:''}
  ${L.length?'<h3 style="font-size:18px;margin-top:12px">Hoogteprofiel van de hele tocht</h3><svg id="pf" role="img" aria-label="Hoogteprofiel van de tocht"></svg>':''}
  <div class="tbar">
   <button type="button" class="pri" id="tgpx" ${L.length?'':'disabled'}>GPX downloaden</button>
@@ -563,38 +591,39 @@ async function renderTour(fit){
  </div><div id="tsh"></div>
  <p class="note">Looptijden zijn zonder pauzes. Controleer of de hutten open zijn en reserveer op tijd.</p>`;
  $('tgpx').onclick=()=>downloadGPX(L);
+ $('tour').querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tsel=b.dataset.ts;try{localStorage.setItem('hk4-ts',tsel)}catch(e){}renderTour(false)});
  $('tshare').onclick=shareTour;
  $('tundo').onclick=()=>{tour.pop();tmsg='';renderTour(false)};
  $('tclear').onclick=()=>{tour=[];tmsg='';renderTour(false)};
  // map
  const F=L.map(x=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:x.g.map(q=>[q[1],q[0]])}}));
- tour.forEach((id,i)=>F.push({type:'Feature',properties:{d:i===0?'S':String(i)},geometry:{type:'Point',coordinates:[NODE(id).lo,NODE(id).la]}}));
+ tour.forEach((id,i)=>{const n=TNODE(id);F.push({type:'Feature',properties:{d:i===0?'S':String(i)},geometry:{type:'Point',coordinates:[n.lo,n.la]}})});
  map.getSource('tour')?.setData({type:'FeatureCollection',features:F});
  setDim(last?new Set((last.rs||[]).map(r=>r.id)):null);showClimbs(last?links(last.i).filter(r=>r.c):[]);
  if(L.length){let off=0;const P=[];L.forEach(x=>{x.p.forEach(([d,e])=>P.push([off+d,e]));off+=x.km});drawProf(P)}
- if(fit&&tour.length){const b=new maplibregl.LngLatBounds();tour.forEach(id=>b.extend([NODE(id).lo,NODE(id).la]));L.forEach(x=>x.g.forEach(q=>b.extend([q[1],q[0]])));
+ if(fit&&tour.length){const b=new maplibregl.LngLatBounds();tour.forEach(id=>{const n=TNODE(id);b.extend([n.lo,n.la])});L.forEach(x=>x.g.forEach(q=>b.extend([q[1],q[0]])));
   map.fitBounds(b,{padding:pad(),maxZoom:13,duration:700,pitch:map.getPitch(),bearing:map.getBearing()})}
  else if(last&&!map.getBounds().contains([last.lo,last.la]))map.easeTo({center:[last.lo,last.la],duration:500});
 }
-function shareTour(){const u=location.href.replace(/#.*$/,'')+'#tocht='+tour.join(',');
+function shareTour(){const u=location.href.replace(/#.*$/,'')+'#tocht='+tour.join('|');
  $('tsh').innerHTML=`<label class="muted" for="shareurl">Link naar deze tocht</label><input id="shareurl" readonly value="${esc(u)}">`;
  const i=$('shareurl');i.select();navigator.clipboard?.writeText(u).then(()=>{$('tshare').textContent='Link gekopieerd'},()=>{})}
 function downloadGPX(L){
  const x=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
- const name=`${NODE(tour[0]).n} – ${NODE(tour[tour.length-1]).n}`;
- const wpt=[...new Set(tour)].map(id=>{const h=NODE(id);return `<wpt lat="${h.la}" lon="${h.lo}"><ele>${h.e}</ele><name>${x(h.n)}</name><type>${h.pk?'Top':'Hut'}</type></wpt>`}).join('\n');
+ const name=`${TNODE(tour[0]).n} – ${TNODE(tour[tour.length-1]).n}`;
+ const wpt=[...new Set(tour.map(raw))].map(id=>{const h=TNODE(id);return `<wpt lat="${h.la}" lon="${h.lo}">${h.e!==''?`<ele>${h.e}</ele>`:''}<name>${x(h.n)}</name><type>${h.pk?'Top':h.pt?'Punt':'Hut'}</type></wpt>`}).join('\n');
  const trk=L.map((l,i)=>{
   const g=l.g,cum=[0];for(let k=1;k<g.length;k++){const dy=(g[k][0]-g[k-1][0])*110.54,dx=(g[k][1]-g[k-1][1])*111.32*Math.cos(g[k][0]*Math.PI/180);cum.push(cum[k-1]+Math.hypot(dx,dy))}
   const sc=l.km/(cum[cum.length-1]||1);
   const ele=d=>{const p=l.p;if(!p.length)return null;let j=0;while(j<p.length-2&&p[j+1][0]<d)j++;const [d0,e0]=p[j],[d1,e1]=p[Math.min(j+1,p.length-1)];return Math.round(d1>d0?e0+(e1-e0)*(d-d0)/(d1-d0):e0)};
-  return `<trk><name>Etappe ${i+1}: ${x(l.a.n)} – ${x(l.b.n)}</name><desc>${l.T?'T'+l.T:'onbekend'} · ${l.km.toFixed(1)} km · ↑${l.up} m ↓${l.dn} m · ${fmtT(l.t)}</desc><trkseg>\n${g.map((q,k)=>`<trkpt lat="${q[0]}" lon="${q[1]}"><ele>${ele(cum[k]*sc)}</ele></trkpt>`).join('\n')}\n</trkseg></trk>`}).join('\n');
+  return `<trk><name>Etappe ${i+1}: ${x(l.a.n)} – ${x(l.b.n)}</name><desc>${l.r.custom?'eigen route · ':''}${l.T?'T'+l.T:'onbekend'} · ${l.km.toFixed(1)} km · ↑${l.up} m ↓${l.dn} m · ${fmtT(l.t)}</desc><trkseg>\n${g.map((q,k)=>`<trkpt lat="${q[0]}" lon="${q[1]}"><ele>${ele(cum[k]*sc)}</ele></trkpt>`).join('\n')}\n</trkseg></trk>`}).join('\n');
  const gpx=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Huttenkaart Alpen" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${x(name)}</name></metadata>\n${wpt}\n${trk}\n</gpx>\n`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gpx],{type:'application/gpx+xml'}));
  a.download=('tocht-'+name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)+'.gpx';
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 $('q').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();if(!v)return;const A=[...H,...PK];const h=A.find(x=>x.n.toLowerCase()===v)||A.find(x=>x.n.toLowerCase().includes(v));if(h){if(tmode)tourAdd(h.i);else if(h.pk)openPeak(h.i,true);else openHut(h.i,true);e.target.blur()}});
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id.startsWith('tocht=')){const t=id.slice(6).split(',').filter(x=>NODE(x));if(t.join()!==tour.join()){tour=t;if(sel)closePanel();tourEnter(true)}}else if(HM[id]&&sel?.i!==id)openHut(id,true);else if(PM[id]&&sel?.i!==id)openPeak(id,true)});
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id.startsWith('tocht=')){const t=splitT(id.slice(6)).filter(validId);if(t.join()!==tour.join()){tour=t;if(sel)closePanel();tourEnter(true)}}else if(HM[id]&&sel?.i!==id)openHut(id,true);else if(PM[id]&&sel?.i!==id)openPeak(id,true)});
 addEventListener('claude:export',e=>e.detail.setRows('#hut',H.map(h=>({Hut:h.n,Hoogte:h.e+' m',Regio:h.r,Website:h.w||'',Routes:h.rs.length}))));
 }
 </script>
