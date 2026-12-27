@@ -44,7 +44,7 @@ for i,t in enumerate(T):
     use|={x['a'],x['b']};p=x['p'];s=max(1,len(p)//40);pp=p[::s]
     if pp[-1]!=p[-1]:pp.append(p[-1])
     L.append(dict(a=x['a'],b=x['b'],km=round(x['km'],1),up=round(x['up']),dn=round(x['dn']),t=round(x['t'],2),T=x['T'],gl=x['gl'],vf=x['vf'],g=flat(rd(x['g'],.00015)),p=[v for q in pp for v in(round(q[0],2),round(q[1]))],s=SG['t'][i][n] if SG else [x['T'],round(x['km'],2)]))
-  tours.append(dict(id=re.sub(r'[^a-z0-9]+','-',t['n'].lower().replace('ö','o').replace('ä','a')).strip('-'),n=t['n'],d=t['d'],cl=t['cl'],m=i,L=L))
+  tours.append(dict(id=re.sub(r'[^a-z0-9]+','-',t['n'].lower().replace('ö','o').replace('ä','a')).strip('-'),n=t['n'],d=t['d'],cl=t['cl'],m=i,k=t['t'],L=L))
   Image.open(W+f'd{i}.png').convert('RGB').save(O+f'kaart/{i}.webp',quality=72,method=4)
 Image.open(W+'ov.png').convert('RGB').save(O+'kaart/alpen.webp',quality=74,method=4)
 inb=lambda la,lo:any(k!='ov' and b[0]<lo<b[2] and b[1]<la<b[3] for k,b in bb.items())
@@ -60,8 +60,9 @@ for r in R:
 huts={}
 for i in use:
   h=H[i];o=dict(n=h['n'],la=round(h['la'],5),lo=round(h['lo'],5),e=h['e'],c=h['c'],r=h['r'],p=price(h))
-  for k in('beds','oh','w'):
+  for k in('beds','oh','w','bk','ph','em','op','wr'):
     if h.get(k):o[k]=h[k]
+  if i in P:o['pu']=P[i]['u']
   huts[i]=o
 tid={x[k] for t in T for x in t['L'] for k in 'ab'}
 ph={}
