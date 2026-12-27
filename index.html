@@ -462,7 +462,7 @@ function openHut(id,fly){
  showClimbs(cs);
  if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+'.jpg'}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
- if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):avHtml();el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':PR[h.i]?'Prijslijst':'Richtprijs')};
+ if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):({av:avHtml,cai:caiHtml,sac:sacHtml})[richt(h)]();el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':PR[h.i]?'Prijslijst':'Richtprijs')};
  $('tstart').onclick=()=>{const id=h.i;closePanel();tour=[id];tourEnter()};
  map.setFilter('hut-halo',['==',['get','i'],h.i]);
  setDim(new Set(rs.map(x=>x.r.id)));
@@ -481,7 +481,11 @@ async function geo(rs){const need=rs.filter(r=>r.c&&!r.g);if(!need.length)return
 let scTok=0;
 const PCAT=[['lager','Overnachting slaapzaal / matrassenlager'],['kamer','Overnachting in een kamer'],['hp','Halfpension en maaltijden'],['ontbijt','Ontbijt'],['overig','Overige prijzen']];
 const AVRX=/alpenverein|\bDAV\b|ÖAV|OeAV|Ö\.?A\.?V\b|\bAVS\b|\bSektion\b/i;
-function isAV(h){return !!h.op&&AVRX.test(h.op)&&!/ÖTK|Touristenklub|Naturfreunde/i.test(h.op)}
+function richt(h){if(!h.op||h.k==='b')return '';const o=h.op;
+ if(/\bCAI\b|Club Alpino Italiano|\bSAT\b|Alpinisti Tridentini/i.test(o))return 'cai';
+ if(/\bSAC\b|\bCAS\b|Schweizer Alpen|Club Alpin Suisse/i.test(o))return 'sac';
+ if(AVRX.test(o)&&!/ÖTK|Touristenklub|Naturfreunde/i.test(o))return 'av';return ''}
+function isAV(h){return !!richt(h)}
 function avHtml(){const r=(t,p,m)=>`<tr><td>${t}${m?`<span class="flag ${m==='lid'?'fl':'fn'}">${m}</span>`:''}</td><td class="pp">${p}</td></tr>`;
  return `<div class="pl"><p class="note" style="margin-top:0"><b>Richtprijs, geen prijslijst van deze hut.</b> Hutten van de Alpenvereine (DAV, ÖAV, AVS) hebben vaste tarieven per hutcategorie. Dit zijn de tarieven van 2026 voor een hut van categorie I, de gewone berghut.</p>
  <h4>Overnachting slaapzaal / matrassenlager</h4><table>${r('Volwassene','€ 15','lid')}${r('Volwassene','€ 27','niet-lid')}${r('Jeugd 6–17 jaar','€ 7','lid')}${r('Jeugd 6–17 jaar','€ 19','niet-lid')}</table>
@@ -489,6 +493,17 @@ function avHtml(){const r=(t,p,m)=>`<tr><td>${t}${m?`<span class="flag ${m==='li
  <h4>Halfpension en maaltijden</h4><table>${r('Bergsteigeressen (eenvoudige maaltijd)','max. € 11','lid')}</table>
  <h4>Overige prijzen</h4><table>${r('Theewater per liter','€ 3','lid')}</table>
  <p class="note">Hutten van categorie II en III (makkelijk bereikbaar) zijn vaak duurder; niet-leden betalen altijd minstens € 12 meer. Halfpension verschilt per hut. Bron: <a href="https://www.alpenverein.de/verband/huetten-und-wege/huetten-und-tarifordnung" target="_blank" rel="noopener">Hütten- und Tarifordnung</a>. Controleer de prijs altijd bij de hut zelf.</p></div>`}
+function caiHtml(){const r=(t,p,m)=>`<tr><td>${t}${m?`<span class="flag ${m==='lid'?'fl':'fn'}">${m}</span>`:''}</td><td class="pp">${p}</td></tr>`;
+ return `<div class="pl"><p class="note" style="margin-top:0"><b>Richtprijs, geen prijslijst van deze hut.</b> Alle hutten van de Italiaanse alpenvereniging CAI hebben maximumprijzen per hutcategorie (A tot E, hoe hoger en afgelegener, hoe duurder). Dit zijn de bandbreedtes voor 2026. Leden van DAV, ÖAV, SAC en andere bevriende verenigingen krijgen het ledentarief.</p>
+ <h4>Overnachting slaapzaal / matrassenlager</h4><table>${r('Volwassene','€ 24 – 31','lid')}${r('Volwassene','€ 30 – 39','niet-lid')}${r('Onder 25 jaar','€ 21 – 27','lid')}</table>
+ <h4>Overnachting in een kamer</h4><table>${r('Kamer tot 4 personen','€ 27,60 – 34,80','lid')}${r('Kamer tot 4 personen','€ 34,50 – 43,50','niet-lid')}</table>
+ <h4>Halfpension en maaltijden</h4><table>${r('Halfpension','minstens 20% korting','lid')}${r('Maaltijd boven € 20','minstens 10% korting','lid')}</table>
+ <h4>Overige prijzen</h4><table>${r('Mineraalwater 1 liter','€ 3 – 5','lid')}${r('Mineraalwater 1 liter','€ 4 – 6','niet-lid')}${r('Verwarmingstoeslag okt–apr','+30%','niet-lid')}</table>
+ <p class="note">Het zijn maximumprijzen; de prijs van halfpension bepaalt elke hut zelf. Bron: <a href="https://www.cai.it/wp-content/uploads/2025/10/15-2025-Circolare-Tariffario-rifugi-2026_signed.pdf" target="_blank" rel="noopener">CAI Tariffario rifugi 2026</a>. Controleer de prijs altijd bij de hut zelf.</p></div>`}
+function sacHtml(){
+ return `<div class="pl"><p class="note" style="margin-top:0"><b>Richtprijs, geen prijslijst van deze hut.</b> De Zwitserse alpenvereniging SAC heeft geen vaste tarieven; elke hut bepaalt zelf de prijs.</p>
+ <h4>Overnachting slaapzaal / matrassenlager</h4><table><tr><td>Volwassene, alleen overnachting</td><td class="pp">CHF 25 – 50</td></tr></table>
+ <p class="note">Leden van SAC, DAV, ÖAV en andere bevriende verenigingen betalen minder dan niet-leden. Halfpension komt er per hut bovenop. Vanaf 2027 komt er een bijdrage van CHF 3 (leden) of CHF 5 (niet-leden) per nacht bij. Bron: <a href="https://www.blick.ch/wirtschaft/no-show-gebuehr-ab-2027-so-viel-steigen-die-preise-pro-nacht-in-den-sac-huetten-id22028074.html" target="_blank" rel="noopener">Blick, december 2026</a>. Controleer de prijs altijd bij de hut zelf.</p></div>`}
 function priceHtml(p){
  const tag=x=>(x.m?`<span class="flag ${x.m==='lid'?'fl':'fn'}">${x.m}</span>`:'')+(x.k?'<span class="flag fk">kind/jeugd</span>':'');
  return `<div class="pl">${PCAT.filter(([k])=>p.c[k]).map(([k,n])=>`<h4>${n}</h4><table>${p.c[k].map(x=>`<tr><td>${esc(x.t)}${tag(x)}</td><td class="pp">${esc(x.p||'')}</td></tr>`).join('')}</table>`).join('')}
