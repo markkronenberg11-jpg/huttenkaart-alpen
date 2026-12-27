@@ -100,6 +100,11 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .pl table{width:100%;border-collapse:collapse;font-size:14px}
 .pl td{padding:4px 0;border-top:1px solid var(--line);vertical-align:top}
 .pl td.pp{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
+.tsave{margin-top:10px}.trow{display:flex;gap:6px}.trow input{flex:1;min-width:0;padding:7px 9px;border:1px solid #bbb;border-radius:8px;font:inherit}
+.tlist{margin-top:10px;border-top:1px solid #e3e3e3;padding-top:8px}.tlist summary{font-weight:700;cursor:pointer;padding:4px 0}
+.tlist ul{list-style:none;margin:6px 0;padding:0}.tlist li{padding:6px 0;border-top:1px solid #f0f0f0;display:block}
+.tlist .lk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#1a5fb4;cursor:pointer;text-align:left}
+.tlist .del{float:right;background:none;border:0;font-size:20px;line-height:1;color:#888;cursor:pointer;padding:0 6px}
 .pk-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 0 6px}
 .pk-p{background:#1f7a3a;color:#fff}.pk-r{background:#e8a33d;color:#3b2500}.pk-s{background:#d9d9d9;color:#333}
 #pbtn.pk-p{border-color:#1f7a3a;color:#1f7a3a}#pbtn.pk-r{border-color:#c27c12;color:#8a5400}#pbtn.pk-s{border-color:#888;color:#555}
@@ -311,6 +316,8 @@ function dec(r){const g=[];let a=0,b=0;for(let i=0;i<r.g.length;i+=2){a+=r.g[i];
  const p=[];let e=0;const n=r.e.length;for(let i=0;i<n;i++){e+=r.e[i];p.push([n>1?r.km*i/(n-1):0,e])}
  r.g=g;r.p=p;delete r.e;return r}
 let EST={r:{},c:{}};fetch('est.json').then(x=>x.json()).then(x=>EST=x).catch(()=>{});
+let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('hk4-saved')||'[]')}catch(e){}
+let CLASSICS=[];fetch('classics.json').then(x=>x.json()).then(x=>{CLASSICS=x;if(tmode)renderTour(false)}).catch(()=>{});
 let PR={};fetch('prices.json').then(x=>x.json()).then(x=>{PR=x;if(sel&&!sel.pk&&!$('hut').hidden)openHut(sel.i,false)}).catch(()=>{});
 let H=[],R=[],HM={},RM={},PK=[],PM={},CL=[],sel=null,selR=null;
 const NODE=id=>HM[id]||PM[id];
@@ -640,10 +647,20 @@ async function renderTour(fit){
   <button type="button" id="tundo" ${tour.length?'':'disabled'}>Laatste etappe weg</button>
   <button type="button" id="tclear" ${tour.length?'':'disabled'}>Opnieuw</button>
  </div><div id="tsh"></div>
+ <div class="tsave"><label class="muted" for="tname">Tocht opslaan</label><div class="trow"><input id="tname" maxlength="60" placeholder="Naam van je tocht" ${L.length?'':'disabled'}><button type="button" id="tsavebtn" ${L.length?'':'disabled'}>Opslaan</button></div></div>
+ <details class="tlist" ${!tour.length&&SAVED.length?'open':''}><summary>Mijn tochten (${SAVED.length})</summary>${SAVED.length?`<ul>${SAVED.map((x,i)=>`<li><button type="button" class="lk" data-sv="${i}">${esc(x.n)}</button><span class="muted"> ${esc(x.d||'')}</span><button type="button" class="del" data-sd="${i}" aria-label="Verwijder ${esc(x.n)}">×</button></li>`).join('')}</ul>`:'<p class="muted">Nog geen opgeslagen tochten. Ze worden bewaard in deze browser.</p>'}</details>
+ <details class="tlist" ${!tour.length?'open':''}><summary>Kant-en-klare tochten (${CLASSICS.length})</summary><ul>${CLASSICS.map((x,i)=>`<li><button type="button" class="lk" data-cl="${i}">${esc(x.n)}</button><div class="muted">${esc(x.d)}</div></li>`).join('')}</ul><p class="note">De etappes volgen de bekende huttenvolgorde. Waar geen standaardroute is, berekent de kaart de route over de paden. Controleer de route met een gids of wandelkaart.</p></details>
  <p class="note">Looptijden zijn zonder pauzes. Controleer of de hutten open zijn en reserveer op tijd.</p>`;
  $('tgpx').onclick=()=>downloadGPX(L);
  $('tour').querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tsel=b.dataset.ts;try{localStorage.setItem('hk4-ts',tsel)}catch(e){}renderTour(false)});
  $('tshare').onclick=shareTour;
+ $('tsavebtn').onclick=()=>{const n=($('tname').value||'').trim()||(TNODE(tour[0]).n+' → '+TNODE(tour[tour.length-1]).n);
+  const d=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});
+  const k=SAVED.findIndex(x=>x.n===n);const e={n,t:tour.join('|'),d};if(k>=0)SAVED[k]=e;else SAVED.unshift(e);
+  try{localStorage.setItem('hk4-saved',JSON.stringify(SAVED))}catch(e){}tmsg='Opgeslagen als "'+esc(n)+'".';renderTour(false)};
+ $('tour').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{tour=splitT(SAVED[+b.dataset.sv].t).filter(validId);tmsg='';tourEnter(true)});
+ $('tour').querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{SAVED.splice(+b.dataset.sd,1);try{localStorage.setItem('hk4-saved',JSON.stringify(SAVED))}catch(e){}renderTour(false)});
+ $('tour').querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{const c=CLASSICS[+b.dataset.cl];tour=splitT(c.t).filter(validId);tmsg='';tourEnter(true)});
  $('tundo').onclick=()=>{tour.pop();tmsg='';renderTour(false)};
  $('tclear').onclick=()=>{tour=[];tmsg='';renderTour(false)};
  // map
