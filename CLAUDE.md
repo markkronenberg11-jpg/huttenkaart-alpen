@@ -10,11 +10,12 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 
 1. **Begin altijd vanaf de nieuwste `main`:** `git pull` voordat je iets verandert.
 2. **Werk op een eigen feature branch** (bijvoorbeeld `feature/weer-per-hut`) en open een **pull request** naar `main`. Wie de wijziging maakt, mag die zelf samenvoegen en live zetten; goedkeuring van de ander is niet nodig. Bij grote wijzigingen is het fijn als de ander even meekijkt. Na het samenvoegen in `main` staat het live.
-3. **Verdeel het werk** zodat jullie niet tegelijk in hetzelfde stuk van `index.html` zitten. Spreek af wie wat doet.
-4. **Data opnieuw maken** gaat met de scripts in `tools/` (zie hieronder). Zet nieuwe of gewijzigde scripts ook in `tools/`, zodat de ander ze heeft.
-5. **Grote bestanden:** GitHub Pages stopt bij 1 GB. De site is nu ongeveer 300 MB, waarvan `o/` (vectortegels) 243 MB. Voeg geen grote data toe zonder te overleggen.
-6. **Na een push:** Pages bouwt in 1–2 minuten (`gh api repos/markkronenberg11-jpg/huttenkaart-alpen/actions/runs`). Browsers bewaren de pagina tot 10 minuten: herlaad met Ctrl+Shift+R.
-7. **Geen geheimen** (sleutels, wachtwoorden) in de repository. De site gebruikt alleen open bronnen zonder sleutel.
+3. **`CLAUDE.md` alleen met akkoord van allebei.** Dit bestand en `.github/CODEOWNERS` hebben twee eigenaren (`@markkronenberg11-jpg` en `@VvWijhe`). Een pull request die ze wijzigt, kan pas samengevoegd worden als de ander hem heeft goedgekeurd. Pas ze dus nooit stilletjes aan als onderdeel van een andere wijziging, maar in een eigen pull request.
+4. **Verdeel het werk** zodat jullie niet tegelijk in hetzelfde stuk van `index.html` zitten. Spreek af wie wat doet; de to-dolijst staat in de GitHub-issues. Zet `Closes #nummer` in je pull request.
+5. **Data opnieuw maken** gaat met de scripts in `tools/` (zie hieronder). Zet nieuwe of gewijzigde scripts ook in `tools/`, zodat de ander ze heeft.
+6. **Grote bestanden:** GitHub Pages stopt bij 1 GB. De site is nu ongeveer 300 MB, waarvan `o/` (vectortegels) 243 MB. Voeg geen grote data toe zonder te overleggen.
+7. **Na een push:** Pages bouwt in 1–2 minuten (`gh api repos/markkronenberg11-jpg/huttenkaart-alpen/actions/runs`). Browsers bewaren de pagina tot 10 minuten: herlaad met Ctrl+Shift+R.
+8. **Geen geheimen** (sleutels, wachtwoorden) in de repository. De site gebruikt alleen open bronnen zonder sleutel.
 
 ## Bestanden van de site
 
