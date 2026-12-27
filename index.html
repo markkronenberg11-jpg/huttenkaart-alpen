@@ -95,6 +95,12 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .seg{display:flex;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin:6px 0}
 .seg button{flex:1;min-height:38px;border:0;background:transparent;color:var(--ink);font-weight:600;cursor:pointer;padding:0 8px}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.pl{background:var(--chip);border-radius:10px;padding:4px 12px 8px;margin:0 0 10px}
+.pl h4{margin:10px 0 4px;font-size:15px}
+.pl table{width:100%;border-collapse:collapse;font-size:14px}
+.pl td{padding:4px 0;border-top:1px solid var(--line);vertical-align:top}
+.pl td.pp{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
+.flag.fl{background:#dff1df;color:#245c24}.flag.fn{background:#f6e2d6;color:#7a3a12}.flag.fk{background:#e2ecf8;color:#24456e}
 .flag.fc{background:#e7e1f5;color:#4b3a7a}
 .tbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tbar button{min-height:40px;padding:0 12px;border-radius:8px;border:0;background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer}
@@ -300,6 +306,7 @@ map.on('dataloading',()=>{$('load').style.display='block'});map.on('idle',()=>{$
 function dec(r){const g=[];let a=0,b=0;for(let i=0;i<r.g.length;i+=2){a+=r.g[i];b+=r.g[i+1];g.push([a/1e5,b/1e5])}
  const p=[];let e=0;const n=r.e.length;for(let i=0;i<n;i++){e+=r.e[i];p.push([n>1?r.km*i/(n-1):0,e])}
  r.g=g;r.p=p;delete r.e;return r}
+let PR={};fetch('prices.json').then(x=>x.json()).then(x=>{PR=x;if(sel&&!sel.pk&&!$('hut').hidden)openHut(sel.i,false)}).catch(()=>{});
 let H=[],R=[],HM={},RM={},PK=[],PM={},CL=[],sel=null,selR=null;
 const NODE=id=>HM[id]||PM[id];
 const climbOk=r=>state.t[r.T]&&(state.g||!r.gl)&&(state.v||!r.vf);
@@ -445,7 +452,8 @@ function openHut(id,fly){
  ${h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingstijden onbekend; de meeste hutten zijn open van half juni tot eind september.</div>'}
  ${h.ph?`<div class="muted">Telefoon: ${esc(h.ph)}</div>`:''}
  <div class="links">${h.w?`<a href="${safeUrl(h.w)}" target="_blank" rel="noopener">Website</a>`:''}${book&&book!==h.w?`<a href="${safeUrl(book)}" target="_blank" rel="noopener">Reserveren</a>`:''}${!h.w?`<a class="alt" href="https://www.google.com/search?q=${encodeURIComponent(h.n)}" target="_blank" rel="noopener">Zoek website</a>`:''}<a class="alt" href="https://www.openstreetmap.org/${h.i[0]==='n'?'node':'way'}/${h.i.slice(1)}" target="_blank" rel="noopener">OSM</a></div>
- <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button></div>
+ <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button>${PR[h.i]?'<button type="button" id="pbtn" aria-expanded="false">Prijslijst</button>':''}</div>
+ ${PR[h.i]?'<div id="pl" hidden></div>':'<p class="muted" style="margin:0 0 6px">Geen prijslijst kunnen vinden.</p>'}
  <h3 style="font-size:22px;margin-top:12px">Routes naar buurhutten (${rs.length})</h3>
  ${rs.length?`<ul class="rl">${rs.map(x=>`<li><button data-r="${x.r.id}"><span class="tg" style="background:${TC[x.r.T]}">${x.r.T?'T'+x.r.T:'?'}</span><span class="to">${esc(x.o.n)}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.r.km.toFixed(1)} km · ↑ ${x.up} m · ↓ ${x.dn} m · naar ${x.o.e} m</span></button></li>`).join('')}</ul>`:'<p class="muted">Geen routes binnen de huidige filters.</p>'}
  ${cs.length?`<h3 style="font-size:22px;margin-top:12px">Toppen vanaf deze hut (${cs.length})</h3><ul class="rl">${cs.map(x=>`<li><button data-r="${x.id}"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">▲ ${esc(PM[x.b].n)}${x.gl?'<span class="flag fg">gletsjer</span>':''}${x.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.tab)}</span><span class="meta">${PM[x.b].e} m · ${x.km.toFixed(1)} km · ↑ ${x.up} m · terug ${fmtT(x.tba)}</span></button></li>`).join('')}</ul>`:''}
@@ -454,6 +462,7 @@ function openHut(id,fly){
  showClimbs(cs);
  if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+'.jpg'}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
+ if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=priceHtml(PR[h.i]);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=open?'Prijslijst verbergen':'Prijslijst'};
  $('tstart').onclick=()=>{const id=h.i;closePanel();tour=[id];tourEnter()};
  map.setFilter('hut-halo',['==',['get','i'],h.i]);
  setDim(new Set(rs.map(x=>x.r.id)));
@@ -470,6 +479,11 @@ async function geo(rs){const need=rs.filter(r=>r.c&&!r.g);if(!need.length)return
  await Promise.all([...new Set(need.map(r=>r.s))].map(k=>CG[k]||(CG[k]=fetch('cg/'+k+'.json').then(x=>x.json()))));
  for(const r of need){if(r.g)continue;const d=(await CG[r.s])[r.id];if(d){r.g=d[0];r.e=d[1];dec(r)}}}
 let scTok=0;
+const PCAT=[['lager','Overnachting slaapzaal / matrassenlager'],['kamer','Overnachting in een kamer'],['hp','Halfpension en maaltijden'],['ontbijt','Ontbijt'],['overig','Overige prijzen']];
+function priceHtml(p){
+ const tag=x=>(x.m?`<span class="flag ${x.m==='lid'?'fl':'fn'}">${x.m}</span>`:'')+(x.k?'<span class="flag fk">kind/jeugd</span>':'');
+ return `<div class="pl">${PCAT.filter(([k])=>p.c[k]).map(([k,n])=>`<h4>${n}</h4><table>${p.c[k].map(x=>`<tr><td>${esc(x.t)}${tag(x)}</td><td class="pp">${esc(x.p||'')}</td></tr>`).join('')}</table>`).join('')}
+ <p class="note">Automatisch uitgelezen van <a href="${safeUrl(p.u)}" target="_blank" rel="noopener">de website van de hut</a> op 27 december 2026. Prijzen kunnen veranderd zijn en de indeling kan fouten bevatten: controleer altijd de site van de hut.</p></div>`}
 async function showClimbs(cs){const t=++scTok;await geo(cs);if(t!==scTok)return;cs=cs.filter(r=>r.g);map.getSource('climb')?.setData({type:'FeatureCollection',features:cs.map(r=>({type:'Feature',properties:{id:r.id,T:r.T},geometry:{type:'LineString',coordinates:r.g.map(q=>[q[1],q[0]])}}))})}
 function openPeak(id,fly){
  const p=PM[id];if(!p)return;sel=p;selR=null;
