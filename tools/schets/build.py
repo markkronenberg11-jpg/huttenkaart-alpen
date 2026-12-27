@@ -35,14 +35,15 @@ def price(h):
   if AV.search(o) and not re.search('ÖTK|Touristenklub|Naturfreunde',o,re.I):return ['r',c,15,15,27,27]
   e=(E['r'].get(h['r'])or{}).get('lager') or (E['c'].get(h['c'])or{}).get('lager')
   return ['s',c,e[0],e[1],e[0],e[1]] if e else None
+SG=json.load(open(W+'stukken.json')) if os.path.exists(W+'stukken.json') else None # uit stukken.js
 use=set();tours=[]
 for i,t in enumerate(T):
   if i not in bb: print('geen kaart',i);continue
   L=[]
-  for x in t['L']:
+  for n,x in enumerate(t['L']):
     use|={x['a'],x['b']};p=x['p'];s=max(1,len(p)//40);pp=p[::s]
     if pp[-1]!=p[-1]:pp.append(p[-1])
-    L.append(dict(a=x['a'],b=x['b'],km=round(x['km'],1),up=round(x['up']),dn=round(x['dn']),t=round(x['t'],2),T=x['T'],gl=x['gl'],vf=x['vf'],g=flat(rd(x['g'],.00015)),p=[v for q in pp for v in(round(q[0],2),round(q[1]))]))
+    L.append(dict(a=x['a'],b=x['b'],km=round(x['km'],1),up=round(x['up']),dn=round(x['dn']),t=round(x['t'],2),T=x['T'],gl=x['gl'],vf=x['vf'],g=flat(rd(x['g'],.00015)),p=[v for q in pp for v in(round(q[0],2),round(q[1]))],s=SG['t'][i][n] if SG else [x['T'],round(x['km'],2)]))
   tours.append(dict(id=re.sub(r'[^a-z0-9]+','-',t['n'].lower().replace('ö','o').replace('ä','a')).strip('-'),n=t['n'],d=t['d'],cl=t['cl'],m=i,L=L))
   Image.open(W+f'd{i}.png').convert('RGB').save(O+f'kaart/{i}.webp',quality=72,method=4)
 Image.open(W+'ov.png').convert('RGB').save(O+'kaart/alpen.webp',quality=74,method=4)
@@ -55,7 +56,7 @@ for r in R:
     for v in r['e']:e+=v;p.append(e)
     n=len(p);st=max(1,n//16);ix=list(range(0,n,st));ix+=[] if ix[-1]==n-1 else [n-1]
     pr=[v for j in ix for v in(round(r['km']*j/max(1,n-1),2),p[j])]
-    rs.append(dict(a=r['a'],b=r['b'],km=round(r['km'],1),up=r['up'],dn=r['dn'],t=r['tab'],u=r['tba'],T=r['T'],gl=1 if r['gl'] else 0,vf=1 if r['vf'] else 0,g=flat(rd(g,.0004)),p=pr))
+    rs.append(dict(a=r['a'],b=r['b'],km=round(r['km'],1),up=r['up'],dn=r['dn'],t=r['tab'],u=r['tba'],T=r['T'],gl=1 if r['gl'] else 0,vf=1 if r['vf'] else 0,g=flat(rd(g,.0004)),p=pr,s=SG['r'].get(r['a']+r['b']) if SG else [r['T'],r['km']]))
 huts={}
 for i in use:
   h=H[i];o=dict(n=h['n'],la=round(h['la'],5),lo=round(h['lo'],5),e=h['e'],c=h['c'],r=h['r'],p=price(h))
