@@ -452,8 +452,8 @@ function openHut(id,fly){
  ${h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingstijden onbekend; de meeste hutten zijn open van half juni tot eind september.</div>'}
  ${h.ph?`<div class="muted">Telefoon: ${esc(h.ph)}</div>`:''}
  <div class="links">${h.w?`<a href="${safeUrl(h.w)}" target="_blank" rel="noopener">Website</a>`:''}${book&&book!==h.w?`<a href="${safeUrl(book)}" target="_blank" rel="noopener">Reserveren</a>`:''}${!h.w?`<a class="alt" href="https://www.google.com/search?q=${encodeURIComponent(h.n)}" target="_blank" rel="noopener">Zoek website</a>`:''}<a class="alt" href="https://www.openstreetmap.org/${h.i[0]==='n'?'node':'way'}/${h.i.slice(1)}" target="_blank" rel="noopener">OSM</a></div>
- <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button>${PR[h.i]?'<button type="button" id="pbtn" aria-expanded="false">Prijslijst</button>':''}</div>
- ${PR[h.i]?'<div id="pl" hidden></div>':'<p class="muted" style="margin:0 0 6px">Geen prijslijst kunnen vinden.</p>'}
+ <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button>${PR[h.i]?'<button type="button" id="pbtn" aria-expanded="false">Prijslijst</button>':isAV(h)?'<button type="button" id="pbtn" aria-expanded="false">Richtprijs</button>':''}</div>
+ ${PR[h.i]||isAV(h)?'<div id="pl" hidden></div>':'<p class="muted" style="margin:0 0 6px">Geen prijslijst kunnen vinden.</p>'}
  <h3 style="font-size:22px;margin-top:12px">Routes naar buurhutten (${rs.length})</h3>
  ${rs.length?`<ul class="rl">${rs.map(x=>`<li><button data-r="${x.r.id}"><span class="tg" style="background:${TC[x.r.T]}">${x.r.T?'T'+x.r.T:'?'}</span><span class="to">${esc(x.o.n)}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.r.km.toFixed(1)} km · ↑ ${x.up} m · ↓ ${x.dn} m · naar ${x.o.e} m</span></button></li>`).join('')}</ul>`:'<p class="muted">Geen routes binnen de huidige filters.</p>'}
  ${cs.length?`<h3 style="font-size:22px;margin-top:12px">Toppen vanaf deze hut (${cs.length})</h3><ul class="rl">${cs.map(x=>`<li><button data-r="${x.id}"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">▲ ${esc(PM[x.b].n)}${x.gl?'<span class="flag fg">gletsjer</span>':''}${x.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.tab)}</span><span class="meta">${PM[x.b].e} m · ${x.km.toFixed(1)} km · ↑ ${x.up} m · terug ${fmtT(x.tba)}</span></button></li>`).join('')}</ul>`:''}
@@ -462,7 +462,7 @@ function openHut(id,fly){
  showClimbs(cs);
  if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+'.jpg'}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
- if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=priceHtml(PR[h.i]);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=open?'Prijslijst verbergen':'Prijslijst'};
+ if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):avHtml();el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':PR[h.i]?'Prijslijst':'Richtprijs')};
  $('tstart').onclick=()=>{const id=h.i;closePanel();tour=[id];tourEnter()};
  map.setFilter('hut-halo',['==',['get','i'],h.i]);
  setDim(new Set(rs.map(x=>x.r.id)));
@@ -480,6 +480,15 @@ async function geo(rs){const need=rs.filter(r=>r.c&&!r.g);if(!need.length)return
  for(const r of need){if(r.g)continue;const d=(await CG[r.s])[r.id];if(d){r.g=d[0];r.e=d[1];dec(r)}}}
 let scTok=0;
 const PCAT=[['lager','Overnachting slaapzaal / matrassenlager'],['kamer','Overnachting in een kamer'],['hp','Halfpension en maaltijden'],['ontbijt','Ontbijt'],['overig','Overige prijzen']];
+const AVRX=/alpenverein|\bDAV\b|ÖAV|OeAV|Ö\.?A\.?V\b|\bAVS\b|\bSektion\b/i;
+function isAV(h){return !!h.op&&AVRX.test(h.op)&&!/ÖTK|Touristenklub|Naturfreunde/i.test(h.op)}
+function avHtml(){const r=(t,p,m)=>`<tr><td>${t}${m?`<span class="flag ${m==='lid'?'fl':'fn'}">${m}</span>`:''}</td><td class="pp">${p}</td></tr>`;
+ return `<div class="pl"><p class="note" style="margin-top:0"><b>Richtprijs, geen prijslijst van deze hut.</b> Hutten van de Alpenvereine (DAV, ÖAV, AVS) hebben vaste tarieven per hutcategorie. Dit zijn de tarieven van 2026 voor een hut van categorie I, de gewone berghut.</p>
+ <h4>Overnachting slaapzaal / matrassenlager</h4><table>${r('Volwassene','€ 15','lid')}${r('Volwassene','€ 27','niet-lid')}${r('Jeugd 6–17 jaar','€ 7','lid')}${r('Jeugd 6–17 jaar','€ 19','niet-lid')}</table>
+ <h4>Overnachting in een kamer</h4><table>${r('Meerpersoonskamer, volwassene','€ 20','lid')}${r('Meerpersoonskamer, volwassene','€ 32','niet-lid')}</table>
+ <h4>Halfpension en maaltijden</h4><table>${r('Bergsteigeressen (eenvoudige maaltijd)','max. € 11','lid')}</table>
+ <h4>Overige prijzen</h4><table>${r('Theewater per liter','€ 3','lid')}</table>
+ <p class="note">Hutten van categorie II en III (makkelijk bereikbaar) zijn vaak duurder; niet-leden betalen altijd minstens € 12 meer. Halfpension verschilt per hut. Bron: <a href="https://www.alpenverein.de/verband/huetten-und-wege/huetten-und-tarifordnung" target="_blank" rel="noopener">Hütten- und Tarifordnung</a>. Controleer de prijs altijd bij de hut zelf.</p></div>`}
 function priceHtml(p){
  const tag=x=>(x.m?`<span class="flag ${x.m==='lid'?'fl':'fn'}">${x.m}</span>`:'')+(x.k?'<span class="flag fk">kind/jeugd</span>':'');
  return `<div class="pl">${PCAT.filter(([k])=>p.c[k]).map(([k,n])=>`<h4>${n}</h4><table>${p.c[k].map(x=>`<tr><td>${esc(x.t)}${tag(x)}</td><td class="pp">${esc(x.p||'')}</td></tr>`).join('')}</table>`).join('')}
