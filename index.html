@@ -168,7 +168,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
    </div>
    <div class="sec note">
     <details><summary>Over deze kaart</summary>
-    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata van ongeveer 30 meter nauwkeurig: gebruik hem als hulpmiddel, niet als lawinebeoordeling. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapzen Terrain Tiles op AWS).</p>
+    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata (in de Alpen meestal 1 tot 10 meter nauwkeurig, op de kaart vereenvoudigd tot ongeveer 20 meter): gebruik hem als hulpmiddel, niet als lawinebeoordeling. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapterhorn, met bronnen per land: zie mapterhorn.com/attribution).</p>
     <p>Huttenroutes zijn automatisch berekend als kortste wandelverbinding tussen buurhutten. De moeilijkheid is het zwaarste stuk van minstens 40 meter. Looptijden volgen de DIN-regel (4 km/u, 300 m stijgen of 500 m dalen per uur), zonder pauzes. Controleer een tocht altijd met een actuele wandelkaart, het weer en de hut zelf.</p>
     <p>Gletsjers: beweeg of tik op een gletsjer om te zien in welk jaar hij voor het laatst in OpenStreetMap is bewerkt. Dat zegt wanneer iemand er iets aan veranderde, niet altijd dat de hele omtrek opnieuw is nagetekend. De meeste gletsjers zijn tussen 2021 en 2026 bijgewerkt, een deel is ouder.</p>
     <p>Wat je eenmaal bekeken hebt, blijft werken zonder bereik zolang het tabblad open blijft.</p>
@@ -197,8 +197,10 @@ const BASE=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');window.__BAS
 const font=w=>[w==='m'?'Noto Sans Bold':w==='i'?'Noto Sans Italic':'Noto Sans Regular'];
 const BB=[5.0,43.4,16.6,48.5];
 const OFM='https://tiles.openfreemap.org/planet';
-const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
-const demSource=new mlcontour.DemSource({url:DEM,encoding:'terrarium',maxzoom:12,worker:true,cacheSize:120});
+// Hoogtedata van Mapterhorn (open, zonder sleutel, HTTP/2, tegels van 512 px; https://mapterhorn.com/attribution).
+// Eerder AWS Terrarium: alleen HTTP/1.1 en ~330 ms per tegel vanuit Europa, daardoor kwam het reliëf traag (issue #23).
+const DEM='https://tiles.mapterhorn.com/{z}/{x}/{y}.webp';
+const demSource=new mlcontour.DemSource({url:DEM,encoding:'terrarium',maxzoom:11,worker:true,cacheSize:120});
 demSource.setupMaplibre(maplibregl);
 // slope tiles computed in the browser from the terrarium DEM
 const SLC=[[45,[85,85,85]],[40,[155,63,181]],[35,[224,54,44]],[30,[245,166,35]],[27,[242,232,75]]];
@@ -206,16 +208,16 @@ maplibregl.addProtocol('slope',async(p,ac)=>{
  const [z,x,y]=p.url.slice(8).split('/').map(Number);
  const r=await fetch(DEM.replace('{z}',z).replace('{x}',x).replace('{y}',y),{signal:ac.signal});
  if(!r.ok)throw new Error('dem '+r.status);
- const bmp=await createImageBitmap(await r.blob());
- const cv=new OffscreenCanvas(256,256),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
- const im=g.getImageData(0,0,256,256),d=im.data,h=new Float32Array(65536);
- for(let i=0;i<65536;i++)h[i]=d[4*i]*256+d[4*i+1]+d[4*i+2]/256-32768;
+ const bmp=await createImageBitmap(await r.blob()),N=bmp.width,M=N-1;
+ const cv=new OffscreenCanvas(N,N),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
+ const im=g.getImageData(0,0,N,N),d=im.data,h=new Float32Array(N*N);
+ for(let i=0;i<N*N;i++)h[i]=d[4*i]*256+d[4*i+1]+d[4*i+2]/256-32768;
  const lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/2**z)));
- const px=40075016.7*Math.cos(lat)/(256*2**z);
- for(let j=0;j<256;j++)for(let i=0;i<256;i++){
-  const l=h[j*256+Math.max(i-1,0)],rr=h[j*256+Math.min(i+1,255)],u=h[Math.max(j-1,0)*256+i],dd=h[Math.min(j+1,255)*256+i];
-  const dx=(rr-l)/((Math.min(i+1,255)-Math.max(i-1,0))*px),dy=(dd-u)/((Math.min(j+1,255)-Math.max(j-1,0))*px);
-  const a=Math.atan(Math.hypot(dx,dy))*57.2958,k=4*(j*256+i);
+ const px=40075016.7*Math.cos(lat)/(N*2**z);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+  const l=h[j*N+Math.max(i-1,0)],rr=h[j*N+Math.min(i+1,M)],u=h[Math.max(j-1,0)*N+i],dd=h[Math.min(j+1,M)*N+i];
+  const dx=(rr-l)/((Math.min(i+1,M)-Math.max(i-1,0))*px),dy=(dd-u)/((Math.min(j+1,M)-Math.max(j-1,0))*px);
+  const a=Math.atan(Math.hypot(dx,dy))*57.2958,k=4*(j*N+i);
   const c=SLC.find(q=>a>=q[0]);
   if(c){d[k]=c[1][0];d[k+1]=c[1][1];d[k+2]=c[1][2];d[k+3]=255}else d[k+3]=0;
  }
@@ -233,9 +235,9 @@ const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{
  sources:{
   b:{type:'vector',url:OFM,attribution:'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a>'},
   o:{type:'vector',tiles:[BASE+'o/{z}/{x}/{y}.pbf'],minzoom:10,maxzoom:13,bounds:BB},
-  dem:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'reliëf: Mapzen Terrain Tiles'},
-  dem3d:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:12},
-  slope:{type:'raster',tiles:['slope://{z}/{x}/{y}'],tileSize:256,minzoom:8,maxzoom:14,bounds:BB},
+  dem:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:12,attribution:'reliëf: <a href="https://mapterhorn.com/attribution" target="_blank">Mapterhorn</a>'},
+  dem3d:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:11},
+  slope:{type:'raster',tiles:['slope://{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13,bounds:BB},
   sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Luchtfoto: Esri, Maxar, Earthstar Geographics'},
   ct:{type:'vector',tiles:[demSource.contourProtocolUrl({thresholds:{10:[200,1000],11:[100,500],12:[50,250],13:[20,100],14:[20,100]},elevationKey:'ele',levelKey:'level',contourLayer:'c',buffer:1})],maxzoom:15}
  },
@@ -279,6 +281,9 @@ const placeLayers=[
   {id:'country',type:'symbol',source:'b','source-layer':'place',maxzoom:8,filter:['==',['get','class'],'country'],layout:{'text-field':NM,'text-font':font('m'),'text-size':Z(4,13,7,18),'text-transform':'uppercase','text-letter-spacing':.18,'text-max-width':8},paint:{'text-color':'#6b2a62','text-halo-color':'#fff','text-halo-width':2}}
 ];
 
+// MapLibre gebruikt hier standaard één worker; met meer workers worden tegels van basiskaart, paden en routes
+// tegelijk verwerkt in plaats van na elkaar (issue #23). Moet vóór het maken van de kaart.
+maplibregl.setWorkerCount(2);
 const map=new maplibregl.Map({container:'map',style,bounds:[[5.6,43.8],[16.2,48.2]],fitBoundsOptions:{padding:10},minZoom:5.5,maxZoom:17.5,maxBounds:[[2.5,42.0],[19.5,50.0]],attributionControl:{compact:true,customAttribution:'© OpenStreetMap-bijdragers'},dragRotate:false,pitchWithRotate:false,maxPitch:75});
 window.__map=map;map.touchZoomRotate.disableRotation();map.touchPitch.disable();
 map.addControl(new maplibregl.NavigationControl({showCompass:true,visualizePitch:true}),'top-left');
@@ -318,6 +323,7 @@ let EST={r:{},c:{}};fetch('est.json').then(x=>x.json()).then(x=>EST=x).catch(()=
 let SAVED=[];try{SAVED=JSON.parse(localStorage.getItem('hk4-saved')||'[]')}catch(e){}
 let CLASSICS=[];fetch('classics.json').then(x=>x.json()).then(x=>{CLASSICS=x;if(tmode)renderTour(false)}).catch(()=>{});
 let PR={};fetch('prices.json').then(x=>x.json()).then(x=>{PR=x;if(sel&&!sel.pk&&!$('hut').hidden)openHut(sel.i,false)}).catch(()=>{});
+const pauze=()=>new Promise(r=>setTimeout(r,0)); // geef de browser even de tijd om te tekenen
 let H=[],R=[],HM={},RM={},PK=[],PM={},CL=[],sel=null,selR=null;
 const NODE=id=>HM[id]||PM[id];
 const climbOk=r=>state.t[r.T]&&(state.g||!r.gl)&&(state.v||!r.vf);
@@ -325,6 +331,16 @@ const state={c:{AT:1,CH:1,IT:1,DE:1,SI:1,FR:1,LI:1,MC:1},e:0,t:[1,1,1,1,1,1,1],g
 try{const o=JSON.parse(localStorage.getItem('hk4-f')||'{}');Object.assign(state,o,{c:Object.assign(state.c,o.c||{})})}catch(e){}
 const hutOk=h=>state.c[h.c]&&h.e>=state.e&&(!state.p||h.img!==undefined)&&(state.b||h.k!=='b');
 const routeOk=r=>state.t[r.T]&&(state.g||!r.gl)&&(state.v||!r.vf)&&hutOk(HM[r.a])&&hutOk(HM[r.b]);
+// dezelfde filters als expressie voor de kaartlagen; s = '' (hut zelf) of 'a'/'b' (hut aan het begin/eind van een route)
+const hutF=s=>{const g=k=>['get',k+s],f=['all',['in',g('c'),['literal',Object.keys(state.c).filter(c=>state.c[c])]],['>=',g('e'),state.e]];
+ if(state.p)f.push(['==',g('f'),1]);if(!state.b)f.push(['!=',g('k'),'b']);return f};
+const routeF=()=>{const f=['all',['in',['get','T'],['literal',state.t.map((v,i)=>v?i:-1).filter(i=>i>=0)]],hutF('a'),hutF('b')];
+ if(!state.g)f.push(['==',['get','gl'],0]);if(!state.v)f.push(['==',['get','vf'],0]);return f};
+const hutP=(h,s='')=>({['c'+s]:h.c,['e'+s]:h.e,['k'+s]:h.k||'',['f'+s]:h.img!==undefined?1:0});
+function setMapData(){
+ map.getSource('huts').setData({type:'FeatureCollection',features:H.map(h=>({type:'Feature',id:h.ix,properties:{i:h.i,n:h.n,lbl:h.n,...hutP(h),q:(parseInt(h.beds)||0)+(h.w?25:0)+(h.rs.length*5)},geometry:{type:'Point',coordinates:[h.lo,h.la]}}))});
+ map.getSource('routes').setData({type:'FeatureCollection',features:R.map(r=>({type:'Feature',id:r.id,properties:{id:r.id,T:r.T,gl:r.gl?1:0,vf:r.vf?1:0,...hutP(HM[r.a],'a'),...hutP(HM[r.b],'b')},geometry:{type:'LineString',coordinates:r.g.map(p=>[p[1],p[0]])}}))});
+}
 
 function buildFilters(){
  $('fc').innerHTML=Object.keys(CN).map(c=>`<label class="chip"><input type="checkbox" data-c="${c}" ${state.c[c]?'checked':''}>${CN[c]}</label>`).join('');
@@ -335,15 +351,19 @@ function buildFilters(){
   if(x.dataset.t)state.t[+x.dataset.t]=x.checked?1:0;
   ({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b'})[x.id]&&(state[({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b'})[x.id]]=x.checked?1:0);
   apply()});
- $('fe').addEventListener('input',e=>{state.e=+e.target.value;$('fev').textContent=state.e;apply()});
+ let feT=0;$('fe').addEventListener('input',e=>{state.e=+e.target.value;$('fev').textContent=state.e;if(!feT)feT=setTimeout(()=>{feT=0;apply()},150)});
  $('legend').innerHTML=[1,2,3,4,5,6].map(t=>`<span><i class="ln" style="background:${TC[t]}"></i>T${t}</span>`).join('')+`<span><i class="ln" style="background:repeating-linear-gradient(90deg,#4aa6e8 0 5px,transparent 5px 8px)"></i>gletsjer</span><span><i class="ln" style="background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px)"></i>klettersteig</span>`;
 }
 function apply(){
  try{localStorage.setItem('hk4-f',JSON.stringify(state))}catch(e){}
- const hs=H.filter(hutOk),rs=state.r?R.filter(routeOk):[];
- map.getSource('huts')?.setData({type:'FeatureCollection',features:hs.map(h=>({type:'Feature',id:h.k,properties:{i:h.i,n:h.n,e:h.e,lbl:h.n,k:h.k||'',q:(parseInt(h.beds)||0)+(h.w?25:0)+(h.rs.length*5)},geometry:{type:'Point',coordinates:[h.lo,h.la]}}))});
- map.getSource('routes')?.setData({type:'FeatureCollection',features:rs.map(r=>({type:'Feature',id:r.id,properties:{id:r.id,T:r.T,gl:r.gl?1:0,vf:r.vf?1:0},geometry:{type:'LineString',coordinates:r.g.map(p=>[p[1],p[0]])}}))});
- $('stat').textContent=`${hs.length} hutten · ${rs.length} routes`;
+ // De data staat één keer in de kaart (setData bij het laden); filteren gaat met een filterexpressie op de lagen.
+ // Dat is veel sneller dan steeds alle 10.578 routes opnieuw naar de kaart sturen (issue #23).
+ const hs=H.filter(hutOk),nr=state.r?R.reduce((a,r)=>a+routeOk(r),0):0;
+ if(map.getLayer('huts')){const hf=hutF(''),rf=routeF();
+  map.setFilter('huts',hf);map.setFilter('huts-lo',['all',hf,['!=',['get','k'],'b']]);
+  map.setFilter('r-case',rf);map.setFilter('r',rf);map.setFilter('r-gl',['all',rf,['==',['get','gl'],1]]);map.setFilter('r-vf',['all',rf,['==',['get','vf'],1]]);
+  for(const id of ['r-gl','r-case','r','r-vf'])map.setLayoutProperty(id,'visibility',state.r?'visible':'none')}
+ $('stat').textContent=`${hs.length} hutten · ${nr} routes`;
  $('legend').style.display=state.r?'':'none';
 }
 
@@ -363,7 +383,7 @@ map.on('load',async()=>{
  map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addSource('huts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  const W=(a,b)=>['interpolate',['linear'],['zoom'],8,a,14,b];
- const dim=['case',['boolean',['feature-state','dim'],false],.22,.9];
+ const dim=dimX(false);
  map.addLayer({id:'r-gl',type:'line',source:'routes',minzoom:8.5,filter:['==',['get','gl'],1],paint:{'line-color':'#4aa6e8','line-width':W(4,11),'line-opacity':['*',dim,.6],'line-dasharray':[1.2,1]}});
  map.addLayer({id:'r-case',type:'line',source:'routes',minzoom:8.5,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fff','line-width':W(2.2,6.5),'line-opacity':['*',dim,.85]}});
  map.addLayer({id:'r',type:'line',source:'routes',minzoom:8.5,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',['get','T'],1,TC[1],2,TC[2],3,TC[3],4,TC[4],5,TC[5],6,TC[6],TC[0]],'line-width':W(1.2,4),'line-opacity':dim}});
@@ -390,13 +410,13 @@ map.on('load',async()=>{
  // data
  try{
   const [h,r,pk,cl]=await Promise.all(['huts.json','routes.json','peaks.json','climbs.json'].map(u=>fetch(u).then(x=>x.json())));
-  H=h;R=r.map(dec);H.forEach((x,k)=>{x.k=k;HM[x.i]=x;x.rs=[]});
+  H=h;H.forEach((x,k)=>{x.ix=k;HM[x.i]=x;x.rs=[]});await pauze();R=r.map(dec);await pauze();
   R=R.filter(x=>HM[x.a]&&HM[x.b]);R.forEach(x=>{RM[x.id]=x;HM[x.a].rs.push(x);HM[x.b].rs.push(x)});
   H.forEach(x=>x.cs=[]);PK=pk;PK.forEach(p=>{p.cs=[];p.pk=1;PM[p.i]=p});
   CL=cl.filter(x=>HM[x.a]&&PM[x.b]);CL.forEach(x=>{x.c=1;RM[x.id]=x;HM[x.a].cs.push(x);PM[x.b].cs.push(x)});
-  map.getSource('peaks').setData({type:'FeatureCollection',features:PK.map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))});
-  $('names').innerHTML=[...H,...PK].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${esc(h.n)}">${h.pk?'top '+h.e+' m':'hut'}</option>`).join('');
-  buildFilters();apply();
+  await pauze();map.getSource('peaks').setData({type:'FeatureCollection',features:PK.map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))});
+  await pauze();setMapData();buildFilters();apply();
+  await pauze();$('names').innerHTML=[...H,...PK].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${esc(h.n)}">${h.pk?'top '+h.e+' m':'hut'}</option>`).join('');
   const hs=location.hash.slice(1);if(hs.startsWith('tocht=')){tour=splitT(hs.slice(6)).filter(validId);tourEnter(true)}else if(HM[hs])openHut(hs,true);else if(PM[hs])openPeak(hs,true);
  }catch(e){$('stat').textContent='Laden mislukt, herlaad de pagina';console.error(e)}
 });
@@ -431,7 +451,15 @@ map.on('click',e=>{
  const g=map.queryRenderedFeatures(e.point,{layers:['o-glacier']})[0];if(g)new maplibregl.Popup({offset:8,maxWidth:'260px'}).setLngLat(e.lngLat).setHTML(glTxt(g.properties)).addTo(map);
 });
 
-function setDim(ids){for(const r of R)map.setFeatureState({source:'routes',id:r.id},{dim:!!ids&&!ids.has(r.id)})}
+// Routes dimmen: alleen de routes in ids lichten op. Alleen die krijgen feature-state 'hi'; het dimmen van de rest
+// gaat met één verf-expressie, zodat een klik niet meer alle 10.578 routes langs hoeft (issue #23).
+const dimX=on=>on?['case',['boolean',['feature-state','hi'],false],.9,.22]:.9;
+let DIMS=null;
+function setDim(ids){
+ if(DIMS)for(const id of DIMS)if(!ids||!ids.has(id))map.setFeatureState({source:'routes',id},{hi:false});
+ if(ids)for(const id of ids)if(!DIMS||!DIMS.has(id))map.setFeatureState({source:'routes',id},{hi:true});
+ if(!!ids!==!!DIMS){const d=dimX(!!ids);map.setPaintProperty('r-gl','line-opacity',['*',d,.6]);map.setPaintProperty('r-case','line-opacity',['*',d,.85]);map.setPaintProperty('r','line-opacity',d);map.setPaintProperty('r-vf','line-opacity',d)}
+ DIMS=ids?new Set(ids):null}
 
 function openPanel(mode){
  side.classList.add('open');$('hut').hidden=mode!=='hut';$('filters').hidden=mode!=='filters';$('tour').hidden=mode!=='tour';$('peak').hidden=mode!=='peak';$('tbtn').setAttribute('aria-pressed',mode==='tour');
