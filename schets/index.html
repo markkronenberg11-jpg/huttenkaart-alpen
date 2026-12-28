@@ -145,7 +145,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 28px));
 .pd .nr{font-size:13px;color:var(--mute);font-weight:600;padding-top:3px}.pd .hl{font-weight:700;font-size:16px}.pd small{display:block;color:var(--mute);font-size:14px}.pd .sw{grid-column:2/-1;min-height:36px;font-size:14px;font-weight:500;justify-content:flex-start;gap:10px}.pd .sw input{transform:scale(.8);margin:-3px}
 .pd .vd{grid-column:2/-1;font-size:14px;font-weight:600}.pd .lang{color:#b04a00}
 .kd{display:grid;gap:8px}.kd button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}.kd button:hover,.kd button.hv{border-color:var(--ink)}
-.kd b{font-size:16px}.kd span{font-size:14px;color:var(--mute);grid-column:1}.kd .t{grid-row:1/3;grid-column:2}.kd small{grid-column:1/-1;font-size:13px;color:#b04a00;font-weight:600}.kd .uit{opacity:.6;border-style:dashed}
+.kd b{font-size:16px}.kd span{font-size:14px;color:var(--mute);grid-column:1}.kd .t{grid-row:1/3;grid-column:2}.kd small{grid-column:1/-1;font-size:13px;color:#b04a00;font-weight:600}.kd .uit{opacity:.6;border-style:dashed}.kd .vi{font-size:13px}.vl{margin:4px 0 0;font-size:15px}
 .pl h3{font-size:18px}.pl h3 small{font-size:14px;font-weight:500}
 .tnm{font:inherit;font-size:22px;font-weight:700;letter-spacing:-.02em;border:0;border-bottom:2px dashed var(--line);background:none;color:var(--ink);padding:2px 0 6px;width:100%;border-radius:0}.tnm:focus{outline:none;border-bottom:2px solid var(--ink)}.tnm::placeholder{color:var(--mute);font-weight:600}
 .sl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--mute);margin:-4px 0 0;align-items:center}.sl b{color:var(--ink)}.sl .t{font-size:12px;padding:3px 6px;min-width:0}
@@ -362,9 +362,9 @@ const pPunt=i=>[X(D.park[i].g[1]),Y(D.park[i].g[0])];
 const segs=x=>{const o=[];let k=0;for(let i=0;i<x.s.length;i+=2){o.push([x.s[i]%10,k,k+x.s[i+1],x.s[i]>10]);k+=x.s[i+1]}return o}; // 13 = geschat T3
 const gesch=x=>Math.max(0,...segs(x).filter(q=>q[3]&&q[2]-q[1]>=.1).map(q=>q[0]));
 const avg=L=>{let a=0,b=0;for(const x of L)for(const [T,p,q] of segs(x))if(T){a+=T*(q-p);b+=q-p}return b?a/b:0};
-const huts=t=>[...new Set(t.L.flatMap(x=>[x.a,x.b]))].filter(i=>i!=='P');
+const huts=t=>[...new Set(t.L.flatMap(x=>[x.a,...(x.v||[]).map(v=>v[0]),x.b]))].filter(i=>i!=='P');
 /* van parkeerplaats tot parkeerplaats: tot een uur lopen hoort bij de dag ernaast, langer is een eigen dag */
-const join=(a,b)=>{const K=a.p[a.p.length-2];return {a:a.a,b:b.b,km:a.km+b.km,up:a.up+b.up,dn:a.dn+b.dn,t:a.t+b.t,T:Math.max(a.T,b.T),gl:a.gl||b.gl,vf:a.vf||b.vf,g:[...a.g,...b.g],p:[...a.p,...b.p.map((v,i)=>i%2?v:v+K)],s:[...a.s,...b.s]}};
+const join=(a,b)=>{const K=a.p[a.p.length-2],v=[...(a.v||[]),...(a.b!=='P'?[[a.b,K,a.p[a.p.length-1],a.t]]:[]),...(b.v||[]).map(([i,k,e,t])=>[i,k+K,e,t+a.t])];return {a:a.a,b:b.b,v,km:a.km+b.km,up:a.up+b.up,dn:a.dn+b.dn,t:a.t+b.t,T:Math.max(a.T,b.T),gl:a.gl||b.gl,vf:a.vf||b.vf,g:[...a.g,...b.g],p:[...a.p,...b.p.map((v,i)=>i%2?v:v+K)],s:[...a.s,...b.s]}};
 const heel=R=>{const L=[...R],a=legIn(R[0].a),z=legUit(R[R.length-1].b);if(a&&a.km>=.4)a.t<=1?L[0]=join(a,L[0]):L.unshift(a);if(z&&z.km>=.4)z.t<=1?L.push(join(L.pop(),z)):L.push(z);return L};
 const dag=x=>x.b==='P'?(x.a==='P'?'Van en naar de parkeerplaats':'Terug naar de parkeerplaats'):D.huts[x.b].n;
 function info(t){const L=t.L,s=k=>L.reduce((a,x)=>a+x[k],0);return {n:L.length,km:s('km'),up:s('up'),dn:s('dn'),t:s('t'),max:Math.max(...L.map(x=>x.t)),T:Math.max(...L.map(x=>x.T)),A:avg(L),E:Math.max(...L.map(gesch)),hi:Math.max(...L.flatMap(x=>x.p.filter((_,i)=>i%2))),gl:L.some(x=>x.gl),vf:L.some(x=>x.vf),c:[...new Set(huts(t).map(i=>D.huts[i].c))],p:huts(t).reduce((a,i)=>a+night(D.huts[i]),0)/huts(t).length}}
@@ -395,13 +395,14 @@ function drawP(s,L,big){const w=s.clientWidth,h=s.clientHeight;if(!w)return;cons
  for(const x of L){const k=x.p[x.p.length-2],S=segs(x),q=S[S.length-1][2]||1;for(const [T,s0,s1,e] of S){const u=s0/q*k,v=s1/q*k,P=[[u,hAt(x,u)]];for(let i=0;i<x.p.length;i+=2)if(x.p[i]>u&&x.p[i]<v)P.push([x.p[i],x.p[i+1]]);P.push([v,hAt(x,v)]);
    const d=P.map(p=>F(X0(off+p[0]))+' '+F(Y0(p[1]))).join('L'),A=X0(off+u),Z=X0(off+v);ps+=`<path d="M${F(A)} ${h-b}L${d}L${F(Z)} ${h-b}Z" fill="${TC[T]}"><title>${T?'T'+T:'Moeilijkheid onbekend'}${e?', geschat':''}, ${nm(v-u,1)} km</title></path>${e?`<path d="M${F(A)} ${h-b}L${d}L${F(Z)} ${h-b}Z" fill="url(#gs)" pointer-events="none"/>`:''}`;ln+=`<path d="M${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
    if(Z-A>24)tx+=`<text x="${F((A+Z)/2)}" y="${h-b-8}" text-anchor="middle" font-size="13" font-weight="700" fill="${T===1||T===2?'#14273b':'#fff'}" ${e?`stroke="${TC[T]}" stroke-width="5" paint-order="stroke"`:''}>${T?'T'+T:'?'}</text>`}
-  off+=k;H.push([x.b,off,x.p[x.p.length-1]])}
+  for(const v of x.v||[])H.push([v[0],off+v[1],v[2],1]);off+=k;H.push([x.b,off,x.p[x.p.length-1]])}
  const ks=[1,2,5,10,20].find(v=>v/K*(w-l)>58)||50;for(let v=0;v<K&&X0(K)-X0(v)>(v?68:90);v+=ks)o+=`<text x="${F(X0(v))}" y="${h-7}" text-anchor="${v?'middle':'start'}" font-size="13" fill="var(--mute)">${v}${v?'':' km'}</text>`;
  o+=`<text x="${w-14}" y="${h-7}" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">${nm(K,K<20?1:0)} km</text>`;
  const g=document.createElement('canvas').getContext('2d');g.font='600 13px "Rethink Sans",sans-serif';const rows=[];let hs='';
- H.forEach(([i,k,e],n)=>{const x=X0(k),y=Y0(e),short=!one&&w<=560,N=short&&!one?(i==='P'?'P':n?String(n):'Start'):hn(i).n,W=g.measureText(N).width,x0=Math.max(l-30,Math.min(w-W-2,x-W/2));let r=0;while(rows[r]&&rows[r]>x0-8)r++;
-  if(r<(one||short?1:big?3:2)){rows[r]=x0+W;const ty=13+r*17;hs+=`<path d="M${F(x)} ${ty+4}V${F(y-9)}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${F(x0)}" y="${ty}" font-size="13" font-weight="600" fill="var(--ink)" stroke="var(--card)" stroke-width="4" paint-order="stroke">${esc(N)}</text>`}
-  hs+=`<g transform="translate(${F(x)} ${F(y)})"><title>${esc(hn(i).n)}, ${Math.round(e)} m, na ${nm(k,1)} km</title><rect x="-8" y="-8" width="16" height="16" rx="5" fill="${i==='P'?'#1467c4':'#14273b'}" stroke="#fff" stroke-width="2"/>${i==='P'?'<text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">P</text>':'<path d="M0-4.6 4.6-.4H3.2V4.2H-3.2V-.4H-4.6Z" fill="#fff"/>'}</g>`});
+ let dn=0;const HN=H.map(h=>h[3]?'·':h[0]==='P'?'P':dn++?String(dn-1):'Start');
+ [...H.keys()].sort((a,b)=>(H[a][3]||0)-(H[b][3]||0)).forEach(n=>{const [i,k,e,vi]=H[n],x=X0(k),y=Y0(e),short=!one&&w<=560,N=short&&!one?HN[n]:hn(i).n,W=g.measureText(N).width,x0=Math.max(l-30,Math.min(w-W-2,x-W/2));let r=0;while(rows[r]&&rows[r].some(([p,q])=>x0<q+8&&p<x0+W+8))r++;
+  if(!(short&&vi)&&r<(one||short?1:big?3:2)){(rows[r]??=[]).push([x0,x0+W]);const ty=13+r*17;hs+=`<path d="M${F(x)} ${ty+4}V${F(y-9)}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${F(x0)}" y="${ty}" font-size="13" font-weight="${vi?500:600}" fill="var(${vi?'--mute':'--ink'})" stroke="var(--card)" stroke-width="4" paint-order="stroke">${esc(N)}</text>`}
+  hs+=`<g transform="translate(${F(x)} ${F(y)})${vi?' scale(.8)':''}"><title>${esc(hn(i).n)}, ${Math.round(e)} m, na ${nm(k,1)} km${vi?', je loopt hier langs':''}</title><rect x="-8" y="-8" width="16" height="16" rx="5" fill="${i==='P'?'#1467c4':vi?'#6b7785':'#14273b'}" stroke="#fff" stroke-width="2"/>${i==='P'?'<text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">P</text>':'<path d="M0-4.6 4.6-.4H3.2V4.2H-3.2V-.4H-4.6Z" fill="#fff"/>'}</g>`});
  if(big){let k0=0,m=[0,-1];for(const x of L){for(let i=0;i<x.p.length;i+=2)if(x.p[i+1]>m[1])m=[k0+x.p[i],x.p[i+1]];k0+=x.p[x.p.length-2]}const x=X0(m[0]),y=Y0(m[1]),t=`Hoogste punt ${nm(m[1])} m`,W=g.measureText(t).width;
   hs+=`<path d="M${F(x-6)} ${F(y-3)}h12l-6-10Z" fill="var(--ink)"/><text x="${F(Math.max(l,Math.min(w-14-W,x-W/2)))}" y="${F(y-18)}" font-size="13" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="5" paint-order="stroke">${t}</text>`}
  s.innerHTML=o+ps+ln+tx+hs}
@@ -429,7 +430,7 @@ function pref(){rank();save();duo('d0','d1',S.d0,S.d1,2,14);
  plot($('list'));Object.values(maps).forEach(m=>m.paint())}
 
 /* ---- 2 kaart ---- */
-function turn(r,f){if(f)return {...r};const g=[],p=[],K=r.p[r.p.length-2];for(let i=r.g.length-2;i>=0;i-=2)g.push(r.g[i],r.g[i+1]);const s=[];for(let i=r.s.length-2;i>=0;i-=2)s.push(r.s[i],r.s[i+1]);for(let i=r.p.length-2;i>=0;i-=2)p.push(K-r.p[i],r.p[i+1]);return {...r,a:r.b,b:r.a,up:r.dn,dn:r.up,t:r.u,u:r.t,g,p,s,q:null,sq:null}}
+function turn(r,f){if(f)return {...r};const g=[],p=[],K=r.p[r.p.length-2];for(let i=r.g.length-2;i>=0;i-=2)g.push(r.g[i],r.g[i+1]);const s=[];for(let i=r.s.length-2;i>=0;i-=2)s.push(r.s[i],r.s[i+1]);for(let i=r.p.length-2;i>=0;i-=2)p.push(K-r.p[i],r.p[i+1]);const v=(r.v||[]).map(([i,k,e,t])=>[i,K-k,e,r.t-t]).reverse();return {...r,a:r.b,b:r.a,up:r.dn,dn:r.up,t:r.u,u:r.t,g,p,s,v,q:null,sq:null}}
 const get=id=>{if(String(id).startsWith('eigen')){const P=S.tochten.find(t=>'eigen-'+t.id===id);return P&&D?own(P):null}const [b,p]=String(id).split('--'),t=D.tours.find(t=>t.id===b);if(!t||!p)return t;const [a,n]=p.split('-').map(Number);return n>0&&a+n<=t.R.length?part(t,a,n):t};
 const near=2.2e5,padK=()=>innerWidth>700?[60,80,80,40]:[30,40,80,60];
 
@@ -443,15 +444,22 @@ const doe=i=>D.doen[i]||{};
 const bijG=i=>(doe(i).g??1e9)<=DG,bijF=i=>(doe(i).f?.[0]??1e9)<=DF||(doe(i).t||[]).some(t=>t[5]),
  topen=(i,u=S.kf.dth)=>(doe(i).t||[]).filter(t=>t[2]<=u&&t[3]<=S.kf.T);
 const hutOk=i=>{const h=D.huts[i],f=S.kf;return (!f.dg||bijG(i))&&(!f.df||bijF(i))&&(!f.dt||topen(i).length>0)&&(!f.r.length||f.r.includes(h.r))&&(f.pmax>=90||night(h)<=f.pmax)&&f.pk.includes(h.p[0])&&h.e>=f.e0&&h.e<=f.e1&&(!f.park||!!D.park[i])&&(!f.bk||!!h.bk)};
-const calc=()=>{OKH=new Set(Object.keys(D.huts).filter(hutOk));const f=S.kf;OKR=D.routes.map(r=>rT(r)<=f.T&&(f.h>=10||Math.min(r.t,r.u)<=f.h)&&(f.gl||!r.gl)&&(f.vf||!r.vf)&&OKH.has(r.a)&&OKH.has(r.b))};
+const calc=()=>{CV++;OKH=new Set(Object.keys(D.huts).filter(hutOk));const f=S.kf;OKR=D.routes.map(r=>rT(r)<=f.T&&(f.h>=10||Math.min(r.t,r.u)<=f.h)&&(f.gl||!r.gl)&&(f.vf||!r.vf)&&OKH.has(r.a)&&OKH.has(r.b))};
 const nAan=()=>{const f=S.kf;return [f.r.length,f.pmax<90,f.pk.length<3,f.e0>KF0.e0||f.e1<KF0.e1,f.T<6,f.h<10,!f.gl,!f.vf,f.park,f.bk,f.dg,f.df,f.dt].filter(Boolean).length};
 const zie=i=>OKH.has(i)||S.kf.grijs; // zichtbaar op de kaart (passend of grijs)
 
 /* ---- eigen tocht: start-hut en etappes [route, heen, doorlopen] ---- */
-let ADJ={},selH=null,hov=null,dOpen=false,pOpen=false,pMode=false;const OC=new Map();
+let ADJ={},selH=null,hov=null,dOpen=false,vOpen=false,pOpen=false,pMode=false;const OC=new Map();
 const RC=new Map(),ref=x=>{const k=x[0]+(x[1]?'+':'-');if(!RC.has(k))RC.set(k,turn(D.routes[x[0]],!!x[1]));return RC.get(k)};
 const pEnd=()=>{const P=S.own;return P.plan.length?ref(P.plan[P.plan.length-1]).b:P.start};
-const cands=()=>S.own.start?(ADJ[pEnd()]||[]).slice().sort((a,b)=>ref(a).t-ref(b).t):[];
+/* een keuze c={b: hut, l: [[route, heen], ...], t: uur, ok}; meer stukken = onderweg doorlopen */
+const MAXV=3,CC={k:''};let CV=0;
+const cx=c=>c.x||(c.x=c.l.map(ref).reduce(join));
+const cands=()=>{if(!S.own.start)return [];const e=pEnd(),LH=S.kf.h<10?S.kf.h:10,k=e+'|'+LH+'|'+CV;if(CC.k===k)return CC.v;
+ const o=new Map();for(const c of ADJ[e]||[]){const r=ref(c),b=r.b;if(!o.has(b)||o.get(b).t>r.t)o.set(b,{b,l:[c],t:r.t,ok:!!OKR[c[0]]})}
+ const ver=new Map(),go=(h,l,t,seen)=>{if(l.length>=MAXV)return;for(const c of ADJ[h]||[]){if(!OKR[c[0]])continue;const r=ref(c),b=r.b,u=t+r.t;if(u>LH||seen.has(b))continue;const L=[...l,c];
+   if(L.length>1&&!o.has(b)&&(!ver.has(b)||ver.get(b).t>u))ver.set(b,{b,l:L,t:u,ok:true});go(b,L,u,new Set([...seen,b]))}};
+ go(e,[],0,new Set([e]));CC.k=k;CC.v=[...o.values(),...ver.values()].sort((a,b)=>a.t-b.t);return CC.v};
 const tNaam=P=>P.n||(D.huts[P.start]?'Tocht vanaf '+D.huts[P.start].n:'Naamloze tocht');
 function own(P=S.own){if(!P.start||!P.plan.length)return null;const k=JSON.stringify([P.n,P.start,P.plan,P.park]),oc=OC.get(P.id);if(oc&&oc.k===k)return oc.t;
  const R=[];let o=false;P.plan.forEach(x=>{const r=ref(x);if(o)R.push(join(R.pop(),r));else R.push(r);o=!!x[2]});
@@ -460,7 +468,7 @@ function own(P=S.own){if(!P.start||!P.plan.length)return null;const k=JSON.strin
 
 function drawMap(g,m){
  const W=m.el.clientWidth,H=m.el.clientHeight,vrij=(bx,w,h,q)=>q.find(q=>q[0]>2&&q[0]+w<W-2&&!bx.some(d=>q[0]<d[0]+d[2]&&d[0]<q[0]+w&&q[1]<d[1]+d[3]&&d[1]<q[1]+h));
- const P=S.own,st=P.start,cd=cands(),eind=st&&pEnd(),mijn=own(),tH=new Set(st?[st,...P.plan.map(x=>ref(x).b)]:[]),cH=new Map(cd.map(c=>[ref(c).b,c])),dim=!!st;
+ const P=S.own,st=P.start,cd=cands(),eind=st&&pEnd(),mijn=own(),tH=new Set(st?[st,...P.plan.map(x=>ref(x).b)]:[]),cH=new Map(cd.map(c=>[c.b,c])),dim=!!st;
  const hq=h=>h.q||(h.q=[X(h.lo),Y(h.la)]);
  const pk=()=>{if(!P.park||!st)return;const a=m.px([X(P.park[1]),Y(P.park[0])]),b=m.px(hq(D.huts[st]));g.setLineDash([3,7]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineWidth=2.5;g.strokeStyle='#1467c4';g.stroke();g.setLineDash([]);pTeken(g,a)};
  const tocht=w=>{for(const T of S.tochten){if(T.id===S.actief)continue;const o=own(T);if(o)o.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',Math.max(2,w-2),.3)})}if(mijn){mijn.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',w+5,1,'#fff')});mijn.R.forEach(x=>cl(m,g,x,w))}};
@@ -471,7 +479,7 @@ function drawMap(g,m){
  for(const q of D.pd){const p=m.px(q);if(p[0]>0&&p[1]>0&&p[0]<W&&p[1]<H)hutDot(g,p,'#8d8378',4)}
  D.routes.forEach((r,i)=>{const ok=OKR[i];if(!ok&&!S.kf.grijs)return;m.line(g,r.q||(r.q=pts(r.g)),ok?TC[rT(r)]:'#8d8378',3,ok?(dim?.35:.95):.22,ok&&!dim?'#ffffffcc':null)});
  tocht(5);
- for(const c of cd){const x=ref(c),k=c[0]+'|'+(c[1]?1:0),on=hov===k;x.q=x.q||pts(x.g);m.line(g,x.q,on?'#14273b':'#fff',on?11:9,OKR[c[0]]?1:.6);m.line(g,x.q,TC[rT(x)],on?6:5,OKR[c[0]]?1:.6)}
+ for(const c of [...cd].sort((a,b)=>(a.b===hov)-(b.b===hov))){const on=hov===c.b,v=c.l.length>1;if(v&&!on)continue;for(const l of c.l){const x=ref(l);x.q=x.q||pts(x.g);m.line(g,x.q,on?'#14273b':'#fff',on?11:9,c.ok?(v&&!on?.5:1):.6);m.line(g,x.q,TC[rT(x)],on?6:5,c.ok?(v&&!on?.5:1):.6)}}
  const bx=[],lb=[],eerst=[];
  for(const [i,h] of Object.entries(D.huts)){if(!zie(i)&&!tH.has(i)&&!cH.has(i))continue;const p=m.px(hq(h));if(p[0]<-20||p[1]<-20||p[0]>W+20||p[1]>H+20)continue;
   const ok=OKH.has(i),inT=tH.has(i),kan=cH.has(i);g.globalAlpha=ok||inT||kan?1:.3;if(dim&&!inT&&!kan)g.globalAlpha*=.55;
@@ -483,7 +491,7 @@ function drawMap(g,m){
 function clickMap(p,m){
  if(pMode&&S.own.start&&m.v.s>near){S.own.park=unpx(m,p);pMode=false;m.c.style.cursor='';save();ppanel();m.paint();toast('Parkeerplaats aangegeven.');return}
  if(m.v.s<=near){m.zoom(Math.max(2,near*1.6/m.v.s),p);return}
- const cH=new Map(cands().map(c=>[ref(c).b,c]));let b=null,d=22;
+ const cH=new Map(cands().map(c=>[c.b,c]));let b=null,d=22;
  for(const [i,h] of Object.entries(D.huts)){if(!h.q||!(zie(i)||cH.has(i)))continue;const q=m.px(h.q),k=Math.hypot(q[0]-p[0],q[1]-p[1])-(cH.has(i)?6:0);if(k<d){d=k;b=i}}
  if(!b)return;if(cH.has(b)){voeg(cH.get(b));return}
  selH=b===selH?null:b;if(selH){S.po=true;if(smal()&&S.fo){S.fo=false;fpanel()}}save();ppanel();m.paint()}
@@ -493,7 +501,7 @@ const pkTekst=P=>{const h=D.huts[P.start],d=hemel(P.park,[h.la,h.lo]);return `${
 const pkLink=P=>`https://www.google.com/maps/dir/?api=1&destination=${P.park.join(',')}`;
 const fitT=()=>{const m=maps.m2,t=own(),h=D.huts[S.own.start];if(!m)return;if(t)m.fit(bounds(t.L.map(x=>x.g)),padK);else if(h)m.fit([h.lo-.22,h.la-.14,h.lo+.22,h.la+.14]);else m.paint()};
 const smal=()=>innerWidth<=900; // op een smal scherm is er plek voor één paneel tegelijk
-const voeg=c=>{S.own.plan.push([c[0],c[1]?1:0,0]);selH=null;hov=null;save();ppanel();maps.m2?.paint()};
+const voeg=c=>{if(!c)return;c.l.forEach((l,n)=>S.own.plan.push([l[0],l[1]?1:0,n<c.l.length-1?1:0]));selH=null;hov=null;save();ppanel();maps.m2?.paint()};
 const begin=i=>{const id=nid();S.tochten.push({id,n:'',start:i,plan:[]});S.actief=id;dOpen=false;selH=null;save();ppanel();setTimeout(()=>$('tnm')?.focus(),30);const m=maps.m2,h=D.huts[i];if(m){const q=m.px(h.q||[X(h.lo),Y(h.la)]);if(m.v.s<=near*2||q[0]<0||q[1]<0||q[0]>m.el.clientWidth||q[1]>m.el.clientHeight)m.fit([h.lo-.22,h.la-.14,h.lo+.22,h.la+.14]);else m.paint()}};
 
 /* ---- paneel: wat wil je zien? ---- */
@@ -558,15 +566,16 @@ function ppanel(){const el=$('pl');if(!el||!D)return;const P=S.own,st=P.start,N=
   rij+=`<li><span class="nr">${vor?'verder':'Dag '+dg}</span><div>${hl(r.b)}<small>${hm(r.t)} uur, ${nm(r.km,1)} km, ↑ ${nm(r.up)} m, ↓ ${nm(r.dn)} m</small></div>${chip(rT(r))}
   ${n<last?`<label class="sw"><input type="checkbox" data-thr="${n}" ${x[2]?'checked':''}>Hier niet slapen, doorlopen</label>`:''}
   ${!x[2]&&n>sam.van?`<p class="vd ${sam.t>LH?'lang':''}">Samen ${hm(sam.t)} uur lopen${sam.t>LH?`, langer dan je langste wandeldag (${hm(LH)})`:''}</p>`:''}</li>`;if(!x[2])dg++});
- const kb=c=>{const r=ref(c),k=c[0]+'|'+(c[1]?1:0),ok=OKR[c[0]],w=[r.t>LH?'langer dan je langste wandeldag':!ok&&'past niet bij je filters'].filter(Boolean);
-  return `<button data-add="${k}" class="${ok?'':'uit'} ${hov===k?'hv':''}" title="${nm(r.km,1)} km, ↑ ${nm(r.up)} m, ↓ ${nm(r.dn)} m"><b>${esc(D.huts[r.b].n)}${r.b===st?' (terug naar de start)':''}</b><span class="kt">${hm(r.t)} uur ${chip(rT(r))}</span>${w.length?`<small>${w.join(', ')}</small>`:''}</button>`};
- const meer=cd.length>5;
+ const kb=c=>{const r=cx(c),k=c.b,ok=c.ok,w=[r.t>LH?'langer dan je langste wandeldag':!ok&&'past niet bij je filters'].filter(Boolean),vi=c.l.slice(0,-1).map(l=>D.huts[ref(l).b].n);
+  return `<button data-add="${k}" class="${ok?'':'uit'} ${hov===k?'hv':''}" title="${nm(r.km,1)} km, ↑ ${nm(r.up)} m, ↓ ${nm(r.dn)} m"><b>${esc(D.huts[r.b].n)}${r.b===st?' (terug naar de start)':''}</b><span class="kt">${hm(r.t)} uur ${chip(rT(r))}</span>${vi.length?`<span class="vi">via ${esc(vi.join(', '))}</span>`:''}${w.length?`<small>${w.join(', ')}</small>`:''}</button>`};
+ const c1=cd.filter(c=>c.l.length===1),cv=cd.filter(c=>c.l.length>1),meer=c1.length>5;
  el.innerHTML=`<div class="sh"><button class="lnk" id="plst">‹ Mijn tochten</button>${dicht}</div>
  <input id="tnm" class="tnm" value="${esc(P.n)}" placeholder="Geef je tocht een naam" maxlength="60" aria-label="Naam van je tocht" autocomplete="off">
  <p class="sl">${t?`<span><b>${i.n}</b> dagen</span><span><b>${nm(i.km)}</b> km</span><span><b>${hm(i.t)}</b> uur</span><span>↑ <b>${nm(i.up)}</b> m</span><span>${chip(i.T)}</span><span>hutten <b>${cst(t)}</b></span>`:`<span>Start bij <b>${esc(D.huts[st].n)}</b></span>`}</p>
- ${selH&&selH!==eind?`<div class="nt"><span><b>${esc(D.huts[selH].n)}</b> ligt niet één etappe van ${esc(D.huts[eind].n)}.</span><div class="acts"><button class="b" data-start="${esc(selH)}">Nieuwe tocht hier</button><button class="b" data-hut="${esc(selH)}">Gegevens</button><button class="b" id="psx">Sluiten</button></div></div>`:''}
+ ${selH&&selH!==eind?`<div class="nt"><span><b>${esc(D.huts[selH].n)}</b> haal je vanaf ${esc(D.huts[eind].n)} niet binnen je langste wandeldag.</span><div class="acts"><button class="b" data-start="${esc(selH)}">Nieuwe tocht hier</button><button class="b" data-hut="${esc(selH)}">Gegevens</button><button class="b" id="psx">Sluiten</button></div></div>`:''}
  <div class="fs"><h3>${P.plan.length?'Volgende hut':'Eerste hut'} <small class="mute">vanaf ${esc(D.huts[eind].n)}</small></h3>
- ${cd.length?`<div class="kd">${cd.slice(0,5).map(kb).join('')}</div>${meer?`<details class="mr"><summary>Nog ${cd.length-5} hutten</summary><div class="kd">${cd.slice(5).map(kb).join('')}</div></details>`:''}`:'<p class="mute">Vanaf hier zijn in deze schets geen routes naar andere hutten.</p>'}</div>
+ ${c1.length?`<div class="kd">${c1.slice(0,5).map(kb).join('')}</div>${meer?`<details class="mr"><summary>Nog ${c1.length-5} ${c1.length===6?'hut':'hutten'}</summary><div class="kd">${c1.slice(5).map(kb).join('')}</div></details>`:''}`:'<p class="mute">Vanaf hier zijn in deze schets geen routes naar andere hutten.</p>'}
+ ${cv.length?`<details class="mr" id="dvv" ${vOpen?'open':''}><summary>Verder, onderweg doorlopen: ${cv.length} ${cv.length===1?'hut':'hutten'}</summary><p class="mute" style="font-size:13px;margin:4px 0 8px">Hutten die je binnen je langste wandeldag haalt (${hm(S.kf.h<10?S.kf.h:10)} uur). Je loopt langs de hut ertussen, bijvoorbeeld voor de lunch.</p><div class="kd">${cv.map(kb).join('')}</div></details>`:''}</div>
  ${P.plan.length?`<details class="fd" id="dvd" ${dOpen?'open':''}><summary><span>Dag voor dag</span><small>${i.n} dagen</small></summary><ol class="pd"><li><span class="nr">Start</span><div>${hl(st)}<small>${nm(D.huts[st].e)} m</small></div></li>${rij}</ol><p class="mute" style="font-size:13px;margin:0 0 12px">Looptijden zonder pauzes, van hut tot hut.</p></details>`:''}
  ${P.plan.length?`<details class="fd" id="dpk" ${pOpen||pMode?'open':''}><summary><span>Parkeerplaats</span><small>${P.park?'aangegeven':'nog niet'}</small></summary><div class="fb">${pMode?`<p class="nt">Klik op de kaart waar je de auto neerzet.${maps.m2&&maps.m2.v.s<=near?' Zoom eerst in.':''}</p><button class="lnk" id="pkx">Annuleren</button>`:P.park?`<p style="margin:0"><b>P</b> ${pkTekst(P)}</p><p class="mute" style="margin:0;font-size:14px">De looproute naar de hut rekenen we in deze schets nog niet uit.</p><div class="acts"><button class="b" id="pkz">Verplaatsen</button><button class="b" id="pkw">Weghalen</button></div>`:`<p class="mute" style="margin:0;font-size:14px">Waar zet je de auto neer? Geef het aan op de kaart, als je wilt.</p><button class="b" id="pkz">Parkeerplaats aangeven</button>`}</div></details>`:''}
  <div class="acts"><button class="b p" id="pov" ${t?'':'disabled'}>Tochtoverzicht</button><button class="b" id="pun" ${P.plan.length?'':'disabled'}>Laatste etappe weg</button></div>
@@ -609,7 +618,7 @@ function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.
  <div class="acts">${t.id.startsWith('eigen-')?`<button class="b" data-edit="${t.id.slice(6)}">Aanpassen op de kaart</button>`:''}<button class="b p" data-x="Tocht opslaan">Opslaan</button><button class="b" data-x="Link delen">Link delen</button><button class="b" data-x="GPX downloaden">GPX</button></div></div></div>
  <div class="wrap"><div class="big"><div class="hd"><h2>${t.eigen?'Van hut tot hut':'Van parkeerplaats tot parkeerplaats'}</h2>${lgd}</div>${svgP(t,'','1')}${t.eigen?'':`<p class="mute">${q.st===2?'Past bij je instellingen.':(q.st?'Past bijna bij je instellingen: ':'Past niet bij je instellingen: ')+esc(q.why.join(', '))+'.'}</p>`}</div></div>
  <div class="wrap two"><div><h2>Dag voor dag</h2><p class="mute">${t.eigen?`Je begint bij ${hl(st)}.`:pi&&pi.km>=.4?`Je begint op de parkeerplaats en loopt ${hm(pi.t)} uur omhoog naar ${hl(st)}.`:`Je begint bij ${hl(st)}, waar je kunt parkeren.`} Looptijden zijn zonder pauzes.</p>
- <ol>${t.L.map((x,k)=>`<li ${x.a==='P'||x.b==='P'?'class="al"':''}><div class="hd"><div><p class="mute">Dag ${k+1}${x.a==='P'?', vanaf de parkeerplaats':''}</p><h3>${x.b==='P'?dag(x):hl(x.b)}</h3></div><b>${hm(x.t)} uur</b></div><p class="f2"><span>${nm(x.km,1)} km</span><span>↑ ${nm(x.up)} m</span><span>↓ ${nm(x.dn)} m</span><span>hoogste <b>${kT(x)}</b></span></p>${svgP(t,k)}</li>`).join('')}</ol>
+ <ol>${t.L.map((x,k)=>`<li ${x.a==='P'||x.b==='P'?'class="al"':''}><div class="hd"><div><p class="mute">Dag ${k+1}${x.a==='P'?', vanaf de parkeerplaats':''}</p><h3>${x.b==='P'?dag(x):hl(x.b)}</h3></div><b>${hm(x.t)} uur</b></div><p class="f2"><span>${nm(x.km,1)} km</span><span>↑ ${nm(x.up)} m</span><span>↓ ${nm(x.dn)} m</span><span>hoogste <b>${kT(x)}</b></span></p>${(x.v||[]).length?`<p class="vl">Onderweg langs ${x.v.map(v=>`${hl(v[0])} <span class="mute">na ${hm(v[3])} uur</span>`).join(', ')}</p>`:''}${svgP(t,k)}</li>`).join('')}</ol>
  ${W.length?`<h2>Let op</h2><ul class="wl">${W.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}</div>
  <div><div class="map" id="m3"></div><div class="q" id="qs"><h2>Nog een paar vragen</h2><div class="g"><label class="f" for="qp">Met hoeveel mensen?<input type="number" id="qp" min="1" max="20" value="${S.pers}"></label><label class="f" for="qm">Wanneer?<select id="qm">${MO.map((m,k)=>`<option value="${k+6}" ${S.mon===k+6?'selected':''}>${m}</option>`).join('')}</select></label></div>
  <label class="f" for="qe">Eten en drinken per persoon per dag (${geld().trim()})<input type="number" id="qe" min="0" max="200" value="${S.food}"></label>
@@ -623,7 +632,7 @@ function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.
  <div class="wrap" style="padding-bottom:60px"><h2 style="margin-bottom:16px">Hutten onderweg</h2><div class="hs">${hs.map(n=>`<button data-hut="${esc(n)}">${foto(n)}<b>${esc(D.huts[n].n)}</b><span>${nm(D.huts[n].e)} m, ${prijs(D.huts[n])} per nacht</span></button>`).join('')}</div></div>`;
  maps.m3?.ro.disconnect();
  maps.m3=new Kaart($('m3'),(g,m)=>{t.L.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',9,1,'#fff')});t.L.forEach(x=>cl(m,g,x,5));const pp=[...new Set([pi&&st,pu&&!same&&eh].filter(Boolean))];
-  const done=pp.map(n=>m.px(pPunt(n))).map(p=>[p[0]-13,p[1]-13,26,26]);const hs=[st,...t.R.map(x=>x.b)],ps=hs.map(n=>m.px([X(D.huts[n].lo),Y(D.huts[n].la)]));ps.forEach(p=>{hutDot(g,p,'#14273b',9);done.push([p[0]-10,p[1]-10,20,20])});hs.forEach((n,k)=>{const h=D.huts[n],p=m.px([X(h.lo),Y(h.la)]);if(n===st&&k)return;const w=(g.font='600 14px "Rethink Sans"',g.measureText(h.n).width),r=p[0]+w+20>m.el.clientWidth?-w-14:14,hit=b=>done.some(d=>b[0]<d[0]+d[2]&&d[0]<b[0]+b[2]&&b[1]<d[1]+d[3]&&d[1]<b[1]+b[3]);const b=[[p[0]+r,p[1]-9],[p[0]-w-14,p[1]-9],[p[0]-w/2,p[1]+12],[p[0]-w/2,p[1]-30]].map(q=>[...q,w,18]).find(b=>b[0]>4&&b[0]+w<m.el.clientWidth-4&&!hit(b));if(!b)return;done.push(b);label(g,[b[0],b[1]+14],h.n)});pp.forEach(n=>pTeken(g,m.px(pPunt(n))));if(EP)pTeken(g,m.px([X(EP.park[1]),Y(EP.park[0])]))});
+  const done=pp.map(n=>m.px(pPunt(n))).map(p=>[p[0]-13,p[1]-13,26,26]);const hs=[st,...t.R.flatMap(x=>[...(x.v||[]).map(v=>v[0]),x.b])],ps=hs.map(n=>m.px([X(D.huts[n].lo),Y(D.huts[n].la)]));ps.forEach(p=>{hutDot(g,p,'#14273b',9);done.push([p[0]-10,p[1]-10,20,20])});hs.forEach((n,k)=>{const h=D.huts[n],p=m.px([X(h.lo),Y(h.la)]);if(n===st&&k)return;const w=(g.font='600 14px "Rethink Sans"',g.measureText(h.n).width),r=p[0]+w+20>m.el.clientWidth?-w-14:14,hit=b=>done.some(d=>b[0]<d[0]+d[2]&&d[0]<b[0]+b[2]&&b[1]<d[1]+d[3]&&d[1]<b[1]+b[3]);const b=[[p[0]+r,p[1]-9],[p[0]-w-14,p[1]-9],[p[0]-w/2,p[1]+12],[p[0]-w/2,p[1]-30]].map(q=>[...q,w,18]).find(b=>b[0]>4&&b[0]+w<m.el.clientWidth-4&&!hit(b));if(!b)return;done.push(b);label(g,[b[0],b[1]+14],h.n)});pp.forEach(n=>pTeken(g,m.px(pPunt(n))));if(EP)pTeken(g,m.px([X(EP.park[1]),Y(EP.park[0])]))});
  maps.m3.fit(bounds([...t.L.map(x=>x.g),...(pi?[pi.g]:[]),...(pu?[pu.g]:[]),...(EP?[EP.park]:[])]),()=>[40,60,45,45]);plot($('o'))}
 
 /* ---- navigatie en knoppen ---- */
@@ -635,7 +644,7 @@ let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTim
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.o)open(d.o);else if(d.hut)hut(d.hut);else if(b.id==='hx')$('hd').close();
  else if(d.x)toast(d.x+' werkt nog niet in deze schets.');
- else if(d.add){const [r,f]=d.add.split('|');voeg([+r,+f])}else if(d.start)begin(d.start);
+ else if(d.add)voeg(cands().find(c=>c.b===d.add));else if(d.start)begin(d.start);
  else if(b.id==='fo'){S.fo=!S.fo;if(S.fo&&smal())S.po=false;save();fpanel();ppanel();$('fo').focus()}else if(b.id==='po'){S.po=!S.po;if(S.po&&smal())S.fo=false;save();ppanel();fpanel();$('po')?.focus()}else if(b.id==='fx'){S.kf={...KF0,grijs:S.kf.grijs};save();calc();fpanel();ppanel();maps.m2.paint()}
  else if(b.id==='psx'){selH=null;ppanel();maps.m2.paint()}
  else if(d.act){pMode=false;S.actief=d.act;selH=null;dOpen=false;save();ppanel();fitT()}else if(b.id==='plst'){pMode=false;S.actief=null;selH=null;save();ppanel();maps.m2.paint()}
@@ -654,7 +663,7 @@ $('fl').addEventListener('input',e=>{const t=e.target,f=S.kf,al=n=>[...document.
  calc();fupd();save();ppanel();maps.m2?.paint()});
 $('pl').addEventListener('change',e=>{const n=e.target.dataset.thr;if(n!==undefined){S.own.plan[+n][2]=e.target.checked?1:0;save();ppanel();maps.m2.paint();$('pl').querySelector(`[data-thr="${n}"]`)?.focus()}});
 $('pl').addEventListener('input',e=>{if(e.target.id==='tnm'){S.own.n=e.target.value.trim()?e.target.value:'';save();maps.m2?.paint()}});
-$('pl').addEventListener('toggle',e=>{if(e.target.id==='dvd')dOpen=e.target.open;if(e.target.id==='dpk')pOpen=e.target.open},true);
+$('pl').addEventListener('toggle',e=>{if(e.target.id==='dvd')dOpen=e.target.open;if(e.target.id==='dvv')vOpen=e.target.open;if(e.target.id==='dpk')pOpen=e.target.open},true);
 $('pl').addEventListener('keydown',e=>{if(e.target.id==='tnm'&&e.key==='Enter')e.target.blur()});
 $('pl').addEventListener('pointerover',e=>{const k=e.target.closest('[data-add]')?.dataset.add||null;if(k!==hov){hov=k;maps.m2?.paint()}});
 $('pl').addEventListener('pointerleave',()=>{if(hov){hov=null;maps.m2?.paint()}});
@@ -670,7 +679,7 @@ $('ex').innerHTML=[1,2,3,4,5,6].map(T=>`<li>${pic(T)}<div><b>T${T} ${TN[T]}</b>$
 $('fh').value=S.h;$('fb').value=S.b;$('fg').checked=S.g;$('fv').checked=S.v;
 $('leg').innerHTML=[1,2,3,4,5,6].map(T=>`<span><i style="background:${TC[T]}"></i>T${T}</span>`).join('');
 $('list').textContent='Tochten laden…';
-window.__schets={maps,S,get D(){return D}}; // voor testen in de console
+window.__schets={maps,S,get D(){return D},begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:()=>own(),over:()=>over()}; // voor testen in de console
 Promise.all(['data.json','parkeren.json','doen.json'].map(u=>fetch(u).then(r=>r.json()))).then(([d,pk,dn])=>{D=d;D.park=pk;D.doen=dn;D.tours.forEach(t=>{t.R=t.L;t.L=heel(t.R)});D.pd=[];for(let i=0;i<d.dots.length;i+=2)D.pd.push([X(d.dots[i+1]),Y(d.dots[i])]);
  D.routes.forEach((r,i)=>{(ADJ[r.a]??=[]).push([i,1]);(ADJ[r.b]??=[]).push([i,0])});
  S.tochten=S.tochten.filter(P=>P&&D.huts[P.start]);for(const P of S.tochten){let c=P.start,n=0;for(const x of P.plan||[]){if(!D.routes[x[0]]||ref(x).a!==c)break;c=ref(x).b;n++}P.plan=(P.plan||[]).slice(0,n);if(n)P.plan[n-1][2]=0}if(!S.tochten.some(T=>T.id===S.actief))S.actief=null;

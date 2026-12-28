@@ -14,6 +14,8 @@
 - **Parkeerplaats zelf aangeven:** een eigen tocht loopt nu van hut tot hut. Pas als de tocht er staat, kun je onder **Parkeerplaats** in het tochtpaneel op "Parkeerplaats aangeven" drukken en op de kaart klikken. De plek staat op de kaart (P met een stippellijn naar de starthut) en in het tochtoverzicht, met de afstand hemelsbreed en een route met de auto in Google Maps. De looproute van de parkeerplaats naar de hut rekent de schets nog niet uit (dat kan later met `router.js`).
 - **Tochtoverzicht:** bovenaan een keuzelijst met je eigen tochten en de voorgestelde tochten.
 - Tochtoverzicht werkt ook voor de eigen tocht, met de knop "Aanpassen op de kaart". De eigen tocht en de filters blijven bewaard in de browser.
+- **Doorlopen langs een hut:** een hut waar je niet slaapt ("Hier niet slapen, doorlopen") staat nu ook in het tochtoverzicht: als kleinere grijze hut in de hoogteprofielen, op de kaart, en per dag als "Onderweg langs … na 5:20 uur" (handig voor de lunch). Ook het aanlopen vanaf de parkeerplaats laat zo de starthut zien.
+- **Hutten verderop kiezen:** onder de volgende hut staat nu ook "Verder, onderweg doorlopen": hutten die je over twee of drie etappes haalt binnen de langste wandeldag van het filter (zonder grens rekent de schets met 10 uur), met "via …". Kies je er een, dan worden de etappes toegevoegd en staat de hut ertussen op doorlopen. Deze hutten hebben ook een rode ring op de kaart; aanwijzen in de lijst toont de route.
 - `window.__schets` toegevoegd om in de console te kunnen testen (zoals `window.__map` op de echte site).
 
 ## Voorstellen en open vragen
