@@ -62,7 +62,7 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 - **Achtergrond:** OpenFreeMap-vectortegels (`https://tiles.openfreemap.org/planet`) met eigen stijl, reliëf en 3D uit AWS Terrarium-hoogtetegels, hellingshoek via een eigen `slope://`-protocol, luchtfoto's van Esri World Imagery.
 - **Lagen:** hutten (`huts-lo` uitgezoomd, `huts` vanaf z10), routes (vanaf z8.5), toppen, tochtlagen `t-*`, grenzen `border`/`border4`.
 - **Panelen:** `hut`, `peak`, `tour`, `filters`.
-- **Prijzen:** `pkind(h)` bepaalt het soort prijs: `p` = prijslijst van de hut (groen), `r` = richtprijs van de vereniging (oranje: DAV/ÖAV/AVS, CAI, SAC, via `richt(h)`), `s` = regionale schatting (grijs). Houd dat onderscheid altijd zichtbaar.
+- **Prijzen:** `pkind(h)` bepaalt het soort prijs: `p` = prijslijst van de hut (groen), `r` = richtprijs van de vereniging (oranje: DAV/ÖAV/AVS, CAI, SAC, via `richt(h)`), `s` = regionale schatting (grijs). Voor bezoekers heten alle prijzen "richtprijs"; het soort prijs blijft wel in de data staan. (De huidige site toont de drie soorten nog apart, dat wordt nog aangepast.)
 - **localStorage:** `hk4-v` (kaartweergave), `hk4-f` (filters), `hk4-t` (huidige tocht), `hk4-ts` (routeerstand), `hk4-saved` (opgeslagen tochten).
 - **Debug:** `window.__map` is de MapLibre-kaart.
 
