@@ -194,7 +194,7 @@ ol .pf{height:118px}
 .cost{width:100%;border-collapse:collapse}.cost td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}.cost td:last-child{text-align:right;white-space:nowrap;font-weight:600;padding-left:12px}
 .cost th{font-size:14px;font-weight:600;color:var(--mute);text-align:right;padding:0 0 6px 12px}.cost td:nth-child(n+2){text-align:right;white-space:nowrap;font-weight:600;padding-left:12px}.cost tr:last-child td{border-top:2px solid var(--ink);font-size:18px;font-weight:700}
 .pk{display:grid;gap:2px;border-left:4px solid #1467c4;padding:2px 0 2px 14px}.pk a{color:inherit}ol li.al{background:light-dark(#eef5fc,#16324d);box-shadow:none}
-.wl{margin:0;padding:0;list-style:none;display:grid;gap:8px}.wl li{background:var(--warn);border-radius:12px;padding:12px 16px}
+.wl{margin:0;padding:12px 16px;list-style:none;display:grid;gap:6px;background:var(--warn);border-radius:12px;font-size:15px}.wl li{padding:0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;z-index:50;max-width:calc(100% - 32px)}
 
 @media(max-width:1000px){form>.cA,form>.cB{grid-column:1/-1}.cA{grid-template-columns:repeat(3,minmax(0,1fr))}.ex{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}.art{min-height:140px}.two{grid-template-columns:minmax(0,1fr);gap:36px}}
@@ -655,8 +655,16 @@ const MO=['juni','juli','augustus','september','oktober'];
 function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.tour)}const i=info(t),q=judge(t);
  const st=t.R[0].a,H=D.huts[st],eh=t.R[t.R.length-1].b,end=D.huts[eh],N=nts(t);
  const XD=t.X||[];let dc=0;const DN=t.L.map((x,k)=>{const d=++dc;dc+=(XD[k]||[]).length;return d});if(nX(t))lG();
- const W=[];
- t.L.forEach((x,k)=>{const w=[];if(x.T>=4)w.push(`T${x.T}. ${TT[x.T]}`);if(gesch(x)>x.T)w.push(`Een stuk is niet ingedeeld. Wij schatten het op T${gesch(x)}, dus reken op zwaarder terrein.`);if(x.gl)w.push('Over een gletsjer: touw, stijgijzers en ervaring of een gids nodig.');if(x.vf)w.push('Met klettersteig: neem een klettersteigset en helm mee.');if(x.t>8)w.push(`Lange dag van ${hm(x.t)} uur zonder pauzes. Vertrek vroeg.`);if(x.up>1200)w.push(`${nm(x.up)} m klimmen.`);if(w.length)W.push(`<b>Dag ${DN[k]}:</b> `+w.join(' '));(XD[k]||[]).forEach((a,j)=>{const A=act(x.b,a),w=[];if(A.x&&A.x[3]>=4)w.push(`${esc(A.x[0])} is T${A.x[3]}. ${TT[A.x[3]]}`);if(a[0]==='g'||A.x?.[4])w.push('Over een gletsjer: touw, stijgijzers en ervaring of een gids nodig.');if(a[0]==='f'||A.x?.[5])w.push('Met klettersteig: neem een klettersteigset en helm mee.');if(w.length)W.push(`<b>Dag ${DN[k]+j+1}:</b> `+w.join(' '))})});
+ /* let op: per soort één regel, met de dagen erbij */
+ const WD={},wd=(k,d)=>{(WD[k]??=new Set()).add(d)};
+ t.L.forEach((x,k)=>{const d=DN[k],e=gesch(x);if(x.T>=4)wd('T'+x.T,d);if(e>x.T){wd('e',d);if(e>=4)wd('T'+e,d)}if(x.gl)wd('gl',d);if(x.vf)wd('vf',d);if(x.t>8||x.up>1200)wd('zw',d);
+  (XD[k]||[]).forEach((a,j)=>{const A=act(x.b,a),d2=d+j+1;if(A.x&&A.x[3]>=4)wd('T'+A.x[3],d2);if(a[0]==='g'||A.x?.[4])wd('gl',d2);if(a[0]==='f'||A.x?.[5])wd('vf',d2)})});
+ const dgn=k=>{const l=[...WD[k]].sort((a,b)=>a-b);return (l.length===1?'dag ':'dagen ')+new Intl.ListFormat('nl',{type:'conjunction'}).format(l.map(String))};
+ const W=[6,5,4].filter(T=>WD['T'+T]).map(T=>`<b>T${T}</b> op ${dgn('T'+T)}. ${TT[T]}`);
+ if(WD.e)W.push(`<b>Geschat</b> op ${dgn('e')}: een stuk is niet ingedeeld in OpenStreetMap. Reken op zwaarder terrein.`);
+ if(WD.gl)W.push(`<b>Gletsjer</b> op ${dgn('gl')}: touw, stijgijzers en ervaring of een gids nodig.`);
+ if(WD.vf)W.push(`<b>Klettersteig</b> op ${dgn('vf')}: neem een klettersteigset en helm mee.`);
+ if(WD.zw)W.push(`<b>Zware ${WD.zw.size===1?'dag':'dagen'}</b> (meer dan 8 uur of 1.200 m omhoog) op ${dgn('zw')}. Vertrek vroeg.`);
  if(S.mon===6)W.push('<b>Juni:</b> er kan nog sneeuw liggen op de hoge overgangen, en veel hutten gaan pas halverwege de maand open.');if(S.mon===10)W.push('<b>Oktober:</b> de meeste hutten zijn dan dicht.');
  const sm=hi=>N.reduce((a,n)=>a+night(D.huts[n],hi),0)*S.pers,food=S.food*S.pers*i.n;
  const ll=H.la+','+H.lo,hs=huts(t);
