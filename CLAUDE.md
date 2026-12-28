@@ -59,7 +59,7 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 
 ### Belangrijke onderdelen in `index.html`
 
-- **Achtergrond:** OpenFreeMap-vectortegels (`https://tiles.openfreemap.org/planet`) met eigen stijl, reliëf en 3D uit AWS Terrarium-hoogtetegels, hellingshoek via een eigen `slope://`-protocol, luchtfoto's van Esri World Imagery.
+- **Achtergrond:** OpenFreeMap-vectortegels (`https://tiles.openfreemap.org/planet`) met eigen stijl, reliëf, hoogtelijnen, 3D en hoogteprofielen uit Mapterhorn-hoogtetegels (`https://tiles.mapterhorn.com`, terrarium, 512 px, zonder sleutel), hellingshoek via een eigen `slope://`-protocol, luchtfoto's van Esri World Imagery.
 - **Lagen:** hutten (`huts-lo` uitgezoomd, `huts` vanaf z10), routes (vanaf z8.5), toppen, tochtlagen `t-*`, grenzen `border`/`border4`.
 - **Panelen:** `hut`, `peak`, `tour`, `filters`.
 - **Prijzen:** `pkind(h)` bepaalt het soort prijs: `p` = prijslijst van de hut (groen), `r` = richtprijs van de vereniging (oranje: DAV/ÖAV/AVS, CAI, SAC, via `richt(h)`), `s` = regionale schatting (grijs). Voor bezoekers heten alle prijzen "richtprijs"; het soort prijs blijft wel in de data staan. (De huidige site toont de drie soorten nog apart, dat wordt nog aangepast.)
@@ -89,7 +89,7 @@ De scripts gaan uit van een werkmap `/tmp/w` (paden staan hard in de scripts; pa
 
 Afspraken bij het ophalen van data: gebruik de algemene user-agent `hut-map-builder/0.1 (personal project)`, laat TLS-controle aan, en lees reserveringssites (alpsonline.org, hut-reservation.org) niet automatisch uit: hun voorwaarden staan dat meestal niet toe.
 
-**`tools/tests/`** — Playwright-controles (`node tools/tests/ctest.js <url> [tochtnummers]` voor de kant-en-klare tochten en opslaan, `ptest.js` voor de prijsknoppen). Lokaal testen: `python3 -m http.server 8765` in de repo en open `http://localhost:8765/`.
+**`tools/tests/`** — Playwright-controles (`node tools/tests/ctest.js <url> [tochtnummers]` voor de kant-en-klare tochten en opslaan, `ptest.js` voor de prijsknoppen). Zonder Node: `python3 tools/tests/meet.py [url]` meet laden, slepen en zoomen in headless Firefox. Lokaal testen: `python3 -m http.server 8765` in de repo en open `http://localhost:8765/`.
 
 **`tools/legacy/`** — oudere scripts uit de Tirol-versie; niet meer nodig, bewaard ter referentie.
 
