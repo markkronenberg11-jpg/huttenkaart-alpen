@@ -4,7 +4,7 @@ en maakt provincies.csv en het overzicht in tabellen/README.md opnieuw.
   python3 tools/tabellen/bijwerken.py [--excel pad.xlsx]     (--excel heeft openpyxl nodig)
 """
 import collections, sys
-from gemeen import HUTTEN, KOL, LAND, SOORT, TAB, lees, schrijf, slug, status
+from gemeen import HUTTEN, KOL, LAND, SOORT, TAB, lees, schrijf, slug, status, via
 
 PKOL = ['Land', 'Provincie', 'Soort', 'Hutten', 'Bewaard', 'Onbewaard', 'Compleet', 'Deels', 'Leeg', 'Met openingsmaanden',
         'Met overnachtingsprijs', 'Met reserveren', 'Met foto', 'Gevuld (%)', 'Bewaard gevuld (%)', 'Bestand']
@@ -20,6 +20,8 @@ def gevuld(rs):
 alle, fout, gezien = [], [], {}
 for pad in sorted(HUTTEN.glob('*.csv')):
     rs = lees(pad)
+    for r in rs:
+        r.setdefault('Reserveren via', '')
     if not rs or set(rs[0]) != set(KOL):
         fout.append(f'{pad.name}: kolommen kloppen niet')
         continue
@@ -37,6 +39,7 @@ for pad in sorted(HUTTEN.glob('*.csv')):
             if pad.name != f"{code}-{slug(r['Provincie'])}.csv":
                 fout.append(f"{pad.name} rij {n}: {r['Hut']} hoort bij {r['Provincie']}")
         status(r)
+        via(r)
     alle.append((pad, rs))
 if fout:
     sys.exit('Niets gewijzigd, los dit eerst op:\n' + '\n'.join(fout))

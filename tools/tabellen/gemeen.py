@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 TAB = ROOT / 'tabellen'
 HUTTEN = TAB / 'hutten'
 KOL = ['Hut', 'Land', 'Provincie', 'Gebied', 'Type', 'Open', 'Richtprijs overnachting', 'Richtprijs halfpension',
-       'Reserveren', 'Foto', 'Foto goed genoeg', 'Bron', 'Opgehaald op', 'Nagekeken op', 'Status', 'Ontbreekt',
+       'Reserveren', 'Reserveren via', 'Foto', 'Foto goed genoeg', 'Bron', 'Opgehaald op', 'Nagekeken op', 'Status', 'Ontbreekt',
        'Opmerking', 'Website', 'Hoogte (m)', 'Id']
 # kolommen die gevuld moeten zijn voor 'compleet'; halfpension telt niet mee, want niet elke hut heeft het
 NODIG = [('Open', 'open'), ('Richtprijs overnachting', 'prijs'), ('Reserveren', 'reserveren'), ('Foto', 'foto')]
@@ -41,3 +41,21 @@ def status(r):
     mist = [n for k, n in NODIG if not r[k].strip() or (k == 'Foto' and r[k].strip().lower() == 'nee')]
     r['Ontbreekt'] = ', '.join(mist)
     r['Status'] = 'compleet' if not mist else 'leeg' if len(mist) == len(NODIG) else 'deels'
+
+
+ONLINE = re.compile(r'hut-reservation\.org/|alpsonline\.org/|huetten-holiday\.com/huts/')
+
+
+def via(r):
+    """Hoe je reserveert. Boekingssites herkent dit zelf; bij een andere link blijft staan wat iemand invulde
+    ('online boeken' of 'aanvraagformulier'), want dat is aan het adres niet te zien."""
+    c = r['Reserveren'].strip()
+    if not c or c == 'niet nodig':
+        v = c
+    elif ONLINE.search(c):
+        v = 'online boeken'
+    elif 'http' in c:
+        v = r.get('Reserveren via') if r.get('Reserveren via') in ('online boeken', 'aanvraagformulier') else 'website'
+    else:
+        v = 'e-mail of telefoon' if '@' in c and re.search(r'\+?\d{5}|\+\d', c) else 'e-mail' if '@' in c else 'telefoon'
+    r['Reserveren via'] = v

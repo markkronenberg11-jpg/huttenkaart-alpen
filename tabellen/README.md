@@ -19,7 +19,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 78 | 74 | 0 | 49 | 29 | 23% | 25% |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 380 | 365 | 0 | 168 | 212 | 14% | 14% |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 241 | 226 | 1 | 102 | 138 | 15% | 15% |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 84 | 219 | 164 | 40% | 44% |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 113 | 190 | 164 | 42% | 46% |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 61 | 49 | 12 | 37 | 12 | 54% | 63% |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 16 | 0 | 13 | 3 | 41% | 41% |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 85 | 74 | 0 | 49 | 36 | 23% | 25% |
@@ -75,9 +75,10 @@ Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtens
 | Hut, Land, Provincie, Gebied | Gebied is het gebergte, bijvoorbeeld Stubaier Alpen. Leeg als we het niet weten. |
 | Type | `bewaard` of `onbewaard` (bivak), zoals de hut in OpenStreetMap staat. |
 | Open | Maanden, bijvoorbeeld `jun–sep`, `hele jaar` of `gesloten`. In de randmaanden is een hut vaak maar deels open. |
-| Richtprijs overnachting | Per volwassene per nacht voor de goedkoopste gewone slaapplaats (meestal het lager), van lid tot niet-lid. Uit de prijslijst van de hut zelf, dus geen verenigingstarieven of schattingen. |
+| Richtprijs overnachting | Per volwassene per nacht voor de goedkoopste gewone slaapplaats (meestal het lager), van lid tot niet-lid. Staat er `(lid)` achter, dan vonden we alleen de ledenprijs. Uit de prijslijst van de hut zelf of van haar boekingspagina, dus geen verenigingstarieven of schattingen. |
 | Richtprijs halfpension | Per volwassene. Bij nagekeken hutten staat erbij of de overnachting erin zit; bij veel berghutten komt die er nog bovenop. |
-| Reserveren | Link, e-mail of telefoon, of `niet nodig`. |
+| Reserveren | Link, e-mail of telefoon, of `niet nodig`. De link staat vooraan. |
+| Reserveren via | De snelste manier: `online boeken` (meteen een plek vastleggen), `aanvraagformulier` (de hut bevestigt later), `website` (link waarvan we dat nog niet weten), `e-mail`, `telefoon` of `e-mail of telefoon`. Wordt uitgerekend; alleen `online boeken` of `aanvraagformulier` bij een eigen website van de hut vul je zelf in. |
 | Foto, Foto goed genoeg | Eerste: `ja` of `nee`. Tweede vullen we zelf in na het bekijken. |
 | Bron, Opgehaald op | Waar de gegevens vandaan komen en van wanneer ze zijn. |
 | Nagekeken op | Datum waarop iemand de rij op de website van de hut heeft gecontroleerd. **Leeg betekent: automatisch gevuld en nog niet nagekeken.** |

@@ -1,11 +1,11 @@
-Hut,Land,Provincie,Gebied,Type,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
-Brunnihütte SAC,Zwitserland,Obwalden,Urner Alpen,bewaard,,CHF 55,,https://hut-reservation.org/reservation/book-hut/37/wizard · brunnihuette@brunni.ch · +41 41 637 37 32,ja,,OpenStreetMap · gebied: Wikidata · prijs: https://brunni.ch/244/de/preise-brunnihutte,2026-12-23 (prijs 2026-12-27),,deels,open,,https://brunni.ch/de/detail/brunnihutte,1860,w297235007
-hubelhütte,Zwitserland,Obwalden,,bewaard,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1603,n6600298909
-Naturfreundehaus Brünig,Zwitserland,Obwalden,,bewaard,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://www.naturfreundehaeuser.ch/bruenig/herzlich-willkommen/,978,n6784747035
-Rugghubelhütte SAC,Zwitserland,Obwalden,Urner Alpen,bewaard,,,,https://hut-reservation.org/reservation/book-hut/41/wizard · info@rugghubel.ch · +41 41 637 20 64,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,https://www.rugghubel.ch/,2296,w173798810
-Skihütte Brend,Zwitserland,Obwalden,,bewaard,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://fsk-grossteil.ch/,936,n13127380901
-Tripolihütte,Zwitserland,Obwalden,,bewaard,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1763,w285382848
-Biwak am Grassen,Zwitserland,Obwalden,,onbewaard,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,http://www.sac-engelberg.ch/grassenbiwak,2647,n502559848
-Blockhütte,Zwitserland,Obwalden,,onbewaard,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,552,w1545755534
-Cholplatz,Zwitserland,Obwalden,,onbewaard,,,,,ja,,OpenStreetMap,2026-12-23,,deels,"open, prijs, reserveren",,,712,w910562352
-Egg-Hüttli,Zwitserland,Obwalden,,onbewaard,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1619,n9976837171
+Hut,Land,Provincie,Gebied,Type,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
+Brunnihütte SAC,Zwitserland,Obwalden,Urner Alpen,bewaard,,CHF 55,,https://hut-reservation.org/reservation/book-hut/37/wizard · brunnihuette@brunni.ch · +41 41 637 37 32,online boeken,ja,,OpenStreetMap · gebied: Wikidata · prijs: https://brunni.ch/244/de/preise-brunnihutte,2026-12-23 (prijs 2026-12-27),,deels,open,,https://brunni.ch/de/detail/brunnihutte,1860,w297235007
+hubelhütte,Zwitserland,Obwalden,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1603,n6600298909
+Naturfreundehaus Brünig,Zwitserland,Obwalden,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://www.naturfreundehaeuser.ch/bruenig/herzlich-willkommen/,978,n6784747035
+Rugghubelhütte SAC,Zwitserland,Obwalden,Urner Alpen,bewaard,,,,https://hut-reservation.org/reservation/book-hut/41/wizard · info@rugghubel.ch · +41 41 637 20 64,online boeken,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,https://www.rugghubel.ch/,2296,w173798810
+Skihütte Brend,Zwitserland,Obwalden,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://fsk-grossteil.ch/,936,n13127380901
+Tripolihütte,Zwitserland,Obwalden,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1763,w285382848
+Biwak am Grassen,Zwitserland,Obwalden,,onbewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,http://www.sac-engelberg.ch/grassenbiwak,2647,n502559848
+Blockhütte,Zwitserland,Obwalden,,onbewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,552,w1545755534
+Cholplatz,Zwitserland,Obwalden,,onbewaard,,,,,,ja,,OpenStreetMap,2026-12-23,,deels,"open, prijs, reserveren",,,712,w910562352
+Egg-Hüttli,Zwitserland,Obwalden,,onbewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1619,n9976837171
