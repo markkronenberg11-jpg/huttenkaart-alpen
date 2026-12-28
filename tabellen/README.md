@@ -19,7 +19,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 78 | 74 | 0 | 49 | 29 | 23% | 25% |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 380 | 365 | 0 | 168 | 212 | 14% | 14% |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 241 | 226 | 1 | 102 | 138 | 15% | 15% |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 19 | 270 | 178 | 28% | 30% |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 84 | 219 | 164 | 40% | 44% |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 61 | 49 | 0 | 47 | 14 | 36% | 40% |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 16 | 0 | 13 | 3 | 41% | 41% |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 85 | 74 | 0 | 49 | 36 | 23% | 25% |

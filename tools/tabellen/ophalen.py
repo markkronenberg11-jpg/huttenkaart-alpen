@@ -14,6 +14,9 @@ WEL = re.compile(r'preis|tarif|öffnung|oeffnung|geöffnet|saison|reserv|buch|an
                  r'h[üu]e?tteninfo|info|prezzi|apertur|pernott|prenot|contatt|h[üu]tte\b', re.I)
 NIET = re.compile(r'alpsonline|hut-reservation|booking\.com|facebook|instagram|datenschutz|impressum|agb\b|\.(jpe?g|png|gif|zip|gpx|mp4)$|mailto:|tel:|/en/|/it/|/fr/|/nl/', re.I)
 
+# alleen de link bewaren, niet ophalen
+BOEK = re.compile(r'hut-reservation\.org/reservation|alpsonline\.org/reservation|huetten-holiday|huettenholiday|booking-?system|bookingsouthtyrol|easybooking|feratel|deskline', re.I)
+
 
 def net(u):
     s = urlsplit(u.strip())
@@ -41,7 +44,7 @@ def tekst(u, soort, b):
 
 
 def hut(r):
-    pag, fout, gezien, rob = {}, [], set(), {}
+    pag, fout, gezien, rob, res = {}, [], set(), {}, []
     start = r['Website'].split()
     rij = [(0, u) for u in start]
     while rij and len(pag) < 9:
@@ -70,13 +73,15 @@ def hut(r):
         pag[v] = re.sub(r'\n{2,}', '\n', t)
         diep = u in start
         for l, a in links:
+            if BOEK.search(l) and l not in res:
+                res.append(l)
             if urlsplit(l).netloc.removeprefix('www.') != urlsplit(v).netloc.removeprefix('www.') or l in gezien:
                 continue
             m = WEL.search(a) or WEL.search(urlsplit(l).path)
             if m and (diep or re.search(r'preis|tarif', a + l, re.I)):
                 rij.append((1 if re.search(r'preis|tarif|prezzi', a + l, re.I) else 2 if re.search('öffnung|oeffnung|reserv|zimmer|nächt|saison|übernacht', a + l, re.I) else 3, l))
         time.sleep(.4)
-    json.dump({'hut': r['Hut'], 'pag': pag, 'fout': fout}, open(UIT / f"{r['Id']}.json", 'w'), ensure_ascii=False)
+    json.dump({'hut': r['Hut'], 'pag': pag, 'fout': fout, 'reserveren': res[:6]}, open(UIT / f"{r['Id']}.json", 'w'), ensure_ascii=False)
     return f"{r['Hut']}: {len(pag)} pagina's, {sum(map(len, pag.values()))} tekens {fout[:2] if not pag else ''}"
 
 

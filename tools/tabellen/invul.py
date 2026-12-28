@@ -22,7 +22,9 @@ for pad in HUTTEN.glob('*.csv'):
             if k not in KOL:
                 sys.exit(f'onbekende kolom {k}')
             if k == 'Reserveren' and v != '-':
-                oud = [x for x in r[k].split(' · ') if x and x not in v]
+                soort = lambda x: 'mail' if '@' in x else 'link' if x.startswith('http') else 'tel'
+                heeft = {soort(x) for x in v.split(' · ')}      # nieuw nummer of adres vervangt het oude
+                oud = [x for x in r[k].split(' · ') if x and soort(x) not in heeft]
                 v = ' · '.join([v] + oud)
             r[k] = '' if v == '-' else v
         if not n.get('Opmerking'):          # de automatische opmerkingen zijn nu achterhaald, behalve deze
