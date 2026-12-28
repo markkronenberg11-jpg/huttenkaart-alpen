@@ -4,6 +4,7 @@ Hier houden we per hut bij wat we weten en wat nog ontbreekt.
 
 - **[provincies.csv](provincies.csv)**: alle provincies in Oostenrijk, Zwitserland, Frankrijk en Italië waar hutten liggen, met per provincie hoeveel er al is ingevuld.
 - **[hutten/](hutten)**: alle hutten, één bestand per provincie. GitHub toont een groot bestand niet als tabel, en zo zitten we ook niet tegelijk in hetzelfde bestand. Alle bestanden hebben dezelfde kolommen.
+- **[fotos/](fotos)**: gevonden foto's die nog niet op de site staan, met link, maker, licentie en afstand tot de hut. Alleen foto's van Wikimedia Commons met een vrije licentie. Noem bij gebruik altijd de maker en de licentie.
 
 "Provincie" is een deelstaat in Oostenrijk, een kanton in Zwitserland, een departement in Frankrijk en een provincie in Italië.
 
@@ -19,7 +20,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 78 | 74 | 0 | 49 | 29 | 23% | 25% |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 380 | 365 | 0 | 168 | 212 | 14% | 14% |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 241 | 226 | 1 | 102 | 138 | 15% | 15% |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 113 | 190 | 164 | 42% | 46% |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 113 | 199 | 155 | 44% | 48% |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 61 | 49 | 12 | 37 | 12 | 54% | 63% |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 16 | 0 | 13 | 3 | 41% | 41% |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 85 | 74 | 0 | 49 | 36 | 23% | 25% |
@@ -79,7 +80,7 @@ Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtens
 | Richtprijs halfpension | Per volwassene. Bij nagekeken hutten staat erbij of de overnachting erin zit; bij veel berghutten komt die er nog bovenop. |
 | Reserveren | Link, e-mail of telefoon, of `niet nodig`. De link staat vooraan. |
 | Reserveren via | De snelste manier: `online boeken` (meteen een plek vastleggen), `aanvraagformulier` (de hut bevestigt later), `website` (link waarvan we dat nog niet weten), `e-mail`, `telefoon` of `e-mail of telefoon`. Wordt uitgerekend; alleen `online boeken` of `aanvraagformulier` bij een eigen website van de hut vul je zelf in. |
-| Foto, Foto goed genoeg | Eerste: `ja` of `nee`. Tweede vullen we zelf in na het bekijken. |
+| Foto, Foto goed genoeg | Eerste: `ja` als er een vrije foto is, op de site of in [fotos/](fotos), anders `nee`. Tweede vullen we zelf in na het bekijken. |
 | Bron, Opgehaald op | Waar de gegevens vandaan komen en van wanneer ze zijn. |
 | Nagekeken op | Datum waarop iemand de rij op de website van de hut heeft gecontroleerd. **Leeg betekent: automatisch gevuld en nog niet nagekeken.** |
 | Status, Ontbreekt | Worden uitgerekend. `compleet` = open, overnachtingsprijs, reserveren en foto zijn alle vier bekend; `leeg` = geen van de vier. Halfpension telt niet mee. |
