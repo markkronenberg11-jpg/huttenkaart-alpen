@@ -23,9 +23,13 @@ grid={}
 for w in W.values(): grid.setdefault((round(w['la']*50),round(w['lo']*50)),[]).append(w)
 osm={o:w for w in W.values() for o in w['osm']}
 wp=json.load(open('/tmp/w/foto/wp.json'))
+# Een hut krijgt geen foto van de pas of berg waar hij naar genoemd is.
+HUT=re.compile(r'h[üu]e?tt|haus|rifug|refug|caban|cap?ann|bivac|bivou|biwak|chalet|dom\b|ko[cč]a|alm\b|alpe?\b|berghotel|gasthof|hotel|schirm|baita|casera|malga|gîte|abri|camona|chamon?na|heim|hospi|schutz|lodge|auberge|restaurant|ricov|hut\b|shelter|baraque',re.I)
+def ishut(h,label,titel,d): return bool(HUT.search(label) or HUT.search(titel) or (d<300 and label.lower() in (h['n'].lower(),'')) or (d<20 and nm(label)==nm(h['n']) and not re.search(r'pass|monte|berg|spitze|höllenstein',label,re.I)))
 out={};tel={}
 def zet(h,f,q,hoe,d):
     f=[x for x in f if not SL.search(x)]
+    if h['i'][0]!='p': f=[x for x in f if ishut(h,W[q]['n'] if q in W else '',x,d)]
     if not f: return False
     out[h['i']]=dict(f=f[0],q=q,hoe=hoe,d=round(d)); tel[hoe]=tel.get(hoe,0)+1; return True
 for fn,top in(('huts.json',0),('peaks.json',1)):

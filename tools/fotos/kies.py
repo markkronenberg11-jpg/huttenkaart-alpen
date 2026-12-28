@@ -13,12 +13,12 @@ def goed(x):
 def kies(stat=None):
     L=lambda n:json.load(open('/tmp/w/foto/'+n))
     k1,k2,info=L('k1.json'),L('k2.json'),L('info.json')
-    try: weg=set(L('afgekeurd.json'))
-    except FileNotFoundError: weg=set()
+    weg=set(json.load(open('/home/user/huttenkaart-alpen/tools/fotos/afgekeurd.json')))  # met de hand afgekeurd: "id" of "id|titel"
     N={x['i']:x['n'] for f in('huts.json','peaks.json') for x in json.load(open('/home/user/huttenkaart-alpen/'+f))}
     out={};used={}
     kand=[(v['d'],i,[v['f']]) for i,v in k1.items()]+[(10**6+v[0][1],i,[t for t,_ in v]) for i,v in k2.items()]
     for d,i,fs in sorted(kand):
+        if i in weg: continue
         for f in fs:
             x=info.get(f.replace('_',' '))
             if not x or i+'|'+x['t'] in weg or not goed(x) or (d>=10**6 and plek(N[i],x['t'])) or x['t'] in used: continue
