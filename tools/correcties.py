@@ -18,14 +18,15 @@ def bewaar(pad, d):
 
 pad = MAP / 'huts.json'
 if pad.exists():
+    plaats = {**C['land'], **C['regio']}
     huts, n = json.load(open(pad, encoding='utf-8')), 0
     for h in huts:
-        goed = C['land'].get(h['i'])
+        goed = plaats.get(h['i'])
         if goed and [h['c'], h['r']] != goed[:2]:
             h['c'], h['r'] = goed[:2]
             n += 1
     bewaar(pad, huts)
-    print(n, 'hutten naar het juiste land')
+    print(n, 'hutten naar het juiste land of de juiste regio')
 
 pad = MAP / 'prices.json'
 if pad.exists():
