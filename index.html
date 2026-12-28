@@ -105,9 +105,8 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .tlist ul{list-style:none;margin:6px 0;padding:0}.tlist li{padding:6px 0;border-top:1px solid #f0f0f0;display:block}
 .tlist .lk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#1a5fb4;cursor:pointer;text-align:left}
 .tlist .del{float:right;background:none;border:0;font-size:20px;line-height:1;color:#888;cursor:pointer;padding:0 6px}
-.pk-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 0 6px}
-.pk-p{background:#1f7a3a;color:#fff}.pk-r{background:#e8a33d;color:#3b2500}.pk-s{background:#d9d9d9;color:#333}
-#pbtn.pk-p{border-color:#1f7a3a;color:#1f7a3a}#pbtn.pk-r{border-color:#c27c12;color:#8a5400}#pbtn.pk-s{border-color:#888;color:#555}
+.pk-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 0 6px;background:#1f7a3a;color:#fff}
+#pbtn{border-color:#1f7a3a;color:#1f7a3a}
 .pl .kindhdr{margin:4px 0 8px}
 .flag.fl{background:#dff1df;color:#245c24}.flag.fn{background:#f6e2d6;color:#7a3a12}.flag.fk{background:#e2ecf8;color:#24456e}
 .flag.fc{background:#e7e1f5;color:#4b3a7a}
@@ -464,8 +463,8 @@ function openHut(id,fly){
  ${h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingstijden onbekend; de meeste hutten zijn open van half juni tot eind september.</div>'}
  ${h.ph?`<div class="muted">Telefoon: ${esc(h.ph)}</div>`:''}
  <div class="links">${h.w?`<a href="${safeUrl(h.w)}" target="_blank" rel="noopener">Website</a>`:''}${book&&book!==h.w?`<a href="${safeUrl(book)}" target="_blank" rel="noopener">Reserveren</a>`:''}${!h.w?`<a class="alt" href="https://www.google.com/search?q=${encodeURIComponent(h.n)}" target="_blank" rel="noopener">Zoek website</a>`:''}<a class="alt" href="https://www.openstreetmap.org/${h.i[0]==='n'?'node':'way'}/${h.i.slice(1)}" target="_blank" rel="noopener">OSM</a></div>
- <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button>${pkind(h)?`<button type="button" id="pbtn" class="pk-${pkind(h)}" aria-expanded="false">${PKB[pkind(h)]}</button>`:''}</div>
- ${pkind(h)?'<div id="pl" hidden></div>':'<p class="muted" style="margin:0 0 6px">Geen prijslijst kunnen vinden.</p>'}
+ <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button>${pkind(h)?`<button type="button" id="pbtn" aria-expanded="false">Richtprijs</button>`:''}</div>
+ ${pkind(h)?'<div id="pl" hidden></div>':'<p class="muted" style="margin:0 0 6px">Geen richtprijs bekend.</p>'}
  <h3 style="font-size:22px;margin-top:12px">Routes naar buurhutten (${rs.length})</h3>
  ${rs.length?`<ul class="rl">${rs.map(x=>`<li><button data-r="${x.r.id}"><span class="tg" style="background:${TC[x.r.T]}">${x.r.T?'T'+x.r.T:'?'}</span><span class="to">${esc(x.o.n)}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.r.km.toFixed(1)} km · ↑ ${x.up} m · ↓ ${x.dn} m · naar ${x.o.e} m</span></button></li>`).join('')}</ul>`:'<p class="muted">Geen routes binnen de huidige filters.</p>'}
  ${cs.length?`<h3 style="font-size:22px;margin-top:12px">Toppen vanaf deze hut (${cs.length})</h3><ul class="rl">${cs.map(x=>`<li><button data-r="${x.id}"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">▲ ${esc(PM[x.b].n)}${x.gl?'<span class="flag fg">gletsjer</span>':''}${x.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.tab)}</span><span class="meta">${PM[x.b].e} m · ${x.km.toFixed(1)} km · ↑ ${x.up} m · terug ${fmtT(x.tba)}</span></button></li>`).join('')}</ul>`:''}
@@ -474,7 +473,7 @@ function openHut(id,fly){
  showClimbs(cs);
  if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+(h.img===2?'.webp':'.jpg')}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
- if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):richt(h)?({av:avHtml,cai:caiHtml,sac:sacHtml})[richt(h)]():estHtml(h);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':PKB[pkind(h)])};
+ if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):richt(h)?({av:avHtml,cai:caiHtml,sac:sacHtml})[richt(h)]():estHtml(h);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':'Richtprijs')};
  $('tstart').onclick=()=>{const id=h.i;closePanel();tour=[id];tourEnter()};
  map.setFilter('hut-halo',['==',['get','i'],h.i]);
  setDim(new Set(rs.map(x=>x.r.id)));
@@ -500,33 +499,32 @@ function richt(h){if(!h.op||h.k==='b')return '';const o=h.op;
 function isAV(h){return !!richt(h)}
 function estOf(h){if(h.k==='b')return null;const e=EST.r[h.r]&&EST.r[h.r].lager?[EST.r[h.r],h.r]:EST.c[h.c]&&EST.c[h.c].lager?[EST.c[h.c],({AT:'Oostenrijk',CH:'Zwitserland',IT:'Italië',FR:'Frankrijk',DE:'Duitsland',SI:'Slovenië',LI:'Liechtenstein'})[h.c]||h.c]:null;return e}
 function pkind(h){return PR[h.i]?'p':richt(h)?'r':estOf(h)?'s':''}
-const PKL={p:'Prijslijst van de hut',r:'Richtprijs van de vereniging',s:'Schatting voor de regio'};
-const PKB={p:'Prijslijst',r:'Richtprijs',s:'Schatting'};
+const PKH='<span class="pk-badge">Richtprijs</span>'; // voor bezoekers heet elke prijs richtprijs; de tekst eronder zegt waar hij vandaan komt
 function estHtml(h){const [e,nm]=estOf(h);const cur=h.c==='CH'?'CHF ':'€ ';
- return `<div class="pl"><span class="pk-badge pk-s">Schatting voor de regio</span><p class="note" style="margin-top:0"><b>Geen prijslijst en geen vaste tarieven bekend voor deze hut.</b> Dit is een schatting op basis van de echte prijslijsten van andere hutten in ${esc(nm)}. De helft van die hutten zit binnen deze bandbreedte.</p>
+ return `<div class="pl">${PKH}<p class="note" style="margin-top:0"><b>Geen prijslijst en geen vaste tarieven bekend voor deze hut.</b> Deze richtprijs is berekend uit de prijslijsten van andere hutten in ${esc(nm)}. De helft van die hutten zit binnen deze bandbreedte.</p>
  <table><tr><td>Overnachting, volwassene (per nacht)</td><td class="pp">${cur}${e.lager[0]} – ${e.lager[1]}</td></tr>${e.hp?`<tr><td>Halfpension, volwassene</td><td class="pp">${cur}${e.hp[0]} – ${e.hp[1]}</td></tr>`:''}</table>
  <p class="note">Gebaseerd op ${e.lager[2]} hutten${e.hp?` (halfpension: ${e.hp[2]})`:''}. Kleine hutten en bivakken zijn vaak goedkoper, comfortabele berghotels duurder. Vraag de prijs altijd na bij de hut.</p></div>`}
 function avHtml(){const r=(t,p,m)=>`<tr><td>${t}${m?`<span class="flag ${m==='lid'?'fl':'fn'}">${m}</span>`:''}</td><td class="pp">${p}</td></tr>`;
- return `<div class="pl"><span class="pk-badge pk-r">Richtprijs van de vereniging</span><p class="note" style="margin-top:0"><b>Geen prijslijst van deze hut zelf.</b> Hutten van de Alpenvereine (DAV, ÖAV, AVS) hebben vaste tarieven per hutcategorie. Dit zijn de tarieven van 2026 voor een hut van categorie I, de gewone berghut.</p>
+ return `<div class="pl">${PKH}<p class="note" style="margin-top:0"><b>Geen prijslijst van deze hut zelf.</b> Hutten van de Alpenvereine (DAV, ÖAV, AVS) hebben vaste tarieven per hutcategorie. Dit zijn de tarieven van 2026 voor een hut van categorie I, de gewone berghut.</p>
  <h4>Overnachting slaapzaal / matrassenlager</h4><table>${r('Volwassene','€ 15','lid')}${r('Volwassene','€ 27','niet-lid')}${r('Jeugd 6–17 jaar','€ 7','lid')}${r('Jeugd 6–17 jaar','€ 19','niet-lid')}</table>
  <h4>Overnachting in een kamer</h4><table>${r('Meerpersoonskamer, volwassene','€ 20','lid')}${r('Meerpersoonskamer, volwassene','€ 32','niet-lid')}</table>
  <h4>Halfpension en maaltijden</h4><table>${r('Bergsteigeressen (eenvoudige maaltijd)','max. € 11','lid')}</table>
  <h4>Overige prijzen</h4><table>${r('Theewater per liter','€ 3','lid')}</table>
  <p class="note">Hutten van categorie II en III (makkelijk bereikbaar) zijn vaak duurder; niet-leden betalen altijd minstens € 12 meer. Halfpension verschilt per hut. Bron: <a href="https://www.alpenverein.de/verband/huetten-und-wege/huetten-und-tarifordnung" target="_blank" rel="noopener">Hütten- und Tarifordnung</a>. Controleer de prijs altijd bij de hut zelf.</p></div>`}
 function caiHtml(){const r=(t,p,m)=>`<tr><td>${t}${m?`<span class="flag ${m==='lid'?'fl':'fn'}">${m}</span>`:''}</td><td class="pp">${p}</td></tr>`;
- return `<div class="pl"><span class="pk-badge pk-r">Richtprijs van de vereniging</span><p class="note" style="margin-top:0"><b>Geen prijslijst van deze hut zelf.</b> Alle hutten van de Italiaanse alpenvereniging CAI hebben maximumprijzen per hutcategorie (A tot E, hoe hoger en afgelegener, hoe duurder). Dit zijn de bandbreedtes voor 2026. Leden van DAV, ÖAV, SAC en andere bevriende verenigingen krijgen het ledentarief.</p>
+ return `<div class="pl">${PKH}<p class="note" style="margin-top:0"><b>Geen prijslijst van deze hut zelf.</b> Alle hutten van de Italiaanse alpenvereniging CAI hebben maximumprijzen per hutcategorie (A tot E, hoe hoger en afgelegener, hoe duurder). Dit zijn de bandbreedtes voor 2026. Leden van DAV, ÖAV, SAC en andere bevriende verenigingen krijgen het ledentarief.</p>
  <h4>Overnachting slaapzaal / matrassenlager</h4><table>${r('Volwassene','€ 24 – 31','lid')}${r('Volwassene','€ 30 – 39','niet-lid')}${r('Onder 25 jaar','€ 21 – 27','lid')}</table>
  <h4>Overnachting in een kamer</h4><table>${r('Kamer tot 4 personen','€ 27,60 – 34,80','lid')}${r('Kamer tot 4 personen','€ 34,50 – 43,50','niet-lid')}</table>
  <h4>Halfpension en maaltijden</h4><table>${r('Halfpension','minstens 20% korting','lid')}${r('Maaltijd boven € 20','minstens 10% korting','lid')}</table>
  <h4>Overige prijzen</h4><table>${r('Mineraalwater 1 liter','€ 3 – 5','lid')}${r('Mineraalwater 1 liter','€ 4 – 6','niet-lid')}${r('Verwarmingstoeslag okt–apr','+30%','niet-lid')}</table>
  <p class="note">Het zijn maximumprijzen; de prijs van halfpension bepaalt elke hut zelf. Bron: <a href="https://www.cai.it/wp-content/uploads/2025/10/15-2025-Circolare-Tariffario-rifugi-2026_signed.pdf" target="_blank" rel="noopener">CAI Tariffario rifugi 2026</a>. Controleer de prijs altijd bij de hut zelf.</p></div>`}
 function sacHtml(){
- return `<div class="pl"><span class="pk-badge pk-r">Richtprijs van de vereniging</span><p class="note" style="margin-top:0"><b>Geen prijslijst van deze hut zelf.</b> De Zwitserse alpenvereniging SAC heeft geen vaste tarieven; elke hut bepaalt zelf de prijs.</p>
+ return `<div class="pl">${PKH}<p class="note" style="margin-top:0"><b>Geen prijslijst van deze hut zelf.</b> De Zwitserse alpenvereniging SAC heeft geen vaste tarieven; elke hut bepaalt zelf de prijs.</p>
  <h4>Overnachting slaapzaal / matrassenlager</h4><table><tr><td>Volwassene, alleen overnachting</td><td class="pp">CHF 25 – 50</td></tr></table>
  <p class="note">Leden van SAC, DAV, ÖAV en andere bevriende verenigingen betalen minder dan niet-leden. Halfpension komt er per hut bovenop. Vanaf 2027 komt er een bijdrage van CHF 3 (leden) of CHF 5 (niet-leden) per nacht bij. Bron: <a href="https://www.blick.ch/wirtschaft/no-show-gebuehr-ab-2027-so-viel-steigen-die-preise-pro-nacht-in-den-sac-huetten-id22028074.html" target="_blank" rel="noopener">Blick, december 2026</a>. Controleer de prijs altijd bij de hut zelf.</p></div>`}
 function priceHtml(p){
  const tag=x=>(x.m?`<span class="flag ${x.m==='lid'?'fl':'fn'}">${x.m}</span>`:'')+(x.k?'<span class="flag fk">kind/jeugd</span>':'');
- return `<div class="pl"><span class="pk-badge pk-p">Prijslijst van de hut</span>${PCAT.filter(([k])=>p.c[k]).map(([k,n])=>`<h4>${n}</h4><table>${p.c[k].map(x=>`<tr><td>${esc(x.t)}${tag(x)}</td><td class="pp">${esc(x.p||'')}</td></tr>`).join('')}</table>`).join('')}
+ return `<div class="pl">${PKH}${PCAT.filter(([k])=>p.c[k]).map(([k,n])=>`<h4>${n}</h4><table>${p.c[k].map(x=>`<tr><td>${esc(x.t)}${tag(x)}</td><td class="pp">${esc(x.p||'')}</td></tr>`).join('')}</table>`).join('')}
  <p class="note">Automatisch uitgelezen van <a href="${safeUrl(p.u)}" target="_blank" rel="noopener">de website van de hut</a> op 27 december 2026. Prijzen kunnen veranderd zijn en de indeling kan fouten bevatten: controleer altijd de site van de hut.</p></div>`}
 async function showClimbs(cs){const t=++scTok;await geo(cs);if(t!==scTok)return;cs=cs.filter(r=>r.g);map.getSource('climb')?.setData({type:'FeatureCollection',features:cs.map(r=>({type:'Feature',properties:{id:r.id,T:r.T},geometry:{type:'LineString',coordinates:r.g.map(q=>[q[1],q[0]])}}))})}
 // foto's van toppen: maker en bron staan in peakpics.json, dat pas laadt bij de eerste klik op een top
