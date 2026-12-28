@@ -74,7 +74,7 @@ if '--excel' in sys.argv:
         ws = wb.create_sheet(naam)
         ws.append(kol)
         for r in rijen:
-            ws.append([int(v) if k == 'Hoogte (m)' and v else v or None for k, v in ((k, r[k]) for k in kol)])
+            ws.append([int(v) if k == 'Hoogte (m)' and v else None if v == '' else v for k, v in ((k, r[k]) for k in kol)])
         for c in ws[1]:
             c.font = Font(bold=True)
             ws.column_dimensions[c.column_letter].width = 32 if c.value in ('Hut', 'Reserveren', 'Bron', 'Website', 'Opmerking') else 18
