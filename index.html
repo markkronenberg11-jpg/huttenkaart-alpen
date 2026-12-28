@@ -42,7 +42,7 @@ aside.open{display:block}
 .chip:has(input:not(:checked)){opacity:.5}
 .sw{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
 input[type=range]{width:100%;accent-color:var(--red);height:32px}
-#hut img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;background:var(--chip)}
+#hut img,#peak img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;background:var(--chip)}
 .noimg{width:100%;aspect-ratio:3/1.2;border-radius:8px;display:grid;place-items:center;background:linear-gradient(160deg,#5b6e7a,#2d3b44)}
 .noimg svg{width:110px;opacity:.85}
 .credit{font-size:12px;color:var(--mute);margin-top:4px}
@@ -472,7 +472,7 @@ function openHut(id,fly){
  <div id="prof"></div>`;
  openPanel('hut');side.scrollTop=0;
  showClimbs(cs);
- if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+'.jpg'}
+ if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+(h.img===2?'.webp':'.jpg')}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
  if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):richt(h)?({av:avHtml,cai:caiHtml,sac:sacHtml})[richt(h)]():estHtml(h);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':PKB[pkind(h)])};
  $('tstart').onclick=()=>{const id=h.i;closePanel();tour=[id];tourEnter()};
@@ -529,18 +529,25 @@ function priceHtml(p){
  return `<div class="pl"><span class="pk-badge pk-p">Prijslijst van de hut</span>${PCAT.filter(([k])=>p.c[k]).map(([k,n])=>`<h4>${n}</h4><table>${p.c[k].map(x=>`<tr><td>${esc(x.t)}${tag(x)}</td><td class="pp">${esc(x.p||'')}</td></tr>`).join('')}</table>`).join('')}
  <p class="note">Automatisch uitgelezen van <a href="${safeUrl(p.u)}" target="_blank" rel="noopener">de website van de hut</a> op 27 december 2026. Prijzen kunnen veranderd zijn en de indeling kan fouten bevatten: controleer altijd de site van de hut.</p></div>`}
 async function showClimbs(cs){const t=++scTok;await geo(cs);if(t!==scTok)return;cs=cs.filter(r=>r.g);map.getSource('climb')?.setData({type:'FeatureCollection',features:cs.map(r=>({type:'Feature',properties:{id:r.id,T:r.T},geometry:{type:'LineString',coordinates:r.g.map(q=>[q[1],q[0]])}}))})}
+// foto's van toppen: maker en bron staan in peakpics.json, dat pas laadt bij de eerste klik op een top
+let PP=null;
+function peakPic(p){
+ (PP||(PP=fetch('peakpics.json').then(x=>{if(!x.ok)throw 0;return x.json()}).catch(()=>{PP=null;return {}}))).then(d=>{
+  const q=d[p.i],el=$('ppic');if(!q||sel!==p||!el)return;
+  el.innerHTML=`<img alt="Foto van ${esc(p.n)}" src="img/${encodeURIComponent(p.i)}.webp"><div class="credit" style="margin-bottom:8px">Foto: <a href="${safeUrl('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(q[1]))}" target="_blank" rel="noopener">${esc(q[0])}</a></div>`;
+  el.firstChild.onerror=()=>{el.innerHTML=''}})}
 function openPeak(id,fly){
  const p=PM[id];if(!p)return;sel=p;selR=null;
  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
  const cs=p.cs.filter(climbOk).sort((a,b)=>a.tab-b.tab);
- $('peak').innerHTML=`<div class="muted">Top</div><h2>▲ ${esc(p.n)}</h2>
+ $('peak').innerHTML=`<div id="ppic"></div><div class="muted">Top</div><h2>▲ ${esc(p.n)}</h2>
  <div class="facts"><span><b>${p.e} m</b> hoogte</span></div>
  <div class="links">${p.wp?`<a class="alt" href="https://${esc(p.wp.split(':')[0])}.wikipedia.org/wiki/${encodeURIComponent(p.wp.split(':').slice(1).join(':'))}" target="_blank" rel="noopener">Wikipedia</a>`:''}<a class="alt" href="https://www.openstreetmap.org/node/${p.i.slice(1)}" target="_blank" rel="noopener">OSM</a></div>
  <h3 style="font-size:22px;margin-top:12px">Beklimmingen vanaf hutten (${cs.length})</h3>
  ${cs.length?`<ul class="rl">${cs.map(x=>`<li><button data-r="${x.id}"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">${esc(HM[x.a].n)}${x.gl?'<span class="flag fg">gletsjer</span>':''}${x.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">↑ ${fmtT(x.tab)}</span><span class="meta">vanaf ${HM[x.a].e} m · ${x.km.toFixed(1)} km · ↑ ${x.up} m · terug ${fmtT(x.tba)}</span></button></li>`).join('')}</ul>`:'<p class="muted">Geen beklimmingen binnen de huidige filters.</p>'}
  <p class="note">Tijden zijn enkele reis zonder pauzes, berekend over de paden in OpenStreetMap tot vlak bij de top. Het laatste stuk naar de top kan zwaarder zijn dan de paden laten zien.</p>
  <div id="pprof"></div>`;
- openPanel('peak');side.scrollTop=0;
+ openPanel('peak');side.scrollTop=0;peakPic(p);
  $('peak').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
  map.setFilter('hut-halo',['==',['get','i'],'']);map.setFilter('peak-sel',['==',['get','i'],p.i]);
  setDim(new Set());showClimbs(cs);map.getSource('sel').setData({type:'FeatureCollection',features:[]});
