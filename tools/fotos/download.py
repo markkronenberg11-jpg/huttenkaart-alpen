@@ -10,14 +10,14 @@ D='/tmp/w/foto/webp/'; os.makedirs(D,exist_ok=True)
 SRGB=ImageCms.createProfile('sRGB')
 laatst=[0]
 def rem():
-    time.sleep(max(0,laatst[0]+1.1-time.time())); laatst[0]=time.time()
+    time.sleep(max(0,laatst[0]+1.5-time.time())); laatst[0]=time.time()
 def een(a):
     hid,x=a; p=D+hid+'.webp'
-    for k in range(6):
+    for k in range(12):
         rem()
         try: b=urllib.request.urlopen(urllib.request.Request(x['th'],headers=UA),timeout=60).read(); break
         except urllib.error.HTTPError as e:
-            if e.code in(429,503): print(e.code,e.headers.get('retry-after'),flush=True); time.sleep(int(e.headers.get('retry-after') or 10)+1); continue
+            if e.code in(429,503): print(e.code,e.headers.get('retry-after'),flush=True); time.sleep(max(5,int(e.headers.get('retry-after') or 10)+1)); continue
             print('fout',hid,e.code,x['th'],flush=True); return 0
         except Exception as e: time.sleep(3)
     else: print('opgegeven',hid,flush=True); return 0
