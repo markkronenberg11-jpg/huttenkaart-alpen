@@ -16,6 +16,8 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 6. **Grote bestanden:** GitHub Pages stopt bij 1 GB. De site is nu ongeveer 300 MB, waarvan `o/` (vectortegels) 243 MB. Voeg geen grote data toe zonder te overleggen.
 7. **Na een push:** Pages bouwt in 1–2 minuten (`gh api repos/markkronenberg11-jpg/huttenkaart-alpen/actions/runs`). Browsers bewaren de pagina tot 10 minuten: herlaad met Ctrl+Shift+R.
 8. **Geen geheimen** (sleutels, wachtwoorden) in de repository. De site gebruikt alleen open bronnen zonder sleutel.
+9. **Bijpraten aan het begin:** draai `tools/recap.sh` (wat is er veranderd sinds de vorige keer), lees de nieuwe bestanden in `logboek/` en geef een korte samenvatting: wat de ander gedaan heeft, wat er voorgesteld is en waar een besluit voor nodig is.
+10. **Logboek aan het eind:** schrijf per werksessie een bestand `logboek/JJJJ-MM-DD-naam-onderwerp.md` (sjabloon in `logboek/README.md`): wat gedaan, voorstellen en open vragen, besluiten, en wat de volgende keer moet. Zet het in dezelfde pull request als de wijziging. Voorstellen waar de ander op moet reageren worden ook een issue met label `voorstel`.
 
 ## Bestanden van de site
 
@@ -35,7 +37,8 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 | `o/{z}/{x}/{y}.pbf` | Eigen vectortegels z10–13: lagen `path` (c, s = SAC 0–6, n), `aerial` (liften), `glacier` (y = jaar laatste bewerking). |
 | `img/` | Foto's van hutten (alleen Tirol), van Wikimedia Commons. |
 | `fonts/` | Niet meer in gebruik (lettertypen komen nu van OpenFreeMap). |
-| `tools/` | Scripts die de data maken (niet nodig om de site te draaien). |
+| `tools/` | Scripts die de data maken (niet nodig om de site te draaien), en `tools/recap.sh` om bij te praten. |
+| `logboek/` | Wat we per sessie gedaan, voorgesteld en besloten hebben (zie `logboek/README.md`). |
 
 ### Dataformaten
 
