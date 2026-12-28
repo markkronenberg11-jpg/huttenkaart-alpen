@@ -1,5 +1,5 @@
 # Merge tile routes, prune, and write compact huts.json / routes.json for the whole-Alps site
-import pickle, json, os, re, zlib, glob, collections
+import pickle, json, os, re, zlib, glob, collections, subprocess, sys
 from shapely.geometry import LineString
 OUT=sys_out='/tmp/w/site2'
 FILES={'tirol':('AT','Tirol'),'salzburg':('AT','Salzburg'),'karnten':('AT','Karinthië'),'steiermark':('AT','Stiermarken'),'vorarlberg':('AT','Vorarlberg'),
@@ -58,5 +58,6 @@ def enc(x,i):
 RR=[enc(x,i) for i,x in enumerate(keep)]
 json.dump(H,open(f'{OUT}/huts.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(RR,open(f'{OUT}/routes.json','w'),separators=(',',':'))
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','correcties.py'),OUT],check=True) # hutten bij een grens: juiste land
 print(len(H),'huts',collections.Counter(h['c'] for h in H),sum(h.get('k')=='b' for h in H),'bivak',sum('img' in h for h in H),'img',sum('w' in h for h in H),'web')
 print({f:os.path.getsize(f'{OUT}/{f}') for f in('huts.json','routes.json')})

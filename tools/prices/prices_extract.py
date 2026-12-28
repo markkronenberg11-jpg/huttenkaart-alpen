@@ -90,4 +90,6 @@ for r in R:
     yr=max([int(y) for y in years],default=None)
     OUT[r['i']]=dict(u=src,y=yr,c={k:v[:25] for k,v in C.items() if v})
 json.dump(OUT,open('/tmp/w/site2/prices.json','w'),ensure_ascii=False,separators=(',',':'))
+import subprocess,sys
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','correcties.py'),'/tmp/w/site2'],check=True) # prijslijsten van een andere hut weg
 print(stat,len(OUT))
