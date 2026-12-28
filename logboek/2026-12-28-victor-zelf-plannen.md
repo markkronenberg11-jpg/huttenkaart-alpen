@@ -4,9 +4,9 @@
 
 ## Gedaan
 - Verwijzingen naar de oude site uit de schets gehaald ("Open de volledige kaart", "Open op de volledige kaart"). De schets is een voorbeeld van het eindproduct en hoort zelfstandig te werken.
-- Tab **Kaart** heeft nu drie delen: filters links, kaart in het midden, **Jouw tocht** rechts.
-- **Jouw tocht (rechts):** altijd zichtbaar. Zonder gekozen hut legt het paneel uit wat het is en waarom het leeg is (drie stappen). Klik je een hut aan, dan zie je een hutkaartje met hoogte, prijs (met soort prijs) en parkeren, en de knop "Begin hier je tocht". Daarna lichten de hutten op die je in één etappe haalt (rode ring op de kaart, lijst in het paneel, aanwijzen in de lijst licht de route op). Per etappe: "Hier niet slapen, doorlopen" om dagen samen te voegen, met een waarschuwing als de dag langer wordt dan je langste wandeldag. Verder "Laatste etappe weg", "Opnieuw" en "Bekijk tochtoverzicht". De tocht telt de weg van en naar de parkeerplek mee, net als de voorgestelde tochten.
-- **Wat wil je zien? (links):** in te klappen. Filters: regio (per land, met aantallen), prijs per nacht, soort prijs (prijslijst / richtprijs / schatting), hoogte van de hut, routes tot en met T1–T6, gletsjer, klettersteig, alleen met parkeerplek, alleen met reserveerlink. Kies of wat niet past grijs wordt of verdwijnt. Toont hoeveel hutten en routes passen, en "Alle filters wissen".
+- Tab **Kaart**: de kaart vult het hele scherm. **Filters** (linksboven) en **Jouw tocht** (rechtsboven) zijn zwevende panelen die je inklapt tot een knop; ingeklapt laat de knop van Jouw tocht kort zien hoe ver je bent ("3 dagen, 22 km. Kies de volgende hut."). Op een smal scherm is er één paneel tegelijk open, Jouw tocht als blad onderaan.
+- **Jouw tocht:** begint ingeklapt en gaat open zodra je een hut aanklikt. Je kunt ook met het paneel dicht plannen door hutten met een rode ring aan te klikken. Zonder gekozen hut legt het paneel uit wat het is en waarom het leeg is (drie stappen). Klik je een hut aan, dan zie je een hutkaartje met hoogte, prijs (met soort prijs) en parkeren, en de knop "Begin hier je tocht". Daarna lichten de hutten op die je in één etappe haalt (rode ring op de kaart, lijst in het paneel, aanwijzen in de lijst licht de route op). Per etappe: "Hier niet slapen, doorlopen" om dagen samen te voegen, met een waarschuwing als de dag langer wordt dan je langste wandeldag. Verder "Laatste etappe weg", "Opnieuw" en "Bekijk tochtoverzicht". De tocht telt de weg van en naar de parkeerplek mee, net als de voorgestelde tochten.
+- **Filters:** beginnen altijd dicht, en elk filter is apart in te klappen (bij openen staan ze allemaal dicht). Achter elk filter staat wat er nu gekozen is, zoals "overal" of "tot T3, geen gletsjer". Filters: regio (per land, met aantallen), prijs per nacht, soort prijs (prijslijst / richtprijs / schatting), hoogte van de hut, routes tot en met T1–T6, gletsjer, klettersteig, alleen met parkeerplek, alleen met reserveerlink. Kies of wat niet past grijs wordt of verdwijnt. Toont hoeveel hutten en routes passen, en "Alle filters wissen".
 - Tochtoverzicht werkt ook voor de eigen tocht, met de knop "Aanpassen op de kaart". De eigen tocht en de filters blijven bewaard in de browser.
 - `window.__schets` toegevoegd om in de console te kunnen testen (zoals `window.__map` op de echte site).
 
@@ -16,7 +16,7 @@
 - Een voorgestelde tocht aanpassen op de kaart kan nog niet: een deel van de etappes van de kant-en-klare tochten zit niet in de routes van de schets.
 
 ## Besloten
-- Victor: plannen gaat hut voor hut, met een vast paneel rechts en een inklapbaar filtermenu links.
+- Victor: plannen gaat hut voor hut. De kaart staat voorop: beide panelen zijn in te klappen, en de filters openen met alle onderdelen dicht.
 
 ## Voor de volgende keer
 - Victor en Mark: kijken of dit de goede richting is voor het eindproduct.
