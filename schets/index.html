@@ -143,7 +143,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 28px));
 .som{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:0;background:var(--soft);border-radius:14px;padding:12px 14px}.som dt{font-size:13px;color:var(--mute)}.som dd{margin:0;font-weight:700;font-size:17px;white-space:nowrap}
 .fd .pd{margin-bottom:6px}.pd{gap:0}.pd>li{display:grid!important;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 10px;padding:11px 0!important;border-top:1px solid var(--line)!important;align-items:start}.pd>li:first-child{border-top:0!important}
 .pd .nr{font-size:13px;color:var(--mute);font-weight:600;padding-top:3px}.pd .hl{font-weight:700;font-size:16px}.pd small{display:block;color:var(--mute);font-size:14px}.pd .sw{grid-column:2/-1;min-height:36px;font-size:14px;font-weight:500;justify-content:flex-start;gap:10px}.pd .sw input{transform:scale(.8);margin:-3px}
-.pd .vd{grid-column:2/-1;font-size:14px;font-weight:600}.pd .lang{color:#b04a00}
+.pd .vd{grid-column:2/-1;font-size:14px;font-weight:600}.pd>li.xa{border-top:0!important;padding-top:0!important}.pd .xa>div,.pd .xa>.lnk{grid-column:2/-1}.pd .xa .acts{margin:6px 0 0}.pd .xr .lnk{grid-column:2/-1;min-height:28px;font-size:14px}.pd .xr b{font-size:16px}.pd .lang{color:#b04a00}
 .kd{display:grid;gap:8px}.kd button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}.kd button:hover,.kd button.hv{border-color:var(--ink)}
 .kd b{font-size:16px}.kd span{font-size:14px;color:var(--mute);grid-column:1}.kd .t{grid-row:1/3;grid-column:2}.kd small{grid-column:1/-1;font-size:13px;color:#b04a00;font-weight:600}.kd .uit{opacity:.6;border-style:dashed}.kd .vi{font-size:13px}.vl{margin:4px 0 0;font-size:15px}
 .pl h3{font-size:18px}.pl h3 small{font-size:14px;font-weight:500}
@@ -367,7 +367,8 @@ const huts=t=>[...new Set(t.L.flatMap(x=>[x.a,...(x.v||[]).map(v=>v[0]),x.b]))].
 const join=(a,b)=>{const K=a.p[a.p.length-2],v=[...(a.v||[]),...(a.b!=='P'?[[a.b,K,a.p[a.p.length-1],a.t]]:[]),...(b.v||[]).map(([i,k,e,t])=>[i,k+K,e,t+a.t])];return {a:a.a,b:b.b,v,km:a.km+b.km,up:a.up+b.up,dn:a.dn+b.dn,t:a.t+b.t,T:Math.max(a.T,b.T),gl:a.gl||b.gl,vf:a.vf||b.vf,g:[...a.g,...b.g],p:[...a.p,...b.p.map((v,i)=>i%2?v:v+K)],s:[...a.s,...b.s]}};
 const heel=R=>{const L=[...R],a=legIn(R[0].a),z=legUit(R[R.length-1].b);if(a&&a.km>=.4)a.t<=1?L[0]=join(a,L[0]):L.unshift(a);if(z&&z.km>=.4)z.t<=1?L.push(join(L.pop(),z)):L.push(z);return L};
 const dag=x=>x.b==='P'?(x.a==='P'?'Van en naar de parkeerplaats':'Terug naar de parkeerplaats'):D.huts[x.b].n;
-function info(t){const L=t.L,s=k=>L.reduce((a,x)=>a+x[k],0);return {n:L.length,km:s('km'),up:s('up'),dn:s('dn'),t:s('t'),max:Math.max(...L.map(x=>x.t)),T:Math.max(...L.map(x=>x.T)),A:avg(L),E:Math.max(...L.map(gesch)),hi:Math.max(...L.flatMap(x=>x.p.filter((_,i)=>i%2))),gl:L.some(x=>x.gl),vf:L.some(x=>x.vf),c:[...new Set(huts(t).map(i=>D.huts[i].c))],p:huts(t).reduce((a,i)=>a+night(D.huts[i]),0)/huts(t).length}}
+const nX=t=>(t.X||[]).reduce((a,l)=>a+(l?l.length:0),0); // extra dagen (rust of activiteit)
+function info(t){const L=t.L,s=k=>L.reduce((a,x)=>a+x[k],0);return {n:L.length+nX(t),km:s('km'),up:s('up'),dn:s('dn'),t:s('t'),max:Math.max(...L.map(x=>x.t)),T:Math.max(...L.map(x=>x.T)),A:avg(L),E:Math.max(...L.map(gesch)),hi:Math.max(...L.flatMap(x=>x.p.filter((_,i)=>i%2))),gl:L.some(x=>x.gl),vf:L.some(x=>x.vf),c:[...new Set(huts(t).map(i=>D.huts[i].c))],p:huts(t).reduce((a,i)=>a+night(D.huts[i]),0)/huts(t).length}}
 function judge(t){const i=info(t),hard=[],soft=[];
  if(i.T>S.T)hard.push('te moeilijk: tot T'+i.T);if(i.gl&&!S.g)hard.push('gaat over een gletsjer');if(i.vf&&!S.v)hard.push('heeft een klettersteig');
  if(S.c.length&&!i.c.some(c=>S.c.includes(c)))hard.push('ligt in '+i.c.map(c=>CN[c]).join(' en '));
@@ -410,7 +411,7 @@ const pro=new ResizeObserver(es=>es.forEach(e=>e.target.pl&&drawP(...e.target.pl
 const plot=root=>root.querySelectorAll('svg[data-p]').forEach(s=>{const [id,n,big]=s.dataset.p.split('|'),t=get(id);s.pl=[s,n===''?t.L:[t.L[+n]],big];pro.observe(s);drawP(...s.pl)});
 const svgP=(t,n='',big='')=>`<svg class="pf" data-p="${t.id}|${n}|${big}" role="img" aria-label="Hoogteprofiel${n===''?' van de hele tocht':' van dag '+(n+1)} met hutten, kilometers en moeilijkheid per stuk"></svg>`;
 const lgd='<div class="lg">'+[1,2,3,4,5,6].map(T=>`<span><i style="background:${TC[T]}"></i>T${T}</span>`).join('')+`<span><i style="background:repeating-linear-gradient(45deg,#8a8f94 0 3px,#dfe2e4 3px 6px)"></i>geschat</span></div>`;
-const nts=t=>t.L.slice(0,-1).map(x=>x.b); // elke dag eindigt in een hut, de laatste bij de auto
+const nts=t=>[...t.L.slice(0,-1).map(x=>x.b),...(t.X||[]).flatMap((l,k)=>(l||[]).map(()=>t.L[k].b))]; // elke dag eindigt in een hut, de laatste bij de auto; een extra dag is een extra nacht
 const cst=t=>{const N=nts(t).map(i=>D.huts[i]).filter(h=>h.p);return N.length?bedrag(N.reduce((v,h)=>v+night(h,false),0),N.reduce((v,h)=>v+night(h),0)):'onbekend'};
 const SO={past:['Past het best',j=>-j.q],kort:['Minste dagen',j=>j.i.n],km:['Minste kilometers',j=>j.i.km],up:['Minste hoogtemeters',j=>j.i.up],T:['Makkelijkst',j=>j.i.A+j.i.T*10],eur:['Goedkoopst per nacht',j=>j.i.p]};
 const duo=(a,b,x,y,m,M)=>{$(a).value=x;$(b).value=y;const e=$(a).parentNode,p=v=>`calc(13px + (100% - 26px)*${(v-m)/(M-m)})`;e.style.setProperty('--k',p(x));e.style.setProperty('--l',p(y));$(a).style.zIndex=x>=M?2:1};
@@ -461,14 +462,14 @@ const cands=()=>{if(!S.own.start)return [];const e=pEnd(),LH=S.kf.h<10?S.kf.h:10
    if(L.length>1&&!o.has(b)&&(!ver.has(b)||ver.get(b).t>u))ver.set(b,{b,l:L,t:u,ok:true});go(b,L,u,new Set([...seen,b]))}};
  go(e,[],0,new Set([e]));CC.k=k;CC.v=[...o.values(),...ver.values()].sort((a,b)=>a.t-b.t);return CC.v};
 const tNaam=P=>P.n||(D.huts[P.start]?'Tocht vanaf '+D.huts[P.start].n:'Naamloze tocht');
-function own(P=S.own){if(!P.start||!P.plan.length)return null;const k=JSON.stringify([P.n,P.start,P.plan,P.park]),oc=OC.get(P.id);if(oc&&oc.k===k)return oc.t;
- const R=[];let o=false;P.plan.forEach(x=>{const r=ref(x);if(o)R.push(join(R.pop(),r));else R.push(r);o=!!x[2]});
+function own(P=S.own){if(!P.start||!P.plan.length)return null;const k=JSON.stringify([P.n,P.start,P.plan,P.park,P.x]),oc=OC.get(P.id);if(oc&&oc.k===k)return oc.t;
+ const R=[],XX=[];let o=false;P.plan.forEach((x,n)=>{const r=ref(x);if(o)R.push(join(R.pop(),r));else R.push(r);o=!!x[2];if(!o&&P.x?.[n]?.length)XX[R.length-1]=P.x[n]});
  const c=D.huts[P.start],d=t=>{const h=D.huts[t.R[0].a];return Math.hypot(h.la-c.la,(h.lo-c.lo)*.7)},m=[...D.tours].sort((a,b)=>d(a)-d(b))[0].m;
- const t={id:'eigen-'+P.id,n:tNaam(P),d:`Zelf gemaakt op de kaart, vanaf ${c.n}.`,R,L:R,k:'',m,park:P.park,eigen:1};OC.set(P.id,{k,t});return t}
+ const t={id:'eigen-'+P.id,n:tNaam(P),d:`Zelf gemaakt op de kaart, vanaf ${c.n}.`,R,L:R,X:XX,k:'',m,park:P.park,eigen:1};OC.set(P.id,{k,t});return t}
 
 function drawMap(g,m){
  const W=m.el.clientWidth,H=m.el.clientHeight,vrij=(bx,w,h,q)=>q.find(q=>q[0]>2&&q[0]+w<W-2&&!bx.some(d=>q[0]<d[0]+d[2]&&d[0]<q[0]+w&&q[1]<d[1]+d[3]&&d[1]<q[1]+h));
- const P=S.own,st=P.start,cd=cands(),eind=st&&pEnd(),mijn=own(),tH=new Set(st?[st,...P.plan.map(x=>ref(x).b)]:[]),cH=new Map(cd.map(c=>[c.b,c])),dim=!!st;
+ const P=S.own,st=P.start,cd=AM?[]:cands(),eind=st&&pEnd(),mijn=own(),tH=new Set(st?[st,...P.plan.map(x=>ref(x).b)]:[]),cH=new Map(cd.map(c=>[c.b,c])),dim=!!st;
  const hq=h=>h.q||(h.q=[X(h.lo),Y(h.la)]);
  const pk=()=>{if(!P.park||!st)return;const a=m.px([X(P.park[1]),Y(P.park[0])]),b=m.px(hq(D.huts[st]));g.setLineDash([3,7]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineWidth=2.5;g.strokeStyle='#1467c4';g.stroke();g.setLineDash([]);pTeken(g,a)};
  const tocht=w=>{for(const T of S.tochten){if(T.id===S.actief)continue;const o=own(T);if(o)o.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',Math.max(2,w-2),.3)})}if(mijn){mijn.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',w+5,1,'#fff')});mijn.R.forEach(x=>cl(m,g,x,w))}};
@@ -487,8 +488,9 @@ function drawMap(g,m){
   if(i===selH||i===eind||kan){g.beginPath();g.arc(p[0],p[1],kan?15:16,0,7);g.lineWidth=kan?2.5:3.5;g.strokeStyle=kan?'#b3221a':'#14273b';g.stroke()}
   bx.push([p[0]-9,p[1]-9,18,18]);(inT||kan||i===selH?eerst:lb).push([p,h.n,inT||i===selH?800:700])}
  const zet=([p,s,w])=>{g.font=w+' 14px "Rethink Sans",sans-serif';const b=g.measureText(s).width,q=vrij(bx,b,18,[[p[0]+18,p[1]-9],[p[0]-b-18,p[1]-9],[p[0]-b/2,p[1]+17],[p[0]-b/2,p[1]-35]]);if(q){bx.push([...q,b,18]);label(g,[q[0],q[1]+14],s,'#14273b',w)}};
- eerst.forEach(zet);if(m.v.s>7e5){lb.forEach(([p,s])=>zet([p,s,600]))}pk()}
+ eerst.forEach(zet);if(m.v.s>7e5){lb.forEach(([p,s])=>zet([p,s,600]))}pk();if(AM)drawAct(g,m)}
 function clickMap(p,m){
+ if(AM){const k=hitAct(p,m);if(k)pick(k);return}
  if(pMode&&S.own.start&&m.v.s>near){S.own.park=unpx(m,p);pMode=false;m.c.style.cursor='';save();ppanel();m.paint();toast('Parkeerplaats aangegeven.');return}
  if(m.v.s<=near){m.zoom(Math.max(2,near*1.6/m.v.s),p);return}
  const cH=new Map(cands().map(c=>[c.b,c]));let b=null,d=22;
@@ -537,6 +539,42 @@ function fupd(){if(!$('ftel'))return;const f=S.kf,n=OKR.filter(Boolean).length;
   e:[he,he?nm(f.e0)+'–'+nm(f.e1)+' m':'alle hoogtes'],t:[rt.length,rt.length?rt.join(', '):'alle'],v:[vd.length,vd.length?'met '+vd.join(' en '):'—']};
  for(const [k,[on,t]] of Object.entries(W)){$('fs-'+k).textContent=t;document.querySelector(`.fd[data-f="${k}"]`).classList.toggle('on',!!on)}}
 
+/* ---- extra dag bij een hut: rust, top, klettersteig of gletsjer ---- */
+let AM=null,hovA=null,xAdd=null,DGEO=null;const GQ=new Map();
+const lG=()=>DGEO?Promise.resolve(DGEO):fetch('doen-g.json').then(r=>r.json()).then(j=>{DGEO=j;Object.values(maps).forEach(m=>m.paint());return j}).catch(()=>({}));
+const gq=(k,a=DGEO?.[k])=>{if(!a)return null;if(!GQ.has(k)){const o=[];let la=0,lo=0;for(let i=0;i<a.length;i+=2){la+=a[i];lo+=a[i+1];o.push([X(lo/1e5),Y(la/1e5)])}GQ.set(k,o)}return GQ.get(k)};
+const NEAR_A=3000; // klettersteig en gletsjer tot zoveel meter (hemelsbreed) tonen als activiteit
+const aPts=h=>{const d=doe(h),o=(d.t||[]).map(x=>({k:'t|'+x[11],la:x[6],lo:x[7],s:`${x[0]} ${nm(x[1])} m`,ty:'t',T:x[3]}));
+ if(d.f&&d.f[0]<=NEAR_A&&d.f[2])o.push({k:'f|',la:d.f[2],lo:d.f[3],s:'Klettersteig',ty:'f'});if(d.g!=null&&d.g<=NEAR_A&&d.gp)o.push({k:'g|',la:d.gp[0],lo:d.gp[1],s:'Gletsjer',ty:'g'});return o};
+const act=(h,a)=>{const d=doe(h);if(a[0]==='r')return {t:'Rustdag',d:'Een dag bij de hut, zonder tocht.'};
+ if(a[0]==='t'){const x=(d.t||[]).find(x=>x[11]===a[1]);if(!x)return {t:'Top',d:'Deze top staat niet meer in de data.'};
+  return {t:`${x[0]}, ${nm(x[1])} m`,d:`${hm(x[2])} uur omhoog, ${hm(x[8])} terug, ${nm(x[9],1)} km, ↑ ${nm(x[10])} m${x[5]?', met klettersteig':''}${x[4]?', over een gletsjer':''}`,T:x[3],u:x[2]+x[8],x}}
+ if(a[0]==='f')return {t:'Klettersteig'+(d.f?.[1]?': '+d.f[1]:''),d:d.f?`Begint op ${afst(d.f[0])} van de hut (hemelsbreed). Neem een klettersteigset en helm mee.`:''};
+ return {t:'Gletsjer',d:d.g!=null?`Op ${afst(d.g)} van de hut (hemelsbreed). Alleen met touw, stijgijzers en ervaring of een gids.`:''}};
+const startAct=n=>{const h=ref(S.own.plan[n]).b;AM={n,h};xAdd=null;hovA=null;S.po=true;if(smal())S.fo=false;fpanel();ppanel();lG().then(()=>{const m=maps.m2,H=D.huts[h];if(!m||!AM)return;
+ const P=[[H.la,H.lo],...aPts(h).map(a=>[a.la,a.lo])];for(const a of aPts(h)){const q=a.ty==='t'?DGEO[a.k.slice(2)]:null;if(q){let la=0,lo=0;for(let i=0;i<q.length;i+=2){la+=q[i];lo+=q[i+1];P.push([la/1e5,lo/1e5])}}}
+ const la=P.map(p=>p[0]),lo=P.map(p=>p[1]),e=.012;m.fit([Math.min(...lo)-e,Math.min(...la)-e,Math.max(...lo)+e,Math.max(...la)+e],padK)});m2p()};
+const pick=k=>{if(!AM)return;const [a,b]=k.split('|'),P=S.own;P.x=P.x||{};(P.x[AM.n]??=[]).push(a==='t'?['t',+b]:[a]);AM=null;hovA=null;dOpen=true;save();ppanel();fitT();toast('Extra dag toegevoegd.')};
+const m2p=()=>maps.m2?.paint();
+function drawAct(g,m){const h=AM.h,H=D.huts[h],d=doe(h);
+ if(DGEO){for(const x of d.t||[]){const q=gq(String(x[11]));if(!q)continue;const on=hovA==='t|'+x[11];m.line(g,q,'#fff',on?10:7,hovA&&!on?.5:1);m.line(g,q,TC[x[3]],on?6:3.5,hovA&&!on?.5:1)}
+  (DGEO['f:'+h]||[]).forEach((l,i)=>{const q=gq('f:'+h+':'+i,l),on=hovA==='f|';m.line(g,q,'#fff',on?9:7);g.setLineDash([6,5]);m.line(g,q,'#16181a',on?5:3.5);g.setLineDash([])})}
+ const hp=m.px([X(H.lo),Y(H.la)]);g.beginPath();g.arc(hp[0],hp[1],16,0,7);g.lineWidth=3.5;g.strokeStyle='#14273b';g.stroke();
+ for(const a of aPts(h)){const p=m.px([X(a.lo),Y(a.la)]),on=hovA===a.k;g.lineWidth=2.5;g.strokeStyle='#fff';
+  if(a.ty==='t'){const r=on?11:8;g.beginPath();g.moveTo(p[0],p[1]-r*1.15);g.lineTo(p[0]+r,p[1]+r*.75);g.lineTo(p[0]-r,p[1]+r*.75);g.closePath();g.fillStyle=on?'#b3221a':'#14273b';g.fill();g.stroke()}
+  else{g.beginPath();g.arc(p[0],p[1],on?11:9,0,7);g.fillStyle=a.ty==='g'?'#3d8fc6':'#16181a';g.fill();g.stroke();g.fillStyle='#fff';g.font='800 11px "Rethink Sans",sans-serif';g.textAlign='center';g.fillText(a.ty==='g'?'G':'K',p[0],p[1]+4);g.textAlign='left'}
+  label(g,[p[0]+13,p[1]+5],a.s,on?'#b3221a':'#14273b',on?800:700)}}
+const hitAct=(p,m)=>{if(!AM)return null;let b=null,d=24;for(const a of aPts(AM.h)){const q=m.px([X(a.lo),Y(a.la)]),k=Math.hypot(q[0]-p[0],q[1]-p[1]);if(k<d){d=k;b=a.k}}return b};
+function actView(dicht){const h=AM.h,H=D.huts[h],d=doe(h),T=S.kf.T,tops=d.t||[],kf=d.f&&d.f[0]<=NEAR_A,gl=d.g!=null&&d.g<=NEAR_A,hv=k=>hovA===k?'hv':'';
+ const top=x=>`<button data-pick="t|${x[11]}" class="${x[3]>T?'uit':''} ${hv('t|'+x[11])}"><b>${esc(x[0])}</b><span class="kt">${hm(x[2]+x[8])} uur ${chip(x[3])}</span><span class="vi">${nm(x[1])} m · ${hm(x[2])} omhoog, ${hm(x[8])} terug · ↑ ${nm(x[10])} m${x[5]?' <i class="mk">klettersteig</i>':''}${x[4]?' <i class="mk">gletsjer</i>':''}</span>${x[3]>T?`<small>moeilijker dan je filter (tot T${T})</small>`:''}</button>`;
+ return `<div class="sh"><button class="lnk" id="axb">‹ Terug naar je tocht</button>${dicht}</div>
+ <div><h2 style="margin:0">Extra dag bij ${esc(H.n)}</h2><p class="mute" style="margin:4px 0 0;font-size:14px">Je slaapt hier een nacht extra. Kies wat je die dag doet; op de kaart staan de toppen, de klettersteig en de gletsjer bij de hut.</p></div>
+ ${tops.length?`<div class="fs"><h3>Toppen <small class="mute">vanaf de hut en terug</small></h3><div class="kd">${tops.map(top).join('')}</div></div>`:''}
+ ${kf||gl?`<div class="fs"><h3>Klettersteig en gletsjer <small class="mute">hemelsbreed</small></h3><div class="kd">${kf?`<button data-pick="f|" class="${hv('f|')}"><b>Klettersteig</b><span class="kt">${afst(d.f[0])}</span><span class="vi">${esc(d.f[1]||'Naam onbekend')}</span></button>`:''}${gl?`<button data-pick="g|" class="${hv('g|')}"><b>Gletsjer</b><span class="kt">${afst(d.g)}</span><span class="vi">Gletsjertocht of ijscursus, met touw en stijgijzers</span></button>`:''}</div></div>`:''}
+ ${!tops.length&&!kf&&!gl?'<p class="mute">Bij deze hut kennen we geen toppen, klettersteig of gletsjer.</p>':''}
+ <div class="acts"><button class="b" data-pick="r|">Rustdag</button></div>
+ <p class="mute" style="font-size:13px;margin:0">Toppen tot 6 uur van de hut, hoogstens zes per hut, uit OpenStreetMap. Looptijden zonder pauzes.</p>`}
+
 /* ---- te doen bij de hut, voor hutkaartje en hutgegevens ---- */
 const afst=m=>m<1000?nm(Math.max(50,Math.round(m/50)*50))+' m':nm(m/1000,1)+' km';
 function doenHtml(i,n){const d=doe(i),t=d.t||[],r=[];
@@ -560,12 +598,15 @@ function ppanel(){const el=$('pl');if(!el||!D)return;const P=S.own,st=P.start,N=
   `<div class="leeg"><div><b>Nog geen tochten</b><p class="mute" style="margin-top:4px">Hier komen de tochten die je zelf maakt. Het is leeg, omdat je nog geen hut hebt aangeklikt.</p></div>
   <ol class="stap"><li><span>Klik op de kaart op de hut waar je wilt beginnen.</span></li><li><span>Geef je tocht een naam.</span></li><li><span>Klik steeds de volgende hut aan. Die hebben een rode ring.</span></li></ol></div>`);return}
  /* een tocht bewerken */
+ if(AM){el.innerHTML=actView(dicht);return}
  const t=own(),i=t&&info(t),cd=cands(),eind=pEnd(),last=P.plan.length-1,LH=S.kf.h<10?S.kf.h:1e9;
  let dg=1,rij='',sam=null;
  P.plan.forEach((x,n)=>{const r=ref(x),vor=n&&P.plan[n-1][2];if(!vor)sam={t:0,van:n};sam.t+=r.t;
   rij+=`<li><span class="nr">${vor?'verder':'Dag '+dg}</span><div>${hl(r.b)}<small>${hm(r.t)} uur, ${nm(r.km,1)} km, ↑ ${nm(r.up)} m, ↓ ${nm(r.dn)} m</small></div>${chip(rT(r))}
   ${n<last?`<label class="sw"><input type="checkbox" data-thr="${n}" ${x[2]?'checked':''}>Hier niet slapen, doorlopen</label>`:''}
-  ${!x[2]&&n>sam.van?`<p class="vd ${sam.t>LH?'lang':''}">Samen ${hm(sam.t)} uur lopen${sam.t>LH?`, langer dan je langste wandeldag (${hm(LH)})`:''}</p>`:''}</li>`;if(!x[2])dg++});
+  ${!x[2]&&n>sam.van?`<p class="vd ${sam.t>LH?'lang':''}">Samen ${hm(sam.t)} uur lopen${sam.t>LH?`, langer dan je langste wandeldag (${hm(LH)})`:''}</p>`:''}</li>`;
+  if(!x[2]){dg++;const hn_=esc(D.huts[r.b].n);(P.x?.[n]||[]).forEach((a,j)=>{const A=act(r.b,a);rij+=`<li class="xr"><span class="nr">Dag ${dg}</span><div><b>${esc(A.t)}</b><small>${a[0]==='r'?'Extra dag bij '+hn_:esc(A.d)}</small></div>${A.T?chip(A.T):'<span></span>'}<button class="lnk" data-xdel="${n}|${j}">Weghalen</button></li>`;dg++});
+   rij+=xAdd===n?`<li class="xa"><span class="nr"></span><div><b style="font-size:14px">Extra dag bij ${hn_}</b><div class="acts"><button class="b" data-xr="${n}">Rustdag</button><button class="b p" data-xa="${n}">Activiteit</button></div><button class="lnk" data-xc="1">Annuleren</button></div></li>`:`<li class="xa"><span class="nr"></span><button class="lnk" data-xo="${n}">+ Extra dag bij ${hn_}</button></li>`}});
  const kb=c=>{const r=cx(c),k=c.b,ok=c.ok,w=[r.t>LH?'langer dan je langste wandeldag':!ok&&'past niet bij je filters'].filter(Boolean),vi=c.l.slice(0,-1).map(l=>D.huts[ref(l).b].n);
   return `<button data-add="${k}" class="${ok?'':'uit'} ${hov===k?'hv':''}" title="${nm(r.km,1)} km, ↑ ${nm(r.up)} m, ↓ ${nm(r.dn)} m"><b>${esc(D.huts[r.b].n)}${r.b===st?' (terug naar de start)':''}</b><span class="kt">${hm(r.t)} uur ${chip(rT(r))}</span>${vi.length?`<span class="vi">via ${esc(vi.join(', '))}</span>`:''}${w.length?`<small>${w.join(', ')}</small>`:''}</button>`};
  const c1=cd.filter(c=>c.l.length===1),cv=cd.filter(c=>c.l.length>1),meer=c1.length>5;
@@ -600,8 +641,9 @@ function hut(i){const h=D.huts[i],k=D.park[i],w=safe(h.w),b=safe(h.bk),pu=safe(h
 const MO=['juni','juli','augustus','september','oktober'];
 function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.tour)}const i=info(t),q=judge(t);
  const st=t.R[0].a,H=D.huts[st],eh=t.R[t.R.length-1].b,end=D.huts[eh],N=nts(t);
+ const XD=t.X||[];let dc=0;const DN=t.L.map((x,k)=>{const d=++dc;dc+=(XD[k]||[]).length;return d});if(nX(t))lG();
  const W=[];
- t.L.forEach((x,k)=>{const w=[];if(x.T>=4)w.push(`T${x.T}. ${TT[x.T]}`);if(gesch(x)>x.T)w.push(`Een stuk is niet ingedeeld. Wij schatten het op T${gesch(x)}, dus reken op zwaarder terrein.`);if(x.gl)w.push('Over een gletsjer: touw, stijgijzers en ervaring of een gids nodig.');if(x.vf)w.push('Met klettersteig: neem een klettersteigset en helm mee.');if(x.t>8)w.push(`Lange dag van ${hm(x.t)} uur zonder pauzes. Vertrek vroeg.`);if(x.up>1200)w.push(`${nm(x.up)} m klimmen.`);if(w.length)W.push(`<b>Dag ${k+1}:</b> `+w.join(' '))});
+ t.L.forEach((x,k)=>{const w=[];if(x.T>=4)w.push(`T${x.T}. ${TT[x.T]}`);if(gesch(x)>x.T)w.push(`Een stuk is niet ingedeeld. Wij schatten het op T${gesch(x)}, dus reken op zwaarder terrein.`);if(x.gl)w.push('Over een gletsjer: touw, stijgijzers en ervaring of een gids nodig.');if(x.vf)w.push('Met klettersteig: neem een klettersteigset en helm mee.');if(x.t>8)w.push(`Lange dag van ${hm(x.t)} uur zonder pauzes. Vertrek vroeg.`);if(x.up>1200)w.push(`${nm(x.up)} m klimmen.`);if(w.length)W.push(`<b>Dag ${DN[k]}:</b> `+w.join(' '));(XD[k]||[]).forEach((a,j)=>{const A=act(x.b,a),w=[];if(A.x&&A.x[3]>=4)w.push(`${esc(A.x[0])} is T${A.x[3]}. ${TT[A.x[3]]}`);if(a[0]==='g'||A.x?.[4])w.push('Over een gletsjer: touw, stijgijzers en ervaring of een gids nodig.');if(a[0]==='f'||A.x?.[5])w.push('Met klettersteig: neem een klettersteigset en helm mee.');if(w.length)W.push(`<b>Dag ${DN[k]+j+1}:</b> `+w.join(' '))})});
  if(S.mon===6)W.push('<b>Juni:</b> er kan nog sneeuw liggen op de hoge overgangen, en veel hutten gaan pas halverwege de maand open.');if(S.mon===10)W.push('<b>Oktober:</b> de meeste hutten zijn dan dicht.');
  const sm=hi=>N.reduce((a,n)=>a+night(D.huts[n],hi),0)*S.pers,food=S.food*S.pers*i.n;
  const ll=H.la+','+H.lo,hs=huts(t);
@@ -618,7 +660,7 @@ function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.
  <div class="acts">${t.id.startsWith('eigen-')?`<button class="b" data-edit="${t.id.slice(6)}">Aanpassen op de kaart</button>`:''}<button class="b p" data-x="Tocht opslaan">Opslaan</button><button class="b" data-x="Link delen">Link delen</button><button class="b" data-x="GPX downloaden">GPX</button></div></div></div>
  <div class="wrap"><div class="big"><div class="hd"><h2>${t.eigen?'Van hut tot hut':'Van parkeerplaats tot parkeerplaats'}</h2>${lgd}</div>${svgP(t,'','1')}${t.eigen?'':`<p class="mute">${q.st===2?'Past bij je instellingen.':(q.st?'Past bijna bij je instellingen: ':'Past niet bij je instellingen: ')+esc(q.why.join(', '))+'.'}</p>`}</div></div>
  <div class="wrap two"><div><h2>Dag voor dag</h2><p class="mute">${t.eigen?`Je begint bij ${hl(st)}.`:pi&&pi.km>=.4?`Je begint op de parkeerplaats en loopt ${hm(pi.t)} uur omhoog naar ${hl(st)}.`:`Je begint bij ${hl(st)}, waar je kunt parkeren.`} Looptijden zijn zonder pauzes.</p>
- <ol>${t.L.map((x,k)=>`<li ${x.a==='P'||x.b==='P'?'class="al"':''}><div class="hd"><div><p class="mute">Dag ${k+1}${x.a==='P'?', vanaf de parkeerplaats':''}</p><h3>${x.b==='P'?dag(x):hl(x.b)}</h3></div><b>${hm(x.t)} uur</b></div><p class="f2"><span>${nm(x.km,1)} km</span><span>↑ ${nm(x.up)} m</span><span>↓ ${nm(x.dn)} m</span><span>hoogste <b>${kT(x)}</b></span></p>${(x.v||[]).length?`<p class="vl">Onderweg langs ${x.v.map(v=>`${hl(v[0])} <span class="mute">na ${hm(v[3])} uur</span>`).join(', ')}</p>`:''}${svgP(t,k)}</li>`).join('')}</ol>
+ <ol>${t.L.map((x,k)=>`<li ${x.a==='P'||x.b==='P'?'class="al"':''}><div class="hd"><div><p class="mute">Dag ${DN[k]}${x.a==='P'?', vanaf de parkeerplaats':''}</p><h3>${x.b==='P'?dag(x):hl(x.b)}</h3></div><b>${hm(x.t)} uur</b></div><p class="f2"><span>${nm(x.km,1)} km</span><span>↑ ${nm(x.up)} m</span><span>↓ ${nm(x.dn)} m</span><span>hoogste <b>${kT(x)}</b></span></p>${(x.v||[]).length?`<p class="vl">Onderweg langs ${x.v.map(v=>`${hl(v[0])} <span class="mute">na ${hm(v[3])} uur</span>`).join(', ')}</p>`:''}${svgP(t,k)}</li>`+(XD[k]||[]).map((a,j)=>{const A=act(x.b,a);return `<li class="xd"><div class="hd"><div><p class="mute">Dag ${DN[k]+j+1}, extra dag bij ${hl(x.b)}</p><h3>${esc(A.t)}</h3></div>${A.u?`<b>${hm(A.u)} uur</b>`:''}</div><p class="f2"><span>${esc(A.d)}</span>${A.T?`<span>${chip(A.T)}</span>`:''}</p></li>`}).join('')).join('')}</ol>
  ${W.length?`<h2>Let op</h2><ul class="wl">${W.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}</div>
  <div><div class="map" id="m3"></div><div class="q" id="qs"><h2>Nog een paar vragen</h2><div class="g"><label class="f" for="qp">Met hoeveel mensen?<input type="number" id="qp" min="1" max="20" value="${S.pers}"></label><label class="f" for="qm">Wanneer?<select id="qm">${MO.map((m,k)=>`<option value="${k+6}" ${S.mon===k+6?'selected':''}>${m}</option>`).join('')}</select></label></div>
  <label class="f" for="qe">Eten en drinken per persoon per dag (${geld().trim()})<input type="number" id="qe" min="0" max="200" value="${S.food}"></label>
@@ -632,7 +674,7 @@ function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.
  <div class="wrap" style="padding-bottom:60px"><h2 style="margin-bottom:16px">Hutten onderweg</h2><div class="hs">${hs.map(n=>`<button data-hut="${esc(n)}">${foto(n)}<b>${esc(D.huts[n].n)}</b><span>${nm(D.huts[n].e)} m, ${prijs(D.huts[n])} per nacht</span></button>`).join('')}</div></div>`;
  maps.m3?.ro.disconnect();
  maps.m3=new Kaart($('m3'),(g,m)=>{t.L.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',9,1,'#fff')});t.L.forEach(x=>cl(m,g,x,5));const pp=[...new Set([pi&&st,pu&&!same&&eh].filter(Boolean))];
-  const done=pp.map(n=>m.px(pPunt(n))).map(p=>[p[0]-13,p[1]-13,26,26]);const hs=[st,...t.R.flatMap(x=>[...(x.v||[]).map(v=>v[0]),x.b])],ps=hs.map(n=>m.px([X(D.huts[n].lo),Y(D.huts[n].la)]));ps.forEach(p=>{hutDot(g,p,'#14273b',9);done.push([p[0]-10,p[1]-10,20,20])});hs.forEach((n,k)=>{const h=D.huts[n],p=m.px([X(h.lo),Y(h.la)]);if(n===st&&k)return;const w=(g.font='600 14px "Rethink Sans"',g.measureText(h.n).width),r=p[0]+w+20>m.el.clientWidth?-w-14:14,hit=b=>done.some(d=>b[0]<d[0]+d[2]&&d[0]<b[0]+b[2]&&b[1]<d[1]+d[3]&&d[1]<b[1]+b[3]);const b=[[p[0]+r,p[1]-9],[p[0]-w-14,p[1]-9],[p[0]-w/2,p[1]+12],[p[0]-w/2,p[1]-30]].map(q=>[...q,w,18]).find(b=>b[0]>4&&b[0]+w<m.el.clientWidth-4&&!hit(b));if(!b)return;done.push(b);label(g,[b[0],b[1]+14],h.n)});pp.forEach(n=>pTeken(g,m.px(pPunt(n))));if(EP)pTeken(g,m.px([X(EP.park[1]),Y(EP.park[0])]))});
+  const done=pp.map(n=>m.px(pPunt(n))).map(p=>[p[0]-13,p[1]-13,26,26]);const hs=[st,...t.R.flatMap(x=>[...(x.v||[]).map(v=>v[0]),x.b])],ps=hs.map(n=>m.px([X(D.huts[n].lo),Y(D.huts[n].la)]));ps.forEach(p=>{hutDot(g,p,'#14273b',9);done.push([p[0]-10,p[1]-10,20,20])});hs.forEach((n,k)=>{const h=D.huts[n],p=m.px([X(h.lo),Y(h.la)]);if(n===st&&k)return;const w=(g.font='600 14px "Rethink Sans"',g.measureText(h.n).width),r=p[0]+w+20>m.el.clientWidth?-w-14:14,hit=b=>done.some(d=>b[0]<d[0]+d[2]&&d[0]<b[0]+b[2]&&b[1]<d[1]+d[3]&&d[1]<b[1]+b[3]);const b=[[p[0]+r,p[1]-9],[p[0]-w-14,p[1]-9],[p[0]-w/2,p[1]+12],[p[0]-w/2,p[1]-30]].map(q=>[...q,w,18]).find(b=>b[0]>4&&b[0]+w<m.el.clientWidth-4&&!hit(b));if(!b)return;done.push(b);label(g,[b[0],b[1]+14],h.n)});XD.forEach((l,k)=>(l||[]).forEach(a=>{const A=act(t.L[k].b,a);if(!A.x)return;const q=gq(String(a[1]));if(q){g.setLineDash([5,6]);m.line(g,q,TC[A.x[3]],4,1,'#fff');g.setLineDash([])}const p=m.px([X(A.x[7]),Y(A.x[6])]);g.beginPath();g.moveTo(p[0],p[1]-9);g.lineTo(p[0]+8,p[1]+6);g.lineTo(p[0]-8,p[1]+6);g.closePath();g.fillStyle='#14273b';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();label(g,[p[0]+11,p[1]+5],A.x[0])}));pp.forEach(n=>pTeken(g,m.px(pPunt(n))));if(EP)pTeken(g,m.px([X(EP.park[1]),Y(EP.park[0])]))});
  maps.m3.fit(bounds([...t.L.map(x=>x.g),...(pi?[pi.g]:[]),...(pu?[pu.g]:[]),...(EP?[EP.park]:[])]),()=>[40,60,45,45]);plot($('o'))}
 
 /* ---- navigatie en knoppen ---- */
@@ -644,13 +686,17 @@ let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTim
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.o)open(d.o);else if(d.hut)hut(d.hut);else if(b.id==='hx')$('hd').close();
  else if(d.x)toast(d.x+' werkt nog niet in deze schets.');
- else if(d.add)voeg(cands().find(c=>c.b===d.add));else if(d.start)begin(d.start);
+ else if(d.add)voeg(cands().find(c=>c.b===d.add));
+ else if(d.xo!==undefined){xAdd=+d.xo;dOpen=true;ppanel()}else if(d.xc){xAdd=null;ppanel()}
+ else if(d.xr!==undefined){const P=S.own;P.x=P.x||{};(P.x[d.xr]??=[]).push(['r']);xAdd=null;save();ppanel();toast('Rustdag toegevoegd.')}
+ else if(d.xa!==undefined)startAct(+d.xa);else if(d.pick!==undefined)pick(d.pick);else if(b.id==='axb'){AM=null;hovA=null;ppanel();fitT()}
+ else if(d.xdel){const [n,j]=d.xdel.split('|').map(Number),l=S.own.x?.[n];if(l){l.splice(j,1);if(!l.length)delete S.own.x[n]}save();ppanel();m2p()}else if(d.start)begin(d.start);
  else if(b.id==='fo'){S.fo=!S.fo;if(S.fo&&smal())S.po=false;save();fpanel();ppanel();$('fo').focus()}else if(b.id==='po'){S.po=!S.po;if(S.po&&smal())S.fo=false;save();ppanel();fpanel();$('po')?.focus()}else if(b.id==='fx'){S.kf={...KF0,grijs:S.kf.grijs};save();calc();fpanel();ppanel();maps.m2.paint()}
  else if(b.id==='psx'){selH=null;ppanel();maps.m2.paint()}
- else if(d.act){pMode=false;S.actief=d.act;selH=null;dOpen=false;save();ppanel();fitT()}else if(b.id==='plst'){pMode=false;S.actief=null;selH=null;save();ppanel();maps.m2.paint()}
+ else if(d.act){pMode=false;AM=null;xAdd=null;S.actief=d.act;selH=null;dOpen=false;save();ppanel();fitT()}else if(b.id==='plst'){pMode=false;AM=null;xAdd=null;S.actief=null;selH=null;save();ppanel();maps.m2.paint()}
  else if(b.id==='pdel'){const n=tNaam(S.own);if(confirm(`"${n}" verwijderen?`)){S.tochten=S.tochten.filter(T=>T.id!==S.actief);S.actief=null;save();ppanel();maps.m2.paint();toast(`"${n}" is verwijderd.`)}}
  else if(d.edit){S.actief=d.edit;S.po=true;if(smal())S.fo=false;pMode=!!d.pk;pOpen=pMode;save();location.hash='kaart';setTimeout(()=>{fitT();if(pMode){maps.m2.c.style.cursor='crosshair';ppanel()}},80)}
- else if(b.id==='pun'){S.own.plan.pop();if(S.own.plan.length)S.own.plan[S.own.plan.length-1][2]=0;save();ppanel();maps.m2.paint()}else if(b.id==='pov')open('eigen-'+S.actief);
+ else if(b.id==='pun'){if(S.own.x)delete S.own.x[S.own.plan.length-1];S.own.plan.pop();if(S.own.plan.length)S.own.plan[S.own.plan.length-1][2]=0;save();ppanel();maps.m2.paint()}else if(b.id==='pov')open('eigen-'+S.actief);
  else if(b.id==='pkz'){pMode=true;pOpen=true;maps.m2.c.style.cursor='crosshair';ppanel();if(smal()){S.po=false;ppanel();toast('Klik op de kaart waar je de auto neerzet.')}}else if(b.id==='pkx'){pMode=false;maps.m2.c.style.cursor='';ppanel()}else if(b.id==='pkw'){delete S.own.park;save();ppanel();maps.m2.paint()}
  else if(b.id==='zi')maps.m2.zoom(1.7);else if(b.id==='zo')maps.m2.zoom(.6);else if(b.id==='za')maps.m2.fit(all,padK)});
 $('list').addEventListener('change',e=>{if(e.target.id==='so'){S.sort=e.target.value;pref();$('so').focus()}});
@@ -661,12 +707,12 @@ $('fl').addEventListener('input',e=>{const t=e.target,f=S.kf,al=n=>[...document.
  else if(t.id==='fe0'||t.id==='fe1'){let a=+$('fe0').value,b=+$('fe1').value;if(a>b)t.id==='fe0'?b=a:a=b;f.e0=a;f.e1=b}
  else if(t.name==='fT')f.T=+t.value;else if(t.id==='fgl')f.gl=t.checked;else if(t.id==='fvf')f.vf=t.checked;else if(t.id==='fpa')f.park=t.checked;else if(t.id==='fdg')f.dg=t.checked;else if(t.id==='fdf')f.df=t.checked;else if(t.id==='fdt')f.dt=t.checked;else if(t.id==='fdh')f.dth=+t.value;else if(t.id==='fh2')f.h=+t.value;else if(t.id==='fbk')f.bk=t.checked;
  calc();fupd();save();ppanel();maps.m2?.paint()});
-$('pl').addEventListener('change',e=>{const n=e.target.dataset.thr;if(n!==undefined){S.own.plan[+n][2]=e.target.checked?1:0;save();ppanel();maps.m2.paint();$('pl').querySelector(`[data-thr="${n}"]`)?.focus()}});
+$('pl').addEventListener('change',e=>{const n=e.target.dataset.thr;if(n!==undefined){S.own.plan[+n][2]=e.target.checked?1:0;if(e.target.checked&&S.own.x)delete S.own.x[n];save();ppanel();maps.m2.paint();$('pl').querySelector(`[data-thr="${n}"]`)?.focus()}});
 $('pl').addEventListener('input',e=>{if(e.target.id==='tnm'){S.own.n=e.target.value.trim()?e.target.value:'';save();maps.m2?.paint()}});
 $('pl').addEventListener('toggle',e=>{if(e.target.id==='dvd')dOpen=e.target.open;if(e.target.id==='dvv')vOpen=e.target.open;if(e.target.id==='dpk')pOpen=e.target.open},true);
 $('pl').addEventListener('keydown',e=>{if(e.target.id==='tnm'&&e.key==='Enter')e.target.blur()});
-$('pl').addEventListener('pointerover',e=>{const k=e.target.closest('[data-add]')?.dataset.add||null;if(k!==hov){hov=k;maps.m2?.paint()}});
-$('pl').addEventListener('pointerleave',()=>{if(hov){hov=null;maps.m2?.paint()}});
+$('pl').addEventListener('pointerover',e=>{const k=e.target.closest('[data-add]')?.dataset.add||null;if(k!==hov){hov=k;maps.m2?.paint()}const a=e.target.closest('[data-pick]')?.dataset.pick||null;if(AM&&a!==hovA){hovA=a;maps.m2?.paint()}});
+$('pl').addEventListener('pointerleave',()=>{if(hov||hovA){hov=null;hovA=null;maps.m2?.paint()}});
 $('f').onsubmit=e=>e.preventDefault();
 $('f').addEventListener('input',e=>{const i=e.target.id;let a=+$('d0').value,b=+$('d1').value;if(a>b)i==='d0'?b=a:a=b;S.d0=a;S.d1=b;S.T=+document.querySelector('[name=t]:checked').value;S.c=[...document.querySelectorAll('[name=c]:checked')].map(x=>x.value);S.h=+$('fh').value;S.b=+$('fb').value;S.g=$('fg').checked;S.v=$('fv').checked;pref()});
 $('o').addEventListener('change',e=>{const i=e.target.id;if(i==='tsel'){open(e.target.value);scrollTo(0,0);$('tsel')?.focus();return}if(i==='qp')S.pers=Math.max(1,Math.min(20,Math.round(+e.target.value)||1));if(i==='qm')S.mon=+e.target.value;if(i==='qe')S.food=Math.max(0,Math.min(200,+e.target.value||0));if(i==='ql'){S.l=e.target.checked;pref()}if(e.target.name==='car')S.car=e.target.value;
@@ -679,7 +725,7 @@ $('ex').innerHTML=[1,2,3,4,5,6].map(T=>`<li>${pic(T)}<div><b>T${T} ${TN[T]}</b>$
 $('fh').value=S.h;$('fb').value=S.b;$('fg').checked=S.g;$('fv').checked=S.v;
 $('leg').innerHTML=[1,2,3,4,5,6].map(T=>`<span><i style="background:${TC[T]}"></i>T${T}</span>`).join('');
 $('list').textContent='Tochten laden…';
-window.__schets={maps,S,get D(){return D},begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:()=>own(),over:()=>over()}; // voor testen in de console
+window.__schets={maps,S,get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:()=>own(),over:()=>over()}; // voor testen in de console
 Promise.all(['data.json','parkeren.json','doen.json'].map(u=>fetch(u).then(r=>r.json()))).then(([d,pk,dn])=>{D=d;D.park=pk;D.doen=dn;D.tours.forEach(t=>{t.R=t.L;t.L=heel(t.R)});D.pd=[];for(let i=0;i<d.dots.length;i+=2)D.pd.push([X(d.dots[i+1]),Y(d.dots[i])]);
  D.routes.forEach((r,i)=>{(ADJ[r.a]??=[]).push([i,1]);(ADJ[r.b]??=[]).push([i,0])});
  S.tochten=S.tochten.filter(P=>P&&D.huts[P.start]);for(const P of S.tochten){let c=P.start,n=0;for(const x of P.plan||[]){if(!D.routes[x[0]]||ref(x).a!==c)break;c=ref(x).b;n++}P.plan=(P.plan||[]).slice(0,n);if(n)P.plan[n-1][2]=0}if(!S.tochten.some(T=>T.id===S.actief))S.actief=null;

@@ -16,6 +16,8 @@
 - Tochtoverzicht werkt ook voor de eigen tocht, met de knop "Aanpassen op de kaart". De eigen tocht en de filters blijven bewaard in de browser.
 - **Doorlopen langs een hut:** een hut waar je niet slaapt ("Hier niet slapen, doorlopen") staat nu ook in het tochtoverzicht: als kleinere grijze hut in de hoogteprofielen, op de kaart, en per dag als "Onderweg langs … na 5:20 uur" (handig voor de lunch). Ook het aanlopen vanaf de parkeerplaats laat zo de starthut zien.
 - **Hutten verderop kiezen:** onder de volgende hut staat nu ook "Verder, onderweg doorlopen": hutten die je over twee of drie etappes haalt binnen de langste wandeldag van het filter (zonder grens rekent de schets met 10 uur), met "via …". Kies je er een, dan worden de etappes toegevoegd en staat de hut ertussen op doorlopen. Deze hutten hebben ook een rode ring op de kaart; aanwijzen in de lijst toont de route.
+- **Extra dag bij een hut:** in "Dag voor dag" staat onder elke hut waar je slaapt "+ Extra dag bij …", met de keuze **Rustdag** of **Activiteit**. Bij Activiteit zoomt de kaart in op de hut en toont het paneel wat je daar kunt doen: toppen (looptijd heen en terug, T, hoogtemeters, route op de kaart), klettersteig en gletsjer. Kies in de lijst of klik op de kaart. De extra dag telt mee als dag en als nacht (ook in de kosten), staat als eigen kaart in het tochtoverzicht, met waarschuwingen bij "Let op" en de top op de kaart. Doorlopen aanzetten of de laatste etappe weghalen haalt de extra dagen bij die hut weg.
+- `tools/schets/doen.py` geeft nu ook de plek van toppen, de looptijd terug, km en hoogtemeters, en het dichtstbijzijnde punt van gletsjer en klettersteig. De lijnen (beklimmingen uit `cg/` en klettersteigen) staan in het nieuwe `schets/doen-g.json` (572 kB, delta-gecodeerd). Dat bestand laadt pas bij een activiteit.
 - `window.__schets` toegevoegd om in de console te kunnen testen (zoals `window.__map` op de echte site).
 
 ## Voorstellen en open vragen
@@ -23,6 +25,7 @@
 - In de schets zitten alleen de 843 routes rond de 18 tochten, dus je kunt niet overal plannen. Met de echte kaart (MapLibre en `routes.json`) valt die beperking weg.
 - Een voorgestelde tocht aanpassen op de kaart kan nog niet: een deel van de etappes van de kant-en-klare tochten zit niet in de routes van de schets.
 
+- Extra dag: de looptijd van een activiteit telt niet mee in de totalen bovenaan (die gaan van hut tot hut). Een extra dag bij de starthut kan nog niet. Toppen: hoogstens zes per hut, tot 6 uur lopen. Voor gletsjer en klettersteig is er geen route, alleen de afstand.
 - Gletsjer en klettersteig zijn hemelsbreed gemeten, niet over het pad. Kleine firnvelden die in OpenStreetMap als gletsjer staan tellen ook mee (bijvoorbeeld bij de Langkofel). Voor de echte site kan hetzelfde script over alle 5134 hutten draaien.
 
 ## Besloten

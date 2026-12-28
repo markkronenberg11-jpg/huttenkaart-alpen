@@ -3,7 +3,11 @@
 - afstand (hemelsbreed) tot de dichtstbijzijnde gletsjer   (laag `glacier` in o/12)
 - afstand tot de dichtstbijzijnde klettersteig, met naam     (laag `path`, c = ferrata, in o/12)
 - toppen die je vanaf de hut beklimt                          (climbs.json + peaks.json)
-Schrijft schets/doen.json: {hut: {g: m, f: [m, naam], t: [[top, hoogte, uren, T, gletsjer, klettersteig], ...]}}.
+Schrijft schets/doen.json: {hut: {g: m, gp: [lat, lon], f: [m, naam, lat, lon],
+  t: [[top, hoogte, uren, T, gletsjer, klettersteig, lat, lon, uren terug, km, m omhoog, beklimming-id], ...]}}
+(gp en de lat/lon bij f: het dichtstbijzijnde punt van de gletsjer of klettersteig)
+en schets/doen-g.json met de lijnen voor de kaart: {beklimming-id: lijn, 'f:'+hut: [lijn, ...]},
+lijnen delta-gecodeerd (lat/lon x 1e5, zoals cg/).
 Draai vanuit de repo:  python3 tools/schets/doen.py
 Geen extra pakketten nodig: de vectortegels worden hier zelf gelezen."""
 import json, math, os
@@ -87,10 +91,43 @@ def tile(x, y, cache={}):
     return res
 
 # ---- meetkunde in tegelpixels ----
-def seg_d(p, a, b):
+def seg_q(p, a, b):  # dichtstbijzijnde punt op het lijnstuk a-b, en de afstand
     dx, dy = b[0] - a[0], b[1] - a[1]; L = dx * dx + dy * dy
     t = 0 if not L else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L))
-    return math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1])
+    q = (a[0] + t * dx, a[1] + t * dy)
+    return math.hypot(q[0] - p[0], q[1] - p[1]), q
+
+def seg_d(p, a, b): return seg_q(p, a, b)[0]
+
+def near_lines(p, lines):
+    return min((seg_q(p, a, b) for l in lines for a, b in zip(l, l[1:])), default=(math.inf, None), key=lambda r: r[0])
+
+def lonlat(tx, ty, q):  # tegelpixel naar [lat, lon]
+    n = 2 ** Z; x = (tx + q[0] / 4096) / n; y = (ty + q[1] / 4096) / n
+    return [round(math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y)))), 5), round(x * 360 - 180, 5)]
+
+def rdp(P, eps):  # lijn vereenvoudigen (Douglas-Peucker), P = [(lat, lon), ...]
+    if len(P) < 3: return P
+    a, b = P[0], P[-1]; k = math.cos(math.radians(a[0]))
+    d = [seg_d(((p[0]), p[1] * k), (a[0], a[1] * k), (b[0], b[1] * k)) for p in P[1:-1]]
+    i = max(range(len(d)), key=d.__getitem__)
+    if d[i] <= eps: return [a, b]
+    return rdp(P[:i + 2], eps)[:-1] + rdp(P[i + 1:], eps)
+
+def flat(P):  # delta-gecodeerd: lat/lon x 1e5, eerste punt absoluut, daarna verschillen
+    o, la, lo = [], 0, 0
+    for p in P:
+        a, b = round(p[0] * 1e5), round(p[1] * 1e5); o += [a - la, b - lo]; la, lo = a, b
+    return o
+
+def cg_line(c, cache={}):  # geometrie van een beklimming uit cg/, gedecodeerd
+    s = c['s']
+    if s not in cache: cache[s] = json.load(open(f'cg/{s}.json'))
+    g = cache[s].get(str(c['id'])) or cache[s].get(c['id'])
+    if not g: return None
+    g = g[0]; P, la, lo = [], 0, 0
+    for i in range(0, len(g), 2): la += g[i]; lo += g[i + 1]; P.append((la / 1e5, lo / 1e5))
+    return P
 
 def inside(p, rings):  # even-odd over alle ringen, dus gaten tellen mee
     c = False
@@ -108,37 +145,42 @@ def main():
     climbs = {}
     for c in json.load(open('climbs.json')):
         if c['a'] in D['huts'] and c['tab'] <= MAX_T and c['b'] in peaks: climbs.setdefault(c['a'], []).append(c)
-    out = {}
+    out, lines = {}, {}
     for hid, h in D['huts'].items():
         n = 2 ** Z; fx = (h['lo'] + 180) / 360 * n
         la = math.radians(h['la']); fy = (1 - math.log(math.tan(la) + 1 / math.cos(la)) / math.pi) / 2 * n
         tx, ty = int(fx), int(fy); m_px = 40075016.7 * math.cos(la) / n / 4096  # meter per tegelpixel
-        g_d, f_d, f_n = math.inf, math.inf, ''
+        g_d, f_d, f_n, g_p, f_p, f_l = math.inf, math.inf, '', None, None, []
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 T = tile(tx + dx, ty + dy); p = ((fx - tx - dx) * 4096, (fy - ty - dy) * 4096)
                 for rings in T['glacier']:
-                    d = 0 if inside(p, rings) else dist_lines(p, rings)
-                    g_d = min(g_d, d * m_px)
-                for lines, name in T['ferrata']:
-                    d = dist_lines(p, lines) * m_px
-                    if d < f_d: f_d, f_n = d, name
+                    d, q = (0, p) if inside(p, rings) else near_lines(p, rings)
+                    if d * m_px < g_d: g_d, g_p = d * m_px, lonlat(tx + dx, ty + dy, q)
+                for ls, name in T['ferrata']:
+                    d, q = near_lines(p, ls); d *= m_px
+                    if d < f_d: f_d, f_n, f_p, f_l = d, name, lonlat(tx + dx, ty + dy, q), [[lonlat(tx + dx, ty + dy, v) for v in l] for l in ls]
         r = {}
-        if g_d <= R_G: r['g'] = round(g_d / 10) * 10
-        if f_d <= R_F: r['f'] = [round(f_d / 10) * 10, f_n]
+        if g_d <= R_G: r['g'] = round(g_d / 10) * 10; r['gp'] = g_p
+        if f_d <= R_F:
+            r['f'] = [round(f_d / 10) * 10, f_n] + f_p
+            lines['f:' + hid] = [flat(rdp([tuple(v) for v in l], 1e-4)) for l in f_l]
         cs = sorted(climbs.get(hid, []), key=lambda c: -peaks[c['b']]['e'])
         seen = set(); top = []
         for c in cs:
             if c['b'] in seen: continue
             seen.add(c['b']); p = peaks[c['b']]
-            top.append([p['n'], p['e'], round(c['tab'], 2), c['T'], c['gl'], c['vf']])
+            top.append([p['n'], p['e'], round(c['tab'], 2), c['T'], c['gl'], c['vf'], p['la'], p['lo'], round(c['tba'], 2), round(c['km'], 1), round(c['up']), c['id']])
+            L = cg_line(c)
+            if L: lines[str(c['id'])] = flat(rdp(L, 2e-4))
             if len(top) == N_TOP: break
         if top: r['t'] = top
         if r: out[hid] = r
     json.dump(out, open('schets/doen.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(lines, open('schets/doen-g.json', 'w'), separators=(',', ':'))
     print(len(D['huts']), 'hutten;', sum('g' in v and v['g'] <= 1000 for v in out.values()), 'gletsjer ≤ 1 km;',
           sum('f' in v and v['f'][0] <= 2000 for v in out.values()), 'klettersteig ≤ 2 km;',
-          sum('t' in v for v in out.values()), 'met toppen;', os.path.getsize('schets/doen.json'), 'bytes')
+          sum('t' in v for v in out.values()), 'met toppen;', os.path.getsize('schets/doen.json'), '+', os.path.getsize('schets/doen-g.json'), 'bytes')
 
 if __name__ == '__main__':
     main()
