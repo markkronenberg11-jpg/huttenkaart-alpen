@@ -12,7 +12,7 @@
 - Heiterwandhütte en Madrisahütte hebben nu geen richtprijs meer, omdat het onbemande hutten zijn. De andere 6 krijgen de richtprijs van de vereniging of de regio.
 
 ## Besloten
-- Nog niets: Mark beslist over het samenvoegen.
+- 2026-12-28, Mark: akkoord om dit live te zetten.
 
 ## Voor de volgende keer
 - De schets opnieuw maken met `tools/schets/build.py`, zodat ook daar de landen, regio's en prijzen kloppen.
