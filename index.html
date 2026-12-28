@@ -472,7 +472,7 @@ function openHut(id,fly){
  <div id="prof"></div>`;
  openPanel('hut');side.scrollTop=0;
  showClimbs(cs);
- if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+'.jpg'}
+ if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+(h.img===2?'.webp':'.jpg')}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
  if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):richt(h)?({av:avHtml,cai:caiHtml,sac:sacHtml})[richt(h)]():estHtml(h);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':PKB[pkind(h)])};
  $('tstart').onclick=()=>{const id=h.i;closePanel();tour=[id];tourEnter()};
