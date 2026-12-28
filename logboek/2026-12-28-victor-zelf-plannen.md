@@ -26,13 +26,17 @@
 - Het hutkaartje in het paneel laat de echte soort prijs zien (groen/oranje/grijs, zoals `CLAUDE.md` vraagt). Elders in de schets staat nog overal "richtprijs". Voorstel: overal hetzelfde onderscheid maken.
 - In de schets zitten alleen de 843 routes rond de 18 tochten, dus je kunt niet overal plannen. Met de echte kaart (MapLibre en `routes.json`) valt die beperking weg.
 - Een voorgestelde tocht aanpassen op de kaart kan nog niet: een deel van de etappes van de kant-en-klare tochten zit niet in de routes van de schets.
-
 - Extra dag: de looptijd van een activiteit telt niet mee in de totalen bovenaan (die gaan van hut tot hut). Een extra dag bij de starthut kan nog niet. Toppen: hoogstens zes per hut, tot 6 uur lopen. Voor gletsjer en klettersteig is er geen route, alleen de afstand.
 - Gletsjer en klettersteig zijn hemelsbreed gemeten, niet over het pad. Kleine firnvelden die in OpenStreetMap als gletsjer staan tellen ook mee (bijvoorbeeld bij de Langkofel). Voor de echte site kan hetzelfde script over alle 5134 hutten draaien.
 
 ## Besloten
 - Victor: plannen gaat hut voor hut. De kaart staat voorop: beide panelen zijn in te klappen, en de filters openen met alle onderdelen dicht.
+- Victor: een hut waar je doorloopt blijft zichtbaar in het tochtoverzicht (bijvoorbeeld om te lunchen), en hutten achter een andere hut zijn te kiezen zolang het binnen de langste wandeldag past.
+- Victor: je kunt een extra dag bij een hut plannen, als rustdag of met een activiteit (top, klettersteig, gletsjer); die staat als stippellijn op de kaart.
+- Victor: "Let op" in het tochtoverzicht toont per soort één korte waarschuwing (zoals "T4 op dagen 1 en 3"), niet per dag.
 
 ## Voor de volgende keer
 - Victor en Mark: kijken of dit de goede richting is voor het eindproduct.
 - Daarna eventueel: de echte kaart in de schets, zodat ook ver inzoomen scherp blijft.
+- Victor: reageren op Marks voorstel om alle prijzen "richtprijs" te noemen (#33, PR #34 wacht op Victors goedkeuring).
+- Eventueel: extra dag bij de starthut, en `tools/schets/doen.py` over alle hutten draaien voor de echte site.
