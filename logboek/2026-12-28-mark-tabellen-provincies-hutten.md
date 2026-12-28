@@ -22,4 +22,4 @@
 
 ## Voor de volgende keer
 - 46 bewaarde hutten in Tirol missen alleen nog de prijs (filter in `AT-Tirol.csv` op Ontbreekt = prijs). Die kunnen we navragen.
-- Volgende provincie. Voorstel: Vorarlberg, want die is klein en staat ook in de seizoenslijst van de Alpenverein.
+- Vorarlberg is aangevuld (37 bewaarde hutten), maar nog niet als geheel nagelopen. Daarna de volgende provincie kiezen.
