@@ -19,7 +19,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 78 | 74 | 0 | 49 | 29 | 23% | 25% |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 380 | 365 | 0 | 168 | 212 | 14% | 14% |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 241 | 226 | 1 | 102 | 138 | 15% | 15% |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 1 | 288 | 178 | 26% | 28% |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 467 | 417 | 19 | 270 | 178 | 28% | 30% |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 61 | 49 | 0 | 47 | 14 | 36% | 40% |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 16 | 0 | 13 | 3 | 41% | 41% |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 85 | 74 | 0 | 49 | 36 | 23% | 25% |
@@ -75,7 +75,8 @@ Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtens
 | Hut, Land, Provincie, Gebied | Gebied is het gebergte, bijvoorbeeld Stubaier Alpen. Leeg als we het niet weten. |
 | Type | `bewaard` of `onbewaard` (bivak), zoals de hut in OpenStreetMap staat. |
 | Open | Maanden, bijvoorbeeld `jun–sep`, `hele jaar` of `gesloten`. In de randmaanden is een hut vaak maar deels open. |
-| Richtprijs overnachting, Richtprijs halfpension | Per volwassene per nacht, van laagste (vaak lid) tot hoogste (vaak niet-lid). Alleen uit de prijslijst van de hut zelf, dus geen verenigingstarieven of schattingen. |
+| Richtprijs overnachting | Per volwassene per nacht voor de goedkoopste gewone slaapplaats (meestal het lager), van lid tot niet-lid. Uit de prijslijst van de hut zelf, dus geen verenigingstarieven of schattingen. |
+| Richtprijs halfpension | Per volwassene. Bij nagekeken hutten staat erbij of de overnachting erin zit; bij veel berghutten komt die er nog bovenop. |
 | Reserveren | Link, e-mail of telefoon, of `niet nodig`. |
 | Foto, Foto goed genoeg | Eerste: `ja` of `nee`. Tweede vullen we zelf in na het bekijken. |
 | Bron, Opgehaald op | Waar de gegevens vandaan komen en van wanneer ze zijn. |
@@ -84,6 +85,8 @@ Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtens
 | Opmerking, Website, Hoogte, Id | Id is het nummer uit `huts.json`; niet wijzigen. |
 
 ## Invullen
+
+Hutten zoeken op internet doen we zo: de website van de hut eerst, dan de vereniging die de hut beheert, dan de lijst met openingstijden van de Alpenverein. Aanvullingen staan ook per ronde in `tools/tabellen/ingevuld/`.
 
 1. Open het bestand van de provincie en vul in wat je zeker weet. Niet te vinden? Laat het leeg: een gat is beter dan een gok.
 2. Zet bij **Bron** waar je het vond en bij **Nagekeken op** de datum (`JJJJ-MM-DD`).
