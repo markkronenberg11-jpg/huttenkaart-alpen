@@ -368,7 +368,11 @@ const join=(a,b)=>{const K=a.p[a.p.length-2],v=[...(a.v||[]),...(a.b!=='P'?[[a.b
 const heel=R=>{const L=[...R],a=legIn(R[0].a),z=legUit(R[R.length-1].b);if(a&&a.km>=.4)a.t<=1?L[0]=join(a,L[0]):L.unshift(a);if(z&&z.km>=.4)z.t<=1?L.push(join(L.pop(),z)):L.push(z);return L};
 const dag=x=>x.b==='P'?(x.a==='P'?'Van en naar de parkeerplaats':'Terug naar de parkeerplaats'):D.huts[x.b].n;
 const nX=t=>(t.X||[]).reduce((a,l)=>a+(l?l.length:0),0); // extra dagen (rust of activiteit)
-function info(t){const L=t.L,s=k=>L.reduce((a,x)=>a+x[k],0);return {n:L.length+nX(t),km:s('km'),up:s('up'),dn:s('dn'),t:s('t'),max:Math.max(...L.map(x=>x.t)),T:Math.max(...L.map(x=>x.T)),A:avg(L),E:Math.max(...L.map(gesch)),hi:Math.max(...L.flatMap(x=>x.p.filter((_,i)=>i%2))),gl:L.some(x=>x.gl),vf:L.some(x=>x.vf),c:[...new Set(huts(t).map(i=>D.huts[i].c))],p:huts(t).reduce((a,i)=>a+night(D.huts[i]),0)/huts(t).length}}
+/* gekozen activiteiten op extra dagen: toppen tellen mee in de hoogste T en het hoogste punt, gletsjer en klettersteig in gl/vf */
+const xInfo=t=>{const o={T:0,hi:0,gl:false,vf:false};(t.X||[]).forEach((l,k)=>(l||[]).forEach(a=>{const d=doe(t.L[k].b);
+ if(a[0]==='t'){const x=(d.t||[]).find(x=>x[11]===a[1]);if(x){o.T=Math.max(o.T,x[3]);o.hi=Math.max(o.hi,x[1]);o.gl=o.gl||!!x[4];o.vf=o.vf||!!x[5]}}
+ else if(a[0]==='g')o.gl=true;else if(a[0]==='f')o.vf=true}));return o};
+function info(t){const L=t.L,s=k=>L.reduce((a,x)=>a+x[k],0),xi=xInfo(t);return {n:L.length+nX(t),km:s('km'),up:s('up'),dn:s('dn'),t:s('t'),max:Math.max(...L.map(x=>x.t)),T:Math.max(xi.T,...L.map(x=>x.T)),A:avg(L),E:Math.max(...L.map(gesch)),hi:Math.max(xi.hi,...L.flatMap(x=>x.p.filter((_,i)=>i%2))),gl:xi.gl||L.some(x=>x.gl),vf:xi.vf||L.some(x=>x.vf),c:[...new Set(huts(t).map(i=>D.huts[i].c))],p:huts(t).reduce((a,i)=>a+night(D.huts[i]),0)/huts(t).length}}
 function judge(t){const i=info(t),hard=[],soft=[];
  if(i.T>S.T)hard.push('te moeilijk: tot T'+i.T);if(i.gl&&!S.g)hard.push('gaat over een gletsjer');if(i.vf&&!S.v)hard.push('heeft een klettersteig');
  if(S.c.length&&!i.c.some(c=>S.c.includes(c)))hard.push('ligt in '+i.c.map(c=>CN[c]).join(' en '));
