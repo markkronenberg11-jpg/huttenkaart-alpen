@@ -87,16 +87,16 @@ async function route(a,b,opt={}){
  for(let k=6;k>0;k--)if(sl[k]>=40){T=k;break}
  const g=[[a[1],a[0]],...path.map(i=>[y2lat(NY[i]),x2lon(NX[i])]),[b[1],b[0]]];
  return {g,km:(len+ds+dt)/1000,T,vf,unk:len?sl[0]/len:0,road:len?road/len:0}}
-// --- elevation from terrarium tiles (z12) ---
+// --- elevation from terrarium tiles: Mapterhorn z11, 512 px (same pixel grid as z12 at 256 px) ---
 const dem={};
-async function demTile(x,y){const k=x+'/'+y;if(!dem[k])dem[k]=(async()=>{const r=await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/${x}/${y}.png`);
- const bm=await createImageBitmap(await r.blob());const c=new OffscreenCanvas(256,256),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);return g.getImageData(0,0,256,256).data})();return dem[k]}
+async function demTile(x,y){const k=x+'/'+y;if(!dem[k])dem[k]=(async()=>{const r=await fetch(`https://tiles.mapterhorn.com/11/${x}/${y}.webp`);
+ const bm=await createImageBitmap(await r.blob());const c=new OffscreenCanvas(512,512),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);return g.getImageData(0,0,512,512).data})();return dem[k]}
 async function profile(g,km){const n=Math.max(2,Math.min(120,Math.round(km*1000/50)));
  const cum=[0];for(let i=1;i<g.length;i++){const dy=(g[i][0]-g[i-1][0])*110540,dx=(g[i][1]-g[i-1][1])*111320*Math.cos(g[i][0]*Math.PI/180);cum.push(cum[i-1]+Math.hypot(dx,dy))}
  const tot=cum[cum.length-1]||1,pts=[];let j=0;
  for(let k=0;k<n;k++){const d=tot*k/(n-1);while(j<g.length-2&&cum[j+1]<d)j++;const f=(d-cum[j])/((cum[j+1]-cum[j])||1);pts.push([g[j][0]+(g[j+1][0]-g[j][0])*f,g[j][1]+(g[j+1][1]-g[j][1])*f,d])}
- const es=await Promise.all(pts.map(async([la,lo])=>{const px=(lo+180)/360*4096*256,r=la*Math.PI/180,py=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*4096*256;
-  const d=await demTile(Math.floor(px/256),Math.floor(py/256)),i=4*((Math.floor(py)%256)*256+(Math.floor(px)%256));return d[i]*256+d[i+1]+d[i+2]/256-32768}));
+ const es=await Promise.all(pts.map(async([la,lo])=>{const px=(lo+180)/360*2048*512,r=la*Math.PI/180,py=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2048*512;
+  const d=await demTile(Math.floor(px/512),Math.floor(py/512)),i=4*((Math.floor(py)%512)*512+(Math.floor(px)%512));return d[i]*256+d[i+1]+d[i+2]/256-32768}));
  const sm=es.map((e,i)=>{let s=0,c=0;for(let k=Math.max(0,i-2);k<=Math.min(es.length-1,i+2);k++){s+=es[k];c++}return s/c});
  let up=0,dn=0;for(let i=1;i<sm.length;i++){const d=sm[i]-sm[i-1];if(d>0)up+=d;else dn-=d}
  return {p:pts.map((q,i)=>[q[2]/1000*(km*1000/tot),Math.round(sm[i])]),up:Math.round(up),dn:Math.round(dn)}}

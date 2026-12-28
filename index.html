@@ -169,7 +169,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
    </div>
    <div class="sec note">
     <details><summary>Over deze kaart</summary>
-    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata van ongeveer 30 meter nauwkeurig: gebruik hem als hulpmiddel, niet als lawinebeoordeling. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapzen Terrain Tiles op AWS).</p>
+    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata (in de Alpen meestal 1 tot 10 meter nauwkeurig, op de kaart vereenvoudigd tot ongeveer 20 meter): gebruik hem als hulpmiddel, niet als lawinebeoordeling. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapterhorn, met bronnen per land: zie mapterhorn.com/attribution).</p>
     <p>Huttenroutes zijn automatisch berekend als kortste wandelverbinding tussen buurhutten. De moeilijkheid is het zwaarste stuk van minstens 40 meter. Looptijden volgen de DIN-regel (4 km/u, 300 m stijgen of 500 m dalen per uur), zonder pauzes. Controleer een tocht altijd met een actuele wandelkaart, het weer en de hut zelf.</p>
     <p>Gletsjers: beweeg of tik op een gletsjer om te zien in welk jaar hij voor het laatst in OpenStreetMap is bewerkt. Dat zegt wanneer iemand er iets aan veranderde, niet altijd dat de hele omtrek opnieuw is nagetekend. De meeste gletsjers zijn tussen 2021 en 2026 bijgewerkt, een deel is ouder.</p>
     <p>Wat je eenmaal bekeken hebt, blijft werken zonder bereik zolang het tabblad open blijft.</p>
@@ -198,8 +198,10 @@ const BASE=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');window.__BAS
 const font=w=>[w==='m'?'Noto Sans Bold':w==='i'?'Noto Sans Italic':'Noto Sans Regular'];
 const BB=[5.0,43.4,16.6,48.5];
 const OFM='https://tiles.openfreemap.org/planet';
-const DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
-const demSource=new mlcontour.DemSource({url:DEM,encoding:'terrarium',maxzoom:12,worker:true,cacheSize:120});
+// Hoogtedata van Mapterhorn (open, zonder sleutel, HTTP/2, tegels van 512 px; https://mapterhorn.com/attribution).
+// Eerder AWS Terrarium: alleen HTTP/1.1 en ~330 ms per tegel vanuit Europa, daardoor kwam het reliëf traag (issue #23).
+const DEM='https://tiles.mapterhorn.com/{z}/{x}/{y}.webp';
+const demSource=new mlcontour.DemSource({url:DEM,encoding:'terrarium',maxzoom:11,worker:true,cacheSize:120});
 demSource.setupMaplibre(maplibregl);
 // slope tiles computed in the browser from the terrarium DEM
 const SLC=[[45,[85,85,85]],[40,[155,63,181]],[35,[224,54,44]],[30,[245,166,35]],[27,[242,232,75]]];
@@ -207,16 +209,16 @@ maplibregl.addProtocol('slope',async(p,ac)=>{
  const [z,x,y]=p.url.slice(8).split('/').map(Number);
  const r=await fetch(DEM.replace('{z}',z).replace('{x}',x).replace('{y}',y),{signal:ac.signal});
  if(!r.ok)throw new Error('dem '+r.status);
- const bmp=await createImageBitmap(await r.blob());
- const cv=new OffscreenCanvas(256,256),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
- const im=g.getImageData(0,0,256,256),d=im.data,h=new Float32Array(65536);
- for(let i=0;i<65536;i++)h[i]=d[4*i]*256+d[4*i+1]+d[4*i+2]/256-32768;
+ const bmp=await createImageBitmap(await r.blob()),N=bmp.width,M=N-1;
+ const cv=new OffscreenCanvas(N,N),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
+ const im=g.getImageData(0,0,N,N),d=im.data,h=new Float32Array(N*N);
+ for(let i=0;i<N*N;i++)h[i]=d[4*i]*256+d[4*i+1]+d[4*i+2]/256-32768;
  const lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/2**z)));
- const px=40075016.7*Math.cos(lat)/(256*2**z);
- for(let j=0;j<256;j++)for(let i=0;i<256;i++){
-  const l=h[j*256+Math.max(i-1,0)],rr=h[j*256+Math.min(i+1,255)],u=h[Math.max(j-1,0)*256+i],dd=h[Math.min(j+1,255)*256+i];
-  const dx=(rr-l)/((Math.min(i+1,255)-Math.max(i-1,0))*px),dy=(dd-u)/((Math.min(j+1,255)-Math.max(j-1,0))*px);
-  const a=Math.atan(Math.hypot(dx,dy))*57.2958,k=4*(j*256+i);
+ const px=40075016.7*Math.cos(lat)/(N*2**z);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+  const l=h[j*N+Math.max(i-1,0)],rr=h[j*N+Math.min(i+1,M)],u=h[Math.max(j-1,0)*N+i],dd=h[Math.min(j+1,M)*N+i];
+  const dx=(rr-l)/((Math.min(i+1,M)-Math.max(i-1,0))*px),dy=(dd-u)/((Math.min(j+1,M)-Math.max(j-1,0))*px);
+  const a=Math.atan(Math.hypot(dx,dy))*57.2958,k=4*(j*N+i);
   const c=SLC.find(q=>a>=q[0]);
   if(c){d[k]=c[1][0];d[k+1]=c[1][1];d[k+2]=c[1][2];d[k+3]=255}else d[k+3]=0;
  }
@@ -234,9 +236,9 @@ const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{
  sources:{
   b:{type:'vector',url:OFM,attribution:'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a>'},
   o:{type:'vector',tiles:[BASE+'o/{z}/{x}/{y}.pbf'],minzoom:10,maxzoom:13,bounds:BB},
-  dem:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'reliëf: Mapzen Terrain Tiles'},
-  dem3d:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:256,maxzoom:12},
-  slope:{type:'raster',tiles:['slope://{z}/{x}/{y}'],tileSize:256,minzoom:8,maxzoom:14,bounds:BB},
+  dem:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:12,attribution:'reliëf: <a href="https://mapterhorn.com/attribution" target="_blank">Mapterhorn</a>'},
+  dem3d:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:11},
+  slope:{type:'raster',tiles:['slope://{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13,bounds:BB},
   sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Luchtfoto: Esri, Maxar, Earthstar Geographics'},
   ct:{type:'vector',tiles:[demSource.contourProtocolUrl({thresholds:{10:[200,1000],11:[100,500],12:[50,250],13:[20,100],14:[20,100]},elevationKey:'ele',levelKey:'level',contourLayer:'c',buffer:1})],maxzoom:15}
  },
@@ -280,6 +282,9 @@ const placeLayers=[
   {id:'country',type:'symbol',source:'b','source-layer':'place',maxzoom:8,filter:['==',['get','class'],'country'],layout:{'text-field':NM,'text-font':font('m'),'text-size':Z(4,13,7,18),'text-transform':'uppercase','text-letter-spacing':.18,'text-max-width':8},paint:{'text-color':'#6b2a62','text-halo-color':'#fff','text-halo-width':2}}
 ];
 
+// MapLibre gebruikt hier standaard één worker; met meer workers worden tegels van basiskaart, paden en routes
+// tegelijk verwerkt in plaats van na elkaar (issue #23). Moet vóór het maken van de kaart.
+maplibregl.setWorkerCount(2);
 const map=new maplibregl.Map({container:'map',style,bounds:[[5.6,43.8],[16.2,48.2]],fitBoundsOptions:{padding:10},minZoom:5.5,maxZoom:17.5,maxBounds:[[2.5,42.0],[19.5,50.0]],attributionControl:{compact:true,customAttribution:'© OpenStreetMap-bijdragers'},dragRotate:false,pitchWithRotate:false,maxPitch:75});
 window.__map=map;map.touchZoomRotate.disableRotation();map.touchPitch.disable();
 map.addControl(new maplibregl.NavigationControl({showCompass:true,visualizePitch:true}),'top-left');
