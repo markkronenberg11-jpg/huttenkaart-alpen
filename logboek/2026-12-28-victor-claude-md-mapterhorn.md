@@ -4,7 +4,7 @@
 
 ## Gedaan
 - `CLAUDE.md` bijgewerkt na #40: reliëf, hoogtelijnen, 3D en hoogteprofielen komen van Mapterhorn in plaats van AWS Terrarium. Ook `tools/tests/meet.py` genoemd.
-- Nieuw issue voor het trage laden bij de start (5,6 MB data, vooral `routes.json`), omdat #23 gesloten is.
+- Nieuw issue #41 voor het trage laden bij de start (5,6 MB data, vooral `routes.json`), omdat #23 gesloten is.
 
 ## Voorstellen en open vragen
 - Mark: graag goedkeuren, `CLAUDE.md` heeft het akkoord van allebei nodig.
@@ -14,4 +14,4 @@
 - Victor: de hoogtedata in de browser komt van Mapterhorn (sneller en nauwkeuriger).
 
 ## Voor de volgende keer
-- Het nieuwe issue over het laden bij de start.
+- Issue #41: het laden bij de start.
