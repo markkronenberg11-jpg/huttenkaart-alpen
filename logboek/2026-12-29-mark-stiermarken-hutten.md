@@ -7,7 +7,7 @@
 - Er tellen nu 212 hutten mee (was 221): 7 hebben volgens een bron geen slaapplaats en 2 zijn onbemand. De reden staat bij de opmerking.
 - Bekend: open 91 (was 23), overnachtingsprijs 34 (was 2), reserveren 112 (was 52), foto 67 (was 60). Compleet: 28 (was 1).
 - Berghutten: 26 van de 76 compleet.
-- **Foto's:** 10 erbij, met maker en licentie in `tabellen/fotos/AT-Stiermarken.csv`, allemaal bekeken. Ze staan nog niet op de site. Voor ongeveer 75 vooral kleine almen is nog niet op Wikimedia gezocht, want Wikimedia remt af.
+- **Foto's:** 10 erbij, met maker en licentie in `tabellen/fotos/AT-Stiermarken.csv`, allemaal bekeken. Ze staan nog niet op de site. Voor 64 vooral kleine almen is nog niet op Wikimedia gezocht, want Wikimedia remt af.
 - **Controle:** alle 34 prijzen staan op de pagina die als bron is genoemd. Bij de hutten met de Alpenverein-prijslijst van 2027 is de prijs voor niet-leden de ledenprijs plus de toeslag van € 12.
 - De site, `huts.json`, `prices.json` en de schets zijn niet aangeraakt. Wat is ingevuld staat in `tools/tabellen/ingevuld/`.
 
