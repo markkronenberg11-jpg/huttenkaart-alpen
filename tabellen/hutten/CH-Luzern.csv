@@ -1,6 +1,6 @@
-Hut,Land,Provincie,Gebied,Type,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
-Grotzli,Zwitserland,Luzern,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1332,w362839382
-Heftihütte,Zwitserland,Luzern,Emmentaler Alpen,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata · prijs: https://www.sac-emmental.ch/pdf/2_huetten/hefti_preisliste.pdf,2026-12-23 (prijs 2026-12-27),,deels,"open, prijs, reserveren","prijslijst gevonden, overnachtingsprijs nog overnemen",https://www.sac-emmental.ch/,1904,w467632579
-Mösere Hütte,Zwitserland,Luzern,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://www.sc-malters.ch/,1325,w317196019
-Tannehüsli,Zwitserland,Luzern,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,934,w518034923
-Chlushütte,Zwitserland,Luzern,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,https://www.sac-entlebuch.ch/chlushütte/,1773,n4622365968
+Hut,Land,Provincie,Gebied,Type,Categorie,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
+Grotzli,Zwitserland,Luzern,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1332,w362839382
+Heftihütte,Zwitserland,Luzern,Emmentaler Alpen,bewaard,,,,,,,ja,,OpenStreetMap · gebied: Wikidata · prijs: https://www.sac-emmental.ch/pdf/2_huetten/hefti_preisliste.pdf,2026-12-23 (prijs 2026-12-27),,deels,"open, prijs, reserveren","prijslijst gevonden, overnachtingsprijs nog overnemen",https://www.sac-emmental.ch/,1904,w467632579
+Mösere Hütte,Zwitserland,Luzern,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://www.sc-malters.ch/,1325,w317196019
+Tannehüsli,Zwitserland,Luzern,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,934,w518034923
+Chlushütte,Zwitserland,Luzern,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,https://www.sac-entlebuch.ch/chlushütte/,1773,n4622365968

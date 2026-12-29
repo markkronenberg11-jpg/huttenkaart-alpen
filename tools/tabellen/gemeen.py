@@ -4,7 +4,7 @@ import csv, io, pathlib, re, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TAB = ROOT / 'tabellen'
 HUTTEN = TAB / 'hutten'
-KOL = ['Hut', 'Land', 'Provincie', 'Gebied', 'Type', 'Open', 'Richtprijs overnachting', 'Richtprijs halfpension',
+KOL = ['Hut', 'Land', 'Provincie', 'Gebied', 'Type', 'Categorie', 'Open', 'Richtprijs overnachting', 'Richtprijs halfpension',
        'Reserveren', 'Reserveren via', 'Foto', 'Foto goed genoeg', 'Bron', 'Opgehaald op', 'Nagekeken op', 'Status', 'Ontbreekt',
        'Opmerking', 'Website', 'Hoogte (m)', 'Id']
 # kolommen die gevuld moeten zijn voor 'compleet'; halfpension telt niet mee, want niet elke hut heeft het
@@ -39,6 +39,21 @@ def schrijf(pad, kol, rijen):
 
 # alleen 'bewaard' telt mee; de andere staan wel in de tabel, maar hoeven niet te worden aangevuld
 TYPES = ('bewaard', 'onbemand', 'geen slaapplaats')
+
+# leeg = nog niet ingedeeld; de eerste vier zijn de indeling, de laatste twee zijn voor wat daar (nog) niet in past
+CATEGORIEEN = ('berghut', 'alm met slaapplaats', 'alm zonder slaapplaats', 'onbemand', 'slapen onbekend', 'anders')
+
+
+def categorie_fout(r):
+    """Categorie en Type moeten bij elkaar passen, anders klopt de telling niet."""
+    c = r['Categorie']
+    if not c:
+        return ''
+    if c not in CATEGORIEEN:
+        return f"categorie '{c}' moet een van deze zijn: {', '.join(CATEGORIEEN)}"
+    mag = {'onbemand': ('onbemand',), 'geen slaapplaats': ('alm zonder slaapplaats', 'anders')}.get(
+        r['Type'], ('berghut', 'alm met slaapplaats', 'slapen onbekend', 'anders'))
+    return '' if c in mag else f"categorie '{c}' past niet bij type '{r['Type']}'"
 
 
 def status(r):

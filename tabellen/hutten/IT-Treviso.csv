@@ -1,13 +1,13 @@
-Hut,Land,Provincie,Gebied,Type,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
-Aubergina dil bosco,Italië,Treviso,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",openingstijd in OpenStreetMap: Mo-Su 09:30-18:00,,936,n14080129702
-Baita degli Alpini,Italië,Treviso,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,458,w186266807
-Centro Educazione Naturalistica Casa Vallorch,Italië,Treviso,,bewaard,,,,+39 334 3458496,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.guidealpagocansiglio.it,1060,w147742086
-Malga Budui,Italië,Treviso,,bewaard,,,,+39 389 1046245,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1218,n1393973101
-Posa Puner,Italië,Treviso,,bewaard,,,,+3904381910011,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.rifugioposapuner.it/,1334,n1696840537
-Rifugio Ardosetta,Italië,Treviso,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1463,w59384997
-Rifugio Bassano,Italië,Treviso,,bewaard,,,,+39 0423 53101,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,http://www.cimagrappa.it/,1750,w59385049
-Rifugio Città di Vittorio Veneto,Italië,Treviso,,bewaard,,,,+39 0438 585231,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1528,w147672663
-Bivacco dei Loff,Italië,Treviso,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1121,n4099883847
-Bivacco Marsini,Italië,Treviso,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,311,w174468518
-Bivacco Mont,Italië,Treviso,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1305,n989975101
-Bivacco Val Vecia,Italië,Treviso,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1524,w218175520
+Hut,Land,Provincie,Gebied,Type,Categorie,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
+Aubergina dil bosco,Italië,Treviso,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",openingstijd in OpenStreetMap: Mo-Su 09:30-18:00,,936,n14080129702
+Baita degli Alpini,Italië,Treviso,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,458,w186266807
+Centro Educazione Naturalistica Casa Vallorch,Italië,Treviso,,bewaard,,,,,+39 334 3458496,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.guidealpagocansiglio.it,1060,w147742086
+Malga Budui,Italië,Treviso,,bewaard,,,,,+39 389 1046245,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1218,n1393973101
+Posa Puner,Italië,Treviso,,bewaard,,,,,+3904381910011,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.rifugioposapuner.it/,1334,n1696840537
+Rifugio Ardosetta,Italië,Treviso,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1463,w59384997
+Rifugio Bassano,Italië,Treviso,,bewaard,,,,,+39 0423 53101,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,http://www.cimagrappa.it/,1750,w59385049
+Rifugio Città di Vittorio Veneto,Italië,Treviso,,bewaard,,,,,+39 0438 585231,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1528,w147672663
+Bivacco dei Loff,Italië,Treviso,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1121,n4099883847
+Bivacco Marsini,Italië,Treviso,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,311,w174468518
+Bivacco Mont,Italië,Treviso,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1305,n989975101
+Bivacco Val Vecia,Italië,Treviso,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1524,w218175520

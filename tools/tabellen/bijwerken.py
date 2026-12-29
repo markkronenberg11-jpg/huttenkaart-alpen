@@ -4,7 +4,7 @@ en maakt provincies.csv en het overzicht in tabellen/README.md opnieuw.
   python3 tools/tabellen/bijwerken.py [--excel pad.xlsx]     (--excel heeft openpyxl nodig)
 """
 import collections, sys
-from gemeen import HUTTEN, KOL, LAND, SOORT, TAB, TYPES, lees, schrijf, slug, status, via
+from gemeen import CATEGORIEEN, HUTTEN, KOL, LAND, SOORT, TAB, TYPES, categorie_fout, lees, schrijf, slug, status, via
 
 # alle aantallen gaan over de bewaarde hutten; onbemande en hutten zonder slaapplaats staan er los naast
 PKOL = ['Land', 'Provincie', 'Soort', 'Hutten', 'Compleet', 'Deels', 'Leeg', 'Met openingsmaanden',
@@ -32,6 +32,7 @@ for pad in sorted(HUTTEN.glob('*.csv')):
     rs = lees(pad)
     for r in rs:
         r.setdefault('Reserveren via', '')
+        r.setdefault('Categorie', '')
     if not rs or set(rs[0]) != set(KOL):
         fout.append(f'{pad.name}: kolommen kloppen niet')
         continue
@@ -46,6 +47,8 @@ for pad in sorted(HUTTEN.glob('*.csv')):
             r['Type'] = 'onbemand'
         if r['Type'] not in TYPES:
             fout.append(f"{pad.name} rij {n}: type '{r['Type']}' moet een van deze zijn: {', '.join(TYPES)}")
+        if categorie_fout(r):
+            fout.append(f"{pad.name} rij {n}: {r['Hut']}: {categorie_fout(r)}")
         if r['Land'] in LAND.values():
             code = next(c for c, l in LAND.items() if l == r['Land'])
             if pad.name != f"{code}-{slug(r['Provincie'])}.csv":
@@ -82,6 +85,22 @@ md.append('| **Totaal** | | ' + ' | '.join(f'**{tot[k]}**' for k in ('Hutten', '
 lees_mij = TAB / 'README.md'
 t = lees_mij.read_text(encoding='utf-8')
 voor, rest = t.split(BEGIN)
+# per ingedeelde provincie een tabel met de aantallen per categorie
+cat = []
+for pad, rs in alle:
+    if not any(r['Categorie'] for r in rs):
+        continue
+    cat += [f"**[{rs[0]['Provincie']}](hutten/{pad.name})**", '', '| Categorie | Hutten | Compleet | Deels | Leeg | Telt mee |', '|---|--:|--:|--:|--:|---|']
+    for c in CATEGORIEEN + ('',):
+        deel = [r for r in rs if r['Categorie'] == c]
+        if deel:
+            st = collections.Counter(r['Status'] for r in deel)
+            mee = c not in ('alm zonder slaapplaats', 'onbemand')
+            cat.append(f"| {c or 'nog niet ingedeeld'} | {len(deel)} | " + (f"{st['compleet']} | {st['deels']} | {st['leeg']} | ja |" if mee else '– | – | – | nee |'))
+    cat.append('')
+CB, CE = '<!-- categorie:begin -->', '<!-- categorie:eind -->'
+v2, r2 = rest.split(CB)
+rest = v2 + CB + '\n' + '\n'.join(cat).rstrip() + '\n' + CE + r2.split(CE)[1]
 lees_mij.write_text(voor + BEGIN + '\n' + '\n'.join(md) + '\n' + EIND + rest.split(EIND)[1], encoding='utf-8')
 
 if '--excel' in sys.argv:

@@ -1,10 +1,10 @@
-Hut,Land,Provincie,Gebied,Type,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
-Rifugio Allavena,Italië,Imperia,,bewaard,,,,info@nuovorifugioallavena.it · +39 0184 241155,e-mail of telefoon,ja,,OpenStreetMap,2026-12-23,,deels,"open, prijs",,http://www.nuovorifugioallavena.it/,1545,w201729123
-Rifugio Gola di Gouta,Italië,Imperia,,bewaard,,,,+39 3480305996,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1208,w200516010
-Rifugio La Terza,Italië,Imperia,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",heeft een winterruimte,https://rifugiolaterza.it/,2060,w201729375
-Rifugio Realdo,Italië,Imperia,,bewaard,,,,rifugio@realdovive.it · +39 339 1183 146,e-mail of telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,http://www.realdovive.it,971,w61763684
-"Rifugio ""Patrick Gambino"" ai Gerri di Grammondo",Italië,Imperia,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,http://web.tiscalinet.it/caiventimiglia/sito/rifugi.html,1026,w200649892
-Rifugio Monte Grai - Silvio Lepanto,Italië,Imperia,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1920,w201841338
-Rifugio Muratone,Italië,Imperia,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1191,w201841131
-Rifugio Paù,Italië,Imperia,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1059,w200515947
-Rifugio Sanremo,Italië,Imperia,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,2051,w196201686
+Hut,Land,Provincie,Gebied,Type,Categorie,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
+Rifugio Allavena,Italië,Imperia,,bewaard,,,,,info@nuovorifugioallavena.it · +39 0184 241155,e-mail of telefoon,ja,,OpenStreetMap,2026-12-23,,deels,"open, prijs",,http://www.nuovorifugioallavena.it/,1545,w201729123
+Rifugio Gola di Gouta,Italië,Imperia,,bewaard,,,,,+39 3480305996,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1208,w200516010
+Rifugio La Terza,Italië,Imperia,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",heeft een winterruimte,https://rifugiolaterza.it/,2060,w201729375
+Rifugio Realdo,Italië,Imperia,,bewaard,,,,,rifugio@realdovive.it · +39 339 1183 146,e-mail of telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,http://www.realdovive.it,971,w61763684
+"Rifugio ""Patrick Gambino"" ai Gerri di Grammondo",Italië,Imperia,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,http://web.tiscalinet.it/caiventimiglia/sito/rifugi.html,1026,w200649892
+Rifugio Monte Grai - Silvio Lepanto,Italië,Imperia,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1920,w201841338
+Rifugio Muratone,Italië,Imperia,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1191,w201841131
+Rifugio Paù,Italië,Imperia,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1059,w200515947
+Rifugio Sanremo,Italië,Imperia,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,2051,w196201686

@@ -22,7 +22,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 71 | 0 | 46 | 25 | 24% | 25 (0) | 46 (0) | 7 | 0 |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 363 | 31 | 175 | 157 | 26% | 49 (27) | 314 (4) | 17 | 0 |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 221 | 1 | 94 | 126 | 15% | 51 (1) | 170 (0) | 20 | 0 |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 379 | 144 | 174 | 61 | 61% | 193 (142) | 186 (2) | 69 | 19 |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 378 | 144 | 173 | 61 | 61% | 192 (142) | 186 (2) | 69 | 20 |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 49 | 12 | 31 | 6 | 63% | 33 (12) | 16 (0) | 12 | 0 |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 0 | 13 | 3 | 41% | 2 (0) | 14 (0) | 0 | 0 |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 74 | 0 | 48 | 26 | 25% | 27 (0) | 47 (0) | 11 | 0 |
@@ -67,10 +67,34 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Italië | [Vercelli](hutten/IT-Vercelli.csv) | 33 | 0 | 23 | 10 | 23% | 6 (0) | 27 (0) | 8 | 0 |
 | Italië | [Verona](hutten/IT-Verona.csv) | 23 | 0 | 18 | 5 | 23% | 1 (0) | 22 (0) | 0 | 0 |
 | Italië | [Vicenza](hutten/IT-Vicenza.csv) | 35 | 0 | 16 | 19 | 15% | 2 (0) | 33 (0) | 20 | 0 |
-| **Totaal** | | **3553** | **216** | **2104** | **1233** | **30%** | **988 (207)** | **2565 (9)** | **1485** | **19** |
+| **Totaal** | | **3552** | **216** | **2103** | **1233** | **30%** | **987 (207)** | **2565 (9)** | **1485** | **20** |
 <!-- overzicht:eind -->
 
 Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtenstein liggen, staan apart in [buiten-de-vier-landen.csv](hutten/buiten-de-vier-landen.csv).
+
+## Categorieën
+
+- **berghut**: slapen en eten, geschikt voor een huttentocht.
+- **alm met slaapplaats**: vooral een alm, maar je kunt er ook overnachten.
+- **alm zonder slaapplaats**: alleen eten en drinken onderweg. Telt niet mee.
+- **onbemand**: zelf eten en slaapspullen meenemen. Telt niet mee.
+- **slapen onbekend**: we vonden geen bron die zegt of je er kunt slapen.
+- **anders**: past in geen van de andere, zoals een gasthof, een huurhuis of een bijgebouw.
+
+Tot nu toe is alleen Tirol ingedeeld.
+
+<!-- categorie:begin -->
+**[Tirol](hutten/AT-Tirol.csv)**
+
+| Categorie | Hutten | Compleet | Deels | Leeg | Telt mee |
+|---|--:|--:|--:|--:|---|
+| berghut | 183 | 140 | 43 | 0 | ja |
+| alm met slaapplaats | 43 | 4 | 38 | 1 | ja |
+| alm zonder slaapplaats | 20 | – | – | – | nee |
+| onbemand | 69 | – | – | – | nee |
+| slapen onbekend | 138 | 0 | 80 | 58 | ja |
+| anders | 14 | 0 | 12 | 2 | ja |
+<!-- categorie:eind -->
 
 ## Kolommen
 
@@ -78,6 +102,7 @@ Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtens
 |---|---|
 | Hut, Land, Provincie, Gebied | Gebied is het gebergte, bijvoorbeeld Stubaier Alpen. Leeg bij de meeste almen, of als we het niet weten. Vul het bij een echte berghut in, dan telt die in de goede groep. |
 | Type | `bewaard`, `onbemand` of `geen slaapplaats`. Onbemand is een bivak of een hut zonder huttenwaard, waar je zelf voor alles zorgt. De eerste vulling komt uit OpenStreetMap; blijkt een bewaarde hut onbemand, zet dan hier `onbemand`. `geen slaapplaats` is een bemande hut of alm waar je alleen kunt eten en drinken; zet dat alleen neer als een bron het bevestigt, met die bron erbij. |
+| Categorie | Een van de zes hierboven, met de hand gekozen op naam, bron en slaapplaats. Leeg is nog niet ingedeeld. Hij moet passen bij Type: `onbemand` hoort bij `onbemand`, en `alm zonder slaapplaats` bij `geen slaapplaats`. |
 | Open | Maanden, bijvoorbeeld `jun–sep`, `hele jaar` of `gesloten`. In de randmaanden is een hut vaak maar deels open. |
 | Richtprijs overnachting | Per volwassene per nacht voor de goedkoopste gewone slaapplaats (meestal het lager), van lid tot niet-lid. Staat er `(lid)` achter, dan vonden we alleen de ledenprijs. Uit de prijslijst van de hut zelf of van haar boekingspagina, dus geen verenigingstarieven of schattingen. |
 | Richtprijs halfpension | Per volwassene. Bij nagekeken hutten staat erbij of de overnachting erin zit; bij veel berghutten komt die er nog bovenop. |
