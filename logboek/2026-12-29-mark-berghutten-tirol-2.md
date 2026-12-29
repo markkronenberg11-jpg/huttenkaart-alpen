@@ -15,3 +15,10 @@
 
 ## Volgende keer
 - De sites van Adolf-Pichler, Weidener en Kobinger mogen we niet automatisch lezen. Mark of Victor kan die zelf openen.
+
+## Onthouden (gevraagd door Mark, 29 december)
+- Mark gaat verder met de volgende provincie. De 33 berghutten hierboven en de 64 hutten in `tabellen/tirol-slapen-onbekend.md` blijven openstaan; over die 64 overlegt Mark met Victor.
+- Prijs zelf te openen, want deze sites lezen we niet automatisch of ze gaven geen antwoord: [Weidener Hütte](https://www.weidener-huette.at/gebuehren/), [Adolf-Pichler-Hütte](https://adolf-pichler-huette.at/en/preise/), [Gamshütte](https://www.gamshuette.at/), [Badener Hütte](https://www.hut-reservation.org/reservation/book-hut/401/wizard), [Neue Reichenberger Hütte](https://www.hut-reservation.org/reservation/book-hut/545/wizard).
+- Foto's alleen met een vrije licentie of met toestemming van de hut, dus niet zomaar van Google.
+- Refuges.info is bruikbaar voor Frankrijk (CC BY-SA 2.0, met naamsvermelding), via het exportformulier dat Mark of Victor zelf invult.
+- Alle tabellen staan vanaf nu in de branch `feature/hutten-tabellen`. `feature/karinthie-hutten` wordt niet meer bijgewerkt.
