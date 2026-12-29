@@ -16,4 +16,4 @@
 - De twee links hierboven op de site vervangen?
 
 ## Volgende keer
-- De 50 berghutten in Tirol die nog niet compleet zijn, missen vooral de prijs. Daarna een volgende provincie.
+- De 51 hutten met gebied in Tirol die nog niet compleet zijn, missen vooral de prijs. Daarna een volgende provincie.
