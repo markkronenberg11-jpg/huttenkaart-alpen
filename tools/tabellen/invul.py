@@ -30,7 +30,7 @@ for pad in HUTTEN.glob('*.csv'):
         if not n.get('Opmerking'):          # de automatische opmerkingen zijn nu achterhaald, behalve deze
             r['Opmerking'] = '; '.join(o for o in r['Opmerking'].split('; ') if o in ('heeft een winterruimte', 'staat mogelijk dubbel'))
         r['Bron'] = n['Bron']
-        if any(v for k, v in n.items() if k not in ('Id', 'Hut', 'Bron', 'Foto', 'Opmerking')):   # alleen een foto is geen controle
+        if any(v for k, v in n.items() if k not in ('Id', 'Hut', 'Gebied', 'Bron', 'Foto', 'Opmerking')):   # alleen een foto of gebied is geen controle
             r['Nagekeken op'] = dag
     schrijf(pad, KOL, rs)
 print(len(klaar), 'hutten ingevuld', 'niet gevonden:' if set(nieuw) - klaar else '', *(set(nieuw) - klaar))

@@ -8,7 +8,8 @@ from gemeen import HUTTEN, KOL, LAND, SOORT, TAB, TYPES, lees, schrijf, slug, st
 
 # alle aantallen gaan over de bewaarde hutten; onbemande en hutten zonder slaapplaats staan er los naast
 PKOL = ['Land', 'Provincie', 'Soort', 'Hutten', 'Compleet', 'Deels', 'Leeg', 'Met openingsmaanden',
-        'Met overnachtingsprijs', 'Met reserveren', 'Met foto', 'Gevuld (%)', 'Onbemand (telt niet mee)', 'Geen slaapplaats (telt niet mee)', 'Bestand']
+        'Met overnachtingsprijs', 'Met reserveren', 'Met foto', 'Gevuld (%)', 'Onbemand (telt niet mee)', 'Geen slaapplaats (telt niet mee)',
+        'Met gebied', 'Met gebied compleet', 'Met gebied gevuld (%)', 'Zonder gebied', 'Zonder gebied compleet', 'Zonder gebied gevuld (%)', 'Bestand']
 BEGIN, EIND = '<!-- overzicht:begin -->', '<!-- overzicht:eind -->'
 
 
@@ -16,6 +17,14 @@ def gevuld(rs):
     """Aandeel van de vier velden (open, prijs, reserveren, foto) dat is ingevuld."""
     n = sum(4 - (len(r['Ontbreekt'].split(', ')) if r['Ontbreekt'] else 0) for r in rs)
     return round(100 * n / (4 * len(rs))) if rs else ''
+
+
+def splits(rs):
+    """Hutten, compleet en gevuld (%), eerst van de hutten met een gebergte bij Gebied en dan van de rest (vooral almen)."""
+    uit = []
+    for deel in ([r for r in rs if r['Gebied']], [r for r in rs if not r['Gebied']]):
+        uit += [len(deel), sum(r['Status'] == 'compleet' for r in deel), gevuld(deel)]
+    return uit
 
 
 alle, fout, gezien = [], [], {}
@@ -58,17 +67,18 @@ for pad, rs in alle:
     prov.append(dict(zip(PKOL, [
         rs[0]['Land'], rs[0]['Provincie'], SOORT[pad.name[:2]], len(bew),
         st['compleet'], st['deels'], st['leeg'], *(len(bew) - mist[k] for k in ('open', 'prijs', 'reserveren', 'foto')),
-        gevuld(bew), *(sum(r['Type'] == t for r in rs) for t in TYPES[1:]), f'hutten/{pad.name}'])))
+        gevuld(bew), *(sum(r['Type'] == t for r in rs) for t in TYPES[1:]), *splits(bew), f'hutten/{pad.name}'])))
 volg = list(LAND.values())
 prov.sort(key=lambda p: (volg.index(p['Land']), p['Provincie']))
 schrijf(TAB / 'provincies.csv', PKOL, prov)
 
-md = ['| Land | Provincie | Hutten | Compleet | Deels | Leeg | Gevuld | Onbemand (telt niet mee) | Geen slaapplaats (telt niet mee) |', '|---|---|--:|--:|--:|--:|--:|--:|--:|']
+md = ['| Land | Provincie | Hutten | Compleet | Deels | Leeg | Gevuld | Met gebied (compleet) | Zonder gebied (compleet) | Onbemand (telt niet mee) | Geen slaapplaats (telt niet mee) |', '|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|']
 md += [f"| {p['Land']} | [{p['Provincie']}]({p['Bestand']}) | {p['Hutten']} | {p['Compleet']} | {p['Deels']} | {p['Leeg']} | "
-       f"{str(p['Gevuld (%)']) + '%' if p['Hutten'] else '–'} | {p['Onbemand (telt niet mee)']} | {p['Geen slaapplaats (telt niet mee)']} |" for p in prov]
-tot = {k: sum(p[k] for p in prov) for k in ('Hutten', 'Compleet', 'Deels', 'Leeg', 'Onbemand (telt niet mee)', 'Geen slaapplaats (telt niet mee)')}
+       f"{str(p['Gevuld (%)']) + '%' if p['Hutten'] else '–'} | {p['Met gebied']} ({p['Met gebied compleet']}) | {p['Zonder gebied']} ({p['Zonder gebied compleet']}) | {p['Onbemand (telt niet mee)']} | {p['Geen slaapplaats (telt niet mee)']} |" for p in prov]
+tot = {k: sum(p[k] for p in prov) for k in ('Hutten', 'Compleet', 'Deels', 'Leeg', 'Onbemand (telt niet mee)', 'Geen slaapplaats (telt niet mee)',
+                                               'Met gebied', 'Met gebied compleet', 'Zonder gebied', 'Zonder gebied compleet')}
 md.append('| **Totaal** | | ' + ' | '.join(f'**{tot[k]}**' for k in ('Hutten', 'Compleet', 'Deels', 'Leeg'))
-          + f" | **{gevuld([r for pad, rs in alle if not pad.name.startswith('buiten-') for r in rs if r['Type'] == 'bewaard'])}%** | **{tot['Onbemand (telt niet mee)']}** | **{tot['Geen slaapplaats (telt niet mee)']}** |")
+          + f" | **{gevuld([r for pad, rs in alle if not pad.name.startswith('buiten-') for r in rs if r['Type'] == 'bewaard'])}%** | **{tot['Met gebied']} ({tot['Met gebied compleet']})** | **{tot['Zonder gebied']} ({tot['Zonder gebied compleet']})** | **{tot['Onbemand (telt niet mee)']}** | **{tot['Geen slaapplaats (telt niet mee)']}** |")
 lees_mij = TAB / 'README.md'
 t = lees_mij.read_text(encoding='utf-8')
 voor, rest = t.split(BEGIN)
