@@ -18,7 +18,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Land | Provincie | Hutten | Compleet | Deels | Leeg | Gevuld | Met gebied (compleet) | Zonder gebied (compleet) | Onbemand (telt niet mee) | Geen slaapplaats (telt niet mee) |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 165 | 25 | 68 | 72 | 34% | 37 (23) | 128 (2) | 23 | 1 |
-| Oostenrijk | [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 93 | 0 | 66 | 27 | 26% | 48 (0) | 45 (0) | 3 | 0 |
+| Oostenrijk | [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 81 | 20 | 52 | 9 | 65% | 51 (20) | 30 (0) | 4 | 11 |
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 64 | 24 | 33 | 7 | 69% | 29 (21) | 35 (3) | 9 | 5 |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 363 | 31 | 175 | 157 | 26% | 49 (27) | 314 (4) | 17 | 0 |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 212 | 28 | 97 | 87 | 36% | 49 (22) | 163 (6) | 22 | 7 |
@@ -67,7 +67,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Italië | [Vercelli](hutten/IT-Vercelli.csv) | 33 | 0 | 23 | 10 | 23% | 6 (0) | 27 (0) | 8 | 0 |
 | Italië | [Verona](hutten/IT-Verona.csv) | 23 | 0 | 18 | 5 | 23% | 1 (0) | 22 (0) | 0 | 0 |
 | Italië | [Vicenza](hutten/IT-Vicenza.csv) | 35 | 0 | 16 | 19 | 15% | 2 (0) | 33 (0) | 20 | 0 |
-| **Totaal** | | **3486** | **279** | **2041** | **1166** | **32%** | **985 (261)** | **2501 (18)** | **1489** | **82** |
+| **Totaal** | | **3474** | **299** | **2027** | **1148** | **33%** | **988 (281)** | **2486 (18)** | **1490** | **93** |
 <!-- overzicht:eind -->
 
 Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtenstein liggen, staan apart in [buiten-de-vier-landen.csv](hutten/buiten-de-vier-landen.csv).
@@ -89,7 +89,7 @@ Tussen haakjes staat hoeveel er compleet zijn.
 | Provincie | Berghut | Alm met slaapplaats | Alm zonder slaapplaats | Onbemand | Slapen onbekend | Anders |
 |---|--:|--:|--:|--:|--:|--:|
 | [Karinthië](hutten/AT-Karinthie.csv) | 46 (24) | 1 (1) | 1 | 23 | 117 (0) | 1 (0) |
-| [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 60 (0) | 2 (0) | 0 | 3 | 31 (0) | 0 |
+| [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 55 (20) | 7 (0) | 1 | 4 | 17 (0) | 12 (0) |
 | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 33 (22) | 6 (1) | 4 | 9 | 16 (0) | 10 (1) |
 | [Salzburg](hutten/AT-Salzburg.csv) | 60 (30) | 7 (1) | 0 | 17 | 294 (0) | 2 (0) |
 | [Stiermarken](hutten/AT-Stiermarken.csv) | 76 (26) | 13 (2) | 5 | 22 | 112 (0) | 13 (0) |
@@ -138,7 +138,7 @@ Tussen haakjes staat hoeveel er compleet zijn.
 | [Vercelli](hutten/IT-Vercelli.csv) | 18 (0) | 0 | 0 | 8 | 14 (0) | 1 (0) |
 | [Verona](hutten/IT-Verona.csv) | 1 (0) | 0 | 0 | 0 | 22 (0) | 0 |
 | [Vicenza](hutten/IT-Vicenza.csv) | 4 (0) | 0 | 0 | 20 | 31 (0) | 0 |
-| **Totaal** | **1604 (269)** | **111 (9)** | **79** | **1489** | **1662 (0)** | **112 (1)** |
+| **Totaal** | **1599 (289)** | **116 (9)** | **80** | **1490** | **1648 (0)** | **124 (1)** |
 <!-- categorie:eind -->
 
 ## Kolommen
