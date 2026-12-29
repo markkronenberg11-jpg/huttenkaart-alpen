@@ -495,7 +495,7 @@ function openHut(id,fly){
  <h2>${esc(h.n)}</h2>
  <div class="facts"><span><b>${h.e} m</b> hoogte</span>${h.beds?`<span><b>${esc(h.beds)}</b> slaapplaatsen</span>`:''}${h.wr==='yes'?'<span>Winterruimte</span>':''}${h.op?`<span>${esc(h.op)}</span>`:''}</div>
  ${f.o?(f.o==='gesloten'?'<div><b>Nu gesloten</b></div>':`<div>Open: <b>${f.o==='hele jaar'?'het hele jaar':esc(f.o)}</b></div>`):h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingstijden onbekend; de meeste hutten zijn open van half juni tot eind september.</div>'}
- ${f.p?`<div>Overnachting: <b>${esc(f.p)}</b></div>`:''}
+ ${f.p?`<div>Overnachting: <b>${esc(f.p)}</b></div>`:f.hp?`<div>Halfpension: <b>${esc(f.hp)}</b></div>`:''}
  ${f.t?`<div class="muted">${esc(f.t)}.</div>`:''}
  ${tels.length?`<div class="muted">Telefoon: ${tels.map(x=>`<a href="tel:${esc(x.replace(/[^+\d]/g,''))}">${esc(x)}</a>`).join(', ')}</div>`:''}
  ${mail.length?`<div class="muted mail">E-mail: ${mail.map(x=>`<a href="mailto:${esc(x)}">${esc(x)}</a>`).join(', ')}</div>`:''}
