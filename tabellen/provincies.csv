@@ -1,5 +1,5 @@
 Land,Provincie,Soort,Hutten,Bewaard,Onbewaard,Compleet,Deels,Leeg,Met openingsmaanden,Met overnachtingsprijs,Met reserveren,Met foto,Gevuld (%),Bewaard gevuld (%),Bestand
-Oostenrijk,Karinthië,deelstaat,189,172,17,0,74,115,7,0,43,45,13,14,hutten/AT-Karinthie.csv
+Oostenrijk,Karinthië,deelstaat,189,172,17,23,73,93,68,32,87,45,31,33,hutten/AT-Karinthie.csv
 Oostenrijk,Neder-Oostenrijk,deelstaat,96,93,3,0,67,29,9,1,32,55,25,26,hutten/AT-Neder-Oostenrijk.csv
 Oostenrijk,Opper-Oostenrijk,deelstaat,78,74,4,0,49,29,7,1,29,36,23,25,hutten/AT-Opper-Oostenrijk.csv
 Oostenrijk,Salzburg,deelstaat,380,365,15,31,187,162,69,48,158,121,26,26,hutten/AT-Salzburg.csv
