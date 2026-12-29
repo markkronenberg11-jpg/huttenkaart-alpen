@@ -85,19 +85,21 @@ md.append('| **Totaal** | | ' + ' | '.join(f'**{tot[k]}**' for k in ('Hutten', '
 lees_mij = TAB / 'README.md'
 t = lees_mij.read_text(encoding='utf-8')
 voor, rest = t.split(BEGIN)
-# per ingedeelde provincie een tabel met de aantallen per categorie
-cat = []
-for pad, rs in alle:
-    if not any(r['Categorie'] for r in rs):
-        continue
-    cat += [f"**[{rs[0]['Provincie']}](hutten/{pad.name})**", '', '| Categorie | Hutten | Compleet | Deels | Leeg | Telt mee |', '|---|--:|--:|--:|--:|---|']
-    for c in CATEGORIEEN + ('',):
-        deel = [r for r in rs if r['Categorie'] == c]
-        if deel:
-            st = collections.Counter(r['Status'] for r in deel)
-            mee = c not in ('alm zonder slaapplaats', 'onbemand')
-            cat.append(f"| {c or 'nog niet ingedeeld'} | {len(deel)} | " + (f"{st['compleet']} | {st['deels']} | {st['leeg']} | ja |" if mee else '– | – | – | nee |'))
-    cat.append('')
+# een regel per provincie met het aantal hutten per categorie; tussen haakjes hoeveel daarvan compleet zijn
+def cel(rs, c):
+    deel = [r for r in rs if r['Categorie'] == c]
+    if not deel or c in ('alm zonder slaapplaats', 'onbemand'):
+        return str(len(deel))
+    return f"{len(deel)} ({sum(r['Status'] == 'compleet' for r in deel)})"
+
+
+KOP = CATEGORIEEN + ('',)
+if not any(r['Categorie'] == '' for _, rs in alle for r in rs):
+    KOP = CATEGORIEEN
+cat = ['| Provincie | ' + ' | '.join(c.capitalize() or 'Nog niet ingedeeld' for c in KOP) + ' |', '|---|' + '--:|' * len(KOP)]
+binnen = {pad.name: rs for pad, rs in alle if not pad.name.startswith('buiten-')}
+cat += [f"| [{p['Provincie']}]({p['Bestand']}) | " + ' | '.join(cel(binnen[p['Bestand'].split('/')[1]], c) for c in KOP) + ' |' for p in prov]
+cat.append('| **Totaal** | ' + ' | '.join(f"**{cel([r for rs in binnen.values() for r in rs], c)}**" for c in KOP) + ' |')
 CB, CE = '<!-- categorie:begin -->', '<!-- categorie:eind -->'
 v2, r2 = rest.split(CB)
 rest = v2 + CB + '\n' + '\n'.join(cat).rstrip() + '\n' + CE + r2.split(CE)[1]

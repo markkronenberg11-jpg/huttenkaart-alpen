@@ -1,14 +1,14 @@
 Hut,Land,Provincie,Gebied,Type,Categorie,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
-Alphütte Gross Feldrederten,Zwitserland,Schwyz,,bewaard,,mei–sep,,,,,nee,,OpenStreetMap,2026-12-23,,deels,"prijs, reserveren, foto",,http://feldrederten.ch/,1300,w200715432
-Alpwirtschaft Roggenloch,Zwitserland,Schwyz,,bewaard,,jun–okt,,,,,nee,,OpenStreetMap,2026-12-23,,deels,"prijs, reserveren, foto",openingstijd in OpenStreetMap: Jun 1-Oct 15 08:00-24:00; 'Anfang und End der Saison ist jedes Jahr anders.',http://www.roggenloch.ch,1538,n6695078457
-Berghaus Pragelblick,Zwitserland,Schwyz,,bewaard,,,,,info@trekking.ch · +41413904040,e-mail of telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.trekking.ch/events/berghaus-pragelblick,1345,n12192527648
-Furggeli-Hütte,Zwitserland,Schwyz,,bewaard,,,,,huetten@sac-einsiedeln.ch,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-einsiedeln.ch/huetten/furggelenhuette.php,1728,n6685226045
-Glattalphütte,Zwitserland,Schwyz,Glarner Alpen,bewaard,,,,,https://hut-reservation.org/reservation/book-hut/39/wizard · sacglattalp@bluewin.ch · +41 41 830 19 39,online boeken,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,https://www.glattalphuette.ch/,1896,n502559868
-Hohfläsch-Hütte,Zwitserland,Schwyz,,bewaard,,,,,+41 79 552 37 63,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1370,n1749539210
-Im Fall,Zwitserland,Schwyz,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1450,w744173912
-Kletterhütte Bockmattli,Zwitserland,Schwyz,Schwyzer Voralpen,bewaard,,,,,schnyderfranz@gmail.com · +41 79 827 30 66,e-mail of telefoon,nee,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, foto",,https://www.bockmattli.ch/,1501,n492480491
-Metzg-Hütte,Zwitserland,Schwyz,,bewaard,,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1539,n426925727
-SAC Clubhaus Bärenfang,Zwitserland,Schwyz,,bewaard,,,,,+41 41 781 09 51,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-zug.ch/pages/huetten/baerenfang.php,1386,w205545333
-Sternenegg,Zwitserland,Schwyz,,bewaard,,,,,sternenegg@sac-zug.ch,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-zug.ch/pages/huetten/sternenegg.php,1497,w199010240
-Tritthütte,Zwitserland,Schwyz,,bewaard,,,,,huettenchefin@sac-einsiedeln.ch,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-einsiedeln.ch/huetten/tritthuette.php,1280,w193086662
-Kafe-Stübli,Zwitserland,Schwyz,,onbemand,,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1098,w1089868511
+Alphütte Gross Feldrederten,Zwitserland,Schwyz,,bewaard,berghut,mei–sep,,,,,nee,,OpenStreetMap,2026-12-23,,deels,"prijs, reserveren, foto",,http://feldrederten.ch/,1300,w200715432
+Alpwirtschaft Roggenloch,Zwitserland,Schwyz,,bewaard,slapen onbekend,jun–okt,,,,,nee,,OpenStreetMap,2026-12-23,,deels,"prijs, reserveren, foto",openingstijd in OpenStreetMap: Jun 1-Oct 15 08:00-24:00; 'Anfang und End der Saison ist jedes Jahr anders.',http://www.roggenloch.ch,1538,n6695078457
+Berghaus Pragelblick,Zwitserland,Schwyz,,bewaard,slapen onbekend,,,,info@trekking.ch · +41413904040,e-mail of telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.trekking.ch/events/berghaus-pragelblick,1345,n12192527648
+Furggeli-Hütte,Zwitserland,Schwyz,,bewaard,slapen onbekend,,,,huetten@sac-einsiedeln.ch,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-einsiedeln.ch/huetten/furggelenhuette.php,1728,n6685226045
+Glattalphütte,Zwitserland,Schwyz,Glarner Alpen,bewaard,berghut,,,,https://hut-reservation.org/reservation/book-hut/39/wizard · sacglattalp@bluewin.ch · +41 41 830 19 39,online boeken,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,https://www.glattalphuette.ch/,1896,n502559868
+Hohfläsch-Hütte,Zwitserland,Schwyz,,bewaard,slapen onbekend,,,,+41 79 552 37 63,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1370,n1749539210
+Im Fall,Zwitserland,Schwyz,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1450,w744173912
+Kletterhütte Bockmattli,Zwitserland,Schwyz,Schwyzer Voralpen,bewaard,berghut,,,,schnyderfranz@gmail.com · +41 79 827 30 66,e-mail of telefoon,nee,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, foto",,https://www.bockmattli.ch/,1501,n492480491
+Metzg-Hütte,Zwitserland,Schwyz,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1539,n426925727
+SAC Clubhaus Bärenfang,Zwitserland,Schwyz,,bewaard,berghut,,,,+41 41 781 09 51,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-zug.ch/pages/huetten/baerenfang.php,1386,w205545333
+Sternenegg,Zwitserland,Schwyz,,bewaard,berghut,,,,sternenegg@sac-zug.ch,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-zug.ch/pages/huetten/sternenegg.php,1497,w199010240
+Tritthütte,Zwitserland,Schwyz,,bewaard,berghut,,,,huettenchefin@sac-einsiedeln.ch,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.sac-einsiedeln.ch/huetten/tritthuette.php,1280,w193086662
+Kafe-Stübli,Zwitserland,Schwyz,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1098,w1089868511

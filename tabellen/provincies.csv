@@ -1,10 +1,10 @@
 Land,Provincie,Soort,Hutten,Compleet,Deels,Leeg,Met openingsmaanden,Met overnachtingsprijs,Met reserveren,Met foto,Gevuld (%),Onbemand (telt niet mee),Geen slaapplaats (telt niet mee),Met gebied,Met gebied compleet,Met gebied gevuld (%),Zonder gebied,Zonder gebied compleet,Zonder gebied gevuld (%),Bestand
-Oostenrijk,Karinthië,deelstaat,166,25,69,72,62,29,81,57,34,23,0,37,23,88,129,2,19,hutten/AT-Karinthie.csv
+Oostenrijk,Karinthië,deelstaat,165,25,68,72,61,29,80,57,34,23,1,37,23,88,128,2,19,hutten/AT-Karinthie.csv
 Oostenrijk,Neder-Oostenrijk,deelstaat,93,0,66,27,9,1,32,54,26,3,0,48,0,36,45,0,15,hutten/AT-Neder-Oostenrijk.csv
 Oostenrijk,Opper-Oostenrijk,deelstaat,71,0,46,25,7,1,28,33,24,7,0,25,0,39,46,0,16,hutten/AT-Opper-Oostenrijk.csv
 Oostenrijk,Salzburg,deelstaat,363,31,175,157,65,45,150,115,26,17,0,49,27,77,314,4,18,hutten/AT-Salzburg.csv
 Oostenrijk,Stiermarken,deelstaat,221,1,94,126,23,2,52,60,15,20,0,51,1,38,170,0,9,hutten/AT-Stiermarken.csv
-Oostenrijk,Tirol,deelstaat,378,144,173,61,235,169,300,217,61,69,20,192,142,89,186,2,31,hutten/AT-Tirol.csv
+Oostenrijk,Tirol,deelstaat,337,149,135,53,232,169,269,207,65,69,61,189,147,92,148,2,31,hutten/AT-Tirol.csv
 Oostenrijk,Vorarlberg,deelstaat,49,12,31,6,29,16,42,36,63,12,0,33,12,80,16,0,27,hutten/AT-Vorarlberg.csv
 Zwitserland,Appenzell Innerrhoden,kanton,16,0,13,3,6,1,12,7,41,0,0,2,0,62,14,0,38,hutten/CH-Appenzell-Innerrhoden.csv
 Zwitserland,Bern,kanton,74,0,48,26,4,1,41,29,25,11,0,27,0,45,47,0,14,hutten/CH-Bern.csv

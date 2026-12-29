@@ -10,19 +10,19 @@ Hier houden we per hut bij wat we weten en wat nog ontbreekt.
 
 ## Overzicht
 
-Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden open, overnachtingsprijs, reserveren en foto dat bekend is. Alle aantallen gaan alleen over **bewaarde** hutten. Onbemande hutten en hutten zonder slaapplaats staan nog wel in de tabellen, maar tellen niet mee en hoeven niet te worden aangevuld. Hutten zonder slaapplaats zijn tot nu toe alleen in Tirol nagezocht.
+Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden open, overnachtingsprijs, reserveren en foto dat bekend is. Alle aantallen gaan alleen over **bewaarde** hutten. Onbemande hutten en hutten zonder slaapplaats staan nog wel in de tabellen, maar tellen niet mee en hoeven niet te worden aangevuld. Hutten zonder slaapplaats zijn tot nu toe bijna alleen in Tirol nagezocht.
 
 "Met gebied" zijn de hutten waarbij het gebergte is ingevuld, vooral echte berghutten. "Zonder gebied" zijn vooral almen en gasthuizen. Achter elk aantal staat tussen haakjes hoeveel er compleet zijn. In provincies die nog niet zijn nagekeken kunnen er ook berghutten zonder gebied tussen staan.
 
 <!-- overzicht:begin -->
 | Land | Provincie | Hutten | Compleet | Deels | Leeg | Gevuld | Met gebied (compleet) | Zonder gebied (compleet) | Onbemand (telt niet mee) | Geen slaapplaats (telt niet mee) |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 166 | 25 | 69 | 72 | 34% | 37 (23) | 129 (2) | 23 | 0 |
+| Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 165 | 25 | 68 | 72 | 34% | 37 (23) | 128 (2) | 23 | 1 |
 | Oostenrijk | [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 93 | 0 | 66 | 27 | 26% | 48 (0) | 45 (0) | 3 | 0 |
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 71 | 0 | 46 | 25 | 24% | 25 (0) | 46 (0) | 7 | 0 |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 363 | 31 | 175 | 157 | 26% | 49 (27) | 314 (4) | 17 | 0 |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 221 | 1 | 94 | 126 | 15% | 51 (1) | 170 (0) | 20 | 0 |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 378 | 144 | 173 | 61 | 61% | 192 (142) | 186 (2) | 69 | 20 |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 337 | 149 | 135 | 53 | 65% | 189 (147) | 148 (2) | 69 | 61 |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 49 | 12 | 31 | 6 | 63% | 33 (12) | 16 (0) | 12 | 0 |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 0 | 13 | 3 | 41% | 2 (0) | 14 (0) | 0 | 0 |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 74 | 0 | 48 | 26 | 25% | 27 (0) | 47 (0) | 11 | 0 |
@@ -67,7 +67,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Italië | [Vercelli](hutten/IT-Vercelli.csv) | 33 | 0 | 23 | 10 | 23% | 6 (0) | 27 (0) | 8 | 0 |
 | Italië | [Verona](hutten/IT-Verona.csv) | 23 | 0 | 18 | 5 | 23% | 1 (0) | 22 (0) | 0 | 0 |
 | Italië | [Vicenza](hutten/IT-Vicenza.csv) | 35 | 0 | 16 | 19 | 15% | 2 (0) | 33 (0) | 20 | 0 |
-| **Totaal** | | **3552** | **216** | **2103** | **1233** | **30%** | **987 (207)** | **2565 (9)** | **1485** | **20** |
+| **Totaal** | | **3510** | **221** | **2064** | **1225** | **30%** | **984 (212)** | **2526 (9)** | **1485** | **62** |
 <!-- overzicht:eind -->
 
 Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtenstein liggen, staan apart in [buiten-de-vier-landen.csv](hutten/buiten-de-vier-landen.csv).
@@ -81,19 +81,64 @@ Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtens
 - **slapen onbekend**: we vonden geen bron die zegt of je er kunt slapen.
 - **anders**: past in geen van de andere, zoals een gasthof, een huurhuis of een bijgebouw.
 
-Tot nu toe is alleen Tirol ingedeeld.
+Tussen haakjes staat hoeveel er compleet zijn.
+
+**Tirol is hut voor hut nagezocht.** De andere provincies hebben een eerste indeling met de gegevens die we al hadden (`tools/tabellen/indelen.py`). Een hut is daar pas een berghut of een alm met slaapplaats als daar iets op wijst: bedden, een prijs, een boekingssite, een winterruimte, een alpenvereniging of, bij een berghut, het ingevulde gebergte. Alleen een naam als "rifugio" of "refuge" is niet genoeg. Daarom staan er nog veel hutten bij "slapen onbekend", ook bekende. Dat zoeken we uit als we die provincie aanvullen.
 
 <!-- categorie:begin -->
-**[Tirol](hutten/AT-Tirol.csv)**
-
-| Categorie | Hutten | Compleet | Deels | Leeg | Telt mee |
-|---|--:|--:|--:|--:|---|
-| berghut | 183 | 140 | 43 | 0 | ja |
-| alm met slaapplaats | 43 | 4 | 38 | 1 | ja |
-| alm zonder slaapplaats | 20 | – | – | – | nee |
-| onbemand | 69 | – | – | – | nee |
-| slapen onbekend | 138 | 0 | 80 | 58 | ja |
-| anders | 14 | 0 | 12 | 2 | ja |
+| Provincie | Berghut | Alm met slaapplaats | Alm zonder slaapplaats | Onbemand | Slapen onbekend | Anders |
+|---|--:|--:|--:|--:|--:|--:|
+| [Karinthië](hutten/AT-Karinthie.csv) | 46 (24) | 1 (1) | 1 | 23 | 117 (0) | 1 (0) |
+| [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 60 (0) | 2 (0) | 0 | 3 | 31 (0) | 0 |
+| [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 38 (0) | 0 | 0 | 7 | 33 (0) | 0 |
+| [Salzburg](hutten/AT-Salzburg.csv) | 60 (30) | 7 (1) | 0 | 17 | 294 (0) | 2 (0) |
+| [Stiermarken](hutten/AT-Stiermarken.csv) | 78 (1) | 1 (0) | 0 | 20 | 139 (0) | 3 (0) |
+| [Tirol](hutten/AT-Tirol.csv) | 185 (145) | 59 (4) | 61 | 69 | 78 (0) | 15 (0) |
+| [Vorarlberg](hutten/AT-Vorarlberg.csv) | 37 (12) | 1 (0) | 0 | 12 | 11 (0) | 0 |
+| [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 8 (0) | 2 (0) | 0 | 0 | 6 (0) | 0 |
+| [Bern](hutten/CH-Bern.csv) | 49 (0) | 1 (0) | 0 | 11 | 23 (0) | 1 (0) |
+| [Fribourg](hutten/CH-Fribourg.csv) | 1 (0) | 0 | 0 | 4 | 44 (0) | 4 (0) |
+| [Glarus](hutten/CH-Glarus.csv) | 12 (0) | 1 (0) | 0 | 1 | 17 (0) | 0 |
+| [Graubünden](hutten/CH-Graubunden.csv) | 48 (0) | 1 (0) | 0 | 29 | 38 (0) | 3 (0) |
+| [Luzern](hutten/CH-Luzern.csv) | 1 (0) | 0 | 0 | 1 | 3 (0) | 0 |
+| [Nidwalden](hutten/CH-Nidwalden.csv) | 2 (0) | 0 | 0 | 1 | 6 (0) | 0 |
+| [Obwalden](hutten/CH-Obwalden.csv) | 3 (0) | 0 | 0 | 4 | 3 (0) | 0 |
+| [Schwyz](hutten/CH-Schwyz.csv) | 6 (0) | 0 | 0 | 1 | 6 (0) | 0 |
+| [St. Gallen](hutten/CH-St-Gallen.csv) | 10 (0) | 1 (0) | 0 | 2 | 15 (0) | 0 |
+| [Ticino](hutten/CH-Ticino.csv) | 60 (0) | 1 (0) | 0 | 38 | 12 (0) | 2 (0) |
+| [Uri](hutten/CH-Uri.csv) | 22 (0) | 2 (0) | 0 | 5 | 3 (0) | 1 (0) |
+| [Vaud](hutten/CH-Vaud.csv) | 12 (0) | 0 | 0 | 7 | 8 (0) | 1 (0) |
+| [Wallis](hutten/CH-Wallis.csv) | 80 (0) | 1 (0) | 0 | 21 | 29 (0) | 5 (0) |
+| [Ain](hutten/FR-Ain.csv) | 1 (0) | 0 | 0 | 2 | 0 | 0 |
+| [Alpes-Maritimes](hutten/FR-Alpes-Maritimes.csv) | 11 (0) | 0 | 0 | 9 | 10 (0) | 1 (0) |
+| [Alpes-de-Haute-Provence](hutten/FR-Alpes-de-Haute-Provence.csv) | 11 (0) | 0 | 0 | 55 | 4 (0) | 2 (0) |
+| [Drôme](hutten/FR-Drome.csv) | 1 (0) | 0 | 0 | 17 | 1 (0) | 5 (0) |
+| [Haute-Savoie](hutten/FR-Haute-Savoie.csv) | 55 (0) | 0 | 0 | 39 | 30 (0) | 8 (0) |
+| [Hautes-Alpes](hutten/FR-Hautes-Alpes.csv) | 36 (0) | 0 | 0 | 36 | 22 (0) | 8 (0) |
+| [Isère](hutten/FR-Isere.csv) | 23 (0) | 0 | 0 | 119 | 20 (0) | 4 (0) |
+| [Savoie](hutten/FR-Savoie.csv) | 54 (0) | 0 | 0 | 91 | 47 (0) | 3 (0) |
+| [Belluno](hutten/IT-Belluno.csv) | 54 (0) | 0 | 0 | 91 | 76 (0) | 2 (0) |
+| [Bergamo](hutten/IT-Bergamo.csv) | 31 (1) | 0 | 0 | 27 | 41 (0) | 1 (0) |
+| [Biella](hutten/IT-Biella.csv) | 9 (0) | 0 | 0 | 5 | 5 (0) | 0 |
+| [Bolzano (Zuid-Tirol)](hutten/IT-Bolzano-Zuid-Tirol.csv) | 88 (0) | 0 | 0 | 22 | 31 (0) | 0 |
+| [Brescia](hutten/IT-Brescia.csv) | 33 (0) | 0 | 0 | 58 | 48 (0) | 0 |
+| [Como](hutten/IT-Como.csv) | 17 (0) | 0 | 0 | 18 | 7 (0) | 2 (0) |
+| [Cuneo](hutten/IT-Cuneo.csv) | 33 (1) | 0 | 0 | 18 | 36 (0) | 3 (0) |
+| [Imperia](hutten/IT-Imperia.csv) | 2 (0) | 0 | 0 | 5 | 2 (0) | 0 |
+| [Lecco](hutten/IT-Lecco.csv) | 32 (0) | 0 | 0 | 18 | 12 (0) | 0 |
+| [Pordenone](hutten/IT-Pordenone.csv) | 4 (0) | 0 | 0 | 56 | 9 (0) | 0 |
+| [Sondrio](hutten/IT-Sondrio.csv) | 43 (0) | 1 (0) | 0 | 81 | 68 (0) | 6 (0) |
+| [Torino](hutten/IT-Torino.csv) | 37 (0) | 0 | 0 | 33 | 43 (0) | 1 (0) |
+| [Trento](hutten/IT-Trento.csv) | 82 (0) | 6 (0) | 0 | 150 | 144 (0) | 4 (0) |
+| [Treviso](hutten/IT-Treviso.csv) | 0 | 0 | 0 | 4 | 8 (0) | 0 |
+| [Udine](hutten/IT-Udine.csv) | 20 (1) | 0 | 0 | 106 | 45 (0) | 1 (0) |
+| [Valle d'Aosta](hutten/IT-Valle-d-Aosta.csv) | 63 (0) | 0 | 0 | 37 | 9 (0) | 1 (0) |
+| [Varese](hutten/IT-Varese.csv) | 3 (0) | 0 | 0 | 6 | 6 (0) | 0 |
+| [Verbano-Cusio-Ossola](hutten/IT-Verbano-Cusio-Ossola.csv) | 27 (0) | 0 | 0 | 78 | 13 (0) | 0 |
+| [Vercelli](hutten/IT-Vercelli.csv) | 18 (0) | 0 | 0 | 8 | 14 (0) | 1 (0) |
+| [Verona](hutten/IT-Verona.csv) | 1 (0) | 0 | 0 | 0 | 22 (0) | 0 |
+| [Vicenza](hutten/IT-Vicenza.csv) | 4 (0) | 0 | 0 | 20 | 31 (0) | 0 |
+| **Totaal** | **1611 (215)** | **88 (6)** | **62** | **1485** | **1720 (0)** | **91 (0)** |
 <!-- categorie:eind -->
 
 ## Kolommen
@@ -102,7 +147,7 @@ Tot nu toe is alleen Tirol ingedeeld.
 |---|---|
 | Hut, Land, Provincie, Gebied | Gebied is het gebergte, bijvoorbeeld Stubaier Alpen. Leeg bij de meeste almen, of als we het niet weten. Vul het bij een echte berghut in, dan telt die in de goede groep. |
 | Type | `bewaard`, `onbemand` of `geen slaapplaats`. Onbemand is een bivak of een hut zonder huttenwaard, waar je zelf voor alles zorgt. De eerste vulling komt uit OpenStreetMap; blijkt een bewaarde hut onbemand, zet dan hier `onbemand`. `geen slaapplaats` is een bemande hut of alm waar je alleen kunt eten en drinken; zet dat alleen neer als een bron het bevestigt, met die bron erbij. |
-| Categorie | Een van de zes hierboven, met de hand gekozen op naam, bron en slaapplaats. Leeg is nog niet ingedeeld. Hij moet passen bij Type: `onbemand` hoort bij `onbemand`, en `alm zonder slaapplaats` bij `geen slaapplaats`. |
+| Categorie | Een van de zes hierboven. Klopt er een niet, pas hem dan aan; wat er staat, wordt niet meer automatisch overschreven. Hij moet passen bij Type: `onbemand` hoort bij `onbemand`, en `alm zonder slaapplaats` bij `geen slaapplaats`. |
 | Open | Maanden, bijvoorbeeld `jun–sep`, `hele jaar` of `gesloten`. In de randmaanden is een hut vaak maar deels open. |
 | Richtprijs overnachting | Per volwassene per nacht voor de goedkoopste gewone slaapplaats (meestal het lager), van lid tot niet-lid. Staat er `(lid)` achter, dan vonden we alleen de ledenprijs. Uit de prijslijst van de hut zelf of van haar boekingspagina, dus geen verenigingstarieven of schattingen. |
 | Richtprijs halfpension | Per volwassene. Bij nagekeken hutten staat erbij of de overnachting erin zit; bij veel berghutten komt die er nog bovenop. |
