@@ -22,7 +22,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 71 | 0 | 46 | 25 | 24% | 25 (0) | 46 (0) | 7 | 0 |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 363 | 31 | 175 | 157 | 26% | 49 (27) | 314 (4) | 17 | 0 |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 221 | 1 | 94 | 126 | 15% | 51 (1) | 170 (0) | 20 | 0 |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 337 | 149 | 135 | 53 | 65% | 189 (147) | 148 (2) | 69 | 61 |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 329 | 149 | 129 | 51 | 66% | 188 (147) | 141 (2) | 69 | 69 |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 49 | 12 | 31 | 6 | 63% | 33 (12) | 16 (0) | 12 | 0 |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 0 | 13 | 3 | 41% | 2 (0) | 14 (0) | 0 | 0 |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 74 | 0 | 48 | 26 | 25% | 27 (0) | 47 (0) | 11 | 0 |
@@ -67,7 +67,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 | Italië | [Vercelli](hutten/IT-Vercelli.csv) | 33 | 0 | 23 | 10 | 23% | 6 (0) | 27 (0) | 8 | 0 |
 | Italië | [Verona](hutten/IT-Verona.csv) | 23 | 0 | 18 | 5 | 23% | 1 (0) | 22 (0) | 0 | 0 |
 | Italië | [Vicenza](hutten/IT-Vicenza.csv) | 35 | 0 | 16 | 19 | 15% | 2 (0) | 33 (0) | 20 | 0 |
-| **Totaal** | | **3510** | **221** | **2064** | **1225** | **30%** | **984 (212)** | **2526 (9)** | **1485** | **62** |
+| **Totaal** | | **3502** | **221** | **2058** | **1223** | **30%** | **983 (212)** | **2519 (9)** | **1485** | **70** |
 <!-- overzicht:eind -->
 
 Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtenstein liggen, staan apart in [buiten-de-vier-landen.csv](hutten/buiten-de-vier-landen.csv).
@@ -83,7 +83,7 @@ Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtens
 
 Tussen haakjes staat hoeveel er compleet zijn.
 
-**Tirol is hut voor hut nagezocht.** De andere provincies hebben een eerste indeling met de gegevens die we al hadden (`tools/tabellen/indelen.py`). Een hut is daar pas een berghut of een alm met slaapplaats als daar iets op wijst: bedden, een prijs, een boekingssite, een winterruimte, een alpenvereniging of, bij een berghut, het ingevulde gebergte. Alleen een naam als "rifugio" of "refuge" is niet genoeg. Daarom staan er nog veel hutten bij "slapen onbekend", ook bekende. Dat zoeken we uit als we die provincie aanvullen.
+**Tirol is hut voor hut nagezocht.** De hutten waarvan we nog niet weten of je er kunt slapen, staan met reden in [deze lijst](tirol-slapen-onbekend.md). De andere provincies hebben een eerste indeling met de gegevens die we al hadden (`tools/tabellen/indelen.py`). Een hut is daar pas een berghut of een alm met slaapplaats als daar iets op wijst: bedden, een prijs, een boekingssite, een winterruimte, een alpenvereniging of, bij een berghut, het ingevulde gebergte. Alleen een naam als "rifugio" of "refuge" is niet genoeg. Daarom staan er nog veel hutten bij "slapen onbekend", ook bekende. Dat zoeken we uit als we die provincie aanvullen.
 
 <!-- categorie:begin -->
 | Provincie | Berghut | Alm met slaapplaats | Alm zonder slaapplaats | Onbemand | Slapen onbekend | Anders |
@@ -93,7 +93,7 @@ Tussen haakjes staat hoeveel er compleet zijn.
 | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 38 (0) | 0 | 0 | 7 | 33 (0) | 0 |
 | [Salzburg](hutten/AT-Salzburg.csv) | 60 (30) | 7 (1) | 0 | 17 | 294 (0) | 2 (0) |
 | [Stiermarken](hutten/AT-Stiermarken.csv) | 78 (1) | 1 (0) | 0 | 20 | 139 (0) | 3 (0) |
-| [Tirol](hutten/AT-Tirol.csv) | 185 (145) | 59 (4) | 61 | 69 | 78 (0) | 15 (0) |
+| [Tirol](hutten/AT-Tirol.csv) | 185 (145) | 64 (4) | 69 | 69 | 64 (0) | 16 (0) |
 | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 37 (12) | 1 (0) | 0 | 12 | 11 (0) | 0 |
 | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 8 (0) | 2 (0) | 0 | 0 | 6 (0) | 0 |
 | [Bern](hutten/CH-Bern.csv) | 49 (0) | 1 (0) | 0 | 11 | 23 (0) | 1 (0) |
@@ -138,7 +138,7 @@ Tussen haakjes staat hoeveel er compleet zijn.
 | [Vercelli](hutten/IT-Vercelli.csv) | 18 (0) | 0 | 0 | 8 | 14 (0) | 1 (0) |
 | [Verona](hutten/IT-Verona.csv) | 1 (0) | 0 | 0 | 0 | 22 (0) | 0 |
 | [Vicenza](hutten/IT-Vicenza.csv) | 4 (0) | 0 | 0 | 20 | 31 (0) | 0 |
-| **Totaal** | **1611 (215)** | **88 (6)** | **62** | **1485** | **1720 (0)** | **91 (0)** |
+| **Totaal** | **1611 (215)** | **93 (6)** | **70** | **1485** | **1706 (0)** | **92 (0)** |
 <!-- categorie:eind -->
 
 ## Kolommen
