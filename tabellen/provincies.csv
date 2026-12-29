@@ -2,7 +2,7 @@ Land,Provincie,Soort,Hutten,Bewaard,Onbewaard,Compleet,Deels,Leeg,Met openingsma
 Oostenrijk,Karinthië,deelstaat,189,172,17,0,74,115,7,0,43,45,13,14,hutten/AT-Karinthie.csv
 Oostenrijk,Neder-Oostenrijk,deelstaat,96,93,3,0,67,29,9,1,32,55,25,26,hutten/AT-Neder-Oostenrijk.csv
 Oostenrijk,Opper-Oostenrijk,deelstaat,78,74,4,0,49,29,7,1,29,36,23,25,hutten/AT-Opper-Oostenrijk.csv
-Oostenrijk,Salzburg,deelstaat,380,365,15,22,166,192,69,42,158,65,22,22,hutten/AT-Salzburg.csv
+Oostenrijk,Salzburg,deelstaat,380,365,15,31,187,162,69,48,158,121,26,26,hutten/AT-Salzburg.csv
 Oostenrijk,Stiermarken,deelstaat,241,226,15,1,102,138,23,2,57,64,15,15,hutten/AT-Stiermarken.csv
 Oostenrijk,Tirol,deelstaat,467,417,50,112,200,155,160,147,266,245,44,48,hutten/AT-Tirol.csv
 Oostenrijk,Vorarlberg,deelstaat,61,49,12,12,37,12,29,16,46,41,54,63,hutten/AT-Vorarlberg.csv
