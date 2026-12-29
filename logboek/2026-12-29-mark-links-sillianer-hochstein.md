@@ -7,3 +7,4 @@
 
 ## Goed om te weten
 - `schets/data.json` heeft nog de oude link van de Sillianer Hütte. Die is niet aangepast, omdat Victor aan de schets werkt.
+- Later toegevoegd: ook `pottschacherhuette.at` toont gokreclame. De link gaat nu naar de pagina van de hut bij de Naturfreunde.
