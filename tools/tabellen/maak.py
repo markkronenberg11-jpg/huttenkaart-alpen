@@ -223,7 +223,7 @@ for h in huts:
     bron = 'OpenStreetMap' + (' · gebied: Wikidata' if geb else '') + (f" · prijs: {pr['u']}" + (f" ({pr['y']})" if pr.get('y') else '') if pr else '')
     r = dict.fromkeys(KOL, '')
     r.update({'Hut': h['n'], 'Land': LAND.get(land) or BUITEN[land], 'Provincie': prov, 'Gebied': geb,
-              'Type': 'onbewaard' if h.get('k') == 'b' else 'bewaard', 'Open': op,
+              'Type': 'onbemand' if h.get('k') == 'b' else 'bewaard', 'Open': op,
               'Richtprijs overnachting': nacht and mt + nacht, 'Richtprijs halfpension': half and mt + half,
               'Reserveren': ' · '.join(res), 'Foto': 'ja' if h.get('img') else 'nee', 'Bron': bron,
               'Opgehaald op': OSM_DATUM + (f' (prijs {PRIJS_DATUM})' if pr else ''), 'Opmerking': '; '.join(opm), 'Website': h.get('w', ''), 'Hoogte (m)': h['e'], 'Id': h['i']})

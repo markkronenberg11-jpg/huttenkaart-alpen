@@ -6,8 +6,9 @@ en maakt provincies.csv en het overzicht in tabellen/README.md opnieuw.
 import collections, sys
 from gemeen import HUTTEN, KOL, LAND, SOORT, TAB, lees, schrijf, slug, status, via
 
-PKOL = ['Land', 'Provincie', 'Soort', 'Hutten', 'Bewaard', 'Onbewaard', 'Compleet', 'Deels', 'Leeg', 'Met openingsmaanden',
-        'Met overnachtingsprijs', 'Met reserveren', 'Met foto', 'Gevuld (%)', 'Bewaard gevuld (%)', 'Bestand']
+# alle aantallen gaan over de bewaarde hutten; onbemande staan er los naast
+PKOL = ['Land', 'Provincie', 'Soort', 'Hutten', 'Compleet', 'Deels', 'Leeg', 'Met openingsmaanden',
+        'Met overnachtingsprijs', 'Met reserveren', 'Met foto', 'Gevuld (%)', 'Onbemand (telt niet mee)', 'Bestand']
 BEGIN, EIND = '<!-- overzicht:begin -->', '<!-- overzicht:eind -->'
 
 
@@ -32,8 +33,10 @@ for pad in sorted(HUTTEN.glob('*.csv')):
         if r['Id'] in gezien:
             fout.append(f"{pad.name} rij {n}: id {r['Id']} staat ook in {gezien[r['Id']]}")
         gezien[r['Id']] = pad.name
-        if r['Type'] not in ('bewaard', 'onbewaard'):
-            fout.append(f"{pad.name} rij {n}: type '{r['Type']}' moet bewaard of onbewaard zijn")
+        if r['Type'] == 'onbewaard':    # zo heette het eerst; kan nog uit een oudere branch komen
+            r['Type'] = 'onbemand'
+        if r['Type'] not in ('bewaard', 'onbemand'):
+            fout.append(f"{pad.name} rij {n}: type '{r['Type']}' moet bewaard of onbemand zijn")
         if r['Land'] in LAND.values():
             code = next(c for c, l in LAND.items() if l == r['Land'])
             if pad.name != f"{code}-{slug(r['Provincie'])}.csv":
@@ -49,20 +52,23 @@ for pad, rs in alle:
     schrijf(pad, KOL, rs)
     if pad.name.startswith('buiten-'):
         continue
-    st = collections.Counter(r['Status'] for r in rs)
     bew = [r for r in rs if r['Type'] == 'bewaard']
-    mist = collections.Counter(m for r in rs for m in r['Ontbreekt'].split(', ') if m)
+    st = collections.Counter(r['Status'] for r in bew)
+    mist = collections.Counter(m for r in bew for m in r['Ontbreekt'].split(', ') if m)
     prov.append(dict(zip(PKOL, [
-        rs[0]['Land'], rs[0]['Provincie'], SOORT[pad.name[:2]], len(rs), len(bew), len(rs) - len(bew),
-        st['compleet'], st['deels'], st['leeg'], *(len(rs) - mist[k] for k in ('open', 'prijs', 'reserveren', 'foto')),
-        gevuld(rs), gevuld(bew), f'hutten/{pad.name}'])))
+        rs[0]['Land'], rs[0]['Provincie'], SOORT[pad.name[:2]], len(bew),
+        st['compleet'], st['deels'], st['leeg'], *(len(bew) - mist[k] for k in ('open', 'prijs', 'reserveren', 'foto')),
+        gevuld(bew), len(rs) - len(bew), f'hutten/{pad.name}'])))
 volg = list(LAND.values())
 prov.sort(key=lambda p: (volg.index(p['Land']), p['Provincie']))
 schrijf(TAB / 'provincies.csv', PKOL, prov)
 
-md = ['| Land | Provincie | Hutten | Bewaard | Compleet | Deels | Leeg | Gevuld | Bewaard gevuld |', '|---|---|--:|--:|--:|--:|--:|--:|--:|']
-md += [f"| {p['Land']} | [{p['Provincie']}]({p['Bestand']}) | {p['Hutten']} | {p['Bewaard']} | {p['Compleet']} | {p['Deels']} | {p['Leeg']} | "
-       f"{p['Gevuld (%)']}% | {str(p['Bewaard gevuld (%)']) + '%' if p['Bewaard'] else '–'} |" for p in prov]
+md = ['| Land | Provincie | Hutten | Compleet | Deels | Leeg | Gevuld | Onbemand (telt niet mee) |', '|---|---|--:|--:|--:|--:|--:|--:|']
+md += [f"| {p['Land']} | [{p['Provincie']}]({p['Bestand']}) | {p['Hutten']} | {p['Compleet']} | {p['Deels']} | {p['Leeg']} | "
+       f"{str(p['Gevuld (%)']) + '%' if p['Hutten'] else '–'} | {p['Onbemand (telt niet mee)']} |" for p in prov]
+tot = {k: sum(p[k] for p in prov) for k in ('Hutten', 'Compleet', 'Deels', 'Leeg', 'Onbemand (telt niet mee)')}
+md.append('| **Totaal** | | ' + ' | '.join(f'**{tot[k]}**' for k in ('Hutten', 'Compleet', 'Deels', 'Leeg'))
+          + f" | **{gevuld([r for pad, rs in alle if not pad.name.startswith('buiten-') for r in rs if r['Type'] == 'bewaard'])}%** | **{tot['Onbemand (telt niet mee)']}** |")
 lees_mij = TAB / 'README.md'
 t = lees_mij.read_text(encoding='utf-8')
 voor, rest = t.split(BEGIN)

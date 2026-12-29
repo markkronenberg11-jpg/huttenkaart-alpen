@@ -1,6 +1,6 @@
 Hut,Land,Provincie,Gebied,Type,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
 Adamekhütte,Oostenrijk,Opper-Oostenrijk,Dachsteingebirge,bewaard,jun–sep,,,+43 664 5473481,telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,prijs,,https://www.adamek.at/,2196,w84131545
-Ahornalmhütte,Oostenrijk,Opper-Oostenrijk,Oberösterreichische Voralpen,bewaard,,,,+43 664 4875495,telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,,1336,w189436406
+Ahornalmhütte,Oostenrijk,Opper-Oostenrijk,Oberösterreichische Voralpen,onbemand,,,,+43 664 4875495,telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,telt niet mee,,,,1336,w189436406
 Almtalerhaus,Oostenrijk,Opper-Oostenrijk,Totes Gebirge,bewaard,mei–sep,,,almtalerhaus@aon.at · +43 664 4109665,e-mail of telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,prijs,,https://www.almtalerhaus.com/,714,w70214928
 Anlaufalm,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,anlaufalm@gmail.com · +43 676 3351277,e-mail of telefoon,ja,,OpenStreetMap,2026-12-23,,deels,"open, prijs",,https://www.anlaufalm.at/,982,w220099370
 Anton-Schosser-Hütte,Oostenrijk,Opper-Oostenrijk,Oberösterreichische Voralpen,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata · prijs: https://www.schosserhuette.at/reservierungen/,2026-12-23 (prijs 2026-12-27),,deels,"open, prijs, reserveren","prijslijst gevonden, overnachtingsprijs nog overnemen",https://www.schosserhuette.at/,1157,w231021223
@@ -15,7 +15,7 @@ Dümlerhütte,Oostenrijk,Opper-Oostenrijk,Warscheneckgruppe,bewaard,,,,,,nee,,Op
 Ebenforstalm,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,+436642244795,telefoon,ja,,OpenStreetMap,2026-12-23,,deels,"open, prijs",,https://www.steyr-nationalpark.at/aktivitaeten/sommer/wandern/almen-huetten/oesterreich-gastronomie/detail/430005179/ebenforstalm.html,1105,w195256876
 Ebenseer Hochkogelhaus,Oostenrijk,Opper-Oostenrijk,Totes Gebirge,bewaard,,,,hochkogelhaus@naturfreunde.at · +43 676 839 40 493,e-mail of telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,https://hochkogelhaus.naturfreunde.at/,1558,w166709019
 Ennser Hütte,Oostenrijk,Opper-Oostenrijk,Reichraminger Hintergebirge,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, reserveren",,,1296,w121408086
-Feichtauhütte,Oostenrijk,Opper-Oostenrijk,Oberösterreichische Voralpen,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, reserveren",,https://www.alpenverein.at/feichtauhuette/,1360,w119140611
+Feichtauhütte,Oostenrijk,Opper-Oostenrijk,Oberösterreichische Voralpen,onbemand,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,telt niet mee,,,https://www.alpenverein.at/feichtauhuette/,1360,w119140611
 Freithofberg Alm,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,952,w479040353
 Gablonzer Hütte,Oostenrijk,Opper-Oostenrijk,Dachsteingebirge,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, reserveren",,https://www.gablonzerhuette.at/,1522,w81020836
 Gasselhütte,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,info@gasselhoehle.at · +43 680 1127544,e-mail of telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.gasselhoehle.at/,1211,w125055131
@@ -34,7 +34,7 @@ Hochleckenhaus,Oostenrijk,Opper-Oostenrijk,Höllengebirge,bewaard,,,,hochleckenh
 Hochsteinalm,Oostenrijk,Opper-Oostenrijk,,bewaard,dec–okt,,,info@hochsteinalm.at · +43 664 9875221,e-mail of telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"prijs, foto",openingstijd in OpenStreetMap: Dec-Oct We-Su 10:00+,http://www.hochsteinalm.at,917,w195336966
 Hofalm,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,,,ja,,OpenStreetMap,2026-12-23,,deels,"open, prijs, reserveren",,,1335,w110183140
 Hoisnradalm,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,office@hoisnradalm.at,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",openingstijd in OpenStreetMap: May 01+ We-Su 10:00+; PH 10:00+,https://www.hoisnradalm.at/,969,n734536909
-Lambacher Hütte,Oostenrijk,Opper-Oostenrijk,Totes Gebirge,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, reserveren",,https://www.alpenverein.at/lambacherhuette/,1432,w204040735
+Lambacher Hütte,Oostenrijk,Opper-Oostenrijk,Totes Gebirge,onbemand,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,telt niet mee,,,https://www.alpenverein.at/lambacherhuette/,1432,w204040735
 Landesjugendhaus Losenstein,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,402,w85673111
 Linzer Haus / Wurzeralm,Oostenrijk,Opper-Oostenrijk,Warscheneckgruppe,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, reserveren",,http://www.linzerhaus.com/,1385,w112282882
 Lodge,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://www.lodge.at/,2042,w85485438
@@ -73,7 +73,7 @@ Traunsteinhaus,Oostenrijk,Opper-Oostenrijk,,bewaard,,,,Kurt_Birgit@Traunsteinhau
 Welser Hütte,Oostenrijk,Opper-Oostenrijk,Totes Gebirge,bewaard,jun–sep,,,welserhuette@gmail.com · +43 7616 8088,e-mail of telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,prijs,,https://www.welserhuette-gruenau.com/,1725,w174282665
 Wiesberghaus,Oostenrijk,Opper-Oostenrijk,Dachsteinmassiv,bewaard,,,,wiesberghaus@gmx.at · +43 664 3517 567,e-mail of telefoon,ja,,OpenStreetMap · gebied: Wikidata · prijs: https://www.wiesberghaus.at/,2026-12-23 (prijs 2026-12-27),,deels,"open, prijs","prijslijst gevonden, overnachtingsprijs nog overnemen",https://www.wiesberghaus.at/,1884,w124510761
 Zellerhütte,Oostenrijk,Opper-Oostenrijk,Totes Gebirge,bewaard,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, reserveren",,,1575,w187225847
-Gosauer Brückl-Haus,Oostenrijk,Opper-Oostenrijk,,onbewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://www.alpenverein.at/gosauerbruecklhaus,755,w54807396
-Hochsalmhütte,Oostenrijk,Opper-Oostenrijk,,onbewaard,,,,,,nee,,OpenStreetMap · prijs: https://www.sportlerhof.at/index.php/ferienwohnungen-und-raumlichkeiten/wohlfuehlzimmer-hochsalm,2026-12-23 (prijs 2026-12-27),,leeg,"open, prijs, reserveren, foto","prijslijst gevonden, overnachtingsprijs nog overnemen",https://www.sportlerhof.at/index.php/hochsalm,1255,w385763329
-Oscher Hütte,Oostenrijk,Opper-Oostenrijk,,onbewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,888,n8404234421
-Wolfswiesenhütte,Oostenrijk,Opper-Oostenrijk,,onbewaard,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1060,w448111483
+Gosauer Brückl-Haus,Oostenrijk,Opper-Oostenrijk,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,https://www.alpenverein.at/gosauerbruecklhaus,755,w54807396
+Hochsalmhütte,Oostenrijk,Opper-Oostenrijk,,onbemand,,,,,,nee,,OpenStreetMap · prijs: https://www.sportlerhof.at/index.php/ferienwohnungen-und-raumlichkeiten/wohlfuehlzimmer-hochsalm,2026-12-23 (prijs 2026-12-27),,telt niet mee,,"prijslijst gevonden, overnachtingsprijs nog overnemen",https://www.sportlerhof.at/index.php/hochsalm,1255,w385763329
+Oscher Hütte,Oostenrijk,Opper-Oostenrijk,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,888,n8404234421
+Wolfswiesenhütte,Oostenrijk,Opper-Oostenrijk,,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1060,w448111483
