@@ -1,12 +1,12 @@
 # Oostenrijk: berghutten die nog op de kaart ontbreken
 
-Gezocht op 29 december 2026, nadat de Rudolfshütte bleek te ontbreken. Er is nog niets toegevoegd aan de kaart of de tabellen: deze lijst is eerst om te bekijken.
+Gezocht op 29 december 2026, nadat de Rudolfshütte bleek te ontbreken. De 26 hutten van groep 1 en 2 staan sinds 29 december in de tabellen. Op de kaart komen ze via een eigen pull request.
 
 **Waarom ze ontbreken:** we namen uit OpenStreetMap alleen plekken over die daar als berghut of bivak staan. Deze staan er als hotel, pension, restaurant of vakantiehuis. Een paar staan er wel als berghut, maar zijn anders ingetekend (als "relatie"), en die sloeg ons script over.
 
 ## 1. Toevoegen: berghutten waar je kunt slapen (18)
 
-De laatste drie zijn hutten waar je zelf kookt. Of die als "onbemand" tellen, kijken we bij het toevoegen na.
+De laatste drie zijn hutten waar je zelf kookt. Die staan in de tabel als "onbemand" en tellen niet mee.
 
 | Hut | Provincie | Hoogte (m) | Slapen | Waarom gemist | Bron |
 |---|---|--:|---|---|---|
@@ -31,18 +31,18 @@ De laatste drie zijn hutten waar je zelf kookt. Of die als "onbemand" tellen, ki
 
 ## 2. Toevoegen zonder slaapplaats (8)
 
-Handig om onderweg te eten. Ze tellen niet mee. "Geen slaapplaatsen genoemd" is geen bewijs dat slapen niet kan; dat kijken we per hut nog na.
+Handig om onderweg te eten. Ze tellen niet mee. Alleen van de Bockhartseehütte weten we niet zeker of je er kunt slapen; die staat als "slapen onbekend" en telt wel mee.
 
 | Hut | Provincie | Hoogte (m) | Slapen | Bron |
 |---|---|--:|---|---|
 | [Kals-Matreier-Törlhaus](https://www.openstreetmap.org/node/282782639) | Tirol | 2207 | slapen kan niet | [Bergwelten](https://www.bergwelten.com/h/kals-matreier-toerlhaus) |
 | [Spannagelhaus](https://www.openstreetmap.org/way/135564255) | Tirol | 2531 | sinds de nieuwbouw van 2013 alleen restaurant | [Wikipedia](https://de.wikipedia.org/wiki/Spannagelhaus) |
-| [Schönwieshütte](https://www.openstreetmap.org/way/92335833) | Tirol | 2266 | geen slaapplaatsen genoemd | [Bergwelten](https://www.bergwelten.com/h/schoenwieshuette) |
-| [Grüne-Wand-Hütte](https://www.openstreetmap.org/way/178028436) | Tirol | 1438 | geen slaapplaatsen genoemd | [Bergwelten](https://www.bergwelten.com/h/gruene-wand-huette) |
+| [Schönwieshütte](https://www.openstreetmap.org/way/92335833) | Tirol | 2266 | slapen kan niet | [Bergwelten](https://www.bergwelten.com/h/schoenwieshuette) |
+| [Grüne-Wand-Hütte](https://www.openstreetmap.org/way/178028436) | Tirol | 1438 | slapen kan niet | [Bergwelten](https://www.bergwelten.com/h/gruene-wand-huette) |
 | [Bockhartseehütte](https://www.openstreetmap.org/way/83896183) | Salzburg | 1950 | geen slaapplaatsen genoemd | [Bergwelten](https://www.bergwelten.com/h/bockhartseehuette) |
-| [Bergalm](https://www.openstreetmap.org/relation/12811803) | Salzburg | 1256 | geen slaapplaatsen genoemd | [Bergwelten](https://www.bergwelten.com/h/bergalm) |
+| [Bergalm](https://www.openstreetmap.org/relation/12811803) | Salzburg | 1256 | slapen kan niet | [Bergwelten](https://www.bergwelten.com/h/bergalm) |
 | [Hochwurzenhütte](https://www.openstreetmap.org/way/147250730) | Stiermarken | 1850 | slapen kan alleen in andere gebouwen | [eigen website](https://www.hochwurzen.at/) |
-| [Anningerhaus](https://www.openstreetmap.org/way/27556083) | Neder-Oostenrijk | 625 | geen slaapplaatsen genoemd | [Bergwelten](https://www.bergwelten.com/h/anningerhaus) |
+| [Anningerhaus](https://www.openstreetmap.org/way/27556083) | Neder-Oostenrijk | 625 | slapen kan niet | [Bergwelten](https://www.bergwelten.com/h/anningerhaus) |
 
 ## 3. Twijfel (28)
 
