@@ -37,9 +37,12 @@ def schrijf(pad, kol, rijen):
         w.writerows(rijen)
 
 
+# alleen 'bewaard' telt mee; de andere staan wel in de tabel, maar hoeven niet te worden aangevuld
+TYPES = ('bewaard', 'onbemand', 'geen slaapplaats')
+
+
 def status(r):
-    # onbemande hutten staan wel in de tabel, maar tellen niet mee en hoeven niet te worden aangevuld
-    if r['Type'] == 'onbemand':
+    if r['Type'] in TYPES[1:]:
         r['Ontbreekt'], r['Status'] = '', 'telt niet mee'
         return
     mist = [n for k, n in NODIG if not r[k].strip() or (k == 'Foto' and r[k].strip().lower() == 'nee')]
