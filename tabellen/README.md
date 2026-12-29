@@ -15,7 +15,7 @@ Klik op een provincie voor de hutten. "Gevuld" is het aandeel van de vier velden
 <!-- overzicht:begin -->
 | Land | Provincie | Hutten | Bewaard | Compleet | Deels | Leeg | Gevuld | Bewaard gevuld |
 |---|---|--:|--:|--:|--:|--:|--:|--:|
-| Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 189 | 172 | 23 | 73 | 93 | 31% | 33% |
+| Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 189 | 172 | 26 | 78 | 85 | 33% | 36% |
 | Oostenrijk | [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 96 | 93 | 0 | 67 | 29 | 25% | 26% |
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 78 | 74 | 0 | 49 | 29 | 23% | 25% |
 | Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 380 | 365 | 31 | 187 | 162 | 26% | 26% |
