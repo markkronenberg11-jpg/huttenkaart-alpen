@@ -5,4 +5,4 @@
 - Hochsteinhütte: `hochsteinhuette.at` staat te koop. De link gaat nu naar de eigen website, www.hochsteinhütte.at.
 
 ## Goed om te weten
-- `schets/data.json` heeft dezelfde oude links. Die is niet aangepast, omdat Victor aan de schets werkt.
+- `schets/data.json` heeft nog de oude link van de Sillianer Hütte. Die is niet aangepast, omdat Victor aan de schets werkt.
