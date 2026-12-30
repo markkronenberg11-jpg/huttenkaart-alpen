@@ -1,0 +1,25 @@
+// Toppen zonder pad tot de top: stippellijn, waarschuwing, tocht, vrije route en GPX. node tools/tests/toptest.js [url] [map] [computer|telefoon]
+const {chromium}=require('playwright'),fs=require('fs');
+(async()=>{const url=process.argv[2]||'http://localhost:8765/',dir=process.argv[3],wie=process.argv[4]||'computer';let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'FOUT',wie,n,x)};
+const RIM='p26864448',BRIT='Britanniahütte';
+const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+const c=await b.newContext(wie==='telefoon'?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1100,height:800}}),pg=await c.newPage();pg.on('pageerror',e=>ok('geen paginafout',false,e.message));
+const klaar=()=>pg.waitForFunction(()=>window.__map&&document.querySelectorAll('#names option').length>1000,null,{timeout:60000});
+const feats=s=>pg.evaluate(s=>{const d=__map.getSource(s)._data;return (d.geojson||d).features.map(f=>({p:f.properties,n:f.geometry.coordinates.length,t:f.geometry.type}))},s);
+const shot=x=>dir?pg.screenshot({path:`${dir}/t-${wie}-${x}.png`}):0,hash=async h=>{await pg.evaluate(h=>{location.hash=h},h);await pg.waitForTimeout(1500)};
+await pg.goto(url+'#'+RIM);await klaar();await pg.waitForSelector('#peak [data-r]');
+const t=await pg.locator('#peak').innerText();ok('Rimpfischhorn staat op de kaart',/Rimpfischhorn/.test(t)&&t.includes(BRIT)&&/geen pad/.test(t),t.match(/laatste \d+ m geen pad/)?.[0]);
+await pg.locator('#peak [data-r]',{hasText:BRIT}).click();await pg.waitForSelector('#pprof .tmsg');await pg.waitForTimeout(3000);
+const s=await feats('sel');ok('laatste stuk apart als stippellijn',s.length===2&&s[1].p.gap===1&&s[1].n===2);await shot('rimpfischhorn');
+const hut=await pg.evaluate(async([n,p])=>{const [h,c]=await Promise.all(['huts.json','climbs.json'].map(u=>fetch(u).then(r=>r.json())));return h.find(x=>x.n===n&&c.some(k=>k.a===x.i&&k.b===p)).i},[BRIT,RIM]);
+await hash('tocht='+hut+','+RIM);await pg.waitForSelector('.tsum',{timeout:30000});await pg.waitForTimeout(1500);
+ok('tocht hut naar top',/geen pad/.test(await pg.locator('#tour').innerText())&&(await feats('tour')).some(f=>f.p.gap),(await pg.locator('.tsum').innerText()).replace(/\n/g,' '));await shot('tocht');
+const [dl]=await Promise.all([pg.waitForEvent('download'),pg.evaluate(()=>document.getElementById('tgpx').click())]);const gpx=fs.readFileSync(await dl.path(),'utf8');
+const pts=[...gpx.matchAll(/<trkpt lat="([\d.]+)" lon="([\d.]+)"/g)].map(m=>[+m[1],+m[2]]),e=pts[pts.length-1];ok('GPX stopt waar het pad ophoudt',Math.hypot((e[0]-46.0231)*111,(e[1]-7.8840)*77)>.4&&/geen bekend pad/.test(gpx),pts.length+' punten');
+await hash('tocht=@46.0560,7.9380|~'+RIM);await pg.waitForFunction(()=>/7\.9380/.test(decodeURIComponent(location.hash))&&!/berekenen/.test(document.getElementById('tstat')?.textContent||'')&&document.querySelector('.tsum'),null,{timeout:30000}).catch(()=>{});await pg.waitForTimeout(4000);
+ok('vrije route naar de top',(await feats('tour')).some(f=>f.p.gap),(await pg.locator('.tsum').innerText().catch(()=>'-')).replace(/\n/g,' '));
+await hash('p'+(await pg.evaluate(()=>fetch('peaks.json').then(r=>r.json()).then(p=>p.find(x=>x.n==='Nadelhorn'&&x.e>4000).i))).slice(1));
+const n=await pg.locator('#peak').innerText();ok('Nadelhorn heeft een gewone route',/Mischabelhütte/.test(n)&&!/geen pad/.test(n));
+const leeg=await pg.evaluate(async()=>{const [p,c]=await Promise.all(['peaks.json','climbs.json'].map(u=>fetch(u).then(r=>r.json())));const s=new Set(c.map(x=>x.b));return p.find(x=>!s.has(x.i)&&x.e>3900).i});await hash(leeg);
+ok('top zonder route zegt dat',/Geen route bekend/.test(await pg.locator('#peak').innerText()),(await pg.locator('#peak h2').innerText()));
+await b.close();console.log(bad?bad+' fout':'alles goed');process.exit(bad?1:0)})();
