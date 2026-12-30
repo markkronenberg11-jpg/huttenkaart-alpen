@@ -23,6 +23,12 @@
   - **Hutfilters die de hut niet haalt:** hoogte, regio, prijs, parkeren, reserveren, gletsjer, klettersteig of top.
   - De pop-up gaat dicht met × of Esc, en houdt de knoppen Nieuwe tocht hier en Gegevens.
   - Getest met Starkenburger Hütte (5:30 uur, langste wandeldag 5:00) en Dresdner Hütte (9:50 uur, en buiten het filter op hoogte).
+- **Wat niet past, staat niet meer bij de keuzes** (na feedback van Victor: het filter op hoogte deed het niet meer).
+  - Een keuze past als alle stukken route passen, de hut waar je aankomt door de hutfilters komt en je binnen je langste wandeldag blijft. Dat geldt ook voor buurhutten; die stonden eerst grijs tussen de keuzes.
+  - Klik je een hut aan die niet past, dan zegt de pop-up waarom: een hutfilter, een stuk route (T, gletsjer, klettersteig) of te lang.
+  - Met **Toch toevoegen** ga je er toch heen. Je krijgt dan de weg die bij de keuzes hoorde, of anders de snelste weg.
+  - Code: `allC()` geeft alle bereikbare hutten, `cands()` alleen de passende, `toch(b)` de weg voor Toch toevoegen.
+  - Getest met een filter op hoogte tot 2200 m: de Starkenburger Hütte (2237 m) staat niet bij de keuzes, de pop-up noemt de hoogte, en Toch toevoegen geeft één dag via de Seducker Hochalm.
 
 ## Voorstellen en open vragen
 
@@ -31,3 +37,4 @@
 ## Besluiten
 
 - Een hut waar je langs loopt, hoeft niet door de hutfilters te komen.
+- Hutten die niet bij je filters passen, staan niet bij de keuzes. Je kunt er wel heen met Toch toevoegen in de pop-up.
