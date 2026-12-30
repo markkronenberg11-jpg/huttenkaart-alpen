@@ -5,7 +5,12 @@ info.json: {hut-id: {c: soort, o: open, p: overnachting, hp: halfpension, r: [li
 import csv, json, pathlib, re, sys
 T, SITE, LAND = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
 MND = dict(jan='januari', feb='februari', mrt='maart', apr='april', mei='mei', jun='juni', jul='juli', aug='augustus', sep='september', okt='oktober', nov='november', dec='december')
-SOORT = {'berghut': 'b', 'alm met slaapplaats': 'm', 'alm zonder slaapplaats': 'z', 'onbemand': 'o', 'slapen onbekend': 's'}
+def soort(r):
+    """b berghut, m alm met slaapplaats, z alm zonder, o onbemand, g andere plek zonder slaapplaats, s slapen onbekend"""
+    if r['Type'] == 'onbemand': return 'o'
+    if r['Slapen'] == 'false': return 'z' if r['Type'] == 'alm' else 'g'
+    if r['Type'] == 'anders': return ''
+    return {'berghut': 'b', 'alm': 'm'}.get(r['Type'], 's') if r['Slapen'] else 's'
 # opmerkingen die voor onszelf zijn en niet voor bezoekers van de kaart
 INTERN = re.compile(r'navragen|nakijken|niet gevonden|overnemen|opvragen|op de kaart|mogelijk dubbel|automatisch te lezen|gokreclame|gehackt|deze bron|'
                     r'slapen is niet bekend|winterruimte|niet op de website|over slapen staat|OpenStreetMap|gevonden websites|bronnen spreken|bezoeker|noemt ze niet|noemt alleen|'
@@ -21,31 +26,33 @@ def open_tekst(o):
     return ' en '.join(d)
 
 H = {h['i']: h for h in json.load(open(SITE / 'huts.json', encoding='utf-8'))}
-F = {r['Id']: r for f in (T / 'fotos').glob(f'{LAND}-*.csv') for r in csv.DictReader(open(f, encoding='utf-8'))}
+F = {r['ID']: r for f in (T / 'fotos').glob(f'{LAND}-*.csv') for r in csv.DictReader(open(f, encoding='utf-8'))}
+E = {r['ID']: r for r in csv.DictReader(open(pathlib.Path(__file__).with_name('kaart-extra.csv'), encoding='utf-8'))}
 uit = {}; tel = {}
 for f in sorted((T / 'hutten').glob(f'{LAND}-*.csv')):
     for r in csv.DictReader(open(f, encoding='utf-8')):
-        h = H[r['Id']]; x = {}
-        s = 'g' if r['Type'] == 'geen slaapplaats' and r['Categorie'] == 'anders' else SOORT.get(r['Categorie'])
+        h = H[r['ID']]; x = {}
+        s = soort(r); e = E.get(r['ID'], {'Boekingslink': '', 'Opmerking': ''})
         if s: x['c'] = s
         if r['Nagekeken op']:
             if r['Open']: x['o'] = open_tekst(r['Open'])
-            if r['Type'] != 'geen slaapplaats':
+            if r['Slapen'] != 'false':
                 if r['Richtprijs overnachting'].startswith('€'): x['p'] = r['Richtprijs overnachting']
-                if r['Richtprijs halfpension']: x['hp'] = r['Richtprijs halfpension']
-            if r['Reserveren']: x['r'] = [y for y in re.split(r' · |; ', r['Reserveren']) if y]
+                if r['Richtprijs halfpension'] not in ('', '-'): x['hp'] = r['Richtprijs halfpension']
+            c = [y for k in (e['Boekingslink'], r['Mail'], r['Telefoon']) for y in re.split(r' · |; ', k) if y] or ['niet nodig'] * (r['Reserveren via'] == 'niet nodig')
+            if c: x['r'] = c
             if r['Reserveren via'] == 'aanvraagformulier': x['v'] = 1
-            t = '; '.join(y.strip() for y in r['Opmerking'].split(';') if y.strip() and not INTERN.search(y))
+            t = '; '.join(y.strip() for y in e['Opmerking'].split(';') if y.strip() and not INTERN.search(y))
             if t: x['t'] = t[0].upper() + t[1:]
             b = re.search(r'https?://\S+', r['Bron'].split('foto:')[0])
             if b: x['b'] = b[0]
-            if 'heeft een winterruimte' in r['Opmerking'] and h.get('wr') != 'yes': x['wr'] = 1
+            if 'heeft een winterruimte' in e['Opmerking'] and h.get('wr') != 'yes': x['wr'] = 1
             x['d'] = r['Nagekeken op']
             if r['Website'] != h.get('w', ''): x['w'] = r['Website']
-        p = F.get(r['Id'])
-        if p and (SITE / 'img' / f"{r['Id']}.webp").exists():
+        p = F.get(r['ID'])
+        if p and (SITE / 'img' / f"{r['ID']}.webp").exists():
             x.update(img=2, ic=f"{p['Maker']} · {p['Licentie']}", iu=p['Foto'])
-        if x: uit[r['Id']] = x
+        if x: uit[r['ID']] = x
         for k in x: tel[k] = tel.get(k, 0) + 1
 json.dump(uit, open(SITE / 'info.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 print(len(uit), 'hutten', tel)
