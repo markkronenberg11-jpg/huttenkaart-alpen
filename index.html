@@ -112,8 +112,8 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .flag.fl{background:#dff1df;color:#245c24}.flag.fn{background:#f6e2d6;color:#7a3a12}.flag.fk{background:#e2ecf8;color:#24456e}
 .flag.fc{background:#e7e1f5;color:#4b3a7a}
 .flag.flt{background:#dde9f2;color:#1f4a6b}
-.tlift{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:15px;cursor:pointer}.tlift input{width:18px;height:18px;margin:0}
 .tdal{margin:8px 0 0;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.tlt{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#dde9f2;color:#1f4a6b;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}.tlt button{flex:none;min-height:34px;padding:0 12px;border-radius:8px;border:0;background:#1f4a6b;color:#fff;font-weight:600;cursor:pointer}
 .tov{margin-top:12px}.tov a{color:inherit;text-decoration:underline}.tov h3{font-size:18px;margin:0 0 4px}.tov ul{margin:0;padding-left:18px}
 .tbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .tbar button{min-height:40px;padding:0 12px;border-radius:8px;border:0;background:var(--chip);color:var(--ink);font-weight:600;cursor:pointer}
@@ -649,33 +649,35 @@ function drawProf(p){
 }
 
 // ---------- tocht ----------
-let tour=[],tmode=false,tmsg='',tsel='std',tlift=false;const PTD=new Set();
-try{if(!tour.length)tour=JSON.parse(localStorage.getItem('hk4-t')||'[]');tsel=localStorage.getItem('hk4-ts')||'std';tlift=localStorage.getItem('hk4-tl')==='1'}catch(e){}
+let tour=[],tmode=false,tmsg='',tsel='std';const PTD=new Set();
+try{if(!tour.length)tour=JSON.parse(localStorage.getItem('hk4-t')||'[]');tsel=localStorage.getItem('hk4-ts')||'std'}catch(e){}
 const links=id=>HM[id]?[...HM[id].rs,...HM[id].cs]:PM[id]?PM[id].cs:[];
 const legOf=(a,b)=>links(a).find(r=>(r.a===a&&r.b===b)||(r.a===b&&r.b===a));
-const raw=id=>id[0]==='~'?id.slice(1):id;
+// ~id = over de paden, ^@lat,lon = met de lift naar dit punt (het station)
+const raw=id=>id[0]==='~'||id[0]==='^'?id.slice(1):id;
 const splitT=h=>{h=decodeURIComponent(h);return (h.includes('|')||h.includes('@'))?h.split('|'):h.split(',')};
-const isCustom=id=>id[0]==='~'||id[0]==='@';
+const isCustom=id=>id[0]==='~'||id[0]==='@'||id[0]==='^';
 const PTE={},PTN={};
 const TNODE=id=>{const r=raw(id);if(r[0]==='@'){const [la,lo]=r.slice(1).split(',').map(Number);return {i:r,n:PTN[r]||'Eigen punt',la,lo,pt:1,e:PTE[r]??''}}return NODE(r)};
 const validId=id=>{const r=raw(id);return r[0]==='@'?/^@-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(r):!!NODE(r)};
 const dinT=(km,up,dn)=>{const h=km/4,v=up/300+dn/500;return Math.max(h,v)+Math.min(h,v)/2};
 const CR={};
-// Met liften (tlift): de lift telt niet mee als lopen. km, ↑ en ↓ zijn alleen het lopen; de rijtijd komt bij de looptijd.
+// Met een lift: de lift telt niet mee als lopen. km, ↑ en ↓ zijn alleen het lopen; de rijtijd komt bij de looptijd.
 const LNAAM={cable_car:'kabelbaan',gondola:'gondel',mixed_lift:'gondel- en stoeltjeslift',chair_lift:'stoeltjeslift'};
-function customLeg(a,b,lift=tlift){const k=a.i+'>'+b.i+(lift?'+l':'');if(!CR[k])CR[k]=(async()=>{const r=await PathRouter.route([a.lo,a.la],[b.lo,b.la],{lift});
+function customLeg(a,b,lift=false){const k=a.i+'>'+b.i+(lift?'+l':'');if(!CR[k])CR[k]=(async()=>{const r=await PathRouter.route([a.lo,a.la],[b.lo,b.la],{lift});
   const lf=r.lift||[],lk=lf.reduce((s,x)=>s+x.km,0),pr=await PathRouter.profile(r.g,r.km+lk);
   const up=Math.max(0,pr.up-lf.reduce((s,x)=>s+x.up,0)),dn=Math.max(0,pr.dn-lf.reduce((s,x)=>s+x.dn,0)),lt=lf.reduce((s,x)=>s+x.t,0);
   return {...r,...pr,up,dn,lt,dk:r.km+lk,t:dinT(r.km,up,dn)+lt}})();CR[k].catch(()=>delete CR[k]);return CR[k]}
 const RERR={sleep:'Daar ligt geen pad, dus de route is niet veranderd. Zoom in en sleep de lijn precies op een pad.',ver:'Dit punt ligt te ver van het vorige punt (meer dan '+PathRouter.MAXKM+' km hemelsbreed). Klik eerst een punt daartussen.',geenpad:'Er ligt geen pad of weg in de buurt van dit punt. Klik dichter bij een pad.',geenverbinding:'Ik vind geen verbinding over de paden tussen deze twee punten.',geen:'Hier zijn geen paden gevonden.'};
 async function tourLegs(){const L=[];
  for(let i=0;i+1<tour.length;i++){const a=TNODE(tour[i]),b=TNODE(tour[i+1]);
+  if(tour[i+1][0]==='^'){const c=await liftLeg(a,b);if(a.pt)PTE[a.i]=c.p[0][1];PTE[b.i]=c.p[c.p.length-1][1];L.push({r:{gl:0,vf:0,custom:1,T:0,unk:0},fw:true,a,b,km:0,dk:c.km,up:0,dn:0,t:c.t,lt:c.t,lift:[c],T:0,g:[[a.la,a.lo],[b.la,b.lo]],p:c.p,ti:i});continue}
   if(isCustom(tour[i+1])||a.pt){let c;try{c=await customLeg(a,b)}catch(e){return {L,err:RERR[e.message]||'De route kon niet berekend worden.',at:i+1}}
    if(a.pt)PTE[a.i]=c.p[0][1];if(b.pt)PTE[b.i]=c.p[c.p.length-1][1];
-   L.push({r:{gl:0,vf:c.vf,custom:1,T:c.T,unk:c.unk},fw:true,a:TNODE(tour[i]),b:TNODE(tour[i+1]),km:c.km,up:c.up,dn:c.dn,t:c.t,lt:c.lt,lift:c.lift,dk:c.dk,T:c.T,g:c.g,p:c.p});continue}
+   L.push({r:{gl:0,vf:c.vf,custom:1,T:c.T,unk:c.unk},fw:true,a:TNODE(tour[i]),b:TNODE(tour[i+1]),km:c.km,up:c.up,dn:c.dn,t:c.t,lt:c.lt,lift:c.lift,dk:c.dk,T:c.T,g:c.g,p:c.p,ti:i});continue}
   const r=legOf(raw(tour[i]),tour[i+1]);if(!r)continue;const fw=r.a===raw(tour[i]);
   L.push({r,fw,a,b,km:r.km,up:fw?r.up:r.dn,dn:fw?r.dn:r.up,t:fw?r.tab:r.tba,T:r.T,
-   g:fw?r.g:r.g.slice().reverse(),p:fw?r.p:r.p.map(([d,e])=>[r.km-d,e]).reverse()})}
+   g:fw?r.g:r.g.slice().reverse(),p:fw?r.p:r.p.map(([d,e])=>[r.km-d,e]).reverse(),ti:i})}
  return {L}}
 function tourEnter(fit){tour=tour.filter(validId);if(tour.length&&!(HM[tour[0]]||tour[0][0]==='@'))tour=[];
  for(let i=1;i<tour.length;i++)if(!isCustom(tour[i])&&!legOf(raw(tour[i-1]),tour[i]))tour[i]='~'+tour[i];
@@ -685,7 +687,7 @@ function tourExit(){tmode=false;tgen++;dragShow(null);side.classList.remove('sli
 // Elke wijziging gaat via tourDo: na elkaar, zodat een tweede klik tijdens het rekenen niet verloren gaat.
 let tq=Promise.resolve(),THIST=[],tgen=0;
 const ptId=q=>'@'+q.lat.toFixed(5)+','+q.lng.toFixed(5);
-const isVia=i=>i>0&&i<tour.length-1&&tour[i][0]==='@';
+const isVia=i=>i>0&&i<tour.length-1&&(tour[i][0]==='@'||tour[i][0]==='^');
 function tourDo(f){const g=tgen;tq=tq.then(async()=>{if(!tmode||g!==tgen)return;const old=tour;let nw;tmsg='';
   const busy=setTimeout(()=>{const e=$('tstat');if(e)e.textContent='Route over de paden berekenen…'},150);
   try{nw=await f(old.slice())}catch(e){tmsg=RERR[e.message]||'De route kon niet berekend worden. Probeer het nog eens.'}finally{clearTimeout(busy)}
@@ -709,7 +711,7 @@ function tourAdd(id){if(!validId(id))return;
 // Punt i verplaatsen (ins=false) of een nieuw punt vóór i invoegen (ins=true). Het stuk erna loopt dan over de paden.
 function tourPoint(i,ll,ins){dragShow([ll.lng,ll.lat]);return tourDo(async t=>{let id;try{id=await onPath(ptId(ll),400)}catch(e){throw e.message==='geenpad'?new Error('sleep'):e}t.splice(i,ins?0:1,id);
   if(t[i+1]&&!isCustom(t[i+1]))t[i+1]='~'+t[i+1];return t})}
-function tourDrop(i){return tourDo(async t=>{t.splice(i,1);const a=t[i-1],b=t[i];if(a&&b&&tsel==='std'&&b[0]==='~'&&legOf(raw(a),raw(b)))t[i]=raw(b);return t})}
+function tourDrop(i){return tourDo(async t=>{t.splice(i,1);if(t[i]&&t[i][0]==='^')t[i]=raw(t[i]);const a=t[i-1],b=t[i];if(a&&b&&tsel==='std'&&b[0]==='~'&&legOf(raw(a),raw(b)))t[i]=raw(b);return t})}
 function dragShow(p,nb=[]){map.getSource('tdrag')?.setData({type:'FeatureCollection',features:!p?[]:[...nb.map(n=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[n.lo,n.la],p]}})),{type:'Feature',properties:{},geometry:{type:'Point',coordinates:p}}]})}
 const near6=(p,l,r=6)=>map.queryRenderedFeatures([[p.x-r,p.y-r],[p.x+r,p.y+r]],{layers:l})[0];
 // Een eigen punt vlak bij een hut: wat het dichtst bij de klik ligt, telt.
@@ -721,6 +723,7 @@ function tourClick(e,h,pk,rr){
  if(near6(e.point,['t-pt']))return;
  if(pk)return tourAdd(pk.properties.i);
  const ln=near6(e.point,['t-hit'],1);if(ln)return tourPoint(ln.properties.ix,e.lngLat,true);
+ const lf=near6(e.point,['o-aerial'],5);if(lf&&LNAAM[lf.properties.c]&&tour.length)return tourLift(e.lngLat);
  if(tsel==='std'&&rr&&tour.length){const R0=RM[rr.properties.id],l=raw(tour[tour.length-1]);if(R0.a===l)return tourAdd(R0.b);if(R0.b===l)return tourAdd(R0.a)}
  tourAdd(ptId(e.lngLat))}
 // Slepen: aan een eigen punt, of (met de muis) aan de lijn zelf om de route over een ander pad te leggen.
@@ -753,7 +756,7 @@ async function renderTour(fit,old){
  let res;try{res=await tourLegs()}finally{clearTimeout(busy)}
  if(!tmode||g!==tgen||T0!==tour)return false;
  if(res.err){ok=false;tour=old||tour.slice(0,res.at);tmsg=res.err;res=await tourLegs();if(!tmode||g!==tgen)return false}
- await Promise.all(tour.filter(id=>id[0]==='@'&&!(id in PTN)).map(async id=>{const [la,lo]=id.slice(1).split(',').map(Number);try{const n=await PathRouter.place([lo,la]);PTN[id]=n?'Punt bij '+n:''}catch(e){}}));
+ await Promise.all(tour.map(raw).filter(id=>id[0]==='@'&&!(id in PTN)).map(async id=>{const [la,lo]=id.slice(1).split(',').map(Number);try{const n=await PathRouter.place([lo,la]);PTN[id]=n?'Punt bij '+n:''}catch(e){}}));
  if(!tmode||g!==tgen)return false;
  res.L.forEach(x=>{x.a=TNODE(x.a.i);x.b=TNODE(x.b.i)});
  try{localStorage.setItem('hk4-t',JSON.stringify(tour))}catch(e){}
@@ -765,16 +768,16 @@ async function renderTour(fit,old){
  const gl=L.some(x=>x.r.gl),vf=L.some(x=>x.r.vf);
  $('tour').innerHTML=`<h2>Tocht plannen</h2>
  <div class="seg" role="group" aria-label="Hoe wil je de route kiezen"><button type="button" data-ts="std" aria-pressed="${tsel==='std'}">Standaardroutes</button><button type="button" data-ts="free" aria-pressed="${tsel==='free'}">Altijd de snelste weg</button></div>
- <p class="muted" style="margin:6px 0">${!tour.length?'<b style="color:var(--ink)">Klik op de kaart waar je begint:</b> een dorp, een pad of een hut.':tour.length===1?'<b style="color:var(--ink)">Klik nu op je bestemming:</b> een hut, een top of een andere plek. Ik zoek de snelste weg over de paden.':'Andere weg? Sleep de rode lijn naar een ander pad, of tik op de lijn en versleep het witte punt. Klik op een wit punt om het weg te halen. Klik ergens anders om verder te lopen.'}</p>
- <label class="tlift"><input type="checkbox" id="tlift" ${tlift?'checked':''}> Liften gebruiken <span class="muted">(gondel, kabelbaan, stoeltjeslift)</span></label>
- <p class="muted" style="margin:6px 0">${tsel==='free'?'Tussen hutten zoek ik ook zelf de snelste weg.':'Tussen buurhutten volg ik de standaardroute, als die er is.'}</p>
+ <p class="muted" style="margin:6px 0">${!tour.length?'<b style="color:var(--ink)">Klik op de kaart waar je begint:</b> een dorp, een pad of een hut.':tour.length===1?'<b style="color:var(--ink)">Klik nu op je bestemming:</b> een hut, een top of een andere plek. Ik zoek de snelste weg over de paden.':'Andere weg? Sleep de rode lijn naar een ander pad, of tik op de lijn en versleep het witte punt. Klik op een wit punt om het weg te halen. Klik ergens anders om verder te lopen. Met een lift mee? Klik op de lift op de kaart.'}</p>
+  <p class="muted" style="margin:6px 0">${tsel==='free'?'Tussen hutten zoek ik ook zelf de snelste weg.':'Tussen buurhutten volg ik de standaardroute, als die er is.'}</p>
  <div id="tstat" class="muted"></div>
  ${!tour.length?`<p>Voor een tocht van meer dagen klik je daarna steeds de volgende hut aan. Een dag eindigt zodra je bij een hut aankomt, dus hut → top → hut is één dag.</p>`:''}
  ${tmsg?`<div class="tmsg">${tmsg}</div>`:''}
  ${L.length?`<div class="tsum"><div><b>${D.length}</b><span>${D.length===1?'dag':'dagen'}</span></div><div><b>${tot.km.toFixed(1)}</b><span>km</span></div><div><b>${Math.round(tot.up)}</b><span>m stijgen</span></div><div><b>${fmtT(tot.t).replace(' u','')}</b><span>uur lopen</span></div></div>
  <p class="muted" style="margin:0">Zwaarste etappe: <b style="color:var(--ink)">${TN[tot.T]}</b> · ${Math.round(tot.dn)} m dalen${gl?' · <span class="flag fg">gletsjer</span>':''}${vf?' · <span class="flag fv">klettersteig</span>':''}</p>`:''}
  ${tour.length?`<ul class="tl"><li><span class="start">Start: ${esc(TNODE(tour[0]).n)} <span class="muted">${TNODE(tour[0]).e!==''?'('+TNODE(tour[0]).e+' m)':''}</span></span></li>${D.map((d,i)=>`<li><span class="day">Dag ${i+1} · ${fmtT(d.t)} · ${d.km.toFixed(1)} km · ↑ ${d.up} m · ↓ ${d.dn} m${(d.legs[d.legs.length-1].b.pk||d.legs[d.legs.length-1].b.pt)?(PTD.has(d.legs[d.legs.length-1].b.i)?' · terug naar het dal':' · nog niet bij een hut'):''}</span></li>${d.legs.map(x=>`<li style="border-top:0;padding-top:2px"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">${x.b.pk?'▲ ':''}${esc(x.b.n)}${x.r.custom?'<span class="flag fc">eigen route</span>':''}${x.via?`<span class="muted"> via ${x.via} ${x.via===1?'punt':'punten'}</span>`:''}${x.lift?.length?'<span class="flag flt">met lift</span>':''}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.km.toFixed(1)} km lopen · ↑ ${x.up} m · ↓ ${x.dn} m · ${x.b.pk?'top':'naar'} ${x.b.e} m${x.lift?.length?'<br>'+x.lift.map(l=>`${esc(l.n?l.n+' ('+LNAAM[l.c]+')':LNAAM[l.c])} ${l.up>l.dn?'omhoog':'omlaag'}, ongeveer ${fmtT(l.t)} met wachten`).join('<br>'):''}</span></li>`).join('')}`).join('')}</ul>`:''}
- ${tour.length&&HM[raw(tour[tour.length-1])]?`<button type="button" id="tdal" class="tdal">Terug naar het dal${tlift?', ook met een lift':''}</button>`:''}
+ <div id="tlt"></div>
+ ${tour.length&&HM[raw(tour[tour.length-1])]?`<button type="button" id="tdal" class="tdal">Terug naar het dal</button>`:''}
  ${L.length?ovHtml():''}
  ${L.length?'<h3 style="font-size:18px;margin-top:12px">Hoogteprofiel van de hele tocht</h3><svg id="pf" role="img" aria-label="Hoogteprofiel van de tocht"></svg>':''}
  <div class="tbar">
@@ -790,7 +793,6 @@ async function renderTour(fit,old){
  $('tgpx').onclick=()=>downloadGPX(L);
  $('tour').querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tsel=b.dataset.ts;try{localStorage.setItem('hk4-ts',tsel)}catch(e){}renderTour(false)});
  $('tshare').onclick=shareTour;
- $('tlift').onchange=e=>{tlift=e.target.checked;try{localStorage.setItem('hk4-tl',tlift?'1':'0')}catch(x){}tgen++;renderTour(false)};
  if($('tdal'))$('tdal').onclick=terugDal;
  $('tsavebtn').onclick=()=>{const n=($('tname').value||'').trim()||(TNODE(tour[0]).n+' → '+TNODE(tour[tour.length-1]).n);
   const d=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});
@@ -808,11 +810,35 @@ async function renderTour(fit,old){
  let nr=0;tour.forEach((id,i)=>{const n=TNODE(id),v=isVia(i);F.push({type:'Feature',properties:{ix:i,pt:n.pt?1:0,via:v?1:0,d:i===0?'S':v?'':String(++nr)},geometry:{type:'Point',coordinates:[n.lo,n.la]}})});
  map.getSource('tour')?.setData({type:'FeatureCollection',features:F});
  setDim(last?new Set((last.rs||[]).map(r=>r.id)):null);showClimbs(last?links(last.i).filter(r=>r.c):[]);
+ liftTips(S0,g);
  if(L.length){let off=0;const P=[];L.forEach(x=>{x.p.forEach(([d,e])=>P.push([off+d,e]));off+=x.dk??x.km});drawProf(P)}
  if(fit&&tour.length){const b=new maplibregl.LngLatBounds();tour.forEach(id=>{const n=TNODE(id);b.extend([n.lo,n.la])});L.forEach(x=>x.g.forEach(q=>b.extend([q[1],q[0]])));
   map.fitBounds(b,{padding:pad(),maxZoom:13,duration:700,pitch:map.getPitch(),bearing:map.getBearing()})}
  else if(last&&!old&&!map.getBounds().contains([last.lo,last.la]))map.easeTo({center:[last.lo,last.la],duration:500});
  return ok}
+// Een lift-etappe: de stations staan in de tochtcode; naam, soort en rijtijd komen uit de laag aerial.
+const LC={},kmd=(p,q)=>Math.hypot(p[0]-q[0],(p[1]-q[1])*Math.cos(p[0]*Math.PI/180))*111.2;
+function liftLeg(a,b){const k=a.i+'^'+b.i;if(!LC[k])LC[k]=(async()=>{const A=[a.la,a.lo],B=[b.la,b.lo];let L=null;
+  try{L=(await PathRouter.liftsNear([(a.lo+b.lo)/2,(a.la+b.la)/2],kmd(A,B)/2+1)).find(l=>(kmd(l.a,A)<.08&&kmd(l.b,B)<.08)||(kmd(l.b,A)<.08&&kmd(l.a,B)<.08))}catch(e){}
+  const km=kmd(A,B),t=L?L.t:.1+km/14.4,g=[A,B];let p=[[0,a.e||0],[km,b.e||0]];try{p=(await PathRouter.profile(g,km)).p}catch(e){}
+  const z=p[p.length-1][1]-p[0][1];return {n:L?L.n:'',c:L?L.c:'gondola',km,t,p,up:Math.max(0,z),dn:Math.max(0,-z),i:0}})();LC[k].catch(()=>delete LC[k]);return LC[k]}
+const liftNaam=l=>l.n?l.n+' ('+LNAAM[l.c]+')':LNAAM[l.c];
+const liftTokens=l=>{const i1=ptId({lat:l.a[0],lng:l.a[1]}),i2=ptId({lat:l.b[0],lng:l.b[1]});PTN[i1]=PTN[i2]='Station '+(l.n||LNAAM[l.c]);return [i1,'^'+i2]};
+// Klik op een lift: vanaf het laatste punt lopen naar het dichtstbijzijnde station, dan met de lift naar het andere.
+function tourLift(ll){return tourDo(async t=>{if(!t.length)return t;
+  const L=(await PathRouter.liftsNear([ll.lng,ll.lat],5)).filter(l=>l.d<80)[0];
+  if(!L){tmsg='Van deze lift ken ik de stations niet. Klik op een pad om verder te lopen.';return t}
+  const q=TNODE(t[t.length-1]),P=[q.la,q.lo],up=kmd(P,L.a)<=kmd(P,L.b),l=up?L:{...L,a:L.b,b:L.a},[i1,i2]=liftTokens(l);
+  if(kmd(P,l.a)>.03)t.push(i1);t.push(i2);tmsg=`Met de ${esc(liftNaam(l))}. Klik nu waar je daarna heen loopt.`;return t})}
+// Voorstellen: bij elke etappe zonder lift kijken of het met een lift minstens een kwartier sneller gaat.
+async function liftTips(S0,g){const el=$('tlt');if(!el)return;const T0=tour,out=[];
+ for(const x of S0){if(x.lift?.length||x.ti==null||(tour[x.ti+1]||'')[0]==='^')continue;let c;
+  try{c=await customLeg(x.a,x.b,true)}catch(e){continue}if(g!==tgen||T0!==tour)return;
+  if(c.lift?.length&&c.t<x.t-.25)out.push({x,c})}
+ if(g!==tgen||T0!==tour||!$('tlt'))return;
+ $('tlt').innerHTML=out.map(({x,c},k)=>`<div class="tlt"><span><b>Sneller met de lift</b> naar ${esc(x.b.n)}: ${esc(c.lift.map(liftNaam).join(' en '))}. ${fmtT(c.t)} in plaats van ${fmtT(x.t)}.</span><button type="button" data-lt="${k}">Met de lift</button></div>`).join('');
+ $('tlt').querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{const {x,c}=out[+b.dataset.lt];
+  tourDo(async t=>{if(t!==tour&&t.join()!==T0.join())return t;const tok=c.lift.flatMap(liftTokens);t.splice(x.ti+1,0,...tok);tmsg=`Met de ${esc(c.lift.map(liftNaam).join(' en '))} naar ${esc(x.b.n)}.`;return t})})}
 // Met bus of trein: we rekenen zelf geen dienstregeling uit; de link opent de reisplanner van Google Maps.
 const gmOV=(o,d)=>'https://www.google.com/maps/dir/?api=1'+(o?'&origin='+o.la.toFixed(5)+','+o.lo.toFixed(5):'')+'&destination='+d.la.toFixed(5)+','+d.lo.toFixed(5)+'&travelmode=transit';
 function ovHtml(){const a=TNODE(tour[0]),b=TNODE(tour[tour.length-1]),ver=Math.hypot(a.la-b.la,(a.lo-b.lo)*Math.cos(a.la*Math.PI/180))*111>.3;

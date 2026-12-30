@@ -71,7 +71,7 @@ async function graph(x0,x1,y0,y1,mpu,lift){
   if(src==='o'&&t.path)for(const ft of t.path.features){const s=ft.props.s|0,c=ft.props.c;add(ft.lines,ox,oy,(c==='ferrata'?1.6:c==='steps'?1.1:c==='track'?1.05:1)*SACF[s],s,c)}
   if(src==='b'&&t.transportation)for(const ft of t.transportation.features){const c=ft.props.class;if(!ROADS[c]||c==='track'||ft.props.brunnel==='tunnel')continue;add(ft.lines,ox,oy,ROADS[c],0,'road')}}
  if(!NX.length)throw new Error('geen');
- if(lift)lifts(tiles,x0,x1,y0,y1,mpu,NX,NY,adj,node);
+ if(lift)lifts(tiles,x0,x1,y0,y1,mpu,NX,NY,adj);
  // connected parts, so that a loose bit of path is not chosen as start or end
  const comp=new Int32Array(NX.length).fill(-1),size=[];
  for(let i=0;i<NX.length;i++){if(comp[i]>=0)continue;const c=size.length,st=[i];comp[i]=c;let L=0;while(st.length){const u=st.pop();for(const e of adj[u]){L+=e[1]/2;if(comp[e[0]]<0){comp[e[0]]=c;st.push(e[0])}}}size.push(L)}
@@ -80,27 +80,38 @@ async function graph(x0,x1,y0,y1,mpu,lift){
 // een eindpunt van het ene stuk ligt op het andere). De twee verste punten zijn de stations. Elk station wordt met een
 // kort stuk lopen (hoogstens LLINK m) verbonden met het dichtstbijzijnde pad. Ligt een station aan de rand van het
 // geladen gebied, dan is de lift niet helemaal bekend en doet hij niet mee.
-function lifts(tiles,x0,x1,y0,y1,mpu,NX,NY,adj,node){
+function liftGroups(tiles,x0,x1,y0,y1,mpu){
  const P=[];for(const [x,y,src,t] of tiles){if(src!=='o'||!t.aerial)continue;const ox=x*EXT,oy=y*EXT;
   for(const ft of t.aerial.features){const c=ft.props.c;if(!LIFT[c])continue;for(const ln of ft.lines)if(ln.length>1)P.push({c,n:ft.props.n||'',q:ln.map(([px,py])=>[ox+px,oy+py])})}}
- if(!P.length)return;
+ if(!P.length)return [];
  const on=(p,q)=>{for(let i=0;i+1<q.length;i++){const [ax,ay]=q[i],dx=q[i+1][0]-ax,dy=q[i+1][1]-ay,L=dx*dx+dy*dy,f=L?Math.max(0,Math.min(1,((p[0]-ax)*dx+(p[1]-ay)*dy)/L)):0;
   if(Math.hypot(ax+f*dx-p[0],ay+f*dy-p[1])<6)return true}return false};
  const up=P.map((_,i)=>i),fd=i=>up[i]===i?i:(up[i]=fd(up[i]));
  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];if(a.c!==b.c||a.n!==b.n)continue;
   if(on(a.q[0],b.q)||on(a.q[a.q.length-1],b.q)||on(b.q[0],a.q)||on(b.q[b.q.length-1],a.q))up[fd(i)]=fd(j)}
  const grp=new Map();P.forEach((p,i)=>{const k=fd(i);if(!grp.has(k))grp.set(k,{c:p.c,n:p.n,q:[]});grp.get(k).q.push(...p.q)});
- const X0=x0*EXT,X1=(x1+1)*EXT,Y0=y0*EXT,Y1=(y1+1)*EXT,rand=p=>p[0]<X0+80||p[0]>X1-80||p[1]<Y0+80||p[1]>Y1-80;
+ const X0=x0*EXT,X1=(x1+1)*EXT,Y0=y0*EXT,Y1=(y1+1)*EXT,rand=p=>p[0]<X0+80||p[0]>X1-80||p[1]<Y0+80||p[1]>Y1-80,out=[];
+ for(const g of grp.values()){const far=a=>g.q.reduce((m,p)=>Math.hypot(p[0]-a[0],p[1]-a[1])>Math.hypot(m[0]-a[0],m[1]-a[1])?p:m,a);
+  const A=far(g.q[0]),B=far(A);if(rand(A)||rand(B))continue;const L=Math.hypot(A[0]-B[0],A[1]-B[1])*mpu;if(L<100)continue;
+  out.push({c:g.c,n:g.n,A,B,L,h:LWAIT+L/LIFT[g.c]/3600})}
+ return out}
+function lifts(tiles,x0,x1,y0,y1,mpu,NX,NY,adj){const G=liftGroups(tiles,x0,x1,y0,y1,mpu);if(!G.length)return;
  // per los stuk padennet het dichtstbijzijnde punt, zodat een station niet alleen aan een los stukje pad hangt
  const N0=NX.length,cp=new Int32Array(N0).fill(-1);let nc=0;
  for(let i=0;i<N0;i++){if(cp[i]>=0)continue;const st=[i];cp[i]=nc;while(st.length){const u=st.pop();for(const e of adj[u])if(cp[e[0]]<0){cp[e[0]]=nc;st.push(e[0])}}nc++}
  const near=p=>{const m=new Map(),lim=LLINK/mpu;for(let i=0;i<N0;i++){if(!adj[i].length)continue;const k=Math.hypot(NX[i]-p[0],NY[i]-p[1]);if(k<lim){const b=m.get(cp[i]);if(!b||k<b[1])m.set(cp[i],[i,k])}}return [...m.values()].map(([i,k])=>[i,k*mpu])};
- for(const g of grp.values()){const far=a=>g.q.reduce((m,p)=>Math.hypot(p[0]-a[0],p[1]-a[1])>Math.hypot(m[0]-a[0],m[1]-a[1])?p:m,a);
-  const A=far(g.q[0]),B=far(A);if(rand(A)||rand(B))continue;const L=Math.hypot(A[0]-B[0],A[1]-B[1])*mpu;if(L<100)continue;
+ for(const {c,n,A,B,L,h} of G){
   const ka=near(A),kb=near(B);if(!ka.length||!kb.length)continue;
   const sa=NX.length;NX.push(A[0]);NY.push(A[1]);adj.push([]);const sb=NX.length;NX.push(B[0]);NY.push(B[1]);adj.push([]);
   for(const [st,K] of [[sa,ka],[sb,kb]])for(const [k,d] of K){adj[st].push([k,d,1,0,'loop']);adj[k].push([st,d,1,0,'loop'])}
-  const h=LWAIT+L/LIFT[g.c]/3600;adj[sa].push([sb,L,1,0,'lift',h,g.n,g.c]);adj[sb].push([sa,L,1,0,'lift',h,g.n,g.c])}}
+  adj[sa].push([sb,L,1,0,'lift',h,n,c]);adj[sb].push([sa,L,1,0,'lift',h,n,c])}}
+// --- liften rond een punt (r km): [{n, c, a: [lat,lon], b: [lat,lon], km, t (uur), d (m van het punt tot de kabel)}], dichtstbij eerst ---
+async function liftsNear(a,r=4){const x=lon2x(a[0]),y=lat2y(a[1]),mpu=mpuAt(a[1]),m=r*1000/mpu,fl=v=>Math.floor(v/EXT);
+ const x0=fl(x-m),x1=fl(x+m),y0=fl(y-m),y1=fl(y+m),jobs=[];
+ for(let tx=x0;tx<=x1;tx++)for(let ty=y0;ty<=y1;ty++)jobs.push(getTile('o',Z,tx,ty).then(t=>[tx,ty,'o',t]));
+ const ll=p=>[y2lat(p[1]),x2lon(p[0])];
+ return liftGroups(await Promise.all(jobs),x0,x1,y0,y1,mpu).map(g=>{const dx=g.B[0]-g.A[0],dy=g.B[1]-g.A[1],f=Math.max(0,Math.min(1,((x-g.A[0])*dx+(y-g.A[1])*dy)/(dx*dx+dy*dy)));
+  return {n:g.n,c:g.c,a:ll(g.A),b:ll(g.B),km:g.L/1000,t:g.h,d:Math.hypot(g.A[0]+f*dx-x,g.A[1]+f*dy-y)*mpu}}).sort((p,q)=>p.d-q.d)}
 // Nearest point on an edge, per connected part: Map part -> {d (m), p, e, f, x, y}
 function nearest(g,x,y,max){const {NX,NY,adj,comp,mpu}=g,out=new Map(),lim=max/mpu;
  for(let p=0;p<NX.length;p++)for(const e of adj[p]){const q=e[0];if(q<p||e[4]==='lift')continue;
@@ -161,7 +172,7 @@ async function route(a,b,opt={}){
  if(!isFinite(dist[t]))throw new Error('geenverbinding');
  const path=[],edges=[];for(let v=t;v!==-1;v=prev[v]){path.push(v);if(pe[v])edges.push(pe[v])}path.reverse();edges.reverse();
  let len=0,T=0,sl=[0,0,0,0,0,0,0],road=0,vf=false;const lift=[];
- for(let k=0;k<edges.length;k++){const e=edges[k];if(e[4]==='lift'){const u=path[k],v=path[k+1];lift.push({n:e[6],c:e[7],km:e[1]/1000,t:e[5],up:Math.max(0,Math.round(E[v]-E[u])),dn:Math.max(0,Math.round(E[u]-E[v])),i:k+1});continue}
+ for(let k=0;k<edges.length;k++){const e=edges[k];if(e[4]==='lift'){const u=path[k],v=path[k+1];lift.push({n:e[6],c:e[7],km:e[1]/1000,t:e[5],up:Math.max(0,Math.round(E[v]-E[u])),dn:Math.max(0,Math.round(E[u]-E[v])),i:k+1,a:[y2lat(NY[u]),x2lon(NX[u])],b:[y2lat(NY[v]),x2lon(NX[v])]});continue}
   len+=e[1];sl[e[3]]+=e[1];if(e[4]==='road')road+=e[1];if(e[4]==='ferrata')vf=true}
  for(let k=6;k>0;k--)if(sl[k]>=40){T=k;break}
  const line=[[a[1],a[0]],...path.map(i=>[y2lat(NY[i]),x2lon(NX[i])]),[b[1],b[0]]];
@@ -187,5 +198,5 @@ async function profile(g,km){const n=Math.max(2,Math.min(120,Math.round(km*1000/
  const sm=es.map((e,i)=>{let s=0,c=0;for(let k=Math.max(0,i-2);k<=Math.min(es.length-1,i+2);k++){s+=es[k];c++}return s/c});
  let up=0,dn=0;for(let i=1;i<sm.length;i++){const d=sm[i]-sm[i-1];if(d>0)up+=d;else dn-=d}
  return {p:pts.map((q,i)=>[q[2]/1000*(km*1000/tot),Math.round(sm[i])]),up:Math.round(up),dn:Math.round(dn)}}
-window.PathRouter={route,profile,snap,place,places,MAXKM};
+window.PathRouter={route,profile,snap,place,places,liftsNear,MAXKM};
 })();
