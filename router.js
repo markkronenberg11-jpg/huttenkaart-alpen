@@ -1,7 +1,7 @@
-// Path router in the browser: decodes z13 vector tiles (own path layer + OpenFreeMap roads), builds a graph and runs Dijkstra.
+// Path router in the browser: decodes z13 vector tiles (own path layer + OpenFreeMap roads), builds a graph and runs Dijkstra on walking time (DIN, with elevation).
 (function(){
 const Z=13,EXT=4096;
-// --- minimal protobuf / MVT decoder (lines only) ---
+// --- minimal protobuf / MVT decoder (lines, and points for place names) ---
 function rd(buf){let p=0;const u=new Uint8Array(buf);
  const varint=()=>{let r=0,s=0,b;do{b=u[p++];r+=(b&0x7f)*Math.pow(2,s);s+=7}while(b&0x80);return r};
  return {u,get p(){return p},set p(v){p=v},varint,
@@ -34,7 +34,7 @@ function feature(buf,s,e,keys,vals){const r=rd(buf);r.p=s;let type=0,tags=[],geo
   if(f===2){const [a,b]=r.bytes();const q=rd(buf);q.p=a;while(q.p<b)tags.push(q.varint())}
   else if(f===3)type=r.varint();
   else if(f===4){const [a,b]=r.bytes();geom=[a,b]}else r.skip(t)}
- if(type!==2||!geom)return null;
+ if((type!==2&&type!==1)||!geom)return null;
  const props={};for(let i=0;i<tags.length;i+=2)props[keys[tags[i]]]=vals[tags[i+1]];
  const q=rd(buf);q.p=geom[0];const lines=[];let x=0,y=0,cur=null;
  while(q.p<geom[1]){const c=q.varint(),id=c&7,n=c>>3;
@@ -47,50 +47,100 @@ async function ofm(){if(!ofmTpl){const j=await (await fetch('https://tiles.openf
 async function getTile(base,z,x,y){const key=base+z+'/'+x+'/'+y;
  if(!cache[key])cache[key]=(async()=>{let url;
   if(base==='o')url=window.__BASE+'o/'+z+'/'+x+'/'+y+'.pbf';else url=(await ofm()).replace('{z}',z).replace('{x}',x).replace('{y}',y);
-  const r=await fetch(url);if(!r.ok)return {};return decode(await r.arrayBuffer(),base==='o'?['path']:['transportation'])})();
- return cache[key]}
+  const r=await fetch(url);if(!r.ok)return {};return decode(await r.arrayBuffer(),base==='o'?['path']:['transportation','place'])})();
+ cache[key].catch(()=>delete cache[key]);return cache[key]}
 const lon2x=lo=>(lo+180)/360*Math.pow(2,Z)*EXT;
 const lat2y=la=>{const r=la*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*Math.pow(2,Z)*EXT};
 const x2lon=x=>x/(Math.pow(2,Z)*EXT)*360-180;
 const y2lat=y=>{const n=Math.PI-2*Math.PI*y/(Math.pow(2,Z)*EXT);return 180/Math.PI*Math.atan(0.5*(Math.exp(n)-Math.exp(-n)))};
 const ROADS={primary:4,secondary:3,tertiary:2.2,minor:1.4,service:1.3,unclassified:1.4,residential:1.4,living_street:1.3,pedestrian:1.2,track:1.05};
+const MAXKM=20;
 const SACF=[1,1,1,1.05,1.15,1.3,1.6];
-// --- route between two lng/lat points ---
-async function route(a,b,opt={}){
- const ax=lon2x(a[0]),ay=lat2y(a[1]),bx=lon2x(b[0]),by=lat2y(b[1]);
- const d=Math.hypot(ax-bx,ay-by);const mpu=40075016.7*Math.cos(a[1]*Math.PI/180)/(Math.pow(2,Z)*EXT);
- if(d*mpu>12000)throw new Error('ver');
- const m=Math.max(d*0.35,1500/mpu);
- const x0=Math.floor((Math.min(ax,bx)-m)/EXT),x1=Math.floor((Math.max(ax,bx)+m)/EXT),y0=Math.floor((Math.min(ay,by)-m)/EXT),y1=Math.floor((Math.max(ay,by)+m)/EXT);
+const mpuAt=la=>40075016.7*Math.cos(la*Math.PI/180)/(Math.pow(2,Z)*EXT);
+// Graph of all paths and roads in a block of tiles. adj[p] = [q, length m, factor, sac, class].
+async function graph(x0,x1,y0,y1,mpu){
  const jobs=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){jobs.push(getTile('o',Z,x,y).then(t=>[x,y,'o',t]));jobs.push(getTile('b',Z,x,y).then(t=>[x,y,'b',t]))}
  const tiles=await Promise.all(jobs);
- // graph
  const G=3,idx=new Map(),NX=[],NY=[],adj=[];
  const node=(x,y)=>{const k=Math.round(x/G)+','+Math.round(y/G);let i=idx.get(k);if(i===undefined){i=NX.length;idx.set(k,i);NX.push(x);NY.push(y);adj.push([])}return i};
  const add=(lines,ox,oy,f,s,c)=>{for(const ln of lines){let p=null;for(const [px,py] of ln){if(px<-64||py<-64||px>EXT+64||py>EXT+64){p=null;continue}
-   const q=node(ox+px,oy+py);if(p!==null&&p!==q){const l=Math.hypot(NX[p]-NX[q],NY[p]-NY[q])*mpu;adj[p].push([q,l,l*f,s,c]);adj[q].push([p,l,l*f,s,c])}p=q}}};
+   const q=node(ox+px,oy+py);if(p!==null&&p!==q){const l=Math.hypot(NX[p]-NX[q],NY[p]-NY[q])*mpu;adj[p].push([q,l,f,s,c]);adj[q].push([p,l,f,s,c])}p=q}}};
  for(const [x,y,src,t] of tiles){const ox=x*EXT,oy=y*EXT;
   if(src==='o'&&t.path)for(const ft of t.path.features){const s=ft.props.s|0,c=ft.props.c;add(ft.lines,ox,oy,(c==='ferrata'?1.6:c==='steps'?1.1:c==='track'?1.05:1)*SACF[s],s,c)}
   if(src==='b'&&t.transportation)for(const ft of t.transportation.features){const c=ft.props.class;if(!ROADS[c]||c==='track'||ft.props.brunnel==='tunnel')continue;add(ft.lines,ox,oy,ROADS[c],0,'road')}}
- const N=NX.length;if(!N)throw new Error('geen');
- const near=(x,y)=>{let bi=-1,bd=1e18;for(let i=0;i<N;i++){const dd=(NX[i]-x)**2+(NY[i]-y)**2;if(dd<bd){bd=dd;bi=i}}return [bi,Math.sqrt(bd)*mpu]};
- const [s,ds]=near(ax,ay),[t,dt]=near(bx,by);
- if(ds>(opt.snap||400)||dt>(opt.snap||400))throw new Error('geenpad');
+ if(!NX.length)throw new Error('geen');
+ // connected parts, so that a loose bit of path is not chosen as start or end
+ const comp=new Int32Array(NX.length).fill(-1),size=[];
+ for(let i=0;i<NX.length;i++){if(comp[i]>=0)continue;const c=size.length,st=[i];comp[i]=c;let L=0;while(st.length){const u=st.pop();for(const e of adj[u]){L+=e[1]/2;if(comp[e[0]]<0){comp[e[0]]=c;st.push(e[0])}}}size.push(L)}
+ return {NX,NY,adj,comp,size,mpu}}
+// Nearest point on an edge, per connected part: Map part -> {d (m), p, e, f, x, y}
+function nearest(g,x,y,max){const {NX,NY,adj,comp,mpu}=g,out=new Map(),lim=max/mpu;
+ for(let p=0;p<NX.length;p++)for(const e of adj[p]){const q=e[0];if(q<p)continue;
+  const ax=NX[p],ay=NY[p],dx=NX[q]-ax,dy=NY[q]-ay,L=dx*dx+dy*dy;const f=L?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)):0;
+  const px=ax+f*dx,py=ay+f*dy,d=Math.hypot(px-x,py-y);if(d>lim)continue;
+  const b=out.get(comp[p]);if(!b||d*mpu<b.d)out.set(comp[p],{d:d*mpu,p,e,f,x:px,y:py})}
+ return out}
+// Split the edge at the found point, so a route starts exactly there and not at the next bend.
+function split(g,n){const {NX,NY,adj}=g,i=NX.length,[q,l,f,s,c]=n.e;NX.push(n.x);NY.push(n.y);
+ const a=l*n.f,b=l-a;adj.push([[n.p,a,f,s,c],[q,b,f,s,c]]);adj[n.p].push([i,a,f,s,c]);adj[q].push([i,b,f,s,c]);return i}
+// --- nearest path to a clicked point: [lng,lat] on the path and the distance in m ---
+async function snap(a,max=1500){
+ const x=lon2x(a[0]),y=lat2y(a[1]),mpu=mpuAt(a[1]);
+ for(const r of [400,max]){const m=r/mpu,fl=v=>Math.floor(v/EXT);
+  let g;try{g=await graph(fl(x-m),fl(x+m),fl(y-m),fl(y+m),mpu)}catch(e){if(e.message==='geen')continue;throw e}
+  let best=null;for(const [c,n] of nearest(g,x,y,r)){const k=n.d+(g.size[c]<1000?300:0);if(!best||k<best.k)best={k,n}}
+  if(best)return {lo:x2lon(best.n.x),la:y2lat(best.n.y),d:best.n.d}}
+ throw new Error('geenpad')}
+// --- name of the village or hamlet near a point (within 1.5 km), or '' ---
+async function place(a){const x=lon2x(a[0]),y=lat2y(a[1]),mpu=mpuAt(a[1]);const tx=Math.floor(x/EXT),ty=Math.floor(y/EXT);
+ const MAX={city:1500,town:1500,village:1500,hamlet:600,suburb:600,neighbourhood:300,isolated_dwelling:200};let best=null;
+ const t=await getTile('b',Z,tx,ty);
+ for(const ft of t.place?t.place.features:[]){const m=MAX[ft.props.class];if(!m||!ft.props.name)continue;const [px,py]=ft.lines[0][0];
+  const d=Math.hypot(tx*EXT+px-x,ty*EXT+py-y)*mpu;if(d<m&&(!best||d/m<best.k))best={k:d/m,n:ft.props.name}}
+ return best?best.n:''}
+// --- fastest route between two lng/lat points ---
+async function route(a,b,opt={}){
+ const ax=lon2x(a[0]),ay=lat2y(a[1]),bx=lon2x(b[0]),by=lat2y(b[1]);
+ const d=Math.hypot(ax-bx,ay-by),mpu=mpuAt(a[1]);
+ if(d*mpu>MAXKM*1000)throw new Error('ver');
+ const m=Math.max(Math.min(d*0.35,4200/mpu),1500/mpu);
+ const g=await graph(Math.floor((Math.min(ax,bx)-m)/EXT),Math.floor((Math.max(ax,bx)+m)/EXT),Math.floor((Math.min(ay,by)-m)/EXT),Math.floor((Math.max(ay,by)+m)/EXT),mpu);
+ const {NX,NY,adj}=g,lim=opt.snap||400;
+ const A=nearest(g,ax,ay,lim),B=nearest(g,bx,by,lim);
+ if(!A.size||!B.size)throw new Error('geenpad');
+ let na=null,nb=null;for(const [c,n] of A){const o=B.get(c);if(o&&(!na||n.d+o.d<na.d+nb.d)){na=n;nb=o}}
+ if(!na)throw new Error('geenverbinding');
+ const s=split(g,na),t=split(g,nb),ds=na.d,dt=nb.d;
+ // both points on the same edge: connect them directly
+ if(na.p===nb.p&&na.e===nb.e){const l=Math.hypot(NX[s]-NX[t],NY[s]-NY[t])*mpu,[,,f,sc,c]=na.e;adj[s].push([t,l,f,sc,c]);adj[t].push([s,l,f,sc,c])}
+ const N=NX.length;
+ // height per node, smoothed along the paths; without height data the route is found on distance
+ let E=new Float64Array(N);
+ try{E=await heights(NX,NY);for(let k=0;k<2;k++){const F=new Float64Array(N);for(let i=0;i<N;i++){let q=E[i],n=1;for(const e of adj[i])if(e[1]<60){q+=E[e[0]];n++}F[i]=q/n}E=F}}catch(e){E=new Float64Array(N)}
+ const cost=(u,e)=>{const h=e[1]/4000,z=E[e[0]]-E[u],v=z>0?z/300:-z/500;return (h>v?h+v/2:v+h/2)*e[2]};
  // dijkstra with binary heap
  const dist=new Float64Array(N).fill(Infinity),prev=new Int32Array(N).fill(-1),pe=new Array(N);dist[s]=0;
  const H=[[0,s]];const push=e=>{H.push(e);let i=H.length-1;while(i){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}};
  const pop=()=>{const top=H[0],last=H.pop();if(H.length){H[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<H.length&&H[l][0]<H[m][0])m=l;if(r<H.length&&H[r][0]<H[m][0])m=r;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];i=m}}return top};
- while(H.length){const [dd,u]=pop();if(dd>dist[u])continue;if(u===t)break;for(const e of adj[u]){const v=e[0],nd=dd+e[2];if(nd<dist[v]){dist[v]=nd;prev[v]=u;pe[v]=e;push([nd,v])}}}
+ while(H.length){const [dd,u]=pop();if(dd>dist[u])continue;if(u===t)break;for(const e of adj[u]){const v=e[0],nd=dd+cost(u,e);if(nd<dist[v]){dist[v]=nd;prev[v]=u;pe[v]=e;push([nd,v])}}}
  if(!isFinite(dist[t]))throw new Error('geenverbinding');
  const path=[],edges=[];for(let v=t;v!==-1;v=prev[v]){path.push(v);if(pe[v])edges.push(pe[v])}path.reverse();edges.reverse();
  let len=0,T=0,sl=[0,0,0,0,0,0,0],road=0,vf=false;for(const e of edges){len+=e[1];sl[e[3]]+=e[1];if(e[4]==='road')road+=e[1];if(e[4]==='ferrata')vf=true}
  for(let k=6;k>0;k--)if(sl[k]>=40){T=k;break}
- const g=[[a[1],a[0]],...path.map(i=>[y2lat(NY[i]),x2lon(NX[i])]),[b[1],b[0]]];
- return {g,km:(len+ds+dt)/1000,T,vf,unk:len?sl[0]/len:0,road:len?road/len:0}}
+ const line=[[a[1],a[0]],...path.map(i=>[y2lat(NY[i]),x2lon(NX[i])]),[b[1],b[0]]];
+ return {g:line,km:(len+ds+dt)/1000,T,vf,unk:len?sl[0]/len:0,road:len?road/len:0}}
 // --- elevation from terrarium tiles: Mapterhorn z11, 512 px (same pixel grid as z12 at 256 px) ---
 const dem={};
 async function demTile(x,y){const k=x+'/'+y;if(!dem[k])dem[k]=(async()=>{const r=await fetch(`https://tiles.mapterhorn.com/11/${x}/${y}.webp`);
- const bm=await createImageBitmap(await r.blob());const c=new OffscreenCanvas(512,512),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);return g.getImageData(0,0,512,512).data})();return dem[k]}
+ const bm=await createImageBitmap(await r.blob());const c=new OffscreenCanvas(512,512),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);return g.getImageData(0,0,512,512).data})(),dem[k].catch(()=>delete dem[k]);return dem[k]}
+// height in m for z13 tile coordinates (bilinear; one z11 pixel = 32 units)
+async function heights(NX,NY){const U=EXT*4/512,T=new Map(),n=NX.length,out=new Float64Array(n);
+ for(let i=0;i<n;i++){const x=NX[i]/U-.5,y=NY[i]/U-.5;for(const a of [0,1])for(const b of [0,1])T.set(((Math.floor(x)+a)>>9)+'/'+((Math.floor(y)+b)>>9),null)}
+ await Promise.all([...T.keys()].map(async k=>T.set(k,await demTile(...k.split('/')))));
+ const at=(x,y)=>{const d=T.get((x>>9)+'/'+(y>>9)),i=4*((y&511)*512+(x&511));return d[i]*256+d[i+1]+d[i+2]/256-32768};
+ for(let i=0;i<n;i++){const x=NX[i]/U-.5,y=NY[i]/U-.5,X=Math.floor(x),Y=Math.floor(y),f=x-X,g=y-Y;
+  out[i]=(at(X,Y)*(1-f)+at(X+1,Y)*f)*(1-g)+(at(X,Y+1)*(1-f)+at(X+1,Y+1)*f)*g}
+ return out}
 async function profile(g,km){const n=Math.max(2,Math.min(120,Math.round(km*1000/50)));
  const cum=[0];for(let i=1;i<g.length;i++){const dy=(g[i][0]-g[i-1][0])*110540,dx=(g[i][1]-g[i-1][1])*111320*Math.cos(g[i][0]*Math.PI/180);cum.push(cum[i-1]+Math.hypot(dx,dy))}
  const tot=cum[cum.length-1]||1,pts=[];let j=0;
@@ -100,5 +150,5 @@ async function profile(g,km){const n=Math.max(2,Math.min(120,Math.round(km*1000/
  const sm=es.map((e,i)=>{let s=0,c=0;for(let k=Math.max(0,i-2);k<=Math.min(es.length-1,i+2);k++){s+=es[k];c++}return s/c});
  let up=0,dn=0;for(let i=1;i<sm.length;i++){const d=sm[i]-sm[i-1];if(d>0)up+=d;else dn-=d}
  return {p:pts.map((q,i)=>[q[2]/1000*(km*1000/tot),Math.round(sm[i])]),up:Math.round(up),dn:Math.round(dn)}}
-window.PathRouter={route,profile};
+window.PathRouter={route,profile,snap,place,MAXKM};
 })();
