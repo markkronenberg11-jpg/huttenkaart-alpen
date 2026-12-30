@@ -15,6 +15,14 @@
   - Oud: alleen Oberissalm, Seducker Hochalm en Neue Regensburger Hütte.
   - Nieuw: daarnaast Potsdamer Hütte, Adolf-Pichler-Hütte, Starkenburger Hütte (5,5 uur) en Kemater Alm.
   - In één keer toevoegen geeft één dag Franz-Senn-Hütte → Starkenburger Hütte.
+- **Melding als je een hut aanklikt die je niet in één dag haalt:**
+  - Victor zag in het linkerpaneel: "haal je vanaf … niet binnen je langste wandeldag". Dat stond er altijd, ook als het om iets anders ging, zoals een filter op hoogte.
+  - De melding is nu een pop-up op de kaart (`npop()`), met de echte reden.
+  - **Snelste weg:** hoe lang die duurt en via welke hutten, of dat er geen route is met hoogstens twee hutten ertussen.
+  - **Langste wandeldag:** de vergelijking met je langste wandeldag.
+  - **Hutfilters die de hut niet haalt:** hoogte, regio, prijs, parkeren, reserveren, gletsjer, klettersteig of top.
+  - De pop-up gaat dicht met × of Esc, en houdt de knoppen Nieuwe tocht hier en Gegevens.
+  - Getest met Starkenburger Hütte (5:30 uur, langste wandeldag 5:00) en Dresdner Hütte (9:50 uur, en buiten het filter op hoogte).
 
 ## Voorstellen en open vragen
 

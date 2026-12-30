@@ -207,7 +207,8 @@ ol .pf{height:118px}
 .cost th{font-size:14px;font-weight:600;color:var(--mute);text-align:right;padding:0 0 6px 12px}.cost td:nth-child(n+2){text-align:right;white-space:nowrap;font-weight:600;padding-left:12px}.cost tr:last-child td{border-top:2px solid var(--ink);font-size:18px;font-weight:700}
 .pk{display:grid;gap:2px;border-left:4px solid #1467c4;padding:2px 0 2px 14px}.pk a{color:inherit}ol li.al{background:light-dark(#eef5fc,#16324d);box-shadow:none}
 .wl{margin:0;padding:12px 16px;list-style:none;display:grid;gap:6px;background:var(--warn);border-radius:12px;font-size:15px}.wl li{padding:0}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;z-index:50;max-width:calc(100% - 32px)}
+.npop{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:6;width:min(440px,calc(100% - 32px));background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 6px 24px #14273b55;padding:16px 18px 16px;display:grid;gap:10px;font-size:15px}.npop[hidden]{display:none}.npop h3{font-size:18px;padding-right:36px}.npop ul{margin:0;padding:0 0 0 18px;display:grid;gap:4px}.npop p{margin:0}.npop .acts{display:flex;gap:8px;flex-wrap:wrap}.npop .nx{position:absolute;top:10px;right:10px;width:34px;height:34px;min-height:0;padding:0;border-radius:99px;border:0;background:var(--soft);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+ #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;z-index:50;max-width:calc(100% - 32px)}
 
 @media(max-width:1000px){form>.cA,form>.cB{grid-column:1/-1}.cA{grid-template-columns:repeat(3,minmax(0,1fr))}.ex{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}.art{min-height:140px}.two{grid-template-columns:minmax(0,1fr);gap:36px}}
 @media(max-width:1150px){.pl{width:340px}#k.po .zoom{right:372px}}
@@ -253,7 +254,7 @@ ol .pf{height:118px}
  <aside class="side fl" id="fl" aria-label="Filters voor de kaart"></aside>
  <div class="mw"><div class="map" id="m2"></div>
  <div class="leg" id="leg"></div>
- <div class="zoom"><button id="zi" aria-label="Inzoomen">+</button><button id="zo" aria-label="Uitzoomen">−</button><button id="za" aria-label="Hele Alpen tonen" style="font-size:14px;font-weight:700">Alles</button></div></div>
+ <div class="zoom"><button id="zi" aria-label="Inzoomen">+</button><button id="zo" aria-label="Uitzoomen">−</button><button id="za" aria-label="Hele Alpen tonen" style="font-size:14px;font-weight:700">Alles</button></div><div class="npop" id="npop" role="dialog" aria-labelledby="npk" hidden></div></div>
  <aside class="side pl" id="pl" aria-label="Jouw tocht"></aside>
 </section>
 <section id="o" hidden></section>
@@ -497,6 +498,33 @@ const cands=()=>{if(!S.own.start)return [];const e=pEnd(),LH=S.kf.h<10?S.kf.h:10
  const ver=new Map(),beter=(n,x)=>!x||(n.ok!==x.ok?n.ok:n.t<x.t),go=(h,l,t,seen,ok)=>{if(l.length>=MAXV)return;for(const c of ADJ[h]||[]){const r=ref(c),b=r.b,u=t+r.t;if(u>LH||seen.has(b))continue;const L=[...l,c],k=ok&&!!OKP[c[0]];
    if(L.length>1&&!o.has(b)){const n={b,l:L,t:u,ok:k&&OKH.has(b)};if(beter(n,ver.get(b)))ver.set(b,n)}go(b,L,u,new Set([...seen,b]),k)}};
  go(e,[],0,new Set([e]),true);CC.k=k;CC.v=[...o.values(),...ver.values()].sort((a,b)=>a.t-b.t);return CC.v};
+/* waarom kun je niet naar hut i? hutfilters die hij niet haalt, in gewone woorden */
+const hutWhy=i=>{const h=D.huts[i],f=S.kf,w=[];
+ if(f.r.length&&!f.r.includes(h.r))w.push(`hij ligt in ${esc(h.r)}, en die regio staat niet aan in je filter`);
+ if(h.e<f.e0||h.e>f.e1)w.push(`hij ligt op ${nm(h.e)} m, buiten je filter op hoogte (${nm(f.e0)} tot ${nm(f.e1)} m)`);
+ if(f.pmax<90&&night(h)>f.pmax)w.push(`een nacht kost ${geld()}${nm(night(h))}, meer dan je maximum van ${geld()}${f.pmax}`);
+ if(f.park&&!D.park[i])w.push('er is geen parkeerplaats bekend');
+ if(f.bk&&!h.bk)w.push('je kunt hem niet online reserveren');
+ if(f.dg&&!bijG(i))w.push('er ligt geen gletsjer in de buurt');
+ if(f.df&&!bijF(i))w.push('er is geen klettersteig in de buurt');
+ if(f.dt&&!topen(i).length)w.push('er is geen top in de buurt die bij je filters past');
+ return w};
+/* snelste weg van a naar b over hoogstens MAXV stukken, zonder filters */
+const snelst=(a,b)=>{let best=null;const go=(h,l,t,seen)=>{if(l.length>=MAXV)return;for(const c of ADJ[h]||[]){const r=ref(c),u=t+r.t;if((best&&u>=best.t)||seen.has(r.b))continue;const L=[...l,c];if(r.b===b){best={t:u,l:L};continue}go(r.b,L,u,new Set([...seen,r.b]))}};go(a,[],0,new Set([a]));return best};
+/* pop-up op de kaart als je een hut aanklikt die je vanaf het eind van je tocht niet in één dag haalt */
+function npop(){const el=$('npop');if(!el)return;const P=S.own,e=P.start&&pEnd();
+ if(!selH||!e||selH===e||!D.huts[selH]){el.hidden=true;el.innerHTML='';return}
+ const h=D.huts[selH],A=D.huts[e],f=S.kf,LH=f.h<10?f.h:10,b=snelst(e,selH),hw=hutWhy(selH),w=[];
+ if(!b)w.push(`Er is in deze schets geen route van ${esc(A.n)} naar ${esc(h.n)}, ook niet met ${MAXV-1} hutten ertussen.`);
+ else{const vi=b.l.slice(0,-1).map(l=>esc(D.huts[ref(l).b].n));
+  if(b.t>LH)w.push(`De snelste weg vanaf ${esc(A.n)} is <b>${hm(b.t)} uur</b> lopen${vi.length?' (via '+vi.join(', ')+')':''}. Dat is langer dan ${f.h<10?`je langste wandeldag van <b>${hm(LH)} uur</b> (filter Langste wandeldag)`:'10 uur, het meeste voor één dag in deze schets'}.`)}
+ el.innerHTML=`<button class="nx" id="psx" aria-label="Sluiten">×</button><h3 id="npk">${esc(h.n)} haal je niet in één dag</h3>
+  ${w.map(x=>`<p>${x}</p>`).join('')}
+  ${hw.length?`<div><p>${w.length?'Daarnaast past de hut niet bij je filters:':'De hut past niet bij je filters:'}</p><ul>${hw.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+  ${b&&b.t>LH?`<p class="mute">Kies eerst een hut ertussen om te overnachten${f.h<10?', of zet je langste wandeldag hoger':''}.</p>`:''}
+  <div class="acts"><button class="b" data-start="${esc(selH)}">Nieuwe tocht hier</button><button class="b" data-hut="${esc(selH)}">Gegevens</button></div>`;
+ el.hidden=false}
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&selH&&!$('hd').open){selH=null;ppanel();maps.m2?.paint()}});
 const tNaam=P=>P.n||(D.huts[P.start]?'Tocht vanaf '+D.huts[P.start].n:'Naamloze tocht');
 function own(P=S.own){if(!P.start||!P.plan.length)return null;const k=JSON.stringify([P.n,P.start,P.plan,P.park,P.x]),oc=OC.get(P.id);if(oc&&oc.k===k)return oc.t;
  const R=[],XX=[];let o=false;P.plan.forEach((x,n)=>{const r=ref(x);if(o)R.push(join(R.pop(),r));else R.push(r);o=!!x[2];if(!o&&P.x?.[n]?.length)XX[R.length-1]=P.x[n]});
@@ -634,7 +662,7 @@ function doenHtml(i,n){const d=doe(i),t=d.t||[],r=[];
  return r.length?`<div class="dn2"><h4>Te doen bij de hut</h4><ul>${r.join('')}</ul>${t.length?'<p class="mute">Looptijd van de hut naar de top, zonder terugweg.</p>':''}</div>`:''}
 
 /* ---- paneel: jouw tocht ---- */
-function ppanel(){const el=$('pl');if(!el||!D)return;const P=S.own,st=P.start,N=S.tochten.filter(T=>T.start);el.classList.toggle('dicht',!S.po);$('k').classList.toggle('po',!!S.po);
+function ppanel(){const el=$('pl');if(!el||!D)return;npop();const P=S.own,st=P.start,N=S.tochten.filter(T=>T.start);el.classList.toggle('dicht',!S.po);$('k').classList.toggle('po',!!S.po);
  const som=t=>{const i=info(t);return `${i.n} ${i.n===1?'dag':'dagen'}, ${nm(i.km)} km`};
  if(!S.po){const t=own();el.innerHTML=`<button class="pil" id="po" aria-expanded="false"><span>${st?`<b>${esc(tNaam(P))}</b><small>${t?som(t)+'. Kies de volgende hut.':'Kies de eerste hut.'}</small>`:`<b>Mijn tochten${N.length?' ('+N.length+')':''}</b><small>${selH?esc(D.huts[selH].n)+' gekozen':N.length?'Open een tocht, of klik op een hut voor een nieuwe.':'Nog leeg. Klik op een hut om te beginnen.'}</small>`}</span></button>`;return}
  const dicht='<button class="kn" id="po" aria-expanded="true" aria-label="Paneel inklappen">−</button>';
@@ -662,8 +690,7 @@ function ppanel(){const el=$('pl');if(!el||!D)return;const P=S.own,st=P.start,N=
  el.innerHTML=`<div class="sh"><button class="lnk" id="plst">‹ Mijn tochten</button>${dicht}</div>
  <input id="tnm" class="tnm" value="${esc(P.n)}" placeholder="Geef je tocht een naam" maxlength="60" aria-label="Naam van je tocht" autocomplete="off">
  <p class="sl">${t?`<span><b>${i.n}</b> dagen</span><span><b>${nm(i.km)}</b> km</span><span><b>${hm(i.t)}</b> uur</span><span>↑ <b>${nm(i.up)}</b> m</span><span>${chip(i.T)}</span><span>hutten <b>${cst(t)}</b></span>`:`<span>Start bij <b>${esc(D.huts[st].n)}</b></span>`}</p>
- ${selH&&selH!==eind?`<div class="nt"><span><b>${esc(D.huts[selH].n)}</b> haal je vanaf ${esc(D.huts[eind].n)} niet binnen je langste wandeldag.</span><div class="acts"><button class="b" data-start="${esc(selH)}">Nieuwe tocht hier</button><button class="b" data-hut="${esc(selH)}">Gegevens</button><button class="b" id="psx">Sluiten</button></div></div>`:''}
- <div class="fs"><h3>${P.plan.length?'Volgende hut':'Eerste hut'} <small class="mute">vanaf ${esc(D.huts[eind].n)}</small></h3>
+  <div class="fs"><h3>${P.plan.length?'Volgende hut':'Eerste hut'} <small class="mute">vanaf ${esc(D.huts[eind].n)}</small></h3>
  ${c1.length?`<div class="kd">${c1.slice(0,5).map(kb).join('')}</div>${meer?`<details class="mr"><summary>Nog ${c1.length-5} ${c1.length===6?'hut':'hutten'}</summary><div class="kd">${c1.slice(5).map(kb).join('')}</div></details>`:''}`:'<p class="mute">Vanaf hier zijn in deze schets geen routes naar andere hutten.</p>'}
  ${cv.length?`<details class="mr" id="dvv" ${vOpen?'open':''}><summary>Verder, onderweg doorlopen: ${cv.length} ${cv.length===1?'hut':'hutten'}</summary><p class="mute" style="font-size:13px;margin:4px 0 8px">Hutten die je binnen je langste wandeldag haalt (${hm(S.kf.h<10?S.kf.h:10)} uur). Je loopt langs de hut ertussen, bijvoorbeeld voor de lunch.</p><div class="kd">${cv.map(kb).join('')}</div></details>`:''}</div>
  ${P.plan.length?`<details class="fd" id="dvd" ${dOpen?'open':''}><summary><span>Dag voor dag</span><small>${i.n} dagen</small></summary><ol class="pd"><li><span class="nr">Start</span><div>${hl(st)}<small>${nm(D.huts[st].e)} m</small></div></li>${rij}</ol><p class="mute" style="font-size:13px;margin:0 0 12px">Looptijden zonder pauzes, van hut tot hut.</p></details>`:''}
