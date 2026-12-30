@@ -19,6 +19,10 @@ Victor besloot dat de schets voortaan de echte kaart volgt, en nooit andersom. I
   - Op de kaart is de lift gestippeld. In het paneel en het tochtoverzicht staan de naam en de rijtijd erbij.
 - **Terug naar het dal:** de snelste weg over de paden naar een dorp binnen 8 km.
 - **Bus en trein:** links naar de reisplanner van Google Maps, in het paneel en in het tochtoverzicht.
+- **Lift in het hoogteprofiel** (op verzoek van Victor):
+  - Het stuk met de lift is een lichtblauw vlak, met een gestippelde kabel van station naar station en de tekst "Lift: naam (soort)".
+  - In de legenda staat "lift" als de tocht een lift heeft.
+  - De lift heeft in `s` de nieuwe code 30: geen moeilijkheid en niet geschat. Daardoor kleurt de kaart de stukken lopen ook op de goede plek.
 - "1 dagen" is nu "1 dag" op drie plekken.
 - **Getest in headless Firefox (met een nieuw testprofiel, omdat localStorage in het oude kapot was):**
   - Begin in Neustift en Elferhütte over de paden: 7,1 km, 4:20 uur.

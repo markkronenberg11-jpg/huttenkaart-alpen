@@ -375,7 +375,7 @@ const HROOD='#c8261e',HBIV='#5f6b75';
 const label=(g,p,s,c='#14273b',b=600)=>{const echt=c===HL;g.font=echt?'700 12.5px "Noto Sans","Rethink Sans",sans-serif':b+' 14px "Rethink Sans",sans-serif';g.lineWidth=echt?3.6:4;g.strokeStyle='#fff';g.strokeText(s,p[0],p[1]);g.fillStyle=c;g.fillText(s,p[0],p[1])};
 const HL='#8e1610'; // kleur van hutnamen op de echte kaart
 const cl=(m,g,x,w)=>{x.q=x.q||pts(x.g);if(!x.sq){const q=x.q,d=[0];for(let i=1;i<q.length;i++)d.push(d[i-1]+Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]));const D=d[d.length-1],S=segs(x),K=(S.length?S[S.length-1][2]:0)||1,at=v=>{let i=1;while(i<d.length-1&&d[i]<v)i++;const t=(v-d[i-1])/(d[i]-d[i-1]||1);return [q[i-1][0]+(q[i][0]-q[i-1][0])*t,q[i-1][1]+(q[i][1]-q[i-1][1])*t]};
- x.sq=S.map(([T,a,b,e])=>{a=a/K*D;b=b/K*D;return [T,[at(a),...q.filter((_,i)=>d[i]>a&&d[i]<b),at(b)],e]})}x.sq.forEach(([T,p,e])=>{m.line(g,p,TC[T],w);if(e){g.setLineDash([2,7]);m.line(g,p,'#fff',w*.5,.8);g.setLineDash([])}})};
+ x.sq=S.map(([T,a,b,e,lf])=>{a=a/K*D;b=b/K*D;return [T,[at(a),...q.filter((_,i)=>d[i]>a&&d[i]<b),at(b)],e,lf]})}x.sq.forEach(([T,p,e,lf])=>{if(lf){m.line(g,p,'#fff',w,1);g.setLineDash([8,6]);m.line(g,p,'#1f4a6b',w,1);g.setLineDash([]);return}m.line(g,p,TC[T],w);if(e){g.setLineDash([2,7]);m.line(g,p,'#fff',w*.5,.8);g.setLineDash([])}})};
 
 /* ---- passen ---- */
 const KOERS=.9249; // CHF per euro, referentiekoers van de ECB op 24 december 2026
@@ -393,7 +393,7 @@ const pNaam=i=>D.park[i].n||'Parkeerplek zonder naam';
 const pTeken=(g,p)=>{g.beginPath();g.roundRect(p[0]-12,p[1]-12,24,24,6);g.fillStyle='#1467c4';g.fill();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();g.fillStyle='#fff';g.font='800 16px "Rethink Sans",sans-serif';g.textAlign='center';g.fillText('P',p[0],p[1]+5.5);g.textAlign='left'};
 
 const pPunt=i=>[X(D.park[i].g[1]),Y(D.park[i].g[0])];
-const segs=x=>{const o=[];let k=0;for(let i=0;i<x.s.length;i+=2){o.push([x.s[i]%10,k,k+x.s[i+1],x.s[i]>10]);k+=x.s[i+1]}return o}; // 13 = geschat T3
+const segs=x=>{const o=[];let k=0;for(let i=0;i<x.s.length;i+=2){const c=x.s[i];o.push(c>=30?[0,k,k+x.s[i+1],false,1]:[c%10,k,k+x.s[i+1],c>10]);k+=x.s[i+1]}return o}; // 13 = geschat T3, 30 = lift
 const gesch=x=>Math.max(0,...segs(x).filter(q=>q[3]&&q[2]-q[1]>=.1).map(q=>q[0]));
 const avg=L=>{let a=0,b=0;for(const x of L)for(const [T,p,q] of segs(x))if(T){a+=T*(q-p);b+=q-p}return b?a/b:0};
 const huts=t=>[...new Set(t.L.flatMap(x=>[x.a,...(x.v||[]).map(v=>v[0]),x.b]))].filter(i=>i!=='P'&&!D.huts[i]?.pt);
@@ -431,8 +431,10 @@ const hAt=(x,k)=>{const p=x.p;for(let i=2;i<p.length;i+=2)if(p[i]>=k||i===p.leng
 function drawP(s,L,big){const w=s.clientWidth,h=s.clientHeight;if(!w)return;const one=L.length===1,l=52,b=26,tp=one?26:w>560?big?64:46:28,K=L.reduce((a,x)=>a+x.p[x.p.length-2],0),E=L.flatMap(x=>x.p.filter((_,i)=>i%2)),lo=Math.min(...E),hi=Math.max(...E),rg=Math.max(500,hi-lo),a=lo-rg*.4,z=hi+rg*(big?.2:.06);
  const X0=v=>l+v/K*(w-l-14),Y0=v=>tp+(z-v)/(z-a)*(h-b-tp);let o='',ps='',ln='',tx='',off=0;const F=v=>v.toFixed(1),st=rg>1400?500:rg>600?250:200,H=[[L[0].a,0,L[0].p[1]]];
  for(let v=Math.ceil(a/st)*st;v<=z;v+=st)o+=`<path d="M${l} ${F(Y0(v))}H${w-14}" stroke="var(--line)"/><text x="${l-13}" y="${F(Y0(v)+4)}" text-anchor="end" font-size="13" fill="var(--mute)">${v}</text>`;
- for(const x of L){const k=x.p[x.p.length-2],S=segs(x),q=S[S.length-1][2]||1;for(const [T,s0,s1,e] of S){const u=s0/q*k,v=s1/q*k,P=[[u,hAt(x,u)]];for(let i=0;i<x.p.length;i+=2)if(x.p[i]>u&&x.p[i]<v)P.push([x.p[i],x.p[i+1]]);P.push([v,hAt(x,v)]);
-   const d=P.map(p=>F(X0(off+p[0]))+' '+F(Y0(p[1]))).join('L'),A=X0(off+u),Z=X0(off+v);ps+=`<path d="M${F(A)} ${h-b}L${d}L${F(Z)} ${h-b}Z" fill="${TC[T]}"><title>${T?'T'+T:'Moeilijkheid onbekend'}${e?', geschat':''}, ${nm(v-u,1)} km</title></path>${e?`<path d="M${F(A)} ${h-b}L${d}L${F(Z)} ${h-b}Z" fill="url(#gs)" pointer-events="none"/>`:''}`;ln+=`<path d="M${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+ for(const x of L){const k=x.p[x.p.length-2],S=segs(x),q=S[S.length-1][2]||1;for(const [T,s0,s1,e,lf] of S){const u=s0/q*k,v=s1/q*k,P=[[u,hAt(x,u)]];for(let i=0;i<x.p.length;i+=2)if(x.p[i]>u&&x.p[i]<v)P.push([x.p[i],x.p[i+1]]);P.push([v,hAt(x,v)]);
+   const d=P.map(p=>F(X0(off+p[0]))+' '+F(Y0(p[1]))).join('L'),A=X0(off+u),Z=X0(off+v);
+   /* een lift: lichtblauw vlak, gestippelde kabel van station naar station, en het woord Lift */
+   if(lf){const y0=Y0(P[0][1]),y1=Y0(P[P.length-1][1]),nmL=(x.lift||[]).map(liftNaam).join(', ')||'lift';ps+=`<path d="M${F(A)} ${h-b}L${d}L${F(Z)} ${h-b}Z" fill="#dde9f2"><title>Met de ${esc(nmL)}, ${nm(v-u,1)} km</title></path>`;ln+=`<path d="M${d}" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".35"/><path d="M${F(A)} ${F(y0)}L${F(Z)} ${F(y1)}" stroke="#1f4a6b" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${F(A)}" cy="${F(y0)}" r="4" fill="#1f4a6b"/><circle cx="${F(Z)}" cy="${F(y1)}" r="4" fill="#1f4a6b"/>`;if(Z-A>30){const lt=Z-A>12+7.2*(nmL.length+6)?'Lift: '+nmL:'Lift';tx+=`<text x="${F((A+Z)/2)}" y="${h-b-8}" text-anchor="middle" font-size="13" font-weight="700" fill="#1f4a6b">${esc(lt)}</text>`}continue}ps+=`<path d="M${F(A)} ${h-b}L${d}L${F(Z)} ${h-b}Z" fill="${TC[T]}"><title>${T?'T'+T:'Moeilijkheid onbekend'}${e?', geschat':''}, ${nm(v-u,1)} km</title></path>${e?`<path d="M${F(A)} ${h-b}L${d}L${F(Z)} ${h-b}Z" fill="url(#gs)" pointer-events="none"/>`:''}`;ln+=`<path d="M${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
    if(Z-A>24)tx+=`<text x="${F((A+Z)/2)}" y="${h-b-8}" text-anchor="middle" font-size="13" font-weight="700" fill="${T===1||T===2?'#14273b':'#fff'}" ${e?`stroke="${TC[T]}" stroke-width="5" paint-order="stroke"`:''}>${T?'T'+T:'?'}</text>`}
   for(const v of x.v||[])H.push([v[0],off+v[1],v[2],1]);off+=k;H.push([x.b,off,x.p[x.p.length-1]])}
  const ks=[1,2,5,10,20].find(v=>v/K*(w-l)>58)||50;for(let v=0;v<K&&X0(K)-X0(v)>(v?68:90);v+=ks)o+=`<text x="${F(X0(v))}" y="${h-7}" text-anchor="${v?'middle':'start'}" font-size="13" fill="var(--mute)">${v}${v?'':' km'}</text>`;
@@ -490,7 +492,7 @@ const zie=i=>OKH.has(i)||S.kf.grijs; // zichtbaar op de kaart (passend of grijs)
 
 /* ---- eigen tocht: start-hut en etappes [route, heen, doorlopen] ---- */
 let ADJ={},selP=null,selH=null,hov=null,dOpen=false,vOpen=false,pOpen=false,pMode=false;const OC=new Map();
-const RC=new Map(),RW=new WeakMap(),ref=x=>{if(x[3]){if(!RW.has(x[3]))RW.set(x[3],{...x[3]});return RW.get(x[3])}const k=x[0]+(x[1]?'+':'-');if(!RC.has(k))RC.set(k,turn(D.routes[x[0]],!!x[1]));return RC.get(k)};
+const RC=new Map(),RW=new WeakMap(),ref=x=>{if(x[3]){if(!RW.has(x[3])){const r={...x[3]};if(r.lift&&!r.km&&r.s[0]!==30)r.s=[30,Math.max(.001,r.p[r.p.length-2])];RW.set(x[3],r)}return RW.get(x[3])}const k=x[0]+(x[1]?'+':'-');if(!RC.has(k))RC.set(k,turn(D.routes[x[0]],!!x[1]));return RC.get(k)};
 const pEnd=()=>{const P=S.own;return P.plan.length?ref(P.plan[P.plan.length-1]).b:P.start};
 /* een keuze c={b: hut, l: [[route, heen], ...], t: uur, ok}; meer stukken = onderweg doorlopen */
 const MAXV=3,CC={k:''};let CV=0;
@@ -568,7 +570,7 @@ async function liftLeg(a,b){const A=D.huts[a],B=D.huts[b],P=[A.la,A.lo],Q=[B.la,
  try{L=(await PathRouter.liftsNear([(A.lo+B.lo)/2,(A.la+B.la)/2],km/2+1)).find(l=>(kmd(l.a,P)<.08&&kmd(l.b,Q)<.08)||(kmd(l.b,P)<.08&&kmd(l.a,Q)<.08))}catch(e){}
  let p=[0,A.e||0,km,B.e||0];try{p=(await PathRouter.profile([P,Q],km)).p.flatMap(q=>[q[0],q[1]])}catch(e){}
  const t=L?L.t:.1+km/14.4,z=p[p.length-1]-p[1];
- return {a,b,km:0,up:0,dn:0,t,u:t,T:0,gl:0,vf:0,g:[...P,...Q],p,s:[1,.001],vrij:1,lift:[{n:L?L.n:'',c:L?L.c:'gondola',km,t,up:Math.max(0,z),dn:Math.max(0,-z)}]}}
+ return {a,b,km:0,up:0,dn:0,t,u:t,T:0,gl:0,vf:0,g:[...P,...Q],p,s:[30,Math.max(.001,km)],vrij:1,lift:[{n:L?L.n:'',c:L?L.c:'gondola',km,t,up:Math.max(0,z),dn:Math.max(0,-z)}]}}
 const zetE=(id,l,eind)=>{const h=D.huts[id];if(h?.pt&&!h.e){h.e=S.pts[id].e=Math.round(eind?l.p[l.p.length-1]:l.p[1])}};
 /* alles wat rekent gaat na elkaar, zodat een tweede klik niet verloren gaat */
 let VQ=Promise.resolve();
@@ -636,7 +638,6 @@ function drawMap(g,m){
  const pk=()=>{if(!P.park||!st)return;const a=m.px([X(P.park[1]),Y(P.park[0])]),b=m.px(hq(D.huts[st]));g.setLineDash([3,7]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineWidth=2.5;g.strokeStyle='#1467c4';g.stroke();g.setLineDash([]);pTeken(g,a)};
  const tocht=w=>{for(const T of S.tochten){if(T.id===S.actief)continue;const o=own(T);if(o)o.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',Math.max(2,w-2),.3)})}if(mijn){mijn.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',w+5,1,'#fff')});mijn.R.forEach(x=>cl(m,g,x,w));
    /* liften gestippeld, punten wit, en tijdens het slepen de nieuwe weg */
-   for(const x of P.plan){const r=ref(x);if(!r.lift||r.km)continue;r.q=r.q||pts(r.g);g.setLineDash([8,6]);m.line(g,r.q,'#1f4a6b',w,1);g.setLineDash([])}
    if(m.v.s>near)[st,...P.plan.map(x=>ref(x).b)].forEach(i=>{const h=D.huts[i];if(!h?.pt)return;const q=m.px(hq(h));g.beginPath();g.arc(q[0],q[1],7,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=3;g.strokeStyle='#14273b';g.stroke()});
    if(DRAG?.p){const r=ref(P.plan[DRAG.k]),a=m.px(hq(D.huts[r.a])),b=m.px(hq(D.huts[r.b])),q=DRAG.p;g.setLineDash([6,6]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(q[0],q[1]);g.lineTo(b[0],b[1]);g.lineWidth=3;g.strokeStyle='#14273b';g.stroke();g.setLineDash([]);g.beginPath();g.arc(q[0],q[1],8,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=3;g.stroke()}}
    else if(st&&D.huts[st]?.pt&&m.v.s>near){const q=m.px(hq(D.huts[st]));g.beginPath();g.arc(q[0],q[1],7,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=3;g.strokeStyle='#14273b';g.stroke()}};
@@ -854,7 +855,7 @@ function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.
  $('o').innerHTML=`<div class="top hero" style="background-image:url(uitzicht/${t.m??'kop'}.webp)"><div class="wrap">${kies}<div><h1>${esc(t.n)}</h1><p style="margin-top:12px">${esc(t.d)}</p></div>
  <dl class="st"><div><dt>Dagen</dt><dd>${i.n}</dd></div><div><dt>Afstand</dt><dd>${nm(i.km)} km</dd></div><div><dt>Omhoog</dt><dd>${nm(i.up)} m</dd></div><div><dt>Omlaag</dt><dd>${nm(i.dn)} m</dd></div><div><dt>Lopen</dt><dd>${hm(i.t)} uur</dd></div><div><dt>Hoogste punt</dt><dd>${nm(i.hi)} m</dd></div><div><dt>Hoogste T</dt><dd>${hT(i)}</dd></div></dl>
  <div class="acts">${t.id.startsWith('eigen-')?`<button class="b" data-edit="${t.id.slice(6)}">Aanpassen op de kaart</button>`:''}<button class="b p" data-x="Tocht opslaan">Opslaan</button><button class="b" data-x="Link delen">Link delen</button><button class="b" data-x="GPX downloaden">GPX</button></div></div></div>
- <div class="wrap"><div class="big"><div class="hd"><h2>${t.eigen?'Van hut tot hut':'Van parkeerplaats tot parkeerplaats'}</h2>${lgd}</div>${svgP(t,'','1')}${t.eigen?'':`<p class="mute">${q.st===2?'Past bij je instellingen.':(q.st?'Past bijna bij je instellingen: ':'Past niet bij je instellingen: ')+esc(q.why.join(', '))+'.'}</p>`}</div></div>
+ <div class="wrap"><div class="big"><div class="hd"><h2>${t.eigen?'Van hut tot hut':'Van parkeerplaats tot parkeerplaats'}</h2>${t.L.some(x=>x.lift)?lgd.replace('</div>','<span><i style="background:#dde9f2;border-top:3px dashed #1f4a6b;box-sizing:border-box"></i>lift</span></div>'):lgd}</div>${svgP(t,'','1')}${t.eigen?'':`<p class="mute">${q.st===2?'Past bij je instellingen.':(q.st?'Past bijna bij je instellingen: ':'Past niet bij je instellingen: ')+esc(q.why.join(', '))+'.'}</p>`}</div></div>
  <div class="wrap two"><div><h2>Dag voor dag</h2><p class="mute">${t.eigen?`Je begint bij ${hl(st)}.`:pi&&pi.km>=.4?`Je begint op de parkeerplaats en loopt ${hm(pi.t)} uur omhoog naar ${hl(st)}.`:`Je begint bij ${hl(st)}, waar je kunt parkeren.`} Looptijden zijn zonder pauzes.</p>
  <ol>${t.L.map((x,k)=>`<li ${x.a==='P'||x.b==='P'?'class="al"':''}><div class="hd"><div><p class="mute">Dag ${DN[k]}${x.a==='P'?', vanaf de parkeerplaats':''}</p><h3>${x.b==='P'?dag(x):hl(x.b)}</h3></div><b>${hm(x.t)} uur</b></div><p class="f2"><span>${nm(x.km,1)} km</span><span>↑ ${nm(x.up)} m</span><span>↓ ${nm(x.dn)} m</span><span>hoogste <b>${kT(x)}</b></span></p>${(x.v||[]).filter(v=>!isPt(v[0])).length?`<p class="vl">Onderweg langs ${x.v.filter(v=>!isPt(v[0])).map(v=>`${hl(v[0])} <span class="mute">na ${hm(v[3])} uur</span>`).join(', ')}</p>`:''}${x.lift?.length?`<p class="vl">Met de ${esc(x.lift.map(liftNaam).join(' en '))}, ongeveer ${hm(x.lift.reduce((a,l)=>a+l.t,0))} uur met wachten. Die tijd telt mee in de looptijd.</p>`:''}${svgP(t,k)}</li>`+(XD[k]||[]).map((a,j)=>{const A=act(x.b,a);return `<li class="xd"><div class="hd"><div><p class="mute">Dag ${DN[k]+j+1}, extra dag bij ${hl(x.b)}</p><h3>${esc(A.t)}</h3></div>${A.u?`<b>${hm(A.u)} uur</b>`:''}</div><p class="f2"><span>${esc(A.d)}</span>${A.T?`<span>${chip(A.T)}</span>`:''}</p></li>`}).join('')).join('')}</ol>
  ${W.length?`<h2>Let op</h2><ul class="wl">${W.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}</div>
