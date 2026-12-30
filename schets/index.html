@@ -477,7 +477,9 @@ const doe=i=>D.doen[i]||{};
 const bijG=i=>(doe(i).g??1e9)<=DG,bijF=i=>(doe(i).f?.[0]??1e9)<=DF||(doe(i).t||[]).some(t=>t[5]),
  topen=(i,u=S.kf.dth)=>(doe(i).t||[]).filter(t=>t[2]<=u&&t[3]<=S.kf.T);
 const hutOk=i=>{const h=D.huts[i],f=S.kf;return (!f.dg||bijG(i))&&(!f.df||bijF(i))&&(!f.dt||topen(i).length>0)&&(!f.r.length||f.r.includes(h.r))&&(f.pmax>=90||night(h)<=f.pmax)&&h.e>=f.e0&&h.e<=f.e1&&(!f.park||!!D.park[i])&&(!f.bk||!!h.bk)};
-const calc=()=>{CV++;OKH=new Set(Object.keys(D.huts).filter(hutOk));const f=S.kf;OKR=D.routes.map(r=>rT(r)<=f.T&&(f.h>=10||Math.min(r.t,r.u)<=f.h)&&(f.gl||!r.gl)&&(f.vf||!r.vf)&&OKH.has(r.a)&&OKH.has(r.b))};
+/* OKP: de route zelf past (moeilijkheid, gletsjer, klettersteig), los van de hutten aan de uiteinden */
+let OKP=[];
+const calc=()=>{CV++;OKH=new Set(Object.keys(D.huts).filter(hutOk));const f=S.kf;OKP=D.routes.map(r=>rT(r)<=f.T&&(f.gl||!r.gl)&&(f.vf||!r.vf));OKR=D.routes.map((r,i)=>OKP[i]&&(f.h>=10||Math.min(r.t,r.u)<=f.h)&&OKH.has(r.a)&&OKH.has(r.b))};
 const nAan=()=>{const f=S.kf;return [f.r.length,f.pmax<90,f.e0>KF0.e0||f.e1<KF0.e1,f.T<6,f.h<10,!f.gl,!f.vf,f.park,f.bk,f.dg,f.df,f.dt].filter(Boolean).length};
 const zie=i=>OKH.has(i)||S.kf.grijs; // zichtbaar op de kaart (passend of grijs)
 
@@ -490,9 +492,11 @@ const MAXV=3,CC={k:''};let CV=0;
 const cx=c=>c.x||(c.x=c.l.map(ref).reduce(join));
 const cands=()=>{if(!S.own.start)return [];const e=pEnd(),LH=S.kf.h<10?S.kf.h:10,k=e+'|'+LH+'|'+CV;if(CC.k===k)return CC.v;
  const o=new Map();for(const c of ADJ[e]||[]){const r=ref(c),b=r.b;if(!o.has(b)||o.get(b).t>r.t)o.set(b,{b,l:[c],t:r.t,ok:!!OKR[c[0]]})}
- const ver=new Map(),go=(h,l,t,seen)=>{if(l.length>=MAXV)return;for(const c of ADJ[h]||[]){if(!OKR[c[0]])continue;const r=ref(c),b=r.b,u=t+r.t;if(u>LH||seen.has(b))continue;const L=[...l,c];
-   if(L.length>1&&!o.has(b)&&(!ver.has(b)||ver.get(b).t>u))ver.set(b,{b,l:L,t:u,ok:true});go(b,L,u,new Set([...seen,b]))}};
- go(e,[],0,new Set([e]));CC.k=k;CC.v=[...o.values(),...ver.values()].sort((a,b)=>a.t-b.t);return CC.v};
+ /* doorlopen langs hutten: je slaapt er niet, dus die hutten hoeven niet door de hutfilters te komen; alleen de hut waar je aankomt.
+    Past een stuk route niet bij de filters, dan blijft de keuze staan, maar grijs (net als bij een buurhut). */
+ const ver=new Map(),beter=(n,x)=>!x||(n.ok!==x.ok?n.ok:n.t<x.t),go=(h,l,t,seen,ok)=>{if(l.length>=MAXV)return;for(const c of ADJ[h]||[]){const r=ref(c),b=r.b,u=t+r.t;if(u>LH||seen.has(b))continue;const L=[...l,c],k=ok&&!!OKP[c[0]];
+   if(L.length>1&&!o.has(b)){const n={b,l:L,t:u,ok:k&&OKH.has(b)};if(beter(n,ver.get(b)))ver.set(b,n)}go(b,L,u,new Set([...seen,b]),k)}};
+ go(e,[],0,new Set([e]),true);CC.k=k;CC.v=[...o.values(),...ver.values()].sort((a,b)=>a.t-b.t);return CC.v};
 const tNaam=P=>P.n||(D.huts[P.start]?'Tocht vanaf '+D.huts[P.start].n:'Naamloze tocht');
 function own(P=S.own){if(!P.start||!P.plan.length)return null;const k=JSON.stringify([P.n,P.start,P.plan,P.park,P.x]),oc=OC.get(P.id);if(oc&&oc.k===k)return oc.t;
  const R=[],XX=[];let o=false;P.plan.forEach((x,n)=>{const r=ref(x);if(o)R.push(join(R.pop(),r));else R.push(r);o=!!x[2];if(!o&&P.x?.[n]?.length)XX[R.length-1]=P.x[n]});
@@ -631,7 +635,7 @@ function doenHtml(i,n){const d=doe(i),t=d.t||[],r=[];
 
 /* ---- paneel: jouw tocht ---- */
 function ppanel(){const el=$('pl');if(!el||!D)return;const P=S.own,st=P.start,N=S.tochten.filter(T=>T.start);el.classList.toggle('dicht',!S.po);$('k').classList.toggle('po',!!S.po);
- const som=t=>{const i=info(t);return `${i.n} dagen, ${nm(i.km)} km`};
+ const som=t=>{const i=info(t);return `${i.n} ${i.n===1?'dag':'dagen'}, ${nm(i.km)} km`};
  if(!S.po){const t=own();el.innerHTML=`<button class="pil" id="po" aria-expanded="false"><span>${st?`<b>${esc(tNaam(P))}</b><small>${t?som(t)+'. Kies de volgende hut.':'Kies de eerste hut.'}</small>`:`<b>Mijn tochten${N.length?' ('+N.length+')':''}</b><small>${selH?esc(D.huts[selH].n)+' gekozen':N.length?'Open een tocht, of klik op een hut voor een nieuwe.':'Nog leeg. Klik op een hut om te beginnen.'}</small>`}</span></button>`;return}
  const dicht='<button class="kn" id="po" aria-expanded="true" aria-label="Paneel inklappen">−</button>';
  const kaart=i=>{const h=D.huts[i],k=D.park[i];return `<div class="hk">${foto(i)}<div><div><h3>${esc(h.n)}</h3><p class="mute">${esc(h.r)}, ${CN[h.c]}</p></div>
