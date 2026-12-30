@@ -12,7 +12,7 @@ Jugendherberge, sektionseigene en außeralpine hutten, en 'sonstige' als het gee
   python3 tools/tabellen/type_regel.py --schrijf         past de tabellen aan (daarna bijwerken.py)
 
 'Op alpenverein.at' komt uit /tmp/w/av/av-hutten.csv (maak die eerst met av_lijst.py; andere map: --av pad). Een hut hoort bij een pagina als
-  - de website of bron van de hut een hutsite op alpenverein.at is, of
+  - de website of bron van de hut een hutsite of hutpagina (/huetten/<nummer>.php) op alpenverein.at is, of
   - de naam gelijk is (na het weglaten van leestekens en umlauten), of
   - de naam erop lijkt (of de woorden van de ene naam allemaal in de andere staan) en de hoogte hooguit 60 m verschilt."""
 import collections, csv, difflib, json, re, sys
@@ -63,13 +63,16 @@ for x in av:
     for k in varianten(x['Naam']):
         op_naam[k].append(x)
 op_pad = {x['Pad']: x for x in av if x['Pad']}
+op_nr = {x['Nr']: x for x in av}
 
 
 def zoek(r):
     """Geeft (pagina, hoe) of (None, '')."""
-    for u in re.findall(r'alpenverein\.at/([\w-]+)', r['Website'] + ' ' + r['Bron']):
-        if u.lower() in op_pad:
-            return op_pad[u.lower()], 'link'
+    for u in re.findall(r'alpenverein\.at/([\w-]+)(?:/(\d{4})\.php)?', r['Website'] + ' ' + r['Bron']):
+        if u[0] == 'huetten' and u[1] in op_nr:
+            return op_nr[u[1]], 'link'
+        if u[0].lower() in op_pad:
+            return op_pad[u[0].lower()], 'link'
     h = int(r['Hoogtemeters']) if r['Hoogtemeters'].isdigit() else None
     for k in varianten(r['Naam']):
         kand = op_naam.get(k, [])
