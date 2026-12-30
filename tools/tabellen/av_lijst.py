@@ -1,4 +1,5 @@
-"""Maakt de lijst van alle hutten op alpenverein.at (ÖAV en DAV): /tmp/w/av/lijst.json = [{nr, url, naam, hoogte, soort, land, gebirge}].
+"""Maakt de lijst van alle hutten op alpenverein.at (ÖAV en DAV): /tmp/w/av/lijst.json = [{nr, url, naam, hoogte, soort, land, gebirge}]
+en /tmp/w/av/av-hutten.csv voor type_regel.py. Alleen in de werkmap, niet in de repository.
 Hutpagina's heten /huetten/<4 cijfers>.php. De server noemt bij een onbekende naam van 3 cijfers de bestaande
 pagina's die er één teken van verschillen; zo vinden we alle nummers. Daarna per nummer de naam (paginatitel), en hoogte, soort (Kategorie I–III of sonstige), deelstaat en gebergte.
 Eén verzoek per seconde, hervatbaar.  python3 tools/tabellen/av_lijst.py [werkmap]"""
@@ -79,9 +80,9 @@ for n, x in sorted(lijst.items()):
     json.dump(list(lijst.values()), open(lijst_pad, 'w'), ensure_ascii=False, indent=0)
 print('KLAAR', len(lijst), flush=True)
 
-# en als tabel in de repository, voor type_regel.py
-import csv, pathlib
-UIT = pathlib.Path(__file__).with_name('av-hutten.csv')
+# en als tabel in de werkmap, voor type_regel.py (niet in de repository)
+import csv
+UIT = f'{W}/av-hutten.csv'
 with open(UIT, 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, ['Nr', 'Naam', 'Hoogte', 'Soort', 'Partner', 'Land', 'Gebirge', 'Pad', 'Url'], lineterminator='\n')
     w.writeheader()

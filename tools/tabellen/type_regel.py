@@ -11,14 +11,14 @@ Jugendherberge, sektionseigene en außeralpine hutten, en 'sonstige' als het gee
   python3 tools/tabellen/type_regel.py --lijst           ... met per hut de reden
   python3 tools/tabellen/type_regel.py --schrijf         past de tabellen aan (daarna bijwerken.py)
 
-'Op alpenverein.at' komt uit tools/tabellen/av-hutten.csv (gemaakt met av_lijst.py). Een hut hoort bij een pagina als
+'Op alpenverein.at' komt uit /tmp/w/av/av-hutten.csv (maak die eerst met av_lijst.py; andere map: --av pad). Een hut hoort bij een pagina als
   - de website of bron van de hut een hutsite op alpenverein.at is, of
   - de naam gelijk is (na het weglaten van leestekens en umlauten), of
   - de naam erop lijkt (of de woorden van de ene naam allemaal in de andere staan) en de hoogte hooguit 60 m verschilt."""
 import collections, csv, difflib, json, re, sys
 from gemeen import HUTTEN, KOL, ROOT, lees, schrijf, slug
 
-AV = ROOT / 'tools/tabellen/av-hutten.csv'
+AV = sys.argv[sys.argv.index('--av') + 1] if '--av' in sys.argv else '/tmp/w/av/av-hutten.csv'
 OOSTENRIJK = {'Tirol', 'Vorarlberg', 'Salzburg', 'Kärnten', 'Steiermark', 'Oberösterreich', 'Niederösterreich', 'Wien', 'Burgenland'}
 
 
