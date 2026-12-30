@@ -72,6 +72,10 @@ class _E:
         return int(EE[i]) if i<len(KK) and KK[i]==q else None
 emap=_E()
 htree=cKDTree(hxy)
+# hutten vlak bij een hut (winterruimte, bijgebouw, dubbele invoer) tellen niet als "een andere hut" onderweg;
+# anders valt elke route van die hut weg (zo had de Dresdner Hütte door de Zollhütte op 91 m geen enkele route)
+BUUR=150
+buren=[set(htree.query_ball_point(hxy[k],BUUR)) for k in range(H)]
 glac=[Polygon(g) for g in d['glac'] if len(g)>=4]
 glac=[g if g.is_valid else g.buffer(0) for g in glac]
 gtree=STRtree(glac)
@@ -102,7 +106,7 @@ for bi in range(0,len(src),B):
             pts=XY[inner]
             bad=False
             for q in htree.query_ball_point(pts[::max(1,len(pts)//400)] if False else pts, 120):
-                if any(o not in(k,m) for o in q): bad=True;break
+                if any(o not in(k,m) and o not in buren[k] and o not in buren[m] for o in q): bad=True;break
             if bad: continue
             seen.add((min(k,m),max(k,m)))
             # stats
