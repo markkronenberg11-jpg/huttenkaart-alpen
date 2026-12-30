@@ -1,14 +1,15 @@
-# 2026-12-29 · Mark · Ontbrekende berghutten in Oostenrijk
+# 2026-12-29 · Mark · 26 ontbrekende hutten op de kaart
 
 ## Gedaan
-- Uitgezocht waarom de Rudolfshütte ontbreekt: die staat in OpenStreetMap als hotel. Ook hutten die als restaurant, pension of vakantiehuis staan, en hutten die als relatie zijn ingetekend (zoals de Oberwalderhütte), sloegen we over.
-- Lijst gemaakt van hutten die ontbreken: `tabellen/ontbrekende-hutten-oostenrijk.md`. De zoekscripts staan in `tools/tabellen/ontbrekend/` (werkmap `/tmp/w/mis`).
-- Met akkoord van Mark de 26 hutten van groep 1 en 2 in de tabellen gezet (`tools/tabellen/toevoegen.py`), met openingstijd, prijs, reserveren en 21 vrije foto's voor zover te vinden.
-- Op de kaart komen ze via een eigen pull request (branch `feature/ontbrekende-hutten`), met 98 routes en 242 beklimmingen.
+- 26 Oostenrijkse hutten toegevoegd die op de kaart ontbraken, zoals de Rudolfshütte en de Oberwalderhütte. In OpenStreetMap staan ze als hotel, pension of restaurant, of ze zijn als relatie ingetekend. Daardoor sloeg ons script ze over.
+- 98 routes, 242 beklimmingen en 20 nieuwe toppen berekend met dezelfde regels als eerst. Ter controle zijn zes bestaande routes opnieuw berekend: die komen overeen. Bestaande routes en id's zijn niet veranderd.
+- Gegevens en 21 vrije foto's uit de tabellen overgenomen.
+- De link naar OpenStreetMap werkt nu ook voor hutten die als relatie zijn ingetekend (id begint met `r`).
+- Scripts: `tools/pipeline/nieuwe-hutten/` (`dem.py`, `uit.py`, `route.py`, `voegtoe.py`; werkmap `/tmp/w/nh`).
 
 ## Voorstellen en open vragen
-- 28 twijfelgevallen (vooral berghotels) en 21 bivakken staan nog in de lijst en zijn niet toegevoegd.
-- Nog zonder prijs: Rudolfshütte (alleen met halfpension), Matreier Tauernhaus, Johann-Waller-Hütte, Berghaus Hochschneeberg, Hochkar-Schutzhaus, Waxeneckhaus en Bockhartseehütte.
+- Deze branch bouwt voort op PR 45 en PR 46. Voeg die eerst samen.
+- De Bergalm ligt naast de Neureithütte en heeft daarom geen eigen routes.
 
 ## Volgende keer
-- `tools/pipeline/alps_extract.py` ook relaties laten lezen, voordat we een ander land doen, en meteen naar hotels en restaurants met een hutnaam kijken.
+- `alps_extract.py` ook relaties laten lezen, voordat we een ander land doen.

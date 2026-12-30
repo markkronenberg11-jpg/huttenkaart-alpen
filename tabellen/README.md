@@ -4,7 +4,7 @@ Hier houden we per hut bij wat we weten en wat nog ontbreekt.
 
 - **[provincies.csv](provincies.csv)**: alle provincies in Oostenrijk, Zwitserland, Frankrijk en Italië waar hutten liggen, met per provincie hoeveel er al is ingevuld.
 - **[hutten/](hutten)**: alle hutten, één bestand per provincie. GitHub toont een groot bestand niet als tabel, en zo zitten we ook niet tegelijk in hetzelfde bestand. Alle bestanden hebben dezelfde kolommen.
-- **[fotos/](fotos)**: gevonden foto's die nog niet op de site staan, met link, maker, licentie en afstand tot de hut. Alleen foto's van Wikimedia Commons met een vrije licentie. Noem bij gebruik altijd de maker en de licentie.
+- **[fotos/](fotos)**: gevonden foto's, met link, maker, licentie en afstand tot de hut. Alleen foto's van Wikimedia Commons met een vrije licentie. Noem bij gebruik altijd de maker en de licentie.
 
 "Provincie" is een deelstaat in Oostenrijk, een kanton in Zwitserland, een departement in Frankrijk en een provincie in Italië.
 

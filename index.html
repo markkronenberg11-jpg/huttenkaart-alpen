@@ -46,7 +46,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .noimg{width:100%;aspect-ratio:3/1.2;border-radius:8px;display:grid;place-items:center;background:linear-gradient(160deg,#5b6e7a,#2d3b44)}
 .noimg svg{width:110px;opacity:.85}
 .credit{font-size:12px;color:var(--mute);margin-top:4px}
-.credit a{color:inherit}
+.credit a,.muted a{color:inherit}
+.mail{overflow-wrap:anywhere}
 #hut h2{font-size:32px;margin:10px 0 2px}
 .facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:6px 0}
 .facts b{font-weight:600}
@@ -325,6 +326,9 @@ let CLASSICS=[];fetch('classics.json').then(x=>x.json()).then(x=>{CLASSICS=x;if(
 let PR={};fetch('prices.json').then(x=>x.json()).then(x=>{PR=x;if(sel&&!sel.pk&&!$('hut').hidden)openHut(sel.i,false)}).catch(()=>{});
 const pauze=()=>new Promise(r=>setTimeout(r,0)); // geef de browser even de tijd om te tekenen
 let H=[],R=[],HM={},RM={},PK=[],PM={},CL=[],sel=null,selR=null;
+// info.json: met de hand nagekeken gegevens uit tabellen/ (soort hut, open, prijs, reserveren, foto); gaat voor op huts.json
+const SOORT={b:'berghut',m:'alm met slaapplaats',z:'alm zonder slaapplaats',o:'onbemand',g:'geen slaapplaats',s:'onbekend of je er kunt slapen'};
+function metInfo(h,f){h.nf=f;if(f.c==='o')h.k='b';if('w' in f)h.w=f.w;if(f.wr)h.wr='yes';if(f.img!==undefined){h.img=f.img;h.ic=f.ic;h.iu=f.iu}}
 const NODE=id=>HM[id]||PM[id];
 const climbOk=r=>state.t[r.T]&&(state.g||!r.gl)&&(state.v||!r.vf);
 const state={c:{AT:1,CH:1,IT:1,DE:1,SI:1,FR:1,LI:1,MC:1},e:0,t:[1,1,1,1,1,1,1],g:1,v:1,p:0,r:1,b:1};
@@ -409,8 +413,8 @@ map.on('load',async()=>{
 
  // data
  try{
-  const [h,r,pk,cl]=await Promise.all(['huts.json','routes.json','peaks.json','climbs.json'].map(u=>fetch(u).then(x=>x.json())));
-  H=h;H.forEach((x,k)=>{x.ix=k;HM[x.i]=x;x.rs=[]});await pauze();R=r.map(dec);await pauze();
+  const [h,r,pk,cl,nf]=await Promise.all([...['huts.json','routes.json','peaks.json','climbs.json'].map(u=>fetch(u).then(x=>x.json())),fetch('info.json').then(x=>x.json()).catch(()=>({}))]);
+  H=h;H.forEach((x,k)=>{x.ix=k;HM[x.i]=x;x.rs=[];if(nf[x.i])metInfo(x,nf[x.i])});await pauze();R=r.map(dec);await pauze();
   R=R.filter(x=>HM[x.a]&&HM[x.b]);R.forEach(x=>{RM[x.id]=x;HM[x.a].rs.push(x);HM[x.b].rs.push(x)});
   H.forEach(x=>x.cs=[]);PK=pk;PK.forEach(p=>{p.cs=[];p.pk=1;PM[p.i]=p});
   CL=cl.filter(x=>HM[x.a]&&PM[x.b]);CL.forEach(x=>{x.c=1;RM[x.id]=x;HM[x.a].cs.push(x);PM[x.b].cs.push(x)});
@@ -483,16 +487,22 @@ function openHut(id,fly){
  const rs=h.rs.filter(r=>state.r?routeOk(r):true).map(r=>{const fw=r.a===h.i;return {r,o:HM[fw?r.b:r.a],t:fw?r.tab:r.tba,up:fw?r.up:r.dn,dn:fw?r.dn:r.up}}).sort((a,b)=>a.t-b.t);
  const pic=h.img!==undefined?`<img id="hp" alt="Foto van ${esc(h.n)}"><div class="credit">Foto: <a href="${safeUrl(h.iu)}" target="_blank" rel="noopener">${esc(h.ic)}</a></div>`
   :`<div class="noimg"><svg viewBox="0 0 120 60"><path d="M0 60 40 14l16 18 14-12 50 40z" fill="#fff" opacity=".35"/><path d="M44 60V38l16-12 16 12v22z" fill="#fff"/><rect x="55" y="46" width="10" height="14" fill="#c8261e"/></svg></div><div class="credit">Nog geen vrije foto beschikbaar</div>`;
- const book=h.bk||(/yes|recommended|required/.test(h.res||'')?h.w:null);
+ const f=h.nf||{},cr=f.r||[],mail=cr.filter(x=>x.includes('@')&&!/^https?:/.test(x)),tel=cr.filter(x=>/^\+?\d/.test(x));
+ const book=cr.find(x=>/^https?:/.test(x))||h.bk||(/yes|recommended|required/.test(h.res||'')?h.w:null);
+ const tels=tel.length?tel:h.ph?[h.ph]:[];
  $('hut').innerHTML=`${pic}
- <div class="muted" style="margin-top:8px">${esc(h.r)}${h.k==='b'?' · bivak, onbemand':''}</div>
+ <div class="muted" style="margin-top:8px">${esc(h.r)}${SOORT[f.c]?' · '+SOORT[f.c]:h.k==='b'?' · bivak, onbemand':''}</div>
  <h2>${esc(h.n)}</h2>
  <div class="facts"><span><b>${h.e} m</b> hoogte</span>${h.beds?`<span><b>${esc(h.beds)}</b> slaapplaatsen</span>`:''}${h.wr==='yes'?'<span>Winterruimte</span>':''}${h.op?`<span>${esc(h.op)}</span>`:''}</div>
- ${h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingstijden onbekend; de meeste hutten zijn open van half juni tot eind september.</div>'}
- ${h.ph?`<div class="muted">Telefoon: ${esc(h.ph)}</div>`:''}
- <div class="links">${h.w?`<a href="${safeUrl(h.w)}" target="_blank" rel="noopener">Website</a>`:''}${book&&book!==h.w?`<a href="${safeUrl(book)}" target="_blank" rel="noopener">Reserveren</a>`:''}${!h.w?`<a class="alt" href="https://www.google.com/search?q=${encodeURIComponent(h.n)}" target="_blank" rel="noopener">Zoek website</a>`:''}<a class="alt" href="https://www.openstreetmap.org/${h.i[0]==='n'?'node':'way'}/${h.i.slice(1)}" target="_blank" rel="noopener">OSM</a></div>
+ ${f.o?(f.o==='gesloten'?'<div><b>Nu gesloten</b></div>':`<div>Open: <b>${f.o==='hele jaar'?'het hele jaar':esc(f.o)}</b></div>`):h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingstijden onbekend; de meeste hutten zijn open van half juni tot eind september.</div>'}
+ ${f.p?`<div>Overnachting: <b>${esc(f.p)}</b></div>`:f.hp?`<div>Halfpension: <b>${esc(f.hp)}</b></div>`:''}
+ ${f.t?`<div class="muted">${esc(f.t)}.</div>`:''}
+ ${tels.length?`<div class="muted">Telefoon: ${tels.map(x=>`<a href="tel:${esc(x.replace(/[^+\d]/g,''))}">${esc(x)}</a>`).join(', ')}</div>`:''}
+ ${mail.length?`<div class="muted mail">E-mail: ${mail.map(x=>`<a href="mailto:${esc(x)}">${esc(x)}</a>`).join(', ')}</div>`:''}
+ ${f.d&&f.b?`<div class="credit">Nagekeken op ${new Date(f.d+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})} · <a href="${safeUrl(f.b)}" target="_blank" rel="noopener">bron</a></div>`:''}
+ <div class="links">${h.w?`<a href="${safeUrl(h.w)}" target="_blank" rel="noopener">Website</a>`:''}${book&&book!==h.w?`<a href="${safeUrl(book)}" target="_blank" rel="noopener">${f.v?'Reservering aanvragen':'Reserveren'}</a>`:''}${!h.w?`<a class="alt" href="https://www.google.com/search?q=${encodeURIComponent(h.n)}" target="_blank" rel="noopener">Zoek website</a>`:''}<a class="alt" href="https://www.openstreetmap.org/${({n:'node',w:'way',r:'relation'})[h.i[0]]}/${h.i.slice(1)}" target="_blank" rel="noopener">OSM</a></div>
  <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button>${pkind(h)?`<button type="button" id="pbtn" aria-expanded="false">Richtprijs</button>`:''}</div>
- ${pkind(h)?'<div id="pl" hidden></div>':'<p class="muted" style="margin:0 0 6px">Geen richtprijs bekend.</p>'}
+ ${pkind(h)?'<div id="pl" hidden></div>':`<p class="muted" style="margin:0 0 6px">${nietSlapen(h)?'Je kunt hier niet slapen.':'Geen richtprijs bekend.'}</p>`}
  <h3 style="font-size:22px;margin-top:12px">Routes naar buurhutten (${rs.length})</h3>
  ${rs.length?`<ul class="rl">${rs.map(x=>`<li><button data-r="${x.r.id}"><span class="tg" style="background:${TC[x.r.T]}">${x.r.T?'T'+x.r.T:'?'}</span><span class="to">${esc(x.o.n)}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.r.km.toFixed(1)} km · ↑ ${x.up} m · ↓ ${x.dn} m · naar ${x.o.e} m</span></button></li>`).join('')}</ul>`:'<p class="muted">Geen routes binnen de huidige filters.</p>'}
  ${cs.length?`<h3 style="font-size:22px;margin-top:12px">Toppen vanaf deze hut (${cs.length})</h3><ul class="rl">${cs.map(x=>`<li><button data-r="${x.id}"><span class="tg" style="background:${TC[x.T]}">${x.T?'T'+x.T:'?'}</span><span class="to">▲ ${esc(PM[x.b].n)}${x.gl?'<span class="flag fg">gletsjer</span>':''}${x.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.tab)}</span><span class="meta">${PM[x.b].e} m · ${x.km.toFixed(1)} km · ↑ ${x.up} m · terug ${fmtT(x.tba)}</span></button></li>`).join('')}</ul>`:''}
@@ -501,7 +511,7 @@ function openHut(id,fly){
  showClimbs(cs);
  if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+(h.img===2?'.webp':'.jpg')}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
- if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=PR[h.i]?priceHtml(PR[h.i]):richt(h)?({av:avHtml,cai:caiHtml,sac:sacHtml})[richt(h)]():estHtml(h);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':'Richtprijs')};
+ if($('pbtn'))$('pbtn').onclick=()=>{const el=$('pl'),open=el.hidden;if(open)el.innerHTML=infoPrijs(h)?infoHtml(h.nf)+(PR[h.i]?'<h4 style="margin-top:14px">Meer prijzen van de website van de hut</h4>'+priceHtml(PR[h.i]).replace(PKH,''):''):PR[h.i]?priceHtml(PR[h.i]):richt(h)?({av:avHtml,cai:caiHtml,sac:sacHtml})[richt(h)]():estHtml(h);el.hidden=!open;$('pbtn').setAttribute('aria-expanded',open);$('pbtn').textContent=(open?'Verbergen':'Richtprijs')};
  $('tstart').onclick=()=>{const id=h.i;closePanel();tour=[id];tourEnter()};
  map.setFilter('hut-halo',['==',['get','i'],h.i]);
  setDim(new Set(rs.map(x=>x.r.id)));
@@ -526,8 +536,11 @@ function richt(h){if(!h.op||h.k==='b')return '';const o=h.op;
  if(AVRX.test(o)&&!/ÖTK|Touristenklub|Naturfreunde/i.test(o))return 'av';return ''}
 function isAV(h){return !!richt(h)}
 function estOf(h){if(h.k==='b')return null;const e=EST.r[h.r]&&EST.r[h.r].lager?[EST.r[h.r],h.r]:EST.c[h.c]&&EST.c[h.c].lager?[EST.c[h.c],({AT:'Oostenrijk',CH:'Zwitserland',IT:'Italië',FR:'Frankrijk',DE:'Duitsland',SI:'Slovenië',LI:'Liechtenstein'})[h.c]||h.c]:null;return e}
-function pkind(h){return PR[h.i]?'p':richt(h)?'r':estOf(h)?'s':''}
+const infoPrijs=h=>!!(h.nf&&(h.nf.p||h.nf.hp)),nietSlapen=h=>!!(h.nf&&/^[zg]$/.test(h.nf.c||''));
+function pkind(h){return PR[h.i]||infoPrijs(h)?'p':nietSlapen(h)?'':richt(h)?'r':estOf(h)?'s':''}
 const PKH='<span class="pk-badge">Richtprijs</span>'; // voor bezoekers heet elke prijs richtprijs; de tekst eronder zegt waar hij vandaan komt
+function infoHtml(f){return `<div class="pl">${PKH}<table>${f.p?`<tr><td>Overnachting, volwassene</td><td class="pp">${esc(f.p)}</td></tr>`:''}${f.hp?`<tr><td>Halfpension</td><td class="pp">${esc(f.hp)}</td></tr>`:''}</table>
+ <p class="note">${/–/.test(f.p||'')?'De laagste prijs is meestal voor leden van een alpenvereniging in de slaapzaal, de hoogste voor niet-leden. ':''}Bron: ${f.b?`<a href="${safeUrl(f.b)}" target="_blank" rel="noopener">deze pagina</a>`:'de hut'}. Controleer de prijs altijd bij de hut zelf.</p></div>`}
 function estHtml(h){const [e,nm]=estOf(h);const cur=h.c==='CH'?'CHF ':'€ ';
  return `<div class="pl">${PKH}<p class="note" style="margin-top:0"><b>Geen prijslijst en geen vaste tarieven bekend voor deze hut.</b> Deze richtprijs is berekend uit de prijslijsten van andere hutten in ${esc(nm)}. De helft van die hutten zit binnen deze bandbreedte.</p>
  <table><tr><td>Overnachting, volwassene (per nacht)</td><td class="pp">${cur}${e.lager[0]} – ${e.lager[1]}</td></tr>${e.hp?`<tr><td>Halfpension, volwassene</td><td class="pp">${cur}${e.hp[0]} – ${e.hp[1]}</td></tr>`:''}</table>
