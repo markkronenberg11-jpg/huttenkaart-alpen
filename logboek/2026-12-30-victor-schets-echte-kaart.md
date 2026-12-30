@@ -26,3 +26,8 @@
 ## Voor de volgende keer
 - Testen op telefoon (slepen en knijpen gaat nu via MapLibre).
 - Besluiten wat er met `schets/kaart/` en `build.py` gebeurt.
+
+## Opgeruimd
+
+- Victor gaf toestemming om de 19 webp's in `schets/kaart/` te verwijderen. De schets gebruikt nu MapLibre.
+- De branches `fix/routes-buurhutten` en `feature/schets-echte-kaart` zijn verwijderd, ook met toestemming van Victor. Ze waren samengevoegd in #58 en #59.
