@@ -1,11 +1,11 @@
 Land,Provincie,Soort,Hutten,Compleet,Deels,Leeg,Gevuld (%),Met openingsmaanden,Met prijs of streepje,Met contact,Met foto,Berghutten,Berghutten compleet,Almen,Almen compleet,Anders,Anders compleet,Type onbekend,Slapen onbekend,Geen slaapplaats,Onbemand (telt niet mee),Bestand
-Oostenrijk,Karinthië,deelstaat,167,26,72,69,36,63,31,89,58,47,25,39,1,1,0,80,118,1,23,hutten/AT-Karinthie.csv
+Oostenrijk,Karinthië,deelstaat,167,30,68,69,37,63,35,89,58,47,29,39,1,1,0,80,118,1,23,hutten/AT-Karinthie.csv
 Oostenrijk,Neder-Oostenrijk,deelstaat,96,30,58,8,70,72,41,85,69,59,21,12,1,13,8,12,17,12,4,hutten/AT-Neder-Oostenrijk.csv
-Oostenrijk,Opper-Oostenrijk,deelstaat,69,26,36,7,70,60,34,62,37,33,23,18,1,10,2,8,16,5,9,hutten/AT-Opper-Oostenrijk.csv
-Oostenrijk,Salzburg,deelstaat,366,32,184,150,28,68,46,172,117,62,31,218,1,2,0,84,299,1,17,hutten/AT-Salzburg.csv
-Oostenrijk,Stiermarken,deelstaat,224,34,113,77,40,100,46,139,75,83,30,58,2,14,2,69,117,8,25,hutten/AT-Stiermarken.csv
-Oostenrijk,Tirol,deelstaat,408,171,190,47,68,274,255,343,234,191,155,174,14,20,2,23,70,73,69,hutten/AT-Tirol.csv
-Oostenrijk,Vorarlberg,deelstaat,49,18,27,4,67,29,23,44,36,37,18,8,0,0,0,4,12,0,12,hutten/AT-Vorarlberg.csv
+Oostenrijk,Opper-Oostenrijk,deelstaat,69,28,34,7,71,60,36,62,37,33,25,18,1,10,2,8,16,5,9,hutten/AT-Opper-Oostenrijk.csv
+Oostenrijk,Salzburg,deelstaat,366,34,182,150,28,68,48,172,117,62,33,218,1,2,0,84,299,1,17,hutten/AT-Salzburg.csv
+Oostenrijk,Stiermarken,deelstaat,224,38,109,77,41,100,50,139,75,83,34,58,2,14,2,69,117,8,25,hutten/AT-Stiermarken.csv
+Oostenrijk,Tirol,deelstaat,408,176,185,47,68,274,260,343,234,191,159,174,14,20,3,23,70,73,69,hutten/AT-Tirol.csv
+Oostenrijk,Vorarlberg,deelstaat,49,20,25,4,68,29,25,44,36,37,20,8,0,0,0,4,12,0,12,hutten/AT-Vorarlberg.csv
 Zwitserland,Appenzell Innerrhoden,kanton,16,0,14,2,44,6,1,14,7,8,0,4,0,0,0,4,6,0,0,hutten/CH-Appenzell-Innerrhoden.csv
 Zwitserland,Bern,kanton,74,0,60,14,31,4,1,59,29,49,0,8,0,1,0,16,23,0,11,hutten/CH-Bern.csv
 Zwitserland,Fribourg,kanton,49,0,18,31,9,1,0,17,0,4,0,3,0,4,0,38,48,0,4,hutten/CH-Fribourg.csv

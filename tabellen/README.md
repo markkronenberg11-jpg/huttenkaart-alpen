@@ -17,14 +17,14 @@ Alleen Oostenrijk is hut voor hut nagekeken. In de andere landen staat wat we al
 <!-- overzicht:begin -->
 | Land | Provincie | Hutten | Compleet | Deels | Leeg | Gevuld | Berghut (compleet) | Alm (compleet) | Anders (compleet) | Type onbekend | Slapen onbekend | Onbemand (telt niet mee) |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 167 | 26 | 72 | 69 | 36% | 47 (25) | 39 (1) | 1 (0) | 80 | 118 | 23 |
+| Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 167 | 30 | 68 | 69 | 37% | 47 (29) | 39 (1) | 1 (0) | 80 | 118 | 23 |
 | Oostenrijk | [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 96 | 30 | 58 | 8 | 70% | 59 (21) | 12 (1) | 13 (8) | 12 | 17 | 4 |
-| Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 69 | 26 | 36 | 7 | 70% | 33 (23) | 18 (1) | 10 (2) | 8 | 16 | 9 |
-| Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 366 | 32 | 184 | 150 | 28% | 62 (31) | 218 (1) | 2 (0) | 84 | 299 | 17 |
-| Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 224 | 34 | 113 | 77 | 40% | 83 (30) | 58 (2) | 14 (2) | 69 | 117 | 25 |
-| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 408 | 171 | 190 | 47 | 68% | 191 (155) | 174 (14) | 20 (2) | 23 | 70 | 69 |
-| Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 49 | 18 | 27 | 4 | 67% | 37 (18) | 8 (0) | 0 (0) | 4 | 12 | 12 |
-| **Oostenrijk** | **samen** | **1379** | **337** | **680** | **362** | **49%** | **512 (303)** | **527 (20)** | **60 (14)** | **280** | **649** | **159** |
+| Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 69 | 28 | 34 | 7 | 71% | 33 (25) | 18 (1) | 10 (2) | 8 | 16 | 9 |
+| Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 366 | 34 | 182 | 150 | 28% | 62 (33) | 218 (1) | 2 (0) | 84 | 299 | 17 |
+| Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 224 | 38 | 109 | 77 | 41% | 83 (34) | 58 (2) | 14 (2) | 69 | 117 | 25 |
+| Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 408 | 176 | 185 | 47 | 68% | 191 (159) | 174 (14) | 20 (3) | 23 | 70 | 69 |
+| Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 49 | 20 | 25 | 4 | 68% | 37 (20) | 8 (0) | 0 (0) | 4 | 12 | 12 |
+| **Oostenrijk** | **samen** | **1379** | **356** | **661** | **362** | **49%** | **512 (321)** | **527 (20)** | **60 (15)** | **280** | **649** | **159** |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 0 | 14 | 2 | 44% | 8 (0) | 4 (0) | 0 (0) | 4 | 6 | 0 |
 | Zwitserland | [Bern](hutten/CH-Bern.csv) | 74 | 0 | 60 | 14 | 31% | 49 (0) | 8 (0) | 1 (0) | 16 | 23 | 11 |
 | Zwitserland | [Fribourg](hutten/CH-Fribourg.csv) | 49 | 0 | 18 | 31 | 9% | 4 (0) | 3 (0) | 4 (0) | 38 | 48 | 4 |
@@ -71,7 +71,7 @@ Alleen Oostenrijk is hut voor hut nagekeken. In de andere landen staat wat we al
 | Italië | [Verona](hutten/IT-Verona.csv) | 23 | 0 | 18 | 5 | 23% | 17 (0) | 3 (0) | 0 (0) | 3 | 22 | 0 |
 | Italië | [Vicenza](hutten/IT-Vicenza.csv) | 35 | 0 | 18 | 17 | 16% | 28 (0) | 4 (0) | 1 (0) | 2 | 32 | 20 |
 | **Italië** | **samen** | **1300** | **3** | **911** | **386** | **29%** | **1044 (3)** | **114 (0)** | **30 (0)** | **112** | **754** | **841** |
-| **Totaal** |  | **3590** | **341** | **2285** | **964** | **37%** | **2193 (307)** | **703 (20)** | **140 (14)** | **554** | **1794** | **1493** |
+| **Totaal** |  | **3590** | **360** | **2266** | **964** | **37%** | **2193 (325)** | **703 (20)** | **140 (15)** | **554** | **1794** | **1493** |
 <!-- overzicht:eind -->
 
 Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtenstein liggen, staan apart in [buiten-de-vier-landen.csv](hutten/buiten-de-vier-landen.csv). De hutten in Tirol waarvan we niet weten of je er kunt slapen, staan met reden in [deze lijst](tirol-slapen-onbekend.md).
