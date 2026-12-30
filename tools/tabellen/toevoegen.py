@@ -6,9 +6,9 @@ code = {l: c for c, l in LAND.items()}
 for r in lees(pathlib.Path(sys.argv[1])):
     pad = HUTTEN / f"{code[r['Land']]}-{slug(r['Provincie'])}.csv"
     rs = lees(pad)
-    if any(x['Id'] == r['Id'] for x in rs):
-        print('staat er al:', r['Hut']); continue
-    s = slug(r['Hut']).lower()
-    rs.insert(next((n for n, x in enumerate(rs) if slug(x['Hut']).lower() > s), len(rs)), r)    # de rest blijft staan zoals het stond
+    if any(x['ID'] == r['ID'] for x in rs):
+        print('staat er al:', r['Naam']); continue
+    s = slug(r['Naam']).lower()
+    rs.insert(next((n for n, x in enumerate(rs) if slug(x['Naam']).lower() > s), len(rs)), r)    # de rest blijft staan zoals het stond
     schrijf(pad, KOL, rs)
-    print(pad.name, r['Hut'])
+    print(pad.name, r['Naam'])

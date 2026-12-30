@@ -47,7 +47,7 @@ def kort(i, naam, hoogte):
 
 
 if __name__ == '__main__':
-    rs = [r for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')) if r['Type'] == 'bewaard' and not r['Nagekeken op']]
-    x = [t for t in (kort(r['Id'], r['Hut'], r['Hoogte (m)']) for r in rs) if t]
+    rs = [r for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')) if r['Type'] != 'onbemand' and not r['Nagekeken op']]
+    x = [t for t in (kort(r['ID'], r['Naam'], r['Hoogtemeters']) for r in rs) if t]
     print(len(rs), len(x), sum(map(len, x)))
     print('\n'.join(x[int(sys.argv[2]):int(sys.argv[3])]))

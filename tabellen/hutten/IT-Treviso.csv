@@ -1,13 +1,13 @@
-Hut,Land,Provincie,Gebied,Type,Categorie,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
-Aubergina dil bosco,Italië,Treviso,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",openingstijd in OpenStreetMap: Mo-Su 09:30-18:00,,936,n14080129702
-Baita degli Alpini,Italië,Treviso,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,458,w186266807
-Centro Educazione Naturalistica Casa Vallorch,Italië,Treviso,,bewaard,slapen onbekend,,,,+39 334 3458496,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.guidealpagocansiglio.it,1060,w147742086
-Malga Budui,Italië,Treviso,,bewaard,slapen onbekend,,,,+39 389 1046245,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1218,n1393973101
-Posa Puner,Italië,Treviso,,bewaard,slapen onbekend,,,,+3904381910011,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.rifugioposapuner.it/,1334,n1696840537
-Rifugio Ardosetta,Italië,Treviso,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1463,w59384997
-Rifugio Bassano,Italië,Treviso,,bewaard,slapen onbekend,,,,+39 0423 53101,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,http://www.cimagrappa.it/,1750,w59385049
-Rifugio Città di Vittorio Veneto,Italië,Treviso,,bewaard,slapen onbekend,,,,+39 0438 585231,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1528,w147672663
-Bivacco dei Loff,Italië,Treviso,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1121,n4099883847
-Bivacco Marsini,Italië,Treviso,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,311,w174468518
-Bivacco Mont,Italië,Treviso,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1305,n989975101
-Bivacco Val Vecia,Italië,Treviso,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1524,w218175520
+ID,Naam,Hoogtemeters,Land,Provincie,Gebied,Type,Slapen,Eten,Halfpension,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren via,Telefoon,Mail,Foto,Toppen dichtbij,Klettersteigen dichtbij,Andere activiteiten,Website,Opgehaald op,Nagekeken op,Status,Bron
+n14080129702,Aubergina dil bosco,936,Italië,Treviso,,,,,,,,,,,,nee,,"klettersteig zonder naam (2,3 km)",,,2026-12-23,,leeg,OpenStreetMap
+w186266807,Baita degli Alpini,458,Italië,Treviso,,,,,,,,,,,,nee,,,,,2026-12-23,,leeg,OpenStreetMap
+w147742086,Centro Educazione Naturalistica Casa Vallorch,1060,Italië,Treviso,,,,,,,,,telefoon,+39 334 3458496,,nee,"Col Dar 1210 m (0:47 uur, T2); Col Mazzuc 1375 m (1:41 uur, T1); Il Toset 1375 m (1:41 uur, T2)",,,https://www.guidealpagocansiglio.it,2026-12-23,,deels,OpenStreetMap
+n1393973101,Malga Budui,1218,Italië,Treviso,,alm,,,,,,,telefoon,+39 389 1046245,,nee,"Monte Cimon 1438 m (0:53 uur, T2); Monte Barbaria 1464 m (1:44 uur, T2); Monte Cesen 1570 m (1:53 uur, T2)",,,,2026-12-23,,deels,OpenStreetMap
+n1696840537,Posa Puner,1334,Italië,Treviso,,,,,,,,,telefoon,+3904381910011,,nee,"Monte Cimon 1438 m (0:34 uur, T1); Monte Salvedella 1291 m (0:44 uur, T1); Monte Barbaria 1464 m (1:30 uur, T2)",,,https://www.rifugioposapuner.it/,2026-12-23,,deels,OpenStreetMap
+w59384997,Rifugio Ardosetta,1463,Italië,Treviso,,berghut,,,,,,,,,,nee,"Col Formiga 1543 m (0:23 uur, T1); Panettone 1556 m (0:37 uur, T1); Monte Colombera 1449 m (1:06 uur, T2)","klettersteig zonder naam (1,7 km)",,,2026-12-23,,leeg,OpenStreetMap
+w59385049,Rifugio Bassano,1750,Italië,Treviso,,berghut,,,,,,,telefoon,+39 0423 53101,,nee,"Monte Grappa 1776 m (0:14 uur, T1); Panettone 1556 m (0:34 uur, T2); Monte Rivon 1544 m (0:46 uur, T2)","klettersteig zonder naam (1,6 km)",,http://www.cimagrappa.it/,2026-12-23,,deels,OpenStreetMap
+w147672663,Rifugio Città di Vittorio Veneto,1528,Italië,Treviso,,berghut,,,,,,,telefoon,+39 0438 585231,,nee,"Monte Pizzoc 1565 m (0:10 uur, T1); Monte Croce 1535 m (0:17 uur, T1); Monte Millifret 1581 m (0:49 uur, T1)",,,,2026-12-23,,deels,OpenStreetMap
+n4099883847,Bivacco dei Loff,1121,Italië,Treviso,,onbemand,true,false,false,,,-,,,,nee,"Crodon del Gevero 1254 m (0:30 uur, T2); Cima Vallon Scuro 1286 m (0:38 uur, T2); Col de Moi 1358 m (1:25 uur, T2)",,,,2026-12-23,,telt niet mee,OpenStreetMap
+w174468518,Bivacco Marsini,311,Italië,Treviso,,onbemand,true,false,false,,,-,,,,nee,,,,,2026-12-23,,telt niet mee,OpenStreetMap
+n989975101,Bivacco Mont,1305,Italië,Treviso,,onbemand,true,false,false,,,-,,,,nee,"Monte Crep 1350 m (0:13 uur, T1); Monte Prenduol 1373 m (0:16 uur); Monte Canidi 1279 m (1:06 uur, T1)",,,,2026-12-23,,telt niet mee,OpenStreetMap
+w218175520,Bivacco Val Vecia,1524,Italië,Treviso,,onbemand,true,false,false,,,-,,,,nee,"Monte Boccaor 1532 m (1:03 uur, T2); Monte Casonet 1614 m (1:20 uur, T2); Archeson 1503 m (1:34 uur, T2)","klettersteig zonder naam (1,2 km)",,,2026-12-23,,telt niet mee,OpenStreetMap

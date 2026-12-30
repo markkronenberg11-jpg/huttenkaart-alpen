@@ -81,13 +81,13 @@ def hut(r):
             if m and (diep or re.search(r'preis|tarif', a + l, re.I)):
                 rij.append((1 if re.search(r'preis|tarif|prezzi', a + l, re.I) else 2 if re.search('öffnung|oeffnung|reserv|zimmer|nächt|saison|übernacht', a + l, re.I) else 3, l))
         time.sleep(.4)
-    json.dump({'hut': r['Hut'], 'pag': pag, 'fout': fout, 'reserveren': res[:6]}, open(UIT / f"{r['Id']}.json", 'w'), ensure_ascii=False)
-    return f"{r['Hut']}: {len(pag)} pagina's, {sum(map(len, pag.values()))} tekens {fout[:2] if not pag else ''}"
+    json.dump({'hut': r['Naam'], 'pag': pag, 'fout': fout, 'reserveren': res[:6]}, open(UIT / f"{r['ID']}.json", 'w'), ensure_ascii=False)
+    return f"{r['Naam']}: {len(pag)} pagina's, {sum(map(len, pag.values()))} tekens {fout[:2] if not pag else ''}"
 
 
 if __name__ == '__main__':
     UIT.mkdir(parents=True, exist_ok=True)
-    rs = [r for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')) if r['Website'] and not (UIT / f"{r['Id']}.json").exists()]
+    rs = [r for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')) if r['Website'] and not (UIT / f"{r['ID']}.json").exists()]
     with F.ThreadPoolExecutor(12) as ex:
         for t in F.as_completed([ex.submit(hut, r) for r in rs]):
             print(t.result(), flush=True)

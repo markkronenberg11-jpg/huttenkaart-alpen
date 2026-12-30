@@ -4,11 +4,11 @@ import csv, io, pathlib, re, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TAB = ROOT / 'tabellen'
 HUTTEN = TAB / 'hutten'
-KOL = ['Hut', 'Land', 'Provincie', 'Gebied', 'Type', 'Categorie', 'Open', 'Richtprijs overnachting', 'Richtprijs halfpension',
-       'Reserveren', 'Reserveren via', 'Foto', 'Foto goed genoeg', 'Bron', 'Opgehaald op', 'Nagekeken op', 'Status', 'Ontbreekt',
-       'Opmerking', 'Website', 'Hoogte (m)', 'Id']
-# kolommen die gevuld moeten zijn voor 'compleet'; halfpension telt niet mee, want niet elke hut heeft het
-NODIG = [('Open', 'open'), ('Richtprijs overnachting', 'prijs'), ('Reserveren', 'reserveren'), ('Foto', 'foto')]
+EXTRA = ROOT / 'tools/tabellen/kaart-extra.csv'      # boekingslinks en opmerkingen: niet in de tabellen, wel nodig voor de kaart
+KOL = ['ID', 'Naam', 'Hoogtemeters', 'Land', 'Provincie', 'Gebied', 'Type', 'Slapen', 'Eten', 'Halfpension', 'Open',
+       'Richtprijs overnachting', 'Richtprijs halfpension', 'Reserveren via', 'Telefoon', 'Mail', 'Foto',
+       'Toppen dichtbij', 'Klettersteigen dichtbij', 'Andere activiteiten', 'Website',
+       'Opgehaald op', 'Nagekeken op', 'Status', 'Bron']
 LAND = {'AT': 'Oostenrijk', 'CH': 'Zwitserland', 'FR': 'Frankrijk', 'IT': 'Italië'}
 SOORT = {'AT': 'deelstaat', 'CH': 'kanton', 'FR': 'departement', 'IT': 'provincie'}
 
@@ -37,47 +37,49 @@ def schrijf(pad, kol, rijen):
         w.writerows(rijen)
 
 
-# alleen 'bewaard' telt mee; de andere staan wel in de tabel, maar hoeven niet te worden aangevuld
-TYPES = ('bewaard', 'onbemand', 'geen slaapplaats')
+# leeg = we weten het nog niet. Onbemande hutten staan wel in de tabel, maar tellen niet mee
+TYPES = ('berghut', 'alm', 'onbemand', 'anders', '')
+JANEE = ('true', 'false', '')
+VIA = ('online boeken', 'aanvraagformulier', 'website', 'e-mail of telefoon', 'e-mail', 'telefoon', 'niet nodig', '')
+# de vier dingen die bekend moeten zijn voor 'compleet'
+NODIG = ('open', 'prijs', 'contact', 'foto')
 
-# leeg = nog niet ingedeeld; de eerste vier zijn de indeling, de laatste twee zijn voor wat daar (nog) niet in past
-CATEGORIEEN = ('berghut', 'alm met slaapplaats', 'alm zonder slaapplaats', 'onbemand', 'slapen onbekend', 'anders')
 
-
-def categorie_fout(r):
-    """Categorie en Type moeten bij elkaar passen, anders klopt de telling niet."""
-    c = r['Categorie']
-    if not c:
-        return ''
-    if c not in CATEGORIEEN:
-        return f"categorie '{c}' moet een van deze zijn: {', '.join(CATEGORIEEN)}"
-    mag = {'onbemand': ('onbemand',), 'geen slaapplaats': ('alm zonder slaapplaats', 'anders')}.get(
-        r['Type'], ('berghut', 'alm met slaapplaats', 'slapen onbekend', 'anders'))
-    return '' if c in mag else f"categorie '{c}' past niet bij type '{r['Type']}'"
+def mist(r):
+    """Wat er nog ontbreekt voor 'compleet'. Een streepje bij de prijs telt mee: dan is bevestigd dat je er niet kunt slapen."""
+    ok = {'open': r['Open'], 'prijs': r['Richtprijs overnachting'] and r['Slapen'], 'contact': r['Telefoon'] or r['Mail'] or r['Website'], 'foto': r['Foto'] == 'ja'}
+    return [k for k in NODIG if not ok[k]]
 
 
 def status(r):
-    if r['Type'] in TYPES[1:]:
-        r['Ontbreekt'], r['Status'] = '', 'telt niet mee'
-        return
-    mist = [n for k, n in NODIG if not r[k].strip() or (k == 'Foto' and r[k].strip().lower() == 'nee')]
-    r['Ontbreekt'] = ', '.join(mist)
-    r['Status'] = 'compleet' if not mist else 'leeg' if len(mist) == len(NODIG) else 'deels'
+    m = mist(r)
+    r['Status'] = 'telt niet mee' if r['Type'] == 'onbemand' else 'compleet' if not m else 'leeg' if len(m) == len(NODIG) else 'deels'
 
 
-ONLINE = re.compile(r'hut-reservation\.org/|alpsonline\.org/|huetten-holiday\.com/huts/')
+def rij_fout(r):
+    """Waarden die elkaar tegenspreken of niet mogen, anders klopt de telling niet."""
+    for k, mag in (('Type', TYPES), ('Slapen', JANEE), ('Eten', JANEE), ('Halfpension', JANEE), ('Foto', ('ja', 'nee')), ('Reserveren via', VIA)):
+        if r[k] not in mag:
+            return f"{k} is '{r[k]}', moet een van deze zijn: {', '.join(x or '(leeg)' for x in mag)}"
+    for k, p in (('Slapen', 'Richtprijs overnachting'), ('Halfpension', 'Richtprijs halfpension')):
+        if (r[k] == 'false') != (r[p] == '-'):
+            return f"{k} is '{r[k]}' en {p} is '{r[p]}': een streepje hoort precies bij false"
+        if r[p] and r[p] != '-' and r[k] != 'true':
+            return f"er staat een prijs bij {p}, maar {k} is niet true"
+    if r['Slapen'] == 'false' and r['Halfpension'] != 'false':
+        return 'zonder slaapplaats kan er geen halfpension zijn'
+    return ''
 
 
 def via(r):
-    """Hoe je reserveert. Boekingssites herkent dit zelf; bij een andere link blijft staan wat iemand invulde
-    ('online boeken' of 'aanvraagformulier'), want dat is aan het adres niet te zien."""
-    c = r['Reserveren'].strip()
-    if not c or c == 'niet nodig':
-        v = c
-    elif ONLINE.search(c):
-        v = 'online boeken'
-    elif 'http' in c:
-        v = r.get('Reserveren via') if r.get('Reserveren via') in ('online boeken', 'aanvraagformulier') else 'website'
-    else:
-        v = 'e-mail of telefoon' if '@' in c and re.search(r'\+?\d{5}|\+\d', c) else 'e-mail' if '@' in c else 'telefoon'
-    r['Reserveren via'] = v
+    """Vult Reserveren via in als het leeg is en we alleen een mailadres of telefoonnummer hebben."""
+    if not r['Reserveren via'] and r['Slapen'] != 'false':
+        r['Reserveren via'] = 'e-mail of telefoon' if r['Mail'] and r['Telefoon'] else 'e-mail' if r['Mail'] else 'telefoon' if r['Telefoon'] else ''
+
+
+def recht(r):
+    """Excel maakt van true en false hoofdletters, en van een streepje soms een langer streepje."""
+    for k in ('Slapen', 'Eten', 'Halfpension'):
+        r[k] = {'waar': 'true', 'onwaar': 'false'}.get(r[k].strip().lower(), r[k].strip().lower())
+    for k in ('Richtprijs overnachting', 'Richtprijs halfpension'):
+        r[k] = '-' if r[k].strip() in ('-', '–', '—') else r[k].strip()

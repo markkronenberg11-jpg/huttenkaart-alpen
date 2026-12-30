@@ -6,7 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'fotos'))
 from wm_api import get
 T, IMG = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 UA = {'User-Agent': 'hut-map-builder/0.1 (personal project)'}
-w = [(r['Id'], urllib.parse.unquote(r['Foto'].split('File:')[1])) for f in sorted((T / 'fotos').glob('*.csv')) for r in csv.DictReader(open(f, encoding='utf-8'))]
+w = [(r['ID'], urllib.parse.unquote(r['Foto'].split('File:')[1])) for f in sorted((T / 'fotos').glob('*.csv')) for r in csv.DictReader(open(f, encoding='utf-8'))]
 w = [x for x in w if not (IMG / f'{x[0]}.webp').exists() and not (IMG / f'{x[0]}.jpg').exists()]
 print('te doen', len(w), flush=True)
 mini = {}

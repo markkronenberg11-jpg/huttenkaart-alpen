@@ -1,20 +1,20 @@
-Hut,Land,Provincie,Gebied,Type,Categorie,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren,Reserveren via,Foto,Foto goed genoeg,Bron,Opgehaald op,Nagekeken op,Status,Ontbreekt,Opmerking,Website,Hoogte (m),Id
-Baita Bagneri - Cai Biella,Italië,Biella,,bewaard,berghut,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,https://caibiella.it,875,w77684438
-Capanna Volpi,Italië,Biella,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1103,n5293562908
-Rifugio Alfredo Rivetti,Italië,Biella,Walliser Alpen,bewaard,berghut,,,,,,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs, reserveren",,http://www.caibiella.it/wptemp/rifugi/,2150,w152022713
-Rifugio Alpe Cavanna,Italië,Biella,,bewaard,slapen onbekend,,,,+39 3483301032,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,,1481,w101687080
-Rifugio Alpe Pianetti,Italië,Biella,,bewaard,berghut,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1321,w172668489
-Rifugio Capanna Renata,Italië,Biella,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,2336,n5722775998
-Rifugio Delfo e Agostino Coda,Italië,Biella,Walliser Alpen,bewaard,berghut,,,,+39 015 2562405,telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",heeft een winterruimte,http://www.rifugiocoda.it,2280,n5098180156
-Rifugio Lago della Vecchia,Italië,Biella,Walliser Alpen,bewaard,berghut,,,,+39 015 8853232,telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,http://www.rifugiolagodellavecchia.com,1872,w544396494
-Rifugio Madonna della Neve,Italië,Biella,,bewaard,berghut,mei–okt,,,+39 015 6097000,telefoon,ja,,OpenStreetMap,2026-12-23,,deels,prijs,,,1480,n1870156385
-Rifugio Moglietti,Italië,Biella,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,640,w531225410
-Rifugio Mombarone,Italië,Biella,Alpi Biellesi,bewaard,berghut,,,,rifugiomombarone@gmail.com · +39 015 401960,e-mail of telefoon,ja,,OpenStreetMap · gebied: Wikidata,2026-12-23,,deels,"open, prijs",,,2312,w142208367
-Rifugio Monte Barone,Italië,Biella,,bewaard,slapen onbekend,,,,,,nee,,OpenStreetMap,2026-12-23,,leeg,"open, prijs, reserveren, foto",,,1585,w531224184
-Rifugio Piana del Ponte,Italië,Biella,,bewaard,berghut,,,,+39 366 3976595,telefoon,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://rifugiopianadelponte.wixsite.com,1050,n552421501
-Rifugio Rosazza,Italië,Biella,,bewaard,berghut,,,,info@rifugio-rosazza.it,e-mail,nee,,OpenStreetMap,2026-12-23,,deels,"open, prijs, foto",,https://www.rifugio-rosazza.it,1830,w64537436
-Alpe Artignaga,Italië,Biella,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1384,w624736292
-Baita Ranzola,Italië,Biella,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1192,w531224299
-Bivacco Cascinetta,Italië,Biella,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1231,w531225733
-Casa Forestale La Ciota,Italië,Biella,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1214,n5156701146
-La Spelonca,Italië,Biella,,onbemand,onbemand,,,,,,nee,,OpenStreetMap,2026-12-23,,telt niet mee,,,,1361,w732768042
+ID,Naam,Hoogtemeters,Land,Provincie,Gebied,Type,Slapen,Eten,Halfpension,Open,Richtprijs overnachting,Richtprijs halfpension,Reserveren via,Telefoon,Mail,Foto,Toppen dichtbij,Klettersteigen dichtbij,Andere activiteiten,Website,Opgehaald op,Nagekeken op,Status,Bron
+w77684438,Baita Bagneri - Cai Biella,875,Italië,Biella,,berghut,true,,,,,,,,,nee,,"Via ferrata dell'Infernone (0,6 km)",,https://caibiella.it,2026-12-23,,deels,OpenStreetMap
+n5293562908,Capanna Volpi,1103,Italië,Biella,,berghut,,,,,,,,,,nee,"Monte Cavajone 1293 m (1:41 uur, T2); Monte Marchetta 1558 m (1:54 uur, T2); Monte Marca 1616 m (2:07 uur, T2)",,,,2026-12-23,,leeg,OpenStreetMap
+w152022713,Rifugio Alfredo Rivetti,2150,Italië,Biella,Walliser Alpen,berghut,true,,,,,,,,,ja,"q.2399 2399 m (0:55 uur, T3); Gemello di Mologna settentrionale 2438 m (1:05 uur, T3); Gemello di Mologna meridionale 2473 m (1:13 uur, T3)",,,http://www.caibiella.it/wptemp/rifugi/,2026-12-23,,deels,OpenStreetMap · gebied: Wikidata
+w101687080,Rifugio Alpe Cavanna,1481,Italië,Biella,,berghut,,,,,,,telefoon,+39 3483301032,,nee,"Bric Paglie 1859 m (1:27 uur, T3); Monte Cavalgrosso 2227 m (2:59 uur, T4)",,,,2026-12-23,,deels,OpenStreetMap
+w172668489,Rifugio Alpe Pianetti,1321,Italië,Biella,,berghut,true,,,,,,,,,nee,Bric Paglie 1859 m (1:54 uur),"Via ferrata dell'Infernone (2,7 km)",,,2026-12-23,,leeg,OpenStreetMap
+n5722775998,Rifugio Capanna Renata,2336,Italië,Biella,,berghut,,,,,,,,,,nee,"Monte Camino 2391 m (0:12 uur, T3); Punta della Barma 2379 m (0:22 uur, T4); Monte Rosso 2374 m (0:51 uur, T4)","Ferrata Ciao Miki (1,6 km); Ferrata Nito Staich (1,8 km); Ferrata del Limbo (2,7 km)",,,2026-12-23,,leeg,OpenStreetMap
+n5098180156,Rifugio Delfo e Agostino Coda,2280,Italië,Biella,Walliser Alpen,berghut,true,,,,,,telefoon,+39 015 2562405,,ja,"Punta della Sella 2315 m (0:18 uur, T2); Mont Portola 1986 m (0:55 uur, T2); Mont Borrel 2258 m (1:01 uur, T3)","Ferrata Ciao Miki (2,2 km)",,http://www.rifugiocoda.it,2026-12-23,,deels,OpenStreetMap · gebied: Wikidata
+w544396494,Rifugio Lago della Vecchia,1872,Italië,Biella,Walliser Alpen,berghut,true,,,,,,telefoon,+39 015 8853232,,ja,"Punta della Vecchia 2387 m (2:06 uur, T4); Punta della Gruvera 2319 m (2:12 uur, T3); Monte Cresto 2546 m (2:49 uur, T4)",,,http://www.rifugiolagodellavecchia.com,2026-12-23,,deels,OpenStreetMap · gebied: Wikidata
+n1870156385,Rifugio Madonna della Neve,1480,Italië,Biella,,berghut,true,,,mei–okt,,,telefoon,+39 015 6097000,,ja,,,,,2026-12-23,,deels,OpenStreetMap
+w531225410,Rifugio Moglietti,640,Italië,Biella,,berghut,,,,,,,,,,nee,,,,,2026-12-23,,leeg,OpenStreetMap
+w142208367,Rifugio Mombarone,2312,Italië,Biella,Alpi Biellesi,berghut,true,,,,,,e-mail of telefoon,+39 015 401960,rifugiomombarone@gmail.com,ja,"Punta dei Tre Vescovi 2347 m (0:17 uur, T4); Colma di Mombarone 2371 m (0:18 uur, T3); Monte Cavalgrosso 2227 m (0:22 uur, T4)",,,,2026-12-23,,deels,OpenStreetMap · gebied: Wikidata
+w531224184,Rifugio Monte Barone,1585,Italië,Biella,,berghut,,,,,,,,,,nee,"Punta Pissavacca 1659 m (0:26 uur, T5); Masso della Farina 1712 m (0:39 uur, T3); Punta delle Camosce 1699 m (0:44 uur, T2)",,,,2026-12-23,,leeg,OpenStreetMap
+n552421501,Rifugio Piana del Ponte,1050,Italië,Biella,,berghut,true,,,,,,telefoon,+39 366 3976595,,nee,"Poggio Selletto Grosso 1222 m (0:42 uur, T1); Monte Cavajone 1293 m (1:55 uur, T2); Monte Marchetta 1558 m (2:05 uur, T1)",,,https://rifugiopianadelponte.wixsite.com,2026-12-23,,deels,OpenStreetMap
+w64537436,Rifugio Rosazza,1830,Italië,Biella,,berghut,true,,,,,,e-mail,,info@rifugio-rosazza.it,nee,"Anticima Monte Mucrone 2148 m (1:26 uur, T3); Poggio Frassati 1966 m (1:39 uur, T4); Monte Tovo 2230 m (1:49 uur, T2)","Ferrata Nito Staich (0,9 km); Ferrata del Limbo (1,6 km); Ferrata Ciao Miki (1,7 km)",,https://www.rifugio-rosazza.it,2026-12-23,,deels,OpenStreetMap
+w624736292,Alpe Artignaga,1384,Italië,Biella,,onbemand,true,false,false,,,-,,,,nee,"Poggio Selletto Grosso 1222 m (1:17 uur, T1); Monticchio 1696 m (1:50 uur, T1); Monte Cavajone 1293 m (2:04 uur, T2)",,,,2026-12-23,,telt niet mee,OpenStreetMap
+w531224299,Baita Ranzola,1192,Italië,Biella,,onbemand,true,false,false,,,-,,,,nee,,,,,2026-12-23,,telt niet mee,OpenStreetMap
+w531225733,Bivacco Cascinetta,1231,Italië,Biella,,onbemand,true,false,false,,,-,,,,nee,,,,,2026-12-23,,telt niet mee,OpenStreetMap
+n5156701146,Casa Forestale La Ciota,1214,Italië,Biella,,onbemand,true,false,false,,,-,,,,nee,"Monte Gemevola o Cornebecco 1588 m (2:51 uur, T1)",,,,2026-12-23,,telt niet mee,OpenStreetMap
+w732768042,La Spelonca,1361,Italië,Biella,,onbemand,true,false,false,,,-,,,,nee,,,,,2026-12-23,,telt niet mee,OpenStreetMap
