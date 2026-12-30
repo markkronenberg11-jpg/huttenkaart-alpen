@@ -122,6 +122,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .tsum span{font-size:12px;color:var(--mute)}
 #map.plan .maplibregl-canvas-container{cursor:crosshair}
 .maplibregl-popup{z-index:2}
+.pi{width:14px;height:14px;border-radius:3px;background:#1f6fd1;color:#fff;font:700 11px/14px Barlow,sans-serif;text-align:center;flex:none}
 .ptxt{margin:0 0 6px}.pgo{min-height:40px;padding:0 12px;border-radius:8px;border:0;background:var(--red);color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
 #shareurl{width:100%;font-size:13px;padding:6px;border:1px solid var(--line);border-radius:6px;margin-top:4px}
 @media(max-width:820px){
@@ -169,11 +170,12 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
      <label class="chip"><input type="checkbox" id="fp">Alleen hutten met foto</label>
      <label class="chip"><input type="checkbox" id="fr" checked>Huttenroutes tonen</label>
      <label class="chip"><input type="checkbox" id="fb" checked>Bivakken (onbemand) tonen</label>
+     <label class="chip"><input type="checkbox" id="fk" checked>Parkeerplaatsen tonen</label>
     </div>
    </div>
    <div class="sec note">
     <details><summary>Over deze kaart</summary>
-    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata (in de Alpen meestal 1 tot 10 meter nauwkeurig, op de kaart vereenvoudigd tot ongeveer 20 meter): gebruik hem als hulpmiddel, niet als lawinebeoordeling. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapterhorn, met bronnen per land: zie mapterhorn.com/attribution).</p>
+    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata (in de Alpen meestal 1 tot 10 meter nauwkeurig, op de kaart vereenvoudigd tot ongeveer 20 meter): gebruik hem als hulpmiddel, niet als lawinebeoordeling. Parkeerplaatsen komen ook uit OpenStreetMap; privéterreinen zijn weggelaten, maar controleer ter plekke of je er mag staan en wat het kost. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapterhorn, met bronnen per land: zie mapterhorn.com/attribution).</p>
     <p>Huttenroutes zijn automatisch berekend als kortste wandelverbinding tussen buurhutten. De moeilijkheid is het zwaarste stuk van minstens 40 meter. Looptijden volgen de DIN-regel (4 km/u, 300 m stijgen of 500 m dalen per uur), zonder pauzes. Controleer een tocht altijd met een actuele wandelkaart, het weer en de hut zelf.</p>
     <p>Gletsjers: beweeg of tik op een gletsjer om te zien in welk jaar hij voor het laatst in OpenStreetMap is bewerkt. Dat zegt wanneer iemand er iets aan veranderde, niet altijd dat de hele omtrek opnieuw is nagetekend. De meeste gletsjers zijn tussen 2021 en 2026 bijgewerkt, een deel is ouder.</p>
     <p>Wat je eenmaal bekeken hebt, blijft werken zonder bereik zolang het tabblad open blijft.</p>
@@ -335,7 +337,7 @@ const SOORT={b:'berghut',m:'alm met slaapplaats',z:'alm zonder slaapplaats',o:'o
 function metInfo(h,f){h.nf=f;if(f.c==='o')h.k='b';if('w' in f)h.w=f.w;if(f.wr)h.wr='yes';if(f.img!==undefined){h.img=f.img;h.ic=f.ic;h.iu=f.iu}}
 const NODE=id=>HM[id]||PM[id];
 const climbOk=r=>state.t[r.T]&&(state.g||!r.gl)&&(state.v||!r.vf);
-const state={c:{AT:1,CH:1,IT:1,DE:1,SI:1,FR:1,LI:1,MC:1},e:0,t:[1,1,1,1,1,1,1],g:1,v:1,p:0,r:1,b:1};
+const state={c:{AT:1,CH:1,IT:1,DE:1,SI:1,FR:1,LI:1,MC:1},e:0,t:[1,1,1,1,1,1,1],g:1,v:1,p:0,r:1,b:1,k:1};
 try{const o=JSON.parse(localStorage.getItem('hk4-f')||'{}');Object.assign(state,o,{c:Object.assign(state.c,o.c||{})})}catch(e){}
 const hutOk=h=>state.c[h.c]&&h.e>=state.e&&(!state.p||h.img!==undefined)&&(state.b||h.k!=='b');
 const routeOk=r=>state.t[r.T]&&(state.g||!r.gl)&&(state.v||!r.vf)&&hutOk(HM[r.a])&&hutOk(HM[r.b]);
@@ -353,14 +355,14 @@ function setMapData(){
 function buildFilters(){
  $('fc').innerHTML=Object.keys(CN).map(c=>`<label class="chip"><input type="checkbox" data-c="${c}" ${state.c[c]?'checked':''}>${CN[c]}</label>`).join('');
  $('ft').innerHTML=[1,2,3,4,5,6,0].map(t=>`<label class="chip"><input type="checkbox" data-t="${t}" ${state.t[t]?'checked':''} aria-label="${TN[t]}"><i class="sw" style="background:${TC[t]}"></i>${t?'T'+t:'?'}</label>`).join('');
- $('fe').value=state.e;$('fev').textContent=state.e;$('fg').checked=!!state.g;$('fv').checked=!!state.v;$('fp').checked=!!state.p;$('fr').checked=!!state.r;$('fb').checked=!!state.b;
+ $('fe').value=state.e;$('fev').textContent=state.e;$('fg').checked=!!state.g;$('fv').checked=!!state.v;$('fp').checked=!!state.p;$('fr').checked=!!state.r;$('fb').checked=!!state.b;$('fk').checked=!!state.k;
  $('filters').addEventListener('change',e=>{const x=e.target;
   if(x.dataset.c)state.c[x.dataset.c]=x.checked?1:0;
   if(x.dataset.t)state.t[+x.dataset.t]=x.checked?1:0;
-  ({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b'})[x.id]&&(state[({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b'})[x.id]]=x.checked?1:0);
+  ({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b',fk:'k'})[x.id]&&(state[({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b',fk:'k'})[x.id]]=x.checked?1:0);
   apply()});
  let feT=0;$('fe').addEventListener('input',e=>{state.e=+e.target.value;$('fev').textContent=state.e;if(!feT)feT=setTimeout(()=>{feT=0;apply()},150)});
- $('legend').innerHTML=[1,2,3,4,5,6].map(t=>`<span><i class="ln" style="background:${TC[t]}"></i>T${t}</span>`).join('')+`<span><i class="ln" style="background:repeating-linear-gradient(90deg,#4aa6e8 0 5px,transparent 5px 8px)"></i>gletsjer</span><span><i class="ln" style="background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px)"></i>klettersteig</span>`;
+ $('legend').innerHTML=[1,2,3,4,5,6].map(t=>`<span><i class="ln" style="background:${TC[t]}"></i>T${t}</span>`).join('')+`<span><i class="ln" style="background:repeating-linear-gradient(90deg,#4aa6e8 0 5px,transparent 5px 8px)"></i>gletsjer</span><span><i class="ln" style="background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px)"></i>klettersteig</span><span><i class="pi">P</i>parkeren</span>`;
 }
 function apply(){
  try{localStorage.setItem('hk4-f',JSON.stringify(state))}catch(e){}
@@ -371,9 +373,23 @@ function apply(){
   map.setFilter('huts',hf);map.setFilter('huts-lo',['all',hf,['!=',['get','k'],'b']]);
   map.setFilter('r-case',rf);map.setFilter('r',rf);map.setFilter('r-gl',['all',rf,['==',['get','gl'],1]]);map.setFilter('r-vf',['all',rf,['==',['get','vf'],1]]);
   for(const id of ['r-gl','r-case','r','r-vf'])map.setLayoutProperty(id,'visibility',state.r?'visible':'none')}
+ for(const id of ['pkg-r','pkg'])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',state.k?'visible':'none');loadPark();
  $('stat').textContent=`${hs.length} hutten · ${nr} routes`;
  $('legend').style.display=state.r?'':'none';
 }
+
+// parkeerplaatsen: parking.json wordt pas opgehaald als je ver genoeg bent ingezoomd (formaat: tools/pipeline/build_parking.py)
+let parkP=null;
+function loadPark(){if(parkP||!state.k||map.getZoom()<10.8||!map.getSource('parking'))return;
+ parkP=fetch('parking.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(({d,f,c,n})=>{let a=0,b=0;const F=[];
+  for(let i=0;i<f.length;i++){a+=d[2*i];b+=d[2*i+1];F.push({type:'Feature',properties:{f:f[i]%3,r:f[i]>2?1:0,c:c[i]||0,n:n[i]||''},geometry:{type:'Point',coordinates:[b/1e5,a/1e5]}})}
+  map.getSource('parking').setData({type:'FeatureCollection',features:F})}).catch(e=>{parkP=null;console.warn('parkeerplaatsen',e)})}
+map.on('moveend',loadPark);
+const parkTxt=p=>`<b>${p.n?esc(p.n):'Parkeerplaats'}</b><br>${['kosten onbekend','betaald','gratis'][p.f]}${p.c?` · ${p.c} ${p.c==1?'plek':'plekken'}`:''}`;
+function parkIcon(){const s=2,c=document.createElement('canvas');c.width=c.height=16*s;const g=c.getContext('2d');g.scale(s,s);
+ g.fillStyle='#fff';g.beginPath();g.roundRect(0,0,16,16,4);g.fill();g.fillStyle='#1f6fd1';g.beginPath();g.roundRect(1.2,1.2,13.6,13.6,3);g.fill();
+ g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(6,12.6);g.lineTo(6,4.4);g.lineTo(8.4,4.4);g.arc(8.4,6.7,2.3,-Math.PI/2,Math.PI/2);g.lineTo(6,9);g.stroke();
+ return g.getImageData(0,0,c.width,c.height)}
 
 // hut icon drawn on a canvas
 function hutIcon(col='#c8261e'){
@@ -386,7 +402,7 @@ function hutIcon(col='#c8261e'){
 }
 
 map.on('load',async()=>{
- applyView(false);map.addImage('hut',hutIcon(),{pixelRatio:2});map.addImage('biv',hutIcon('#5f6b75'),{pixelRatio:2});
+ applyView(false);map.addImage('hut',hutIcon(),{pixelRatio:2});map.addImage('park',parkIcon(),{pixelRatio:2});map.addImage('biv',hutIcon('#5f6b75'),{pixelRatio:2});
  map.addSource('routes',{type:'geojson',data:{type:'FeatureCollection',features:[]},promoteId:'id'});
  map.addSource('sel',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addSource('huts',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
@@ -405,6 +421,9 @@ map.on('load',async()=>{
  map.addSource('peaks',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addSource('climb',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addLayer({id:'c-line',type:'line',source:'climb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',['get','T'],1,TC[1],2,TC[2],3,TC[3],4,TC[4],5,TC[5],6,TC[6],TC[0]],'line-width':W(1.5,4),'line-dasharray':[2,1.2],'line-opacity':.9}});
+ map.addSource('parking',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ // vanaf z11 de plekken bij een huttenroute, vanaf z13 allemaal; namen op de kaart gaan voor
+ for(const [id,z,r] of [['pkg',13,0],['pkg-r',11,1]])map.addLayer({id,type:'symbol',source:'parking',minzoom:z,filter:['==',['get','r'],r],layout:{'icon-image':'park','icon-size':Z(11,.7,14,1,17,1.25),'icon-padding':1,'icon-allow-overlap':['step',['zoom'],false,14.5,true],'symbol-sort-key':['-',0,['get','c']]}});
  for(const l of placeLayers)map.addLayer(l);
  map.addLayer({id:'peaks',type:'circle',source:'peaks',minzoom:9,paint:{'circle-radius':Z(9,4,14,9),'circle-color':'rgba(255,255,255,.01)','circle-stroke-color':'#5b3a1e','circle-stroke-width':Z(9,1,14,1.8),'circle-stroke-opacity':.75}});
  map.addLayer({id:'peak-sel',type:'circle',source:'peaks',filter:['==',['get','i'],''],paint:{'circle-radius':14,'circle-color':'rgba(91,58,30,.15)','circle-stroke-color':'#5b3a1e','circle-stroke-width':2.5}});
@@ -440,23 +459,26 @@ const hover=(layer,html)=>{
  map.on('mouseleave',layer,()=>{map.getCanvas().style.cursor='';pop.remove()});
 };
 hover('huts',p=>`<b>${esc(p.n)}</b><br>${p.e} m`);
+for(const l of ['pkg','pkg-r'])hover(l,parkTxt);
 hover('huts-lo',p=>`<b>${esc(p.n)}</b><br>${p.e} m`);
 hover('peaks',p=>`<b>▲ ${esc(p.n)}</b><br>${p.e} m · ${p.c} ${p.c==1?'beklimming':'beklimmingen'} vanaf een hut`);
 hover('r',p=>{const r=RM[p.id];return `<b>${esc(HM[r.a].n)} ↔ ${esc(HM[r.b].n)}</b><br>${r.T?'T'+r.T:'?'} · ${r.km.toFixed(1)} km · ↑${r.up} ↓${r.dn} m`});
 const glTxt=p=>`<b>${p.n?esc(p.n):'Gletsjer'}</b><br>Laatst bijgewerkt in OpenStreetMap: <b>${p.y}</b>`;
 map.on('mousemove',e=>{
- if(map.queryRenderedFeatures(e.point,{layers:['huts','huts-lo','r']}).length){return}
+ if(map.queryRenderedFeatures(e.point,{layers:['huts','huts-lo','r','pkg','pkg-r']}).length){return}
  const f=map.queryRenderedFeatures(e.point,{layers:['o-glacier']})[0];
  if(f)pop.setLngLat(e.lngLat).setHTML(glTxt(f.properties)).addTo(map);else if(pop.isOpen()&&pop._gl)pop.remove();
  pop._gl=!!f;
 });
 map.on('click',e=>{
- const f=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:['huts','huts-lo','r','peaks','c-line']});
+ const f=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:['huts','huts-lo','r','peaks','c-line','pkg','pkg-r']});
  const pk=f.find(x=>x.layer.id==='peaks'),cl=f.find(x=>x.layer.id==='c-line');
  const h=f.find(x=>['huts','huts-lo'].includes(x.layer.id));
- if(tmode){tourClick(e,h,pk,f.find(x=>x.layer.id==='r')||cl);return}
+ const pa=f.find(x=>x.layer.id.startsWith('pkg')),pll=pa&&{lng:pa.geometry.coordinates[0],lat:pa.geometry.coordinates[1]};
+ if(tmode){tourClick(e,h,pk,f.find(x=>x.layer.id==='r')||cl,pll);return}
  if(h){openHut(h.properties.i,false);return}
  if(pk){openPeak(pk.properties.i,false);return}
+ if(pa){herePopup(pll,`<p class="ptxt">${parkTxt(pa.properties)}</p>`);return}
  if(cl&&sel){showRoute(cl.properties.id,false);return}
  const r=f.find(x=>x.layer.id==='r');
  if(r){const R0=RM[r.properties.id],back={center:map.getCenter(),zoom:map.getZoom()};if(!sel||(sel.i!==R0.a&&sel.i!==R0.b))openHut(R0.a,false);showRoute(R0.id,false);herePopup(e.lngLat,'',back);return}
@@ -705,11 +727,12 @@ const near6=(p,l,r=6)=>map.queryRenderedFeatures([[p.x-r,p.y-r],[p.x+r,p.y+r]],{
 // Een eigen punt vlak bij een hut: wat het dichtst bij de klik ligt, telt.
 const pxd=(p,f)=>{const q=map.project(f.geometry.coordinates);return Math.hypot(p.x-q.x,p.y-q.y)};
 const ownPt=(p,h,r)=>{const f=near6(p,['t-pt'],r);return f&&f.properties.pt&&(!h||pxd(p,f)<pxd(p,h))?f:null};
-function tourClick(e,h,pk,rr){
+function tourClick(e,h,pk,rr,pll){
  const own=ownPt(e.point,h);if(own)return own.properties.via?tourDrop(own.properties.ix):undefined;
  if(h)return tourAdd(h.properties.i);
  if(near6(e.point,['t-pt']))return;
  if(pk)return tourAdd(pk.properties.i);
+ if(pll)return tourAdd(ptId(pll));
  const ln=near6(e.point,['t-hit'],1);if(ln)return tourPoint(ln.properties.ix,e.lngLat,true);
  if(tsel==='std'&&rr&&tour.length){const R0=RM[rr.properties.id],l=raw(tour[tour.length-1]);if(R0.a===l)return tourAdd(R0.b);if(R0.b===l)return tourAdd(R0.a)}
  tourAdd(ptId(e.lngLat))}
