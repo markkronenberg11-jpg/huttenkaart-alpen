@@ -1,5 +1,5 @@
 # Voegt de toppen uit missing_route.py toe aan peaks.json, climbs.json en cg/. Draaien vanuit de hoofdmap, één keer per nieuwe lijst:
-# python3 tools/pipeline/build_missing.py <toppen.json> <routes.json>
+# python3 tools/pipeline/build_missing.py <toppen.json> <routes.json> [ski.json]
 import json,sys,math,os,collections
 from shapely.geometry import LineString
 P={p['i']:p for p in json.load(open(sys.argv[1]))};R=json.load(open(sys.argv[2]))
@@ -15,6 +15,8 @@ for rs in by.values():
         n=H[r['a']]['n']
         if n not in nm:nm.add(n);o.append(r)
     keep+=o[:2 if o[0]['x'] else 3] # minder bij een stippellijn: climbs.json laadt bij de start
+SKI=json.load(open(sys.argv[3])) if len(sys.argv)>3 else [] # skitochten uit ski_routes.py: k = ski-moeilijkheid, u = nummers voor de SAC-link, a leeg = begint niet bij een hut
+keep+=SKI
 def enc(x,i):
     g=x['g'];pad=g[:-1] if x['x'] and len(g)>2 else g # het punt waar het pad ophoudt moet blijven staan
     co=list(LineString([(b,a) for a,b in pad]).simplify(.00012).coords)+([tuple(g[-1][::-1])] if pad is not g else [])
@@ -26,12 +28,13 @@ def enc(x,i):
     for _,v in pp:e.append(int(v)-pe);pe=int(v)
     o={k:x[k] for k in('a','b','km','up','dn','tab','tba','T','unk','gl','vf')}
     if x['x']:o['x']=x['x']
+    if x.get('k'):o['k']=x['k'];o['u']=x['u']
     return dict(id=i,**o),G,e
 def shard(h):
     r=math.radians(h['la']);return f"{int((h['lo']+180)/360*256)}_{int((1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*256)}"
 nid=max(c['id'] for c in C)+1;SH=collections.defaultdict(dict)
 for i,x in enumerate(keep):
-    c,g,e=enc(x,nid+i);c['s']=shard(H[c['a']]);SH[c['s']][c['id']]=[g,e];C.append(c)
+    c,g,e=enc(x,nid+i);c['s']=shard(H[c['a']] if c['a'] else {'la':x['g'][0][0],'lo':x['g'][0][1]});SH[c['s']][c['id']]=[g,e];C.append(c)
 for k,v in SH.items():
     f=f'cg/{k}.json';d=json.load(open(f)) if os.path.exists(f) else {};d.update(v);json.dump(d,open(f,'w'),separators=(',',':'))
 for p in P.values():
@@ -40,4 +43,4 @@ for p in P.values():
     PK.append(o)
 json.dump(PK,open('peaks.json','w'),ensure_ascii=False,separators=(',',':'));json.dump(C,open('climbs.json','w'),separators=(',',':'))
 b=collections.Counter('pad tot de top' if not by[i] or not min(r['x'] for r in by[i]) else 'stippellijn' for i in list(by))
-print(len(P),'toppen erbij,',len(keep),'klimmen;',dict(b),'; zonder route',len(P)-len(by))
+print(len(P),'toppen erbij,',len(keep),'klimmen;',dict(b),'; zonder route',len(set(P)-set(by)-{r['b'] for r in SKI}),'; skitochten',len(SKI))
