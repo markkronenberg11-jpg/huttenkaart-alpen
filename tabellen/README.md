@@ -116,6 +116,17 @@ De boekingslinks en opmerkingen staan niet meer in de tabellen. Ze zijn bewaard 
 
 ## Invullen
 
+**Het snelst: de invul-app.** Draai `python3 tools/tabellen/invullen.py` en open http://localhost:8766/. Je krijgt de hutten die nog niet compleet zijn één voor één (standaard de berghutten in Tirol, de rest kies je links). Per hut:
+
+- **Zoeken:** knoppen 1–8 openen de website, Google voor prijzen en openingstijden, de vereniging, een huttengids, foto's op Commons in de buurt, de hut op onze kaart en de boekingslink. Open je de website of een eerdere bron, dan komt die link vanzelf bij Bron.
+- **Invullen:** maanden met klikken (Shift+klik voor alles ertussen). Prijzen typ je kort: `15 27` wordt `€ 15–27`, `40 o` wordt `€ 40 (met ontbijt)`, `15 l` wordt `€ 15 (lid)`, `hp` wordt `alleen met halfpension`, en bij halfpension wordt `68 i` `€ 68 (incl. overnachting)`. Een link naar een vrije foto op Commons plakken zet maker en licentie in [fotos/](fotos) en Foto op `ja`.
+- **Ctrl+Enter** slaat op en gaat door naar de volgende; `j`/`k` bladeren zonder op te slaan.
+- **Niets gevonden…** schrijft bij de opmerking wat je zocht en niet vond, met datum en naam. Zo zoekt de ander het niet opnieuw, en bezoekers van de kaart zien het niet.
+
+De app schrijft meteen in de CSV-bestanden, met dezelfde regels als hieronder (Nagekeken op, Bron en Status gaan vanzelf). Commit daarna zoals altijd; de knop **Tellingen bijwerken** draait `bijwerken.py`.
+
+**Met de hand:**
+
 1. Open het bestand van de provincie en vul in wat je zeker weet. Niet te vinden? Laat het leeg: een gat is beter dan een gok.
 2. Zet bij **Bron** waar je het vond en bij **Nagekeken op** de datum (`JJJJ-MM-DD`).
 3. Draai daarna `python3 tools/tabellen/bijwerken.py` (of vraag het je Claude). Dat rekent Status, `provincies.csv` en het overzicht hierboven opnieuw uit en waarschuwt als iets elkaar tegenspreekt, bijvoorbeeld een prijs bij een hut waar je niet kunt slapen.

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Hutten invullen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f2ee;--kaart:#fff;--lijn:#dcd7cf;--tekst:#24211d;--zacht:#6f685f;--accent:#b0412e;--goed:#2e7d4f;--mis:#c9772a;--sel:#24211d}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tekst);height:100vh;display:grid;grid-template-columns:330px 1fr;grid-template-rows:auto 1fr}
+header{grid-column:1/3;display:flex;gap:16px;align-items:center;padding:8px 16px;background:var(--tekst);color:#fff}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .groei{flex:1;color:#cfc8bd;font-size:13px}
+header input{width:110px}
+header button{background:#fff2;color:#fff;border-color:#fff4}
+aside{border-right:1px solid var(--lijn);display:flex;flex-direction:column;min-height:0;background:#faf9f6}
+.filters{padding:10px 12px;border-bottom:1px solid var(--lijn);display:grid;gap:6px}
+.filters label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--zacht)}
+.filters .rij{display:flex;gap:4px;flex-wrap:wrap}
+select,input,textarea{font:inherit;padding:5px 7px;border:1px solid var(--lijn);border-radius:6px;background:#fff;color:var(--tekst)}
+input:focus,select:focus,textarea:focus{outline:2px solid #b0412e55;border-color:var(--accent)}
+button{font:inherit;padding:5px 10px;border:1px solid var(--lijn);border-radius:6px;background:#fff;cursor:pointer;color:var(--tekst)}
+button:hover{border-color:var(--zacht)}
+button.aan{background:var(--sel);color:#fff;border-color:var(--sel)}
+button.hoofd{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600;padding:8px 16px}
+button:disabled{opacity:.4;cursor:default}
+.teller{padding:6px 12px;font-size:12px;color:var(--zacht);border-bottom:1px solid var(--lijn)}
+#lijst{overflow:auto;flex:1}
+.item{padding:7px 12px;border-bottom:1px solid #ece8e1;cursor:pointer}
+.item:hover{background:#f0ece5}
+.item.nu{background:#fff;box-shadow:inset 3px 0 var(--accent)}
+.item b{font-weight:600}
+.item small{color:var(--zacht)}
+.chip{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;background:#f3e3d3;color:#7a4513;margin:1px 2px 0 0}
+.chip.ok{background:#dcefe2;color:var(--goed)}
+.chip.grijs{background:#ebe7e0;color:var(--zacht)}
+main{overflow:auto;padding:16px 24px 80px}
+.leeg{color:var(--zacht);padding:40px;text-align:center}
+.kop{display:flex;gap:16px;align-items:flex-start}
+.kop img{width:150px;height:105px;object-fit:cover;border-radius:8px;background:#ddd}
+.kop h2{margin:0 0 2px;font-size:22px}
+.kop .meta{color:var(--zacht)}
+.blok{background:var(--kaart);border:1px solid var(--lijn);border-radius:10px;padding:12px 14px;margin-top:12px}
+.blok h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--zacht)}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border:1px solid var(--lijn);border-radius:6px;text-decoration:none;color:var(--tekst);background:#fff;font-size:13px}
+.links a:hover{border-color:var(--accent)}
+.links a kbd{font:11px ui-monospace,monospace;background:#ece8e1;border-radius:3px;padding:0 4px;color:var(--zacht)}
+.links a.uit{opacity:.35;pointer-events:none}
+.links a.bron{font-size:12px;color:var(--zacht);max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+.velden{display:grid;grid-template-columns:170px 1fr;gap:8px 12px;align-items:center}
+.velden>label{color:var(--zacht);font-size:13px;text-align:right}
+.velden>label.mist{color:var(--mis);font-weight:600}
+.velden>label.mist::after{content:" •"}
+.velden .anders input,.velden .anders select{border-color:var(--accent);background:#fff7f4}
+.veld{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.veld input[type=text]{flex:1;min-width:200px}
+.veld .uitleg{font-size:12px;color:var(--zacht)}
+.veld .toon{font-size:13px;font-weight:600;color:var(--accent)}
+.mnd{display:flex;gap:2px}
+.mnd button{padding:4px 0;width:38px;font-size:12px}
+.knoppen{position:fixed;bottom:0;left:330px;right:0;display:flex;gap:8px;align-items:center;padding:10px 24px;background:#fffffff0;border-top:1px solid var(--lijn)}
+.knoppen .sp{flex:1}
+.knoppen .hulp{font-size:12px;color:var(--zacht)}
+#melding{position:fixed;right:20px;bottom:64px;max-width:460px;padding:10px 14px;border-radius:8px;background:var(--tekst);color:#fff;display:none;white-space:pre-wrap;font-size:13px;z-index:9}
+#melding.fout{background:var(--accent)}
+.opm{font-size:13px;color:var(--zacht);white-space:pre-wrap}
+dialog{border:1px solid var(--lijn);border-radius:10px;padding:16px 18px;max-width:440px}
+dialog::backdrop{background:#0004}
+.dichtbij{font-size:12px;color:var(--zacht)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hutten invullen</h1>
+  <span class="groei" id="groei"></span>
+  <label style="font-size:13px;color:#cfc8bd">Jij: <input id="wie" placeholder="naam"></label>
+  <button id="bijwerk" title="bijwerken.py: Status, provincies.csv en het overzicht opnieuw uitrekenen">Tellingen bijwerken</button>
+</header>
+<aside>
+  <div class="filters">
+    <select id="f-bestand"></select>
+    <div class="rij" id="f-type"></div>
+    <label>Ontbreekt <select id="f-mist">
+      <option value="">iets voor compleet</option><option value="open">open</option><option value="prijs">prijs</option>
+      <option value="contact">contact</option><option value="foto">foto</option><option value="type">type</option><option value="slapen">slapen</option>
+      <option value="alles">alles tonen, ook compleet</option></select></label>
+    <label>Nagekeken <select id="f-gezien">
+      <option value="">maakt niet uit</option><option value="ja">al nagekeken (Claude vond niet alles)</option><option value="nee">nog niet nagekeken</option></select></label>
+    <label><input type="checkbox" id="f-ng" checked> Verberg wat iemand al zocht en niet vond</label>
+    <label>Volgorde <select id="f-volg">
+      <option value="bijna">bijna compleet eerst</option><option value="naam">naam</option><option value="hoog">hoogte</option><option value="los">willekeurig</option></select></label>
+    <input id="f-zoek" placeholder="Zoek op naam of gebied  ( / )">
+  </div>
+  <div class="teller" id="teller"></div>
+  <div id="lijst"></div>
+</aside>
+<main id="hut"><div class="leeg">Laden…</div></main>
+<div class="knoppen" id="knoppen" hidden>
+  <button id="vorige" title="k of ←">← Vorige</button>
+  <button id="volgende" title="j of →">Overslaan →</button>
+  <button id="nietgev" title="Schrijf op dat je gezocht hebt en niets vond">Niets gevonden…</button>
+  <span class="sp"></span>
+  <span class="hulp">1–8 links openen · j/k volgende/vorige · Ctrl+Enter opslaan</span>
+  <button class="hoofd" id="opslaan">Opslaan en volgende</button>
+</div>
+<div id="melding"></div>
+<dialog id="ngdlg">
+  <form method="dialog">
+    <b>Wat heb je gezocht en niet gevonden?</b>
+    <p class="opm">Dit komt bij de opmerking (niet zichtbaar op de kaart), zodat de ander het niet opnieuw zoekt.</p>
+    <div id="ngkeus" style="display:grid;gap:4px;margin:8px 0 14px"></div>
+    <button value="nee">Annuleren</button> <button class="hoofd" value="ja">Opschrijven en volgende</button>
+  </form>
+</dialog>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MND = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const TYPES = ['berghut','alm','anders','onbemand',''];
+const VIA = ['online boeken','aanvraagformulier','website','e-mail of telefoon','e-mail','telefoon','niet nodig'];
+// welk woord bij de bron komt als je een kolom invult (zoals 'open: url · prijs: url' in de tabellen)
+const WOORD = {'Open':'open','Richtprijs overnachting':'prijs','Richtprijs halfpension':'halfpension','Slapen':'slapen','Eten':'eten','Halfpension':'halfpension',
+  'Reserveren via':'reserveren','Telefoon':'telefoon','Mail':'mail','Website':'website','Gebied':'gebied','Type':'type'};
+const LS = 'hk-invullen';
+let D, rijen = {}, lijst = [], nu = -1, w = {}, bronZelf = false, sessie = {opgeslagen: 0, compleet: 0}, overslaan = new Set();
+const opslag = JSON.parse(localStorage.getItem(LS) || '{}');
+const bewaar = () => localStorage.setItem(LS, JSON.stringify(opslag));
+
+function melding(t, fout) {
+  const m = $('#melding'); m.textContent = t; m.className = fout ? 'fout' : ''; m.style.display = 'block';
+  clearTimeout(melding.t); melding.t = setTimeout(() => m.style.display = 'none', fout ? 9000 : 3500);
+}
+async function post(pad, d) {
+  const r = await fetch(pad, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(d)});
+  const j = await r.json().catch(() => ({fout: 'geen antwoord van de server'}));
+  if (j.fout) throw new Error(j.fout);
+  return j;
+}
+
+// zelfde regel als mist() in gemeen.py
+function mist(r) {
+  const m = [];
+  if (!r.Open) m.push('open');
+  if (!(r['Richtprijs overnachting'] && r.Slapen)) m.push('prijs');
+  if (!(r.Telefoon || r.Mail || r.Website)) m.push('contact');
+  if (r.Foto !== 'ja') m.push('foto');
+  return m;
+}
+const ngTekst = r => /niet gevonden/i.test(r.Opmerking || '');
+
+// ---------- openingsmaanden ----------
+function maanden(o) {
+  const s = new Set();
+  if (o === 'hele jaar') MND.forEach((_, i) => s.add(i));
+  else if (o && o !== 'gesloten') for (const deel of o.split(',')) {
+    const [a, b] = deel.trim().split('–').map(x => MND.indexOf(x.trim()));
+    if (a < 0) continue;
+    for (let i = a; ; i = (i + 1) % 12) { s.add(i); if (i === (b < 0 ? a : b)) break; }
+  }
+  return s;
+}
+function openTekst(s) {
+  if (s.size === 12) return 'hele jaar';
+  if (!s.size) return '';
+  const runs = [];
+  for (let i = 0; i < 12; i++) if (s.has(i) && !s.has((i + 11) % 12)) {
+    let j = i; while (s.has((j + 1) % 12)) j = (j + 1) % 12;
+    runs.push([i, j]);
+  }
+  const zomer = r => [5, 6, 7].some(m => r[0] <= r[1] ? m >= r[0] && m <= r[1] : m >= r[0] || m <= r[1]);
+  runs.sort((a, b) => zomer(b) - zomer(a) || a[0] - b[0]);
+  return runs.map(([a, b]) => a === b ? MND[a] : MND[a] + '–' + MND[b]).join(', ');
+}
+
+// ---------- prijzen: snel typen, '15 27' wordt '€ 15–27' ----------
+function prijsNorm(t, hp) {
+  t = t.trim(); const low = t.toLowerCase();
+  if (!t || t === '-' || t.startsWith('€')) return t;
+  if (!hp && /^(hp|alleen met (hp|halfpension))$/.test(low)) return 'alleen met halfpension';
+  const n = t.match(/\d+(?:[.,]\d+)?/g);
+  if (!n) return t;
+  const rest = ' ' + low.replace(/\d+(?:[.,]\d+)?/g, ' ') + ' ';
+  let uit = '€ ' + n.slice(0, 2).map(x => x.replace('.', ',')).join('–');
+  if (hp) return uit + (/\si(ncl)?\.?\s|incl|inkl/.test(rest) ? ' (incl. overnachting)' : ' (excl. overnachting)');
+  const extra = [];
+  if (/\sl\s|lid|leden/.test(rest)) extra.push('lid');
+  if (/\so\s|ontbijt|frühst/.test(rest)) extra.push('met ontbijt');
+  return uit + (extra.length ? ` (${extra.join(', ')})` : '');
+}
+
+// ---------- links om te zoeken ----------
+function zoekLinks(r) {
+  const n = `"${r.Naam}"`, g = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
+  const taal = {'Italië': ['prezzi pernottamento', 'apertura'], 'Frankrijk': ['tarifs nuitée', 'ouverture gardiennage']}[r.Land] || ['Preise Übernachtung', 'Öffnungszeiten'];
+  const ver = {'Oostenrijk': 'alpenverein.at', 'Zwitserland': 'sac-cas.ch', 'Italië': 'cai.it', 'Frankrijk': 'ffcam.fr'}[r.Land] || 'alpenverein.at';
+  const gids = {'Frankrijk': 'refuges.info', 'Italië': 'rifugi.lombardia.it OR site:rifugi-bivacchi.com'}[r.Land] || 'bergwelten.com';
+  const site = 'https://markkronenberg11-jpg.github.io/huttenkaart-alpen/#' + r.ID;
+  return [
+    ['Website', r.Website, true],
+    ['Prijzen zoeken', g(`${n} ${taal[0]}`)],
+    ['Open zoeken', g(`${n} ${taal[1]}`)],
+    ['Vereniging', g(`${n} site:${ver}`)],
+    ['Huttengids', g(`${n} site:${gids}`)],
+    ['Foto’s in de buurt', r._la ? `https://commons.wikimedia.org/wiki/Special:Nearby#/coord/${r._la},${r._lo}` : ''],
+    ['Op de kaart', site],
+    ['Boekingslink', r.Boekingslink, true],
+  ];
+}
+const bronUrls = r => [...new Set((r.Bron || '').match(/https?:\/\/[^\s·]+/g) || [])].filter(u => u !== r.Website);
+
+// ---------- lijst ----------
+function filterOpbouw() {
+  const bes = [...new Set(D.hutten.map(r => r._bestand))];
+  const landen = [...new Set(bes.map(b => b.slice(0, 2)))].filter(x => /^[A-Z]{2}$/.test(x));
+  $('#f-bestand').innerHTML = landen.map(l => `<option value="${l}-*">${l} — alle provincies</option>`).join('') +
+    bes.map(b => `<option value="${b}">${b.replace('.csv', '').replace(/-/g, ' ')}</option>`).join('');
+  $('#f-type').innerHTML = TYPES.map(t => `<button data-t="${t}">${t || 'type leeg'}</button>`).join('');
+  const f = opslag.f || {bestand: 'AT-Tirol.csv', types: ['berghut'], mist: '', gezien: '', ng: true, volg: 'bijna', zoek: ''};
+  $('#f-bestand').value = f.bestand; $('#f-mist').value = f.mist; $('#f-gezien').value = f.gezien;
+  $('#f-ng').checked = f.ng; $('#f-volg').value = f.volg; $('#f-zoek').value = f.zoek || '';
+  document.querySelectorAll('#f-type button').forEach(b => b.classList.toggle('aan', f.types.includes(b.dataset.t)));
+  $('#f-type').onclick = e => { if (e.target.dataset.t !== undefined) { e.target.classList.toggle('aan'); opnieuw(); } };
+  for (const id of ['#f-bestand', '#f-mist', '#f-gezien', '#f-ng', '#f-volg']) $(id).onchange = () => opnieuw();
+  $('#f-zoek').oninput = () => opnieuw();
+}
+function filters() {
+  return {bestand: $('#f-bestand').value, types: [...document.querySelectorAll('#f-type button.aan')].map(b => b.dataset.t),
+    mist: $('#f-mist').value, gezien: $('#f-gezien').value, ng: $('#f-ng').checked, volg: $('#f-volg').value, zoek: $('#f-zoek').value};
+}
+function past(r, f) {
+  const b = f.bestand.endsWith('-*') ? r._bestand.startsWith(f.bestand.slice(0, 3)) : r._bestand === f.bestand;
+  if (!b || !f.types.includes(r.Type)) return false;
+  const m = mist(r);
+  if (f.mist === '' && !m.length) return false;
+  if (['open', 'prijs', 'contact', 'foto'].includes(f.mist) && !m.includes(f.mist)) return false;
+  if (f.mist === 'type' && r.Type) return false;
+  if (f.mist === 'slapen' && r.Slapen) return false;
+  if (f.gezien === 'ja' && !r['Nagekeken op']) return false;
+  if (f.gezien === 'nee' && r['Nagekeken op']) return false;
+  if (f.ng && ngTekst(r)) return false;
+  if (f.zoek && !(r.Naam + ' ' + r.Gebied).toLowerCase().includes(f.zoek.toLowerCase())) return false;
+  return true;
+}
+function opnieuw(houd) {
+  const f = filters(); opslag.f = f; bewaar();
+  const id = lijst[nu]?.ID;
+  lijst = D.hutten.filter(r => past(r, f) || (houd && r.ID === id));
+  const s = {bijna: (a, b) => mist(a).length - mist(b).length || a.Naam.localeCompare(b.Naam), naam: (a, b) => a.Naam.localeCompare(b.Naam),
+    hoog: (a, b) => (+b.Hoogtemeters || 0) - (+a.Hoogtemeters || 0), los: () => Math.random() - .5}[f.volg];
+  lijst.sort(s);
+  tekenLijst();
+  const i = lijst.findIndex(r => r.ID === id);
+  if (i >= 0) { nu = i; tekenLijst(); return; }   // dezelfde hut blijft open, met wat je al invulde
+  toon(lijst.length ? 0 : -1);
+}
+function tekenLijst() {
+  $('#teller').textContent = `${lijst.length} hutten in de lijst`;
+  $('#lijst').innerHTML = lijst.map((r, i) => `<div class="item${i === nu ? ' nu' : ''}" data-i="${i}"><b>${esc(r.Naam)}</b>
+    <small>${esc(r.Hoogtemeters)} m · ${esc(r.Type || 'type?')}${r['Nagekeken op'] ? ' · nagekeken' : ''}</small><br>
+    ${mist(r).map(m => `<span class="chip">${m}</span>`).join('') || '<span class="chip ok">compleet</span>'}${ngTekst(r) ? '<span class="chip grijs">niet gevonden</span>' : ''}</div>`).join('');
+}
+$('#lijst').onclick = e => { const it = e.target.closest('.item'); if (it) ga(+it.dataset.i); };
+
+// ---------- één hut ----------
+function gewijzigd() {
+  const r = lijst[nu]; if (!r) return {};
+  const v = {};
+  for (const k in w) if ((w[k] ?? '') !== (r[k] ?? '')) v[k] = w[k];
+  return v;
+}
+function ga(i) {
+  if (i === nu) return;
+  if (Object.keys(gewijzigd()).length && !confirm('Je hebt iets ingevuld dat nog niet is opgeslagen. Weggooien?')) return;
+  toon(i);
+}
+function toon(i) {
+  nu = i; teken.bron = '';
+  document.querySelectorAll('.item').forEach(x => x.classList.toggle('nu', +x.dataset.i === nu));
+  const r = lijst[nu];
+  $('#knoppen').hidden = !r;
+  if (!r) { $('#hut').innerHTML = '<div class="leeg">Geen hutten met deze filters. Alles gedaan, of zet een filter ruimer.</div>'; return; }
+  w = {}; for (const k of ['Gebied','Type','Slapen','Eten','Halfpension','Open','Richtprijs overnachting','Richtprijs halfpension','Reserveren via','Telefoon','Mail','Website','Foto','Boekingslink','Opmerking']) w[k] = r[k] ?? '';
+  bronZelf = false;
+  teken();
+  $('#hut').scrollTop = 0;
+  document.querySelector('.item.nu')?.scrollIntoView({block: 'nearest'});
+}
+function keuze(k, opties, labels) {
+  return `<div class="veld" data-k="${k}">${opties.map((o, i) => `<button type="button" data-v="${esc(o)}" class="${w[k] === o ? 'aan' : ''}">${esc(labels ? labels[i] : o)}</button>`).join('')}</div>`;
+}
+function janee(k) { return keuze(k, ['true', 'false'], ['ja', 'nee']); }
+function tekst(k, ph, extra) { return `<div class="veld"><input type="text" data-k="${k}" value="${esc(w[k])}" placeholder="${esc(ph || '')}">${extra || ''}</div>`; }
+function teken() {
+  const r = lijst[nu], m = mist({...r, ...w}), v = gewijzigd();
+  const lab = (k, t, mis) => `<label class="${mis ? 'mist' : ''}">${t}</label>`;
+  const rij = (k, t, html, mis) => `${lab(k, t, mis)}<div class="${k in v ? 'anders' : ''}" data-rij="${k}">${html}</div>`;
+  const mset = maanden(w.Open);
+  const links = zoekLinks(r);
+  $('#hut').innerHTML = `
+  <div class="kop">${r._img ? `<img src="${r._img}" alt="">` : ''}
+    <div><h2>${esc(r.Naam)}</h2>
+      <div class="meta">${esc(r.Hoogtemeters)} m · ${esc(r.Gebied || 'gebied onbekend')} · ${esc(r.Provincie)}, ${esc(r.Land)} · status <b>${esc(r.Status)}</b>
+      ${r['Nagekeken op'] ? ` · nagekeken op ${esc(r['Nagekeken op'])}` : ' · nog niet nagekeken'}</div>
+      <div style="margin-top:4px">${m.length ? 'Ontbreekt voor compleet: ' + m.map(x => `<span class="chip">${x}</span>`).join('') : '<span class="chip ok">compleet zodra je opslaat</span>'}</div>
+      ${r.Opmerking ? `<div class="opm" style="margin-top:6px">Opmerking: ${esc(r.Opmerking)}</div>` : ''}
+    </div></div>
+  <div class="blok"><h3>Zoeken</h3>
+    <div class="links">${links.map(([t, u, eigen], i) => `<a href="${esc(u || '#')}" target="_blank" rel="noopener" class="${u ? '' : 'uit'}" ${eigen ? 'data-bron="1"' : ''}><kbd>${i + 1}</kbd>${t}</a>`).join('')}</div>
+    ${bronUrls(r).length ? `<div class="links" style="margin-top:8px">Eerdere bronnen: ${bronUrls(r).map(u => `<a class="bron" href="${esc(u)}" target="_blank" rel="noopener" data-bron="1">${esc(u.replace(/^https?:\/\/(www\.)?/, ''))}</a>`).join('')}</div>` : ''}
+    <div class="dichtbij" style="margin-top:8px">${r['Toppen dichtbij'] ? 'Toppen: ' + esc(r['Toppen dichtbij']) : ''}</div>
+  </div>
+  <div class="blok"><h3>Invullen <span style="text-transform:none;letter-spacing:0;font-weight:400">· leeg laten als je het niet zeker weet</span></h3>
+  <div class="velden">
+    ${rij('Open', 'Open', `<div class="veld"><div class="mnd">${MND.map((x, i) => `<button type="button" data-m="${i}" class="${mset.has(i) ? 'aan' : ''}">${x}</button>`).join('')}</div>
+       <button type="button" data-open="hele jaar" class="${w.Open === 'hele jaar' ? 'aan' : ''}">hele jaar</button>
+       <button type="button" data-open="gesloten" class="${w.Open === 'gesloten' ? 'aan' : ''}">gesloten</button>
+       <button type="button" data-open="">wissen</button> <span class="toon">${esc(w.Open)}</span>
+       <span class="uitleg">Klik een maand, Shift+klik voor alles ertussen.</span></div>`, m.includes('open'))}
+    ${rij('Slapen', 'Slapen', janee('Slapen'), !w.Slapen)}
+    ${rij('Richtprijs overnachting', 'Prijs overnachting', tekst('Richtprijs overnachting', '15 27  of  40 o  of  15 l  of  hp',
+       `<span class="uitleg">van lid tot niet-lid, goedkoopste slaapplaats. o = met ontbijt, l = alleen ledenprijs, hp = alleen met halfpension</span>`), m.includes('prijs'))}
+    ${rij('Halfpension', 'Halfpension', janee('Halfpension'))}
+    ${rij('Richtprijs halfpension', 'Prijs halfpension', tekst('Richtprijs halfpension', '45  of  68 i', `<span class="uitleg">i = incl. overnachting, anders excl.</span>`))}
+    ${rij('Eten', 'Eten', janee('Eten'))}
+    ${rij('Type', 'Type', keuze('Type', ['berghut', 'alm', 'anders', 'onbemand']), !w.Type)}
+    ${rij('Reserveren via', 'Reserveren via', keuze('Reserveren via', VIA))}
+    ${rij('Telefoon', 'Telefoon', tekst('Telefoon', '+43 …  (meer: met ; ertussen)'), m.includes('contact'))}
+    ${rij('Mail', 'Mail', tekst('Mail', 'info@…'), m.includes('contact'))}
+    ${rij('Website', 'Website', tekst('Website', 'https://…'), m.includes('contact'))}
+    ${rij('Foto', 'Foto', `<div class="veld">${keuze('Foto', ['ja', 'nee'])}
+       <input type="text" id="commons" placeholder="Plak een link naar een vrije foto op Wikimedia Commons" style="flex:1;min-width:240px"><button type="button" id="fotoknop">Foto toevoegen</button></div>`, m.includes('foto'))}
+    ${rij('Gebied', 'Gebied', `<div class="veld"><input type="text" data-k="Gebied" list="gebieden" value="${esc(w.Gebied)}" placeholder="bijvoorbeeld Stubaier Alpen"></div>`)}
+    ${rij('Boekingslink', 'Boekingslink', tekst('Boekingslink', 'link om online te boeken'))}
+    ${rij('Opmerking', 'Opmerking', tekst('Opmerking', 'voor onszelf; met ; ertussen'))}
+    <label style="color:var(--tekst);font-weight:600">Bron</label>
+    <div class="veld"><input type="text" id="bron" placeholder="Link van de pagina waar je het vond (wordt ingevuld als je hierboven een site opent)"></div>
+  </div></div>
+  <datalist id="gebieden">${D.gebieden.map(g => `<option value="${esc(g)}">`).join('')}</datalist>`;
+  $('#bron').value = teken.bron || '';
+  $('#bron').oninput = () => { bronZelf = true; teken.bron = $('#bron').value; };
+}
+teken.bron = '';
+function zet(k, val) { w[k] = val; herteken(); }
+function herteken() {
+  // tekenen zonder de focus en cursor in een tekstveld kwijt te raken
+  const a = document.activeElement, k = a?.dataset?.k, pos = a?.selectionStart;
+  teken();
+  if (k) { const n = document.querySelector(`input[data-k="${CSS.escape(k)}"]`); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } }
+}
+$('#hut').addEventListener('click', e => {
+  const b = e.target.closest('button'), a = e.target.closest('a[data-bron]');
+  if (a && !bronZelf) { teken.bron = a.href; $('#bron').value = a.href; }
+  if (!b) return;
+  if (b.id === 'fotoknop') return voegFoto();
+  if (b.dataset.m !== undefined) {
+    const s = maanden(w.Open), i = +b.dataset.m;
+    if (e.shiftKey && zet.laatste !== undefined) { for (let j = zet.laatste; ; j = (j + 1) % 12) { s.add(j); if (j === i) break; } }
+    else s.has(i) ? s.delete(i) : s.add(i);
+    zet.laatste = i; return zet('Open', openTekst(s));
+  }
+  if (b.dataset.open !== undefined) return zet('Open', b.dataset.open);
+  const k = b.closest('[data-k]')?.dataset.k;
+  if (k && b.dataset.v !== undefined) {
+    const v = w[k] === b.dataset.v && k !== 'Foto' ? '' : b.dataset.v;   // nog eens klikken maakt leeg; Foto is altijd ja of nee
+    w[k] = v;
+    if (k === 'Slapen' && v === 'false') { w.Halfpension = 'false'; w['Richtprijs overnachting'] = '-'; w['Richtprijs halfpension'] = '-'; }
+    if (k === 'Slapen' && v !== 'false' && w['Richtprijs overnachting'] === '-') w['Richtprijs overnachting'] = '';
+    if (k === 'Halfpension' && v === 'false') w['Richtprijs halfpension'] = '-';
+    if (k === 'Halfpension' && v !== 'false' && w['Richtprijs halfpension'] === '-') w['Richtprijs halfpension'] = '';
+    herteken();
+  }
+});
+$('#hut').addEventListener('input', e => { const k = e.target.dataset.k; if (k) { w[k] = e.target.value; e.target.parentElement.parentElement.classList.toggle('anders', (w[k] ?? '') !== (lijst[nu][k] ?? '')); } });
+$('#hut').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  if (k === 'Richtprijs overnachting' || k === 'Richtprijs halfpension') {
+    w[k] = prijsNorm(e.target.value, k === 'Richtprijs halfpension');
+    if (w[k] && w[k] !== '-') w[k === 'Richtprijs overnachting' ? 'Slapen' : 'Halfpension'] = 'true';
+    if (k === 'Richtprijs halfpension' && w[k] && w[k] !== '-') w.Slapen = 'true';
+  } else w[k] = e.target.value.trim();
+  herteken();
+});
+
+async function opslaan() {
+  const r = lijst[nu], v = gewijzigd();
+  if (!Object.keys(v).length) return volgende();
+  const bron = $('#bron').value.trim();
+  const wat = [...new Set(Object.keys(v).map(k => WOORD[k]).filter(Boolean))];
+  try {
+    const j = await post('/api/opslaan', {ID: r.ID, velden: v, bron, wat});
+    const was = r.Status;
+    Object.assign(r, j.rij); Object.assign(D.hutten.find(x => x.ID === r.ID), j.rij);
+    sessie.opgeslagen++; if (j.rij.Status === 'compleet' && was !== 'compleet') sessie.compleet++;
+    groei();
+    melding(`Opgeslagen: ${r.Naam}${j.rij.Status === 'compleet' ? ' — nu compleet ✓' : ` (nog: ${mist(j.rij).join(', ') || '-'})`}`);
+    w = {}; teken.bron = ''; volgende(true);
+  } catch (e) { melding(e.message, true); }
+}
+function volgende(naOpslaan) {
+  if (naOpslaan) {
+    // een hut die nu niet meer in het filter past (bijvoorbeeld compleet), gaat uit de lijst
+    const i = nu, weg = !past(lijst[i], filters());
+    if (weg) lijst.splice(i, 1);
+    tekenLijst();
+    return toon(Math.min(weg ? i : i + 1, lijst.length - 1));
+  }
+  if (nu < lijst.length - 1) ga(nu + 1);
+}
+function vorige() { if (nu > 0) ga(nu - 1); }
+async function voegFoto() {
+  const url = $('#commons').value.trim(); if (!url) return melding('Plak eerst een link van Wikimedia Commons.', true);
+  melding('Foto ophalen bij Wikimedia Commons…');
+  try {
+    const j = await post('/api/foto', {ID: lijst[nu].ID, url, wie: $('#wie').value});
+    Object.assign(lijst[nu], j.rij); w.Foto = 'ja'; herteken(); tekenLijst();
+    melding('Foto toegevoegd: ' + j.foto);
+  } catch (e) { melding(e.message, true); }
+}
+function groei() {
+  $('#groei').textContent = sessie.opgeslagen ? `Deze sessie: ${sessie.opgeslagen} opgeslagen, ${sessie.compleet} compleet gemaakt. Vergeet niet te committen.` : '';
+}
+$('#opslaan').onclick = opslaan;
+$('#volgende').onclick = () => volgende();
+$('#vorige').onclick = vorige;
+$('#nietgev').onclick = () => {
+  const r = lijst[nu], m = mist({...r, ...w});
+  $('#ngkeus').innerHTML = ['open', 'prijs', 'contact', 'foto', 'type', 'slapen'].map(x => `<label><input type="checkbox" value="${x}" ${m.includes(x) ? 'checked' : ''}> ${x}</label>`).join('');
+  $('#ngdlg').showModal();
+};
+$('#ngdlg').onclose = async () => {
+  if ($('#ngdlg').returnValue !== 'ja') return;
+  const wat = [...document.querySelectorAll('#ngkeus input:checked')].map(x => x.value);
+  if (!wat.length) return;
+  const r = lijst[nu];
+  try {
+    const j = await post('/api/nietgevonden', {ID: r.ID, wat, wie: $('#wie').value});
+    Object.assign(r, j.rij); Object.assign(D.hutten.find(x => x.ID === r.ID), j.rij);
+    melding(`Opgeschreven bij ${r.Naam}: ${wat.join(', ')} niet gevonden`);
+    if (Object.keys(gewijzigd()).filter(k => k !== 'Opmerking').length) { w.Opmerking = r.Opmerking; return herteken(); }
+    w = {}; volgende(true);
+  } catch (e) { melding(e.message, true); }
+};
+$('#bijwerk').onclick = async () => {
+  try { const j = await post('/api/bijwerken', {}); melding(j.uit, !j.ok); } catch (e) { melding(e.message, true); }
+};
+$('#wie').onchange = () => { opslag.wie = $('#wie').value; bewaar(); };
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); document.activeElement?.dispatchEvent(new Event('change', {bubbles: true})); return opslaan(); }
+  const typt = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+  if (e.key === 'Escape' && typt) return document.activeElement.blur();
+  if (typt || e.ctrlKey || e.metaKey || e.altKey || $('#ngdlg').open) return;
+  if (e.key === 'j' || e.key === 'ArrowRight') { e.preventDefault(); volgende(); }
+  else if (e.key === 'k' || e.key === 'ArrowLeft') { e.preventDefault(); vorige(); }
+  else if (e.key === '/') { e.preventDefault(); $('#f-zoek').focus(); }
+  else if (/^[1-8]$/.test(e.key)) {
+    const a = document.querySelectorAll('.blok .links a')[+e.key - 1];
+    if (a && !a.classList.contains('uit')) { e.preventDefault(); a.click(); }
+  }
+});
+window.addEventListener('beforeunload', e => { if (Object.keys(gewijzigd()).length) e.preventDefault(); });
+
+(async () => {
+  D = await (await fetch('/api/data')).json();
+  $('#wie').value = opslag.wie || ({VvWijhe: 'Victor', 'markkronenberg11-jpg': 'Mark'}[D.wie] || D.wie || '');
+  filterOpbouw(); opnieuw();
+})();
+</script>
+</body>
+</html>
