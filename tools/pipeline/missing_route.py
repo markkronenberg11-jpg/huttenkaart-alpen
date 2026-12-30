@@ -1,6 +1,7 @@
 # Routes van hutten naar toppen die nog niet in peaks.json staan, ook als het pad vóór de top ophoudt.
 # python3 tools/pipeline/missing_route.py <map met mx_*.npz> <toppen.json> <uit.json>   (vanuit de hoofdmap; hoogte: demA.py 11)
 # Het laatste stuk zonder pad (x meter, hoogstens 1 km) is een rechte lijn: de kaart toont dat als stippellijn "geen pad bekend".
+# Met SKI=<ski.json.lijnen> (uit ski_routes.py) ervoor: pad volgen zolang het kan en alleen voor het laatste stuk de skilijn. ks = meters skilijn, j = punt waar die begint.
 import json,glob,math,sys,os,collections
 from multiprocessing import Pool
 import numpy as np
@@ -13,6 +14,7 @@ from shapely.strtree import STRtree
 import mapbox_vector_tile as mvt
 D,PF,OUT=sys.argv[1:4]
 HF=[1,1,1.1,1.6,1,1.05,1.3,1.4];SF=[1,1,1,1.05,1.15,1.3,1.6];KY=110540
+SK=json.load(open(os.environ['SKI'])) if os.environ.get('SKI') else None;RAAK=40 # m: zo dicht moet het pad bij de skilijn komen
 GAP=1000;MAXC=16000;MAXKM=14;MAXT=10
 def laad():
     f=sorted(glob.glob(D+'/mx_*.npz'));Z=[np.load(x) for x in f];g=lambda k:np.concatenate([z[k] for z in Z])
@@ -60,7 +62,18 @@ def cel(a):
             r=np.searchsorted(us,t)
             if r<len(us) and us[r]==t:return sk[r]
     hE=ele(lo,la);HT=cKDTree(hx);gt,gl,N,ty=gletsjers(b);px=np.array([[p['lo']*kx,p['la']*KY] for p in P]);kand=[]
-    for p,q in zip(P,px): # paden in de buurt van de top; steiler dan 45 graden recht omhoog doen we niet
+    ski=[]
+    for p in P if SK is not None else []:
+        s_=[];J=[];r_=[]
+        for li,l in enumerate(SK.get(p['i'],[])):
+            a_=np.array(l['g']);s_.append(np.c_[a_[:,1]*kx,a_[:,0]*KY]);r_+=l['r'];J+=[(li,i) for i in range(len(a_))]
+        if not s_:kand.append((np.array([],int),np.array([]),np.array([])));ski.append(None);continue
+        s_=np.vstack(s_);r_=np.array(r_,float);bb=(X[:,0]>s_[:,0].min()-RAAK)&(X[:,0]<s_[:,0].max()+RAAK)&(X[:,1]>s_[:,1].min()-RAAK)&(X[:,1]<s_[:,1].max()+RAAK);nd=np.nonzero(bb)[0]
+        near=[];jj=[];rr=[]
+        for i,d_ in zip(nd,cKDTree(s_).query_ball_point(X[nd],RAAK) if len(nd) else []):
+            if d_:o_=min(d_,key=lambda v:r_[v]);near.append(i);jj.append(J[o_]);rr.append(r_[o_])
+        rr=np.array(rr);kand.append((np.array(near,int),rr,rr*3));ski.append(jj) # skilijn telt drie keer: liever zo lang mogelijk het pad
+    for p,q in zip(P if SK is None else [],px): # paden in de buurt van de top; steiler dan 45 graden recht omhoog doen we niet
         near=np.array(T.query_ball_point(q,GAP),int);g=np.hypot(*(X[near]-q).T) if len(near) else np.array([])
         if len(near):
             d=np.abs(p['e']-hE[near]);f=(g<=150)|(d<=g+60);near,g,d=near[f],g[f],d[f];g3=np.where(g<=150,0,g*2+d*3);kand.append((near,g,g3))
@@ -78,6 +91,9 @@ def cel(a):
             if cur!=n+hi:continue # via een andere hut
             path=path[-2::-1];x=float(g[best])
             if len(path)<2:continue
+            tail=None
+            if SK is not None:
+                li,i0=ski[t][best];l_=SK[p['i']][li];tail=l_['g'][i0:]
             # langs een andere hut: dan hoort de klim bij die hut (gebouwen van dezelfde hut, binnen 250 m, tellen niet)
             if any(np.hypot(*(hx[o]-hx[hi]))>250 for l in HT.query_ball_point(X[path],120) for o in l):continue
             ln=0;sl=collections.Counter();vf=False
@@ -85,9 +101,9 @@ def cel(a):
                 r=rand(a_,b_)
                 if r is None:continue
                 ln+=L[r];sl[int(s[r]) or (0 if k[r] in(0,1,2,3,4) else 1)]+=L[r];vf|=k[r]==3
-            if x>150:ln+=x;sl[0]+=x
+            if x>150 or tail:ln+=x;sl[0]+=x
             if ln<150 or ln>MAXKM*1000:continue
-            ll=np.array([[lo[i],la[i]] for i in path]+[[p['lo'],p['la']]]);sg=np.r_[0,np.cumsum(np.hypot(np.diff(ll[:,0])*kx,np.diff(ll[:,1])*KY))]
+            ll=np.array([[lo[i],la[i]] for i in path]+([[b_,a_] for a_,b_ in tail] if tail else [[p['lo'],p['la']]]));sg=np.r_[0,np.cumsum(np.hypot(np.diff(ll[:,0])*kx,np.diff(ll[:,1])*KY))]
             sm=np.linspace(0,sg[-1],max(2,min(150,int(sg[-1]/60))));se=ele(np.interp(sm,sg,ll[:,0]),np.interp(sm,sg,ll[:,1]))
             if len(se)>5:se=np.convolve(np.r_[se[0],se[0],se,se[-1],se[-1]],np.ones(5)/5,'valid')
             if abs(se[-1]-p['e'])<250:se[-1]=max(se[-1],p['e'])
@@ -95,7 +111,7 @@ def cel(a):
             if tijd(km,up,dn)>MAXT:continue
             tl=LineString([((a_+180)/360*N,ty(b_)) for a_,b_ in ll])
             out.append(dict(a=H[hi]['i'],b=p['i'],km=round(km,2),up=round(up),dn=round(dn),tab=round(tijd(km,up,dn),2),tba=round(tijd(km,dn,up),2),T=max([q for q,l in sl.items() if q and l>=40] or [0]),unk=round(sl[0]/ln,2),
-              gl=int(any(gl[i].intersects(tl) for i in gt.query(tl))),vf=int(vf),x=round(x) if x>150 else 0,g=[[round(b_,5),round(a_,5)] for a_,b_ in ll],p=[[round(float(a_)/1000,2),int(b_)] for a_,b_ in zip(sm,se)]))
+              gl=int(any(gl[i].intersects(tl) for i in gt.query(tl))),vf=int(vf),x=round(x) if x>150 and not tail else 0,**(dict(k=l_['k'],u=l_['u'],ks=round(x),j=len(path)) if tail else {}),g=[[round(b_,5),round(a_,5)] for a_,b_ in ll],p=[[round(float(a_)/1000,2),int(b_)] for a_,b_ in zip(sm,se)]))
     print(c,len(P),len(H),n,len(out),flush=True);return out
 HU=json.load(open('huts.json'))
 if __name__=='__main__':

@@ -1,6 +1,7 @@
 # Koppelt de skitourroutes van swisstopo (met de SAC) aan toppen zonder pad tot de top. Alleen regels met bron ©swisstopo.
 # Bron: https://data.geo.admin.ch/ch.swisstopo-karto.skitouren/skitouren/skitouren_2056.gpkg.zip (gratis, bronvermelding "©swisstopo" verplicht)
 # python3 tools/pipeline/ski_routes.py <map met mx_*.npz> <missing.json> <uit.json> <missing_routes.json> <ski_routes_2056.gpkg>
+# Schrijft ook <uit.json>.lijnen: alle skilijnen per top, van begin tot top. missing_route.py zoekt daarmee waar een pad overgaat in de skilijn.
 import json,sys,math,sqlite3,collections
 import numpy as np
 from missing_route import ele,gletsjers,tijd,HU as H # leest zelf de eerste drie argumenten
@@ -31,7 +32,7 @@ def gletsjer(c):
     tl=LineString([((lo+180)/360*N,ty(la)) for la,lo in c]);b=(min(q[1] for q in c),min(q[0] for q in c),max(q[1] for q in c),max(q[0] for q in c))
     gt,gl,*_=gletsjers(b);return int(any(gl[i].intersects(tl) for i in gt.query(tl)))
 gebouw=lambda k:(H[k].get('k')=='b',H[k]['n'].lower() in('winterraum','winterhütte'))
-out=[]
+out=[];LIJN={}
 for p in P.values():
     if p['i'] in ok:continue # er ligt al een pad tot de top
     q=Point(lv(p['la'],p['lo']));R=[]
@@ -43,6 +44,8 @@ for p in P.values():
         if dt>g.length-150:st=0
         elif dt<150:st=g.length
         else:st=0 if hoogte(A)<hoogte(Z) else g.length
+        l=substring(g,st,dt);t=np.arange(0,l.length,20);xy=[wgs(*l.interpolate(v).coords[0]) for v in t]+[wgs(*l.coords[-1])]
+        if l.length>=150:LIJN.setdefault(p['i'],[]).append(dict(k=dif or '?',u=f'{tid}/{sid}',g=[[round(a,6),round(b,6)] for a,b in xy],r=[round(l.length-v) for v in t]+[0]))
         k=None;kan=[(abs(dt-g.project(hp[k_])),k_) for k_ in HT.query(g.buffer(HUT)) if hp[k_].distance(g)<=HUT and (g.project(hp[k_])<dt)==(st==0) and (H[k_]['e'] or 0)<p['e']]
         kan=[x for x in kan if x[0]>=300 and abs(hoogte(g.interpolate(g.project(hp[x[1]])))-hoogte(hp[x[1]]))<80] # niet onder of boven een wand
         if kan: # laatste hut voor de top; van gebouwen bij elkaar liever de hut dan de winterruimte
@@ -63,5 +66,5 @@ for p in P.values():
         n=next(h['n'] for h in H if h['i']==r['a'])
         if n not in nm:nm.add(n);o.append(r)
     out+=o[:3] if o else R[:1] # zonder hut alleen de kortste, vanaf het beginpunt
-json.dump(out,open(sys.argv[3],'w'))
+json.dump(out,open(sys.argv[3],'w'));json.dump(LIJN,open(sys.argv[3]+'.lijnen','w'))
 print(len(S),'lijnen, overgeslagen',skip,'|',len(out),'skitochten naar',len({r['b'] for r in out}),'toppen, waarvan vanaf een hut',len({r['b'] for r in out if r['a']}))
