@@ -652,7 +652,8 @@ async function showRoute(id,fly){
 }
 
 let pro;
-function drawProf(p){
+// lf: liften als [van km, tot km, naam]; die worden een lichtblauw vlak met een gestippelde kabel en de naam
+function drawProf(p,lf=[]){
  // het hutpaneel kan nog een (verborgen) profiel met dezelfde id bevatten: neem het zichtbare
  const svg=[...document.querySelectorAll('#pf')].find(x=>x.getClientRects().length)||$('pf');if(!svg)return;pro?.disconnect();
  const draw=()=>{
@@ -665,7 +666,10 @@ function drawProf(p){
   const km=Math.abs(xs[xs.length-1]-xs[0]);const ks=km>12?4:km>5?2:1;
   for(let k=0;k<=km;k+=ks)g+=`<text x="${X(xs[0]+k)}" y="${Hh-6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${k} km</text>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
-  svg.innerHTML=g+`<path d="${line}L${X(xs[xs.length-1])} ${Y(lo)}L${X(xs[0])} ${Y(lo)}Z" fill="#c8261e" fill-opacity=".14"/><path d="${line}" fill="none" stroke="#c8261e" stroke-width="2"/>`;
+  const at=d=>{let i=1;while(i<p.length-1&&p[i][0]<d)i++;const a=p[i-1],b=p[i],f=(d-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*Math.max(0,Math.min(1,f))};
+  let L='';for(const [a,b,n] of lf){const A=X(a),B=X(b),ya=Y(at(a)),yb=Y(at(b)),t=B-A>12+6.5*(n.length+6)?'Lift: '+n:B-A>30?'Lift':'';
+   L+=`<rect x="${A.toFixed(1)}" y="${m.t}" width="${(B-A).toFixed(1)}" height="${Hh-m.t-m.b}" fill="#dde9f2" opacity=".85"><title>Met de ${esc(n)}</title></rect><path d="M${A.toFixed(1)} ${ya.toFixed(1)}L${B.toFixed(1)} ${yb.toFixed(1)}" stroke="#1f4a6b" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="${A.toFixed(1)}" cy="${ya.toFixed(1)}" r="3.5" fill="#1f4a6b"/><circle cx="${B.toFixed(1)}" cy="${yb.toFixed(1)}" r="3.5" fill="#1f4a6b"/>${t?`<text x="${((A+B)/2).toFixed(1)}" y="${Hh-m.b-6}" text-anchor="middle" font-size="11" font-weight="700" fill="#1f4a6b">${esc(t)}</text>`:''}`}
+  svg.innerHTML=g+`<path d="${line}L${X(xs[xs.length-1])} ${Y(lo)}L${X(xs[0])} ${Y(lo)}Z" fill="#c8261e" fill-opacity=".14"/>`+L+`<path d="${line}" fill="none" stroke="#c8261e" stroke-width="2"/>`;
  };
  draw();pro=new ResizeObserver(draw);pro.observe(svg);
 }
@@ -834,7 +838,8 @@ async function renderTour(fit,old){
  map.getSource('tour')?.setData({type:'FeatureCollection',features:F});
  setDim(last?new Set((last.rs||[]).map(r=>r.id)):null);showClimbs(last?links(last.i).filter(r=>r.c):[]);
  liftTips(S0,g);
- if(L.length){let off=0;const P=[];L.forEach(x=>{x.p.forEach(([d,e])=>P.push([off+d,e]));off+=x.dk??x.km});drawProf(P)}
+ if(L.length){let off=0;const P=[];L.forEach(x=>{x.p.forEach(([d,e])=>P.push([off+d,e]));off+=x.dk??x.km});
+  let o2=0;const LF=[];S0.forEach(x=>{const k=x.dk??x.km;if(x.lift?.length&&!x.km)LF.push([o2,o2+k,x.lift.map(liftNaam).join(', ')]);o2+=k});drawProf(P,LF)}
  if(fit&&tour.length){const b=new maplibregl.LngLatBounds();tour.forEach(id=>{const n=TNODE(id);b.extend([n.lo,n.la])});L.forEach(x=>x.g.forEach(q=>b.extend([q[1],q[0]])));
   map.fitBounds(b,{padding:pad(),maxZoom:13,duration:700,pitch:map.getPitch(),bearing:map.getBearing()})}
  else if(last&&!old&&!map.getBounds().contains([last.lo,last.la]))map.easeTo({center:[last.lo,last.la],duration:500});
