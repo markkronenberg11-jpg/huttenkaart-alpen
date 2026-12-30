@@ -13,6 +13,7 @@
   - Een prijs uit de tabellen (`info.json`, bijvoorbeeld "€ 15–27") gaat voor op de richtprijs.
   - Foto's komen uit `../img/`.
 - Hutten en routes van de schets houden hun volgnummer en de nieuwe komen erachter. Zo blijven opgeslagen eigen tochten (in localStorage) kloppen.
+- Op de kaartpagina zijn de panelen nu altijd licht, ook als de computer in donkere modus staat. Donkerblauwe panelen op de lichte kaart vond Victor lelijk. Op de andere pagina's werkt de donkere modus zoals eerst.
 - Getest in headless Firefox: kaart laden, inzoomen, op een hut klikken, een tocht beginnen en etappes toevoegen, filters (T2, rest grijs/verbergen) en het tochtoverzicht.
 
 ## Voorstellen en open vragen

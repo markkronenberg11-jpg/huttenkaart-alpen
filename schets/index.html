@@ -120,6 +120,8 @@ dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 28px));
 .map summary.maplibregl-ctrl-attrib-button{min-height:0;display:block;gap:0;background-repeat:no-repeat}.map summary.maplibregl-ctrl-attrib-button::before{content:none}.map canvas.ov{position:absolute;inset:0;pointer-events:none;cursor:auto}
 /* bronvermelding: die zet MapLibre nu zelf rechtsonder */
 #k{height:100%;min-height:480px;position:relative;overflow:hidden}
+/* de kaart is altijd licht, dus de panelen erop ook (anders worden ze in donkere modus donkerblauw) */
+#k{color-scheme:light;color:var(--ink)}
 .mw{position:absolute;inset:0}
 #m2{position:absolute;inset:0}
 /* zijpanelen: filters links, eigen tocht rechts */
