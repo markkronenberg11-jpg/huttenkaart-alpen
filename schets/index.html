@@ -589,7 +589,13 @@ function pref(){rank();save();duo('d0','d1',S.d0,S.d1,2,14);
 /* ---- 2 kaart ---- */
 function turn(r,f){if(f)return {...r};const g=[],p=[],K=r.p[r.p.length-2];for(let i=r.g.length-2;i>=0;i-=2)g.push(r.g[i],r.g[i+1]);const s=[];for(let i=r.s.length-2;i>=0;i-=2)s.push(r.s[i],r.s[i+1]);for(let i=r.p.length-2;i>=0;i-=2)p.push(K-r.p[i],r.p[i+1]);const v=(r.v||[]).map(([i,k,e,t])=>[i,K-k,e,r.t-t]).reverse();return {...r,a:r.b,b:r.a,up:r.dn,dn:r.up,t:r.u,u:r.t,g,p,s,v,q:null,sq:null}}
 const get=id=>{if(String(id).startsWith('eigen')){const P=S.tochten.find(t=>'eigen-'+t.id===id);return P&&D?own(P):null}const [b,p]=String(id).split('--'),t=D.tours.find(t=>t.id===b);if(!t||!p)return t;const [a,n]=p.split('-').map(Number);return n>0&&a+n<=t.R.length?part(t,a,n):t};
-const near=2.2e5,padK=()=>innerWidth>700?[60,80,80,90]:[30,40,80,60];
+const near=2.2e5,padK=()=>{const B=innerWidth>700?[60,80,80,90]:[30,40,80,60],k=$('m2');if(!k||!k.clientWidth)return B;
+ /* inzoomen op wat je kiest: houd rekening met open panelen, zodat de route niet onder Mijn tochten of de filters valt */
+ const W=k.getBoundingClientRect(),R=e=>e&&!e.hidden&&!e.classList.contains('dicht')&&e.offsetParent?e.getBoundingClientRect():null,P=S.po&&R($('pl')),F=S.fo&&R($('fl'));let [l,r,t,o]=B;
+ if(P){if(P.left>W.left+W.width/2)r=Math.max(r,W.right-P.left+24);else if(P.top>W.top+W.height/3)o=Math.max(o,W.bottom-P.top+24)}
+ if(F){if(F.right<W.left+W.width/2&&F.bottom>W.top+W.height/2)l=Math.max(l,F.right-W.left+24);else if(F.bottom<W.top+W.height/2)t=Math.max(t,F.bottom-W.top+24)}
+ const L=R($('leg'));if(L&&L.top>W.top+W.height/2)o=Math.max(o,W.bottom-L.top+16); // en niet onder de legenda
+ if(W.width-l-r<200){const k2=(W.width-200)/(l+r);l*=k2;r*=k2}if(W.height-t-o<160){const k2=(W.height-160)/(t+o);t*=k2;o*=k2}return [l,r,t,o]};
 
 /* ---- filters: wat past er op de kaart ---- */
 let OKH=new Set(),OKR=[];

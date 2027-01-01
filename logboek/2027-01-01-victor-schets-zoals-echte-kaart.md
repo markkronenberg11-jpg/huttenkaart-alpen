@@ -51,6 +51,9 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - Eén kolom van 42 px breed: een knop **Kaartlagen**, dan **+/−** samen in één knop, dan **Alles** als pictogram.
   - Kaartlagen opent een klein menu met schakelaars voor Luchtfoto en Hellingen, en is donker als er een laag aan staat. Het menu gaat dicht bij een klik ernaast of met Esc.
   - De kolom is ongeveer de helft zo hoog als eerst.
+- **Inzoomen naast de panelen** (Victor: een geopende tocht viel onder Mijn tochten):
+  - `padK` meet nu de open panelen en de legenda. De kaart zoomt in op het vrije deel: links van Mijn tochten, rechts van de filters en boven de legenda. Op een telefoon is dat boven het paneel.
+  - Dat geldt voor alles wat inzoomt: tocht openen, beklimming, Alles.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
