@@ -239,7 +239,7 @@ ol .pf{height:118px}
  .fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg div:last-child{grid-column:1/3}
  .dy li{grid-template-columns:minmax(0,1fr)}.dy dl{grid-template-columns:repeat(3,1fr)}
  .top.hero{padding-top:126px}.st{gap:12px 28px}.st dd{font-size:27px}.big{padding:20px 14px 14px}.big .pf{height:230px}
- .leg{left:10px;right:70px;top:auto;bottom:28px;max-width:none;font-size:13px;gap:2px 10px;padding:7px 14px;border-radius:16px}.leg i{width:12px}.hf{height:180px}
+ .leg{left:10px;right:86px;top:auto;bottom:28px;max-width:none;font-size:13px;gap:2px 10px;padding:7px 14px;border-radius:16px}.leg i{width:12px}.hf{height:180px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -410,15 +410,17 @@ const pkLL=f=>({lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]});
 const SKC='#0a8794';let TOPS=null,TOPP=null,selT=null,selC=null;const CLH={},CLP={},CG={};
 function topLaad(){if(!TOPP)TOPP=Promise.all(['peaks.json','climbs.json'].map(u=>fetch(ROOT+u).then(r=>r.json()))).then(([pk,cl])=>{TOPS={};for(const p of pk){p.cs=[];TOPS[p.i]=p}
   for(const c of cl){if(!TOPS[c.b]||c.a&&!D.huts[c.a])continue;TOPS[c.b].cs.push(c);if(c.a)(CLH[c.a]??=[]).push(c)}for(const p of pk)CLP[p.i]=p.cs;
-  for(const m of Object.values(maps))m.map.getSource('tops')?.setData({type:'FeatureCollection',features:pk.map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))});return TOPS}).catch(e=>{TOPP=null;console.warn('toppen',e);return null});return TOPP}
+  for(const m of Object.values(maps))tData(m);return TOPS}).catch(e=>{TOPP=null;console.warn('toppen',e);return null});return TOPP}
 async function geo(rs){const need=rs.filter(r=>!r.g);await Promise.all([...new Set(need.map(r=>r.s))].map(k=>CG[k]||(CG[k]=fetch(ROOT+'cg/'+k+'.json').then(x=>x.json()))));
  for(const r of need){if(r.g)continue;const d=(await CG[r.s])[r.id];if(!d)continue;const g=[];let a=0,b=0;for(let i=0;i<d[0].length;i+=2){a+=d[0][i];b+=d[0][i+1];g.push([a/1e5,b/1e5])}
   const p=[];let e=0;const n=d[1].length;for(let i=0;i<n;i++){e+=d[1][i];p.push([n>1?r.km*i/(n-1):0,e])}r.g=g;r.p=p}}
+/* de toppen in de kaartlaag zetten, ook als de data er al was voordat de kaart klaar was */
+const tData=m=>{const src=m.map.getSource('tops');if(!TOPS||!src||m.tk)return;m.tk=1;src.setData({type:'FeatureCollection',features:Object.values(TOPS).map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))})};
 const tLagen=m=>{const M=m.map;M.addSource('tops',{type:'geojson',data:{type:'FeatureCollection',features:[]}});M.addSource('climb',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  M.addLayer({id:'c-line',type:'line',source:'climb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','c'],'line-width':LW(1.5,4),'line-dasharray':[2,1.2],'line-opacity':.9}});
  M.addLayer({id:'tops',type:'circle',source:'tops',minzoom:9,paint:{'circle-radius':Z(9,4,14,9),'circle-color':'rgba(255,255,255,.01)','circle-stroke-color':'#5b3a1e','circle-stroke-width':Z(9,1,14,1.8),'circle-stroke-opacity':['case',['==',['get','c'],0],.35,.75]}});
  M.addLayer({id:'tops-sel',type:'circle',source:'tops',filter:['==',['get','i'],''],paint:{'circle-radius':14,'circle-color':'rgba(91,58,30,.15)','circle-stroke-color':'#5b3a1e','circle-stroke-width':2.5}});
- const go=()=>{if(M.getZoom()>=8.5)topLaad()};M.on('moveend',go);go()};
+ const go=()=>{if(M.getZoom()>=8.5||TOPP)topLaad().then(()=>tData(m))};M.on('moveend',go);go()};
 const tAt=(m,p)=>m.map.getLayer('tops')&&m.map.getZoom()>=9?m.map.queryRenderedFeatures([[p[0]-7,p[1]-7],[p[0]+7,p[1]+7]],{layers:['tops']})[0]:null;
 const topTxt=p=>`<b>▲ ${esc(p.n)}</b><br>${nm(p.e)} m · ${p.c?`${p.c} ${p.c==1?'beklimming':'beklimmingen'}`:'geen route bekend'}`;
 const clOk=r=>(r.k&&!r.j||r.T<=S.kf.T)&&(S.kf.gl||!r.gl)&&(S.kf.vf||!r.vf);
