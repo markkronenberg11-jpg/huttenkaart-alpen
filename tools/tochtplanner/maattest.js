@@ -1,0 +1,19 @@
+// Controle van de schets proef/tocht-op-maat: node tools/tochtplanner/maattest.js [url] [map voor schermafbeeldingen]
+// Eerst: python3 -m http.server 8765 in de hoofdmap.
+const {chromium,devices}=require('playwright'),U=process.argv[2]||'http://localhost:8765/proef/tocht-op-maat/',M=process.argv[3],fs=require('fs');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let fout=0;
+ await Promise.all([['computer',{viewport:{width:1280,height:800}}],['telefoon',{...devices['iPhone 13'],deviceScaleFactor:1}]].map(async([naam,o])=>{const c=await b.newContext({...o,acceptDownloads:true}),p=await c.newPage(),m=(ok,t)=>{if(!ok){fout++;console.log('FOUT',naam+':',t)}};p.setDefaultTimeout(40000);p.on('pageerror',e=>m(0,e.message));
+  await p.goto(U);const tus=p.locator('button:has-text("Open the page")');if(await tus.count())await tus.click();
+  const klaar=()=>p.waitForFunction(()=>document.getElementById('laden').hidden&&!document.getElementById('antwoord').hidden),tik=i=>p.click(`label:has(#${i})`);await p.waitForFunction(()=>document.getElementById('waar').options.length>5);if(M)await p.screenshot({path:`${M}/v_${naam}.png`,fullPage:true});
+  const gaan=async()=>{const t=Date.now();await p.click('#gaan');await klaar();return Date.now()-t};
+  // vaste wensen per soort gebruiker
+  for(const [n,w,d] of [['beginner',{dagen:3,waar:'r:Tirol',zw:2,reis:'auto',mnd:7}],['gevorderd',{dagen:5,waar:'l:CH',zw:3,reis:'ov',mnd:8}],['ervaren',{dagen:6,waar:'alles',zw:5,reis:'auto',mnd:0}],['zwaar',{dagen:4,waar:'r:Trentino-Zuid-Tirol',zw:4,reis:'auto',mnd:9}]]){await p.evaluate(w=>__tom.zet(w),w);const ms=await gaan();
+   const r=await p.evaluate(()=>({mis:__tom.mis,k:__tom.keus.map(({t,P,f})=>({d:t.d.length,T:t.T,rond:t.s===t.e,halte:P[t.s].k==='b'&&P[t.e].k==='b',dicht:t.hutten.some(h=>__tom.open(P[h].o,__tom.W.mnd)===0),u:+(t.t/t.d.length).toFixed(1),f:f|0,h:t.hutten.map(h=>P[h].n).join(' > '),s:P[t.s].n})),n:document.querySelectorAll('.dag').length}));
+   console.log(naam,n,ms+' ms',r.mis,r.k.map(k=>`\n   ${k.f} ${k.u}u T${k.T} ${k.s}: ${k.h}`).join(''));m(r.k.length>0&&r.n===r.k[0].d,n+': geen tocht');if(!r.mis)m(r.k.every(k=>k.d===w.dagen&&k.T<=w.zw&&!k.dicht&&(w.reis==='auto'?k.rond:k.halte)),n+': past niet');
+   m(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'zijwaarts schuiven');
+   if(n==='beginner'){if(r.k.length>1){await p.click('.opties button:nth-child(2)');m(await p.evaluate(()=>__tom.nu)===1,'alternatief kiezen');await p.click('.opties button:nth-child(1)')}const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#gpx')]),g=fs.readFileSync(await dl.path(),'utf8');m((g.match(/<trk>/g)||[]).length===3&&!/NaN|undefined/.test(g),'gpx');
+    m(!/undefined|NaN|null/.test(await p.locator('#tekst').innerText()),'lege tekst');await p.waitForFunction(()=>__map.getLayer('t-lijn')&&__map.queryRenderedFeatures({layers:['t-lijn']}).length>0).catch(()=>m(0,'lijn op de kaart'));await p.waitForTimeout(2500);await p.evaluate(async()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}});m(await p.evaluate(()=>[...document.images].every(i=>i.naturalWidth)),'foto ontbreekt');if(M)await p.screenshot({path:`${M}/a_${naam}.png`,fullPage:naam==='telefoon'})}
+   await p.click('#terug');await p.waitForSelector('#gaan')}
+  // een wens die niet lukt: dan moet er staan welke
+  await p.evaluate(()=>__tom.zet({dagen:8,waar:"r:Provence-Alpes-Côte d'Azur",zw:5,reis:'auto',mnd:6}));await gaan();const q=await p.evaluate(()=>[__tom.keus.length,__tom.mis]);console.log(naam,'lukt niet:',q.join(' '));m(!q[0]||q[1]&&await p.locator('#mis').isVisible(),'melding wat niet lukt');
+  await c.close()}));await b.close();console.log(fout?fout+' fouten':'alles goed');process.exit(fout?1:0)})();
