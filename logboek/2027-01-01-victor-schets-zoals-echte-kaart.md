@@ -1,0 +1,47 @@
+# Schets: wat de echte kaart kan, nu ook in de schets
+
+**Wie:** Victor (met Claude) · **Datum:** 2027-01-01 · **Branch/PR:** `feature/schets-zoals-echte-kaart` (bouwt verder op `feature/schets-parkeerplaatsen`, #67)
+
+## Gedaan
+Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft en die in de schets (`schets/`) over te nemen.
+
+- **Toppen en beklimmingen** (`../peaks.json`, `../climbs.json`, geometrie uit `../cg/`):
+  - Rondjes vanaf zoom 9, lichter als er geen route bekend is. Met de muis erop: naam, hoogte en het aantal beklimmingen.
+  - **Klik op een top:** een pop-up met de beklimmingen. Die geven niet-passende beklimmingen gestippeld aan (volgens de filters voor moeilijkheid, gletsjer en klettersteig), met labels voor gletsjer, klettersteig, skitour en "pad stopt … m voor de top".
+  - **Klik op een beklimming:** de lijn op de kaart en een hoogteprofiel, met de waarschuwing voor een skilijn of voor een pad dat stopt, en de knop **Tocht: hut → top**.
+  - **Skilijn** (#66): het pad in de gewone kleur, de skilijn blauwgroen (op de kaart, in het profiel en in de legenda), met een link naar de SAC.
+  - **Pad stopt voor de top:** dat stuk staat niet op de kaart. In het profiel is het lichtgrijs met "geen pad".
+  - **In een tocht:** een top is een punt (id = top-id, `top:1` in `S.pts`). Op de kaart is het een bruin driehoekje. Vanaf een hut met een beklimming gebruikt de tocht die beklimming; terug naar die hut gaat over dezelfde beklimming. Anders rekent de planner tot waar het pad ophoudt, zoals `padEind` in de echte kaart.
+  - In `s` van een etappe: code 40 = skilijn, 50 = geen pad (naast 30 = lift).
+- **Opslaan, Link delen en GPX** in het tochtoverzicht (eerst gaven ze "werkt nog niet"):
+  - **Link delen:** de link bevat dezelfde tochtcode als de echte kaart (`#deel=…`). Alleen in de schets komt er `&d=…` bij, voor etappes waar je doorloopt. Een voorgestelde tocht wordt `#voorbeeld=id`. Wie de link opent, krijgt de tocht in Mijn tochten.
+  - **Opslaan** (bij een voorgestelde tocht): de tocht komt als eigen tocht in Mijn tochten, zodat je hem kunt aanpassen. Eigen tochten worden al vanzelf bewaard.
+  - **GPX:** per dag een spoor, en hutten en toppen als waypoints. Het stuk zonder pad staat er niet in. Bij een skilijn staat een waarschuwing in de beschrijving.
+- **Zoeken** naar een hut of top, in de kop van de kaartpagina.
+- **Luchtfoto en hellingshoek:** aan en uit met knoppen boven de zoomknoppen, met een legenda voor de hellingshoek. De lagen en het `slope://`-protocol staan in `schets/stijl.js`, overgenomen uit `index.html`.
+- **Pop-ups met de muis** bij een route (hutten, T, km, ↑↓) en bij een gletsjer (jaar van de laatste bewerking in OpenStreetMap).
+- **Filters → Verder:**
+  - Nieuw filter: "Alleen hutten met foto".
+  - Onder "Op de kaart": Huttenroutes, Bivakken en Parkeerplaatsen aan of uit. "Alle filters wissen" verandert die niet.
+- **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
+- **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
+- **Getest in headless Firefox** (computer en telefoon):
+  - **Toppen:** Habicht (Stubai) met de Innsbrucker Hütte, heen en terug. Rimpfischhorn met skilijn. Habicht (Kaunertal) met "pad stopt".
+  - **Opslaan, link en GPX:** een voorgestelde tocht opslaan; een link met een top inlezen; de GPX zonder het punt op de top.
+  - **Zoeken:** Nadelhorn en Franz-Senn-Hütte.
+  - **Pop-ups, lagen en filters:** pop-up bij een route en bij een gletsjer, luchtfoto en helling aan en uit, de schakelaars.
+  - De parkeerplaatsen van #67 werken nog.
+  - Geen fouten in de console.
+
+## Niet overgenomen
+- **3D:** de schets tekent hutten en tochten op een plat vlak boven de kaart. Als de kaart kantelt, kloppen die niet meer.
+- **Kant-en-klare tochten (`classics.json`):** de schets heeft zijn eigen voorgestelde tochten.
+
+## Voorstellen en open vragen
+- Bij het bijpraten viel op dat de echte kaart in headless Firefox op "Kaart laden…" blijft staan. De tegels van het reliëf (`dem`) blijven daar steeds herladen. Dat gebeurt ook met een versie van vóór #66. Victor ziet het ook in zijn eigen browser; dat is nog niet opgelost.
+
+## Besloten
+- —
+
+## Voor de volgende keer
+- —
