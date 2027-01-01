@@ -34,8 +34,8 @@ const naamWaar=w=>w==='alles'?'de Alpen':w[0]==='l'?LAND[w.slice(2)]:w.slice(2);
 // hoe goed past een tocht? de score van zoek.js, plus wat telt als je hem echt wilt lopen
 function pas(t,P,w){let s=t.score;const n=t.hutten.length;for(const i of t.hutten){const p=P[i],h=H[i]||{};s+=((h.img!==undefined?5:0)+(h.w||h.bk||h.ph?4:-8)-(p.q?4:0)+(w.mnd&&open(p.o,w.mnd)===1?4:0))/n}
  if(niv(w)<3)for(const d of t.d)s-=Math.max(0,d.up-800)/60+Math.max(0,d.dn-900)/60;s-=12*t.onb;if(w.reis==='auto'&&P[t.s].k!=='p')s-=15;return s}
-async function zoek(w,aantal,ms){const E=eisen(w),per=new Map();for(const s of IX.s){if(w.waar[0]==='l'&&w.waar[1]===':'&&s[4]!==w.waar.slice(2)||w.waar[0]==='r'&&s[3]!==w.waar.slice(2))continue;if(!LAND[s[4]])continue;if(!per.has(s[5]))per.set(s[5],[]);per.get(s[5]).push(s[6])}
- const g=k=>(IX.g[k]||[])[(E.dagen>4?5:0)+E.T-2]||0,vak=[...per.keys()].map(k=>[g(k)+Math.random()*15,k]).sort((a,b)=>b[0]-a[0]).slice(0,aantal).map(x=>x[1]),uit=new Map();
+async function zoek(w,aantal,ms,los){const E=eisen(w),per=new Map();for(const s of IX.s){if(w.waar[0]==='l'&&w.waar[1]===':'&&s[4]!==w.waar.slice(2)||w.waar[0]==='r'&&s[3]!==w.waar.slice(2))continue;if(!LAND[s[4]])continue;if(!per.has(s[5]))per.set(s[5],[]);per.get(s[5]).push(s[6])}
+ const g=k=>(IX.g[k]||[])[(E.dagen>4?5:0)+E.T-2]||0,vak=[...per.keys()].map(k=>[los?(g(k)?1:0)+Math.random():g(k)+Math.random()*15,k]).sort((a,b)=>b[0]-a[0]).slice(0,aantal).map(x=>x[1]),uit=new Map();
  for(const k of vak){const z=await zoeker(k),P=z.P;await adem();for(const i in P){const p=P[i];if(p.e&&p.s0===undefined)p.s0=p.s||0;if(p.s0!==undefined)p.s=p.s0&&p.o!=='gesloten'&&!(w.mnd&&open(p.o,w.mnd)===0)?1:0}
   const st=per.get(k).filter(i=>P[i]&&(w.reis==='auto'||P[i].k==='b'));if(!st.length)continue;
   for(const t of z.zoek(E,st,ms).alle.slice(0,60)){if(w.reis==='ov'&&P[t.e].k!=='b')continue;const c=w.waar[1]===':'?w.waar[0]:0;if(c&&t.hutten.filter(h=>P[h][c]===w.waar.slice(2)).length*2<t.hutten.length)continue;
@@ -43,11 +43,14 @@ async function zoek(w,aantal,ms){const E=eisen(w),per=new Map();for(const s of I
  return [...uit.values()].sort((a,b)=>b.f-a.f)}
 // de beste, en twee die echt anders zijn
 const lijkt=(a,b)=>a.t.hutten.filter(h=>b.t.hutten.includes(h)).length/Math.min(a.t.hutten.length,b.t.hutten.length);
-function drie(l,oud){let p=l.filter(x=>!oud.has(T.naam(x.t)));if(!p.length)p=l;const k=p.slice(0,1);for(const grens of [.01,.34,.67,1])for(const x of p){if(k.length>2)break;if(!k.includes(x)&&x.f>p[0].f-30&&k.every(y=>lijkt(x,y)<grens))k.push(x)}return k}
-const gezien=new Set();let keus=[],nu=0,mis='';
-async function maak(nieuw){$('laden').hidden=false;$('lt').textContent='We vergelijken tochten in '+naamWaar(W.waar)+'.';mis='';if(!nieuw)gezien.clear();
- try{await Promise.all([ixKlaar,hutKlaar]);await adem();let l=await zoek(W,7,400);
-  if(!l.length)l=await zoek(W,12,200);
+function drie(l,oud){let p=l.filter(x=>!oud.has(sl(x.t)));if(!p.length)p=l;const k=p.slice(0,1);for(const grens of [.01,.34,.67,1])for(const x of p){if(k.length>2)break;if(!k.includes(x)&&x.f>p[0].f-30&&k.every(y=>lijkt(x,y)<grens))k.push(x)}return k}
+const gezien=new Set();// dezelfde hutten andersom is dezelfde tocht
+const sl=t=>[...t.hutten].sort().join();let keus=[],nu=0,mis='',rand=false,eerder=[];
+// verras me: een willekeurige tocht uit alles wat goed past, liefst een die je nog niet zag
+function gok(l){const g=l.filter(x=>x.f>l[0].f-25),nw=g.filter(x=>!gezien.has(sl(x.t))),a=nw.length?nw:g.filter(x=>!keus[0]||sl(x.t)!==sl(keus[0].t)),p=a.length?a:g;return [p[Math.random()*p.length|0]]}
+async function maak(nieuw,gk=false){const was=rand&&gk&&keus.length?{k:keus[0],mis}:null;rand=gk;if(!was)eerder=[];$('laden').hidden=false;$('lt').textContent='We vergelijken tochten in '+naamWaar(W.waar)+'.';mis='';if(!nieuw&&!was)gezien.clear();
+ try{await Promise.all([ixKlaar,hutKlaar]);await adem();let l=await zoek(W,gk?4:7,400,gk);
+  if(!l.length||gk&&!l.some(x=>x.f>l[0].f-25&&!gezien.has(sl(x.t)))){const m=await zoek(W,12,200,gk);if(m.length)l=m}
   if(!l.length){ // past niets? laat dan één wens los, en zeg eerlijk welke
    const n=niv(W),p=[];if(W.reis==='auto')p.push([{los:true},`Een tocht die weer bij je auto eindigt, lukt hier niet. Bij deze tocht ga je aan het eind met de bus terug.`]);
    for(const d of [W.dagen-1,W.dagen+1])if(d>1&&d<9)p.push([{dagen:d},`Een tocht van ${W.dagen} dagen lukt hier niet. Deze duurt ${d} dagen.`]);
@@ -55,16 +58,17 @@ async function maak(nieuw){$('laden').hidden=false;$('lt').textContent='We verge
    if(W.mnd)p.push([{mnd:0},`In ${MND[W.mnd]} zijn hier te weinig hutten open. Deze tocht kan in een andere maand.`]);
    if(n>2)p.push([{zw:Math.min(5,n-1),T:n-1},`Zo zwaar als je wilt, lukt hier niet. Deze tocht is een stap makkelijker.`]);
    if(W.waar!=='alles')p.push([{waar:'alles'},`In ${naamWaar(W.waar)} vonden we niets dat past. Deze tocht ligt ergens anders in de Alpen.`]);
-   for(const [o,tx] of p){$('lt').textContent='Precies jouw wensen lukt niet. We zoeken wat er het dichtst bij komt.';l=await zoek({...W,...o},4,250);if(l.length){mis=tx;break}}}
-  if(!l.length){keus=[];toonLeeg()}else{keus=drie(l,gezien);keus.forEach(k=>gezien.add(T.naam(k.t)));nu=0;scherm(true);toon();scrollTo(0,0)}
+   for(const [o,tx] of p){$('lt').textContent='Precies jouw wensen lukt niet. We zoeken wat er het dichtst bij komt.';l=await zoek({...W,...o},4,250,gk);if(l.length){mis=tx;break}}}
+  if(!l.length){keus=[];toonLeeg()}else{if(was)eerder.push(was);keus=gk?gok(l):drie(l,gezien);keus.forEach(k=>gezien.add(sl(k.t)));nu=0;scherm(true);toon();scrollTo(0,0)}
   if(location.hash!=='#tocht')history.pushState(null,'','#tocht');
  }catch(e){console.error(e);scherm(true);keus=[];$('tekst').innerHTML='<div class="balk v"><button type="button" class="tk" id="terug">Terug naar de vragen</button></div><h2 class="v">Laden is niet gelukt</h2><p class="v">Kijk of je internet hebt en probeer het nog eens.</p>';$('terug').onclick=terug}
  finally{$('laden').hidden=true}}
 function scherm(a){$('vragen').hidden=a;$('antwoord').hidden=!a;if(a)kaartKlaar()}
 const terug=()=>{if(location.hash)history.back();else scherm(false)};
 addEventListener('popstate',()=>{const a=location.hash==='#tocht'&&keus.length>0;scherm(a);if(!a)scrollTo(0,0)});
+$('verras').onclick=()=>maak(false,true);
 $('f').onsubmit=e=>{e.preventDefault();maak()};
-function toonLeeg(){scherm(true);$('tekst').innerHTML='<div class="balk v"><button type="button" class="tk" id="terug">Wensen aanpassen</button></div><h1 class="v">Dit lukt niet</h1><p class="v">We vonden geen tocht die hierop lijkt, ook niet als we één wens loslaten. Kies een ander gebied of een ander niveau.</p>';$('terug').onclick=terug;teken();profiel()}
+function toonLeeg(){scherm(true);$('tekst').innerHTML='<div class="balk v"><button type="button" class="tk" id="terug">Aanpassen</button></div><h1 class="v">Dit lukt niet</h1><p class="v">We vonden geen tocht die hierop lijkt, ook niet als we één wens loslaten. Kies een ander gebied of een ander niveau.</p>';$('terug').onclick=terug;teken();profiel()}
 // ---- de tocht ----
 // korte namen: geen dubbele naam in twee talen, en bij een naamloze parkeerplaats de eerste hut
 const kaal=n=>n.split(' - ')[0],plek=n=>{const k=kaal(n).replace(/^(Parkeerplaats|Parkplatz|Parcheggio)( bij)?:? */i,'');return k||'de parkeerplaats'},kop=(i,h,P)=>{const k=plek(P[i].n).split(',')[0];return k==='de parkeerplaats'?'de parkeerplaats onder '+kaal(P[h].n):k},begin=(t,P)=>kop(t.s,t.hutten[0],P);
@@ -89,9 +93,9 @@ let dag=-1;
 function toon(){const {t,P,w}=keus[nu],ph=t.hutten.map(i=>H[i]).filter(h=>h&&h.img!==undefined).sort((a,b)=>b.e-a.e)[0],pr=nachten(t,P),a=P[t.s],b=P[t.e],gm=(o,d,m)=>`https://www.google.com/maps/dir/?api=1&travelmode=${m}${o?`&origin=${o.la},${o.lo}`:''}&destination=${d.la},${d.lo}`;dag=-1;
  const kort=t.d.flatMap(d=>[d.gl&&'gl',d.vf&&'vf',d.T>4&&'t5']).filter(Boolean),mee=['stevige bergschoenen','regenkleding en iets warms','lakenzak','contant geld'];if(kort.includes('gl'))mee.push('touw, gordel en stijgijzers');if(kort.includes('vf'))mee.push('klettersteigset');if(kort.length)mee.push('helm');
  const n=niv(W),bij=[];if(n>2)bij.push(['Makkelijker',{zw:Math.min(5,n-1),T:0,max:0}]);if(W.zw<5&&n<5)bij.push(['Zwaarder',{zw:n+1,T:0,max:0}]);if(W.dagen>2)bij.push(['Een dag korter',{dagen:W.dagen-1}]);if(W.dagen<8)bij.push(['Een dag langer',{dagen:W.dagen+1}]);
- $('tekst').innerHTML=`<div class="balk v"><button type="button" class="tk" id="terug">Wensen aanpassen</button></div>
+ $('tekst').innerHTML=`<div class="balk v"><button type="button" class="tk" id="terug">Aanpassen</button><span class="knop">${eerder.length?'<button type="button" class="tk" id="vorige">Vorige</button>':''}<button type="button" class="tk" id="verras2">${rand?'Verras me opnieuw':'Verras me'}</button></span></div>
  ${mis?`<div class="let v" id="mis"><p><b>Niet alles lukt.</b> ${esc(mis)}</p></div>`:''}
- <div class="opties v" role="group" aria-label="Kies een tocht">${keus.map((k,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===nu}"><b>${i?anders(k,keus[0])||'Andere route':'Past het best'}</b><span>${esc(begin(k.t,k.P).replace(/^d/,'D'))}, ${Math.round(k.t.t/k.t.d.length*2)/2} u per dag</span></button>`.replace('.5 u',',5 u')).join('')}</div>
+ ${keus.length<2?'':`<div class="opties v" role="group" aria-label="Kies een tocht">${keus.map((k,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===nu}"><b>${i?anders(k,keus[0])||'Andere route':'Past het best'}</b><span>${esc(begin(k.t,k.P).replace(/^d/,'D'))}, ${Math.round(k.t.t/k.t.d.length*2)/2} u per dag</span></button>`.replace('.5 u',',5 u')).join('')}</div>`}
  <header class="v" style="display:grid;gap:12px"><div><h1>${esc(titel(t,P))}</h1><p class="klein" style="margin-top:6px">${esc(streek(t,P))}. Zelf samengesteld uit paden op OpenStreetMap.</p></div>${ph?`<div>${foto(ph,'class="groot"')}${fotoBron(ph)}</div>`:''}
  <dl class="cijf"><div><dt>dagen</dt><dd>${t.d.length}</dd></div><div><dt>in totaal</dt><dd>${Math.round(t.km)} km</dd></div><div><dt>omhoog</dt><dd>${getal(t.up)} m</dd></div><div><dt>hoogste punt</dt><dd>${getal(t.top)} m</dd></div></dl></header>
  <section style="display:grid;gap:10px"><h2>Waarom deze past</h2>${wensen(t,P,w)}</section>
@@ -102,7 +106,7 @@ function toon(){const {t,P,w}=keus[nu],ph=t.hutten.map(i=>H[i]).filter(h=>h&&h.i
  <section style="display:grid;gap:8px"><h2>Dit moet je regelen</h2><ul style="margin:0;padding-left:20px;display:grid;gap:5px"><li>Reserveer ${t.hutten.length===1?'de hut':t.hutten.length===2?'beide hutten':`alle ${t.hutten.length} hutten`}, in de zomer liefst maanden vooruit.</li>${pr?`<li>Reken op ongeveer € ${pr[0]} tot € ${pr[1]} per persoon voor ${pr[2]} ${pr[2]===1?'nacht':'nachten'} met avondeten en ontbijt. Dat is een schatting.</li>`:''}<li>Neem mee: ${rij(mee)}.</li><li>Kijk vlak voor vertrek naar het weer en vraag de hut hoe het pad erbij ligt.</li></ul></section>
  <section id="bij" style="display:grid;gap:10px"><h2>Toch net iets anders?</h2><div class="knop">${bij.map((x,i)=>`<button type="button" class="tk" data-i="${i}">${x[0]}</button>`).join('')}<button type="button" class="tk" id="nieuw">Andere tochten</button></div></section>
  <p class="klein">Dit is een schets. Looptijden zijn berekend, zonder pauzes. Controleer de route altijd met een actuele kaart.</p>`;
- $('terug').onclick=terug;$('gpx').onclick=gpx;$('nieuw').onclick=()=>maak(true);
+ $('terug').onclick=terug;$('gpx').onclick=gpx;$('nieuw').onclick=()=>maak(true);$('verras2').onclick=()=>maak(false,true);if($('vorige'))$('vorige').onclick=()=>{const v=eerder.pop();keus=[v.k];mis=v.mis;nu=0;toon();scrollTo(0,0)};
  $('bij').querySelectorAll('[data-i]').forEach(k=>k.onclick=()=>{zet(bij[k.dataset.i][1]);maak()});
  document.querySelectorAll('.opties button').forEach(k=>k.onclick=()=>{nu=+k.dataset.i;toon();document.querySelectorAll('.opties button')[nu].focus({preventScroll:true})});
  document.querySelectorAll('.dag .kop').forEach(k=>k.onclick=()=>kies(+k.dataset.i));teken();past();profiel()}

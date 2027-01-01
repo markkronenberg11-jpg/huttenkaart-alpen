@@ -29,6 +29,7 @@ select{width:100%;height:50px;border:1px solid var(--line);border-radius:10px;ba
 .meer{display:grid;gap:16px;padding-top:8px}.meer .lb{font:600 17px/1.3 Barlow,sans-serif;margin-bottom:6px}
 .vink{display:flex;flex-wrap:wrap;gap:4px 20px}.vink label{display:flex;align-items:center;gap:10px;min-height:44px}.vink input{width:22px;height:22px;margin:0;accent-color:var(--red)}
 .hoofd{min-height:58px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 25px "Barlow Condensed",sans-serif;cursor:pointer;padding:0 22px}.hoofd:hover{background:#a91d16}.hoofd:disabled{opacity:.7;cursor:wait}
+.start{display:grid;grid-template-columns:2fr 1fr;gap:10px}.start .tk{font:700 22px "Barlow Condensed",sans-serif;border-radius:12px}.start p{grid-column:1/-1}
 /* antwoord */
 #antwoord{display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);min-height:100vh}
 #tekst{padding:14px 22px 60px;display:grid;gap:22px;align-content:start}
@@ -56,7 +57,7 @@ select{width:100%;height:50px;border:1px solid var(--line);border-radius:10px;ba
 .hut b{font-weight:600}
 #laden{position:fixed;inset:0;background:var(--bg);display:grid;place-content:center;text-align:center;gap:8px;z-index:9;padding:20px}
 @media(max-width:900px){#antwoord{display:flex;flex-direction:column}#tekst{display:contents}#tekst>*{margin:0 16px 20px;order:3}#tekst>.v{order:1}#tekst>.balk{margin-top:12px}#vast{order:2;position:static;height:auto;display:block;margin-bottom:20px}#kaart{height:52vh;min-height:300px}}
-@media(max-width:520px){.opties{gap:6px}.opties button{padding:9px 8px}.opties b{font-size:16px}.opties span{font-size:14px}.cijf{grid-template-columns:1fr 1fr;row-gap:12px}.dag .in{padding-left:0}#vragen{padding-top:22px}.naast{gap:10px}}
+@media(max-width:520px){.balk{gap:6px}.balk .knop{flex-wrap:nowrap;gap:6px}.balk .tk{padding:0 10px;font-size:16px;white-space:nowrap}.opties{gap:6px}.opties button{padding:9px 8px}.opties b{font-size:16px}.opties span{font-size:14px}.cijf{grid-template-columns:1fr 1fr;row-gap:12px}.dag .in{padding-left:0}#vragen{padding-top:22px}.naast{gap:10px}}
 @media print{#vast,.balk,.opties,.knop,#bij{display:none!important}#antwoord{display:block}}
 </style></head><body>
 <main id="vragen">
@@ -71,7 +72,7 @@ select{width:100%;height:50px;border:1px solid var(--line);border-radius:10px;ba
    <div><label class="lb" for="max">Hoogstens lopen per dag</label><select id="max"><option value="0">Past bij wat ik koos<option value="4">4 uur<option value="5">5 uur<option value="6">6 uur<option value="7">7 uur<option value="8">8 uur<option value="10">10 uur</select></div>
    <div><label class="lb" for="T">Precies niveau (T-schaal)</label><select id="T"><option value="0">Past bij wat ik koos<option value="2">T2, bergpad<option value="3">T3, smal en steil<option value="4">T4, handen nodig<option value="5">T5, klauteren<option value="6">T6, heel moeilijk</select></div>
    <div class="vink"><label><input type="checkbox" id="gl">Gletsjer mag</label><label><input type="checkbox" id="vf">Klettersteig mag</label><label><input type="checkbox" id="biv">Onbemande hut mag</label></div></div></details>
-  <button class="hoofd" id="gaan">Maak mijn tocht</button>
+  <div class="start"><button class="hoofd" id="gaan">Maak mijn tocht</button><button type="button" class="tk" id="verras">Verras me</button><p class="klein">"Verras me" kiest een willekeurige tocht die bij je antwoorden past.</p></div>
  </form>
 </main>
 <main id="antwoord" hidden><div id="tekst"></div><div id="vast"><div id="kaart" role="region" aria-label="Kaart met je tocht"></div><div id="prof"><svg role="img" aria-label="Hoogteprofiel"></svg></div></div></main>
