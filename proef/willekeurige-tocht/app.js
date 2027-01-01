@@ -3,15 +3,15 @@
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),T=Tochtzoeker;
 const uur=t=>{const m=Math.round(t*12)*5;return (m/60|0)+':'+String(m%60).padStart(2,'0')},getal=n=>Math.round(n).toLocaleString('nl-NL'),km=n=>n.toFixed(1).replace('.',',');
 const LAND={AT:'Oostenrijk',CH:'Zwitserland',IT:'Italië',FR:'Frankrijk'};
-const TT={2:'Rustig: korte dagen over bergpaden, weinig klimmen.',3:'Stevig: smalle, steile paden en elke tocht komt boven de 2000 m.',4:'Zwaar: lange dagen, veel klimmen en soms handen nodig. Komt boven de 2400 m.',5:'Alpineren: boven de 2900 m, meestal 7 tot 10 uur per dag en klauteren, soms met stukken T6. Gletsjers en klettersteigen kunnen erbij zitten, dus alleen met ervaring en uitrusting.'};
-$('Ts').innerHTML=[2,3,4,5].map(t=>`<label><input type="radio" name="T" value="${t}" id="T${t}"><span>T${t}</span></label>`).join('');
+const TT={2:'Rustig: korte dagen over bergpaden, weinig klimmen.',3:'Stevig: smalle, steile paden en elke tocht komt boven de 2000 m.',4:'Zwaar: lange dagen, veel klimmen en soms handen nodig. Komt boven de 2400 m.',5:'Alpineren: boven de 2900 m, meestal 7 tot 10 uur per dag en klauteren. Gletsjers en klettersteigen kunnen erbij zitten, dus alleen met ervaring en uitrusting.',6:'Het zwaarst: boven de 3000 m, minstens één dag T6 en vaak over gletsjers. Alleen voor ervaren alpinisten of met een gids.'};
+$('Ts').innerHTML=[2,3,4,5,6].map(t=>`<label><input type="radio" name="T" value="${t}" id="T${t}"><span>T${t}</span></label>`).join('');
 // ---- eisen ----
 const LEEG={...T.standaard,waar:'alles',plek:''};let E={...LEEG};
 try{const o=JSON.parse(localStorage.getItem('wt-eisen3')||'{}');for(const k in E)if(typeof o[k]===typeof E[k])E[k]=o[k]}catch(e){}
 function vul(){$('dagen').textContent=E.dagen;$('min1').disabled=E.dagen<=2;$('plus1').disabled=E.dagen>=9;$(E.rond?'rond1':'rond0').checked=true;$('busv').hidden=E.rond;const b=$('bus'+E.bus);if(b)b.checked=true;$('min').value=E.min;$('max').value=E.max;$('T'+E.T).checked=true;$('Tt').textContent=TT[E.T];$('gl').checked=E.gl;$('vf').checked=E.vf;$('waar').value=E.waar;$('zoekv').hidden=E.waar!=='plek'}
 // een ander niveau past ook de uren per dag aan; die kun je daarna zelf nog veranderen
-// bij T5 (alpineren) gaan gletsjer en klettersteig vanzelf aan, en daaronder weer uit
-const uren=t=>({min:T.NIV[t].uren[0],max:T.NIV[t].uren[1]}),bijT=(t,nu)=>({T:t,...uren(t),...(t===5||nu===5?{gl:t===5,vf:t===5}:{})});
+// bij T5 en T6 (alpineren) gaan gletsjer en klettersteig vanzelf aan, en daaronder weer uit
+const uren=t=>({min:T.NIV[t].uren[0],max:T.NIV[t].uren[1]}),bijT=(t,nu)=>({T:t,...uren(t),...(t>4!==nu>4?{gl:t>4,vf:t>4}:{})});
 function zet(o){if(o.T&&o.T!==E.T)o={...bijT(o.T,E.T),...o};Object.assign(E,o);if(E.min>E.max)E.min=E.max;vul();try{localStorage.setItem('wt-eisen3',JSON.stringify(E))}catch(e){}}
 $('min1').onclick=()=>zet({dagen:Math.max(2,E.dagen-1)});$('plus1').onclick=()=>zet({dagen:Math.min(9,E.dagen+1)});
 $('f').addEventListener('change',e=>{const t=e.target;if(t.id==='plaats')return;if(t.id==='waar'){zet({waar:t.value});if(t.value==='plek')$('plaats').focus();return}
@@ -38,8 +38,8 @@ async function verras(){if(bezig)return;bezig=true;const kn=$('gaan'),was=kn.tex
   const per=new Map();for(const s of S){if(!per.has(s[5]))per.set(s[5],[]);per.get(s[5]).push(s[6])}
   // willekeurige volgorde: eerst de vakken waar vooraf goede tochten van dit niveau zijn gevonden (rang.js), daarna de rest
   // voor T4 en T5 alleen gebieden waar zulke routes zijn
-  const kan=k=>E.T<4||E.gl||E.vf||T.rondom(k).some(q=>IX.t[q]&&IX.t[q][E.T-4]);
-  const goed=k=>{const g=(IX.g[k]||[])[(E.dagen>4?4:0)+E.T-2]||0;return g>=60?2:g?1:0};
+  const kan=k=>E.T<4||E.T>5||E.gl||E.vf||T.rondom(k).some(q=>IX.t[q]&&IX.t[q][E.T-4]);
+  const goed=k=>{const g=(IX.g[k]||[])[(E.dagen>4?5:0)+E.T-2]||0;return g>=60?2:g?1:0};
   const vol=[...per].filter(([k])=>kan(k)).map(([k,l])=>[goed(k)+Math.pow(Math.random(),1/Math.sqrt(l.length)),k]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),max=Math.min(vol.length,20);let best=null;const gedaan=[];
   for(let i=0;i<max;i++){if(i)kn.textContent=`Zoeken in gebied ${i+1}…`;const z=await zoeker(vol[i]);await adem();const r=z.zoek(E,per.get(vol[i]),max===1?1500:900);gedaan.push([z,per.get(vol[i])]);
    // bij een land of regio: minstens de helft van de hutten moet daar staan (een tocht mag wel de grens over)
@@ -51,7 +51,7 @@ async function verras(){if(bezig)return;bezig=true;const kn=$('gaan'),was=kn.tex
  finally{bezig=false;kn.disabled=false;kn.textContent=was}}
 async function geen(gedaan){const vb=[],proef=[];const bij=(o,tx)=>proef.push([o,tx]);
  if(E.rond)bij({rond:false},'Niet terug bij het startpunt');else if(E.bus<60)bij({bus:60},'Tot 60 minuten in de bus');
- if(E.T>2)bij(bijT(E.T-1,E.T),'Makkelijker: niveau T'+(E.T-1));if(E.T<5)bij(bijT(E.T+1,E.T),'Zwaarder: niveau T'+(E.T+1));const ur=uren(E.T);if(E.min!==ur.min||E.max!==ur.max)bij(ur,`${ur.min} tot ${ur.max} uur lopen per dag, passend bij T${E.T}`);if(E.max<10)bij({max:E.max+1},`Tot ${E.max+1} uur lopen per dag`);if(E.min>2)bij({min:E.min-1},`Vanaf ${E.min-1} uur lopen per dag`);if(!E.gl)bij({gl:true},'Gletsjer mag');if(!E.vf)bij({vf:true},'Klettersteig mag');if(E.dagen>2)bij({dagen:E.dagen-1},`${E.dagen-1} dagen`);if(E.dagen<9)bij({dagen:E.dagen+1},`${E.dagen+1} dagen`);
+ if(E.T>2)bij(bijT(E.T-1,E.T),'Makkelijker: niveau T'+(E.T-1));if(E.T<6)bij(bijT(E.T+1,E.T),'Zwaarder: niveau T'+(E.T+1));const ur=uren(E.T);if(E.min!==ur.min||E.max!==ur.max)bij(ur,`${ur.min} tot ${ur.max} uur lopen per dag, passend bij T${E.T}`);if(E.max<10)bij({max:E.max+1},`Tot ${E.max+1} uur lopen per dag`);if(E.min>2)bij({min:E.min-1},`Vanaf ${E.min-1} uur lopen per dag`);if(!E.gl)bij({gl:true},'Gletsjer mag');if(!E.vf)bij({vf:true},'Klettersteig mag');if(E.dagen>2)bij({dagen:E.dagen-1},`${E.dagen-1} dagen`);if(E.dagen<9)bij({dagen:E.dagen+1},`${E.dagen+1} dagen`);
  for(const [o,tx] of proef){await adem();if(gedaan.slice(0,3).some(([z,s])=>z.zoek({...E,...o},s,150).alle.length))vb.push([o,tx])}
  if(E.waar!=='alles')vb.push([{waar:'alles'},'In de hele Alpen zoeken']);
  const u=$('uit');u.innerHTML=`<h2>Geen tocht gevonden</h2><p>Hier past niets bij al je eisen samen. ${vb.length?'Dit kun je proberen:':'Verander een paar eisen en probeer het opnieuw.'}</p><div class="tips">${vb.map((v,i)=>`<button type="button" data-i="${i}">${v[1]}</button>`).join('')}</div>`;

@@ -14,13 +14,14 @@ const BERG5={hut:1500,gem:1900,dag:{v:.5,d:1.2},dal:{v:1.5,d:2.5,weg:2},tocht:3.
 // De gekozen T is het niveau van de hele tocht: techniek, uren, hoogtemeters en hoogte samen.
 // Zwaarte van een dag = uren + hoogtemeters/300 + (hoogste punt-2000)/500 + (T-2). z = grenzen voor het gemiddelde per dag, doel = ideaal,
 // top = zo hoog komt de tocht minstens, dagtop = gemiddeld hoogste punt per dag, uren = voorstel voor het aantal uren lopen per dag.
-const NIV={2:{z:[0,7],doel:5.8,top:0,dagtop:0,uren:[2,5]},3:{z:[6.6,8.6],doel:7.6,top:2000,dagtop:0,uren:[3,6]},4:{z:[8.3,10.4],doel:9.4,top:2400,dagtop:2100,uren:[4,8]},5:{z:[11.5,99],doel:14,top:2900,dagtop:2500,uren:[4,10],lang:.5,t5:1,t4:.5,gl:true,vf:true}};
+const NIV={2:{z:[0,7],doel:5.8,top:0,dagtop:0,uren:[2,5]},3:{z:[6.6,8.6],doel:7.6,top:2000,dagtop:0,uren:[3,6]},4:{z:[8.3,10.4],doel:9.4,top:2400,dagtop:2100,uren:[4,8]},5:{z:[11.5,99],doel:14,top:2900,dagtop:2500,uren:[4,10],lang:.5,t5:1,t4:.5,gl:true,vf:true},
+ 6:{z:[12,99],doel:15,top:3000,dagtop:2600,uren:[4,10],lang:.5,t5:1,t4:.4,gl:true,vf:true}};
 // lang = zoveel van de dagen tussen de hutten (dus zonder de eerste en laatste) moeten minstens 7 uur duren; gl en vf = gletsjer en klettersteig horen vanzelf bij dit niveau
 const niveau=T=>({T,min:NIV[T].uren[0],max:NIV[T].uren[1],gl:!!NIV[T].gl,vf:!!NIV[T].vf});
 const last=d=>d.t+d.up/300+(d.hi-2000)/500+(d.T||2)-2;
-// T5 is alpineren, dus daar mag ook T6 in zitten: in Frankrijk zijn de routes over de gletsjers bijna allemaal T6.
+// t5 = minstens zoveel dagen op het gekozen niveau, t4 = deel van de dagen dat hoogstens één T lager is (alleen bij T5 en T6)
 // en hoeveel dagen moeten minstens die T hebben?
-const zwaar=(T,N)=>T===5?{top:N<5?1:NIV[5].t5,bijna:Math.ceil(N*NIV[5].t4)}:T>2?{top:N<5?1:2,bijna:0}:{top:1,bijna:0};
+const zwaar=(T,N)=>T>4?{top:N<5?1:NIV[T].t5,bijna:Math.ceil(N*NIV[T].t4)}:T>2?{top:N<5?1:2,bijna:0}:{top:1,bijna:0};
 function Tochtzoeker(vakken){
  const P={},R=[];for(const v of vakken)for(const h of [...v.s,...v.h])P[h.i]=h;
  for(const v of vakken)for(const r of v.r){if(!P[r.a]||!P[r.b])continue;if(!r.L){let a=0,b=0;r.L=[];for(let k=0;k<r.g.length;k+=2){a+=r.g[k];b+=r.g[k+1];r.L.push([a/1e5,b/1e5])}r.H=som(r.e);r.dal=!!P[r.a].k}r.id=R.length;R.push(r)}
@@ -39,7 +40,7 @@ function Tochtzoeker(vakken){
  const BU={};for(const r of R){(BU[r.a]=BU[r.a]||[]).push(r);if(r.a!==r.b)(BU[r.b]=BU[r.b]||[]).push(r)}
  const hus=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  function zoek(eis,starts,ms=1200){
-  const E={...standaard,...eis},B=E.los||E.dalvrij?{...BERG,...RUIM}:E.T===5?BERG5:BERG,eind=Date.now()+ms,kl=Math.min(E.min,1.5),mag=r=>r.T<=(E.T===5?6:E.T)&&(E.gl||!r.gl)&&(E.vf||!r.vf);
+  const E={...standaard,...eis},B=E.los||E.dalvrij?{...BERG,...RUIM}:E.T>4?BERG5:BERG,eind=Date.now()+ms,kl=Math.min(E.min,1.5),mag=r=>r.T<=E.T&&(E.gl||!r.gl)&&(E.vf||!r.vf);
   const slaap=h=>P[h].s&&P[h].e>=B.hut,dalOk=r=>(r.v||0)<=B.dal.v&&(r.d||0)<=B.dal.d&&(r.w||0)*r.km<=B.dal.weg,Q=E.los?{top:0,bijna:0}:zwaar(E.T,E.dagen); // los: alleen voor de controle met bekende tochten
   const buren={},bij=a=>buren[a]||(buren[a]=(BU[a]||[]).filter(r=>!r.dal&&mag(r)&&(r.v||0)<=B.dag.v&&(r.d||0)<=B.dag.d).map(r=>keer(r,a)));
   // van en naar het dal; die dagen mogen korter, want je moet ook nog reizen
@@ -52,14 +53,13 @@ function Tochtzoeker(vakken){
    return dagM[h]=Object.entries(best).filter(([n,b])=>slaap(n)&&b.t>=E.min&&afst(P[n],P[h])>500).map(([,b])=>sam(b.st)).filter(d=>d.v<=B.dag.v&&d.d<=B.dag.d)}
   const past=(d,ds)=>ds.every(x=>dubbel(d,x)<Math.max(2,.25*Math.min(d.km,x.km)));
   // zware dagen eerst proberen: die zijn zeldzaam
-  // (voor de eis 'genoeg dagen T4 of zwaarder' telt een dag T6 bij T5 dubbel)
-  const bijnaT=ds=>tel(ds,E.T-1)+(E.T===5?tel(ds,6):0),tel=(ds,T)=>{let n=0;for(const x of ds)if(x.T>=T)n++;return n},volg=a=>a.map(d=>[Math.random()+(E.T>3?.5*(d.T>=E.T)+.3*(d.T>=E.T-1)+.12*Math.max(0,last(d)-7):0),d]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+  const tel=(ds,T)=>{let n=0;for(const x of ds)if(x.T>=T)n++;return n},volg=a=>a.map(d=>[Math.random()+(E.T>3?.5*(d.T>=E.T)+.3*(d.T>=E.T-1)+.12*Math.max(0,last(d)-7):0),d]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
   const L=NIV[E.T],past2=t=>t.z>=L.z[0]&&t.z<=L.z[1]&&t.top>=L.top&&t.dagtop>=L.dagtop&&t.lang>=(L.lang||0)*(t.d.length-2);
   const gevonden=new Map(),N=E.dagen;let klaar=true;
   const ga0=(s,tot)=>{const ga=(ds,ben)=>{if(Date.now()>tot){klaar=false;return}const hier=ds[ds.length-1].b,over=N-ds.length;
     // genoeg zware dagen, of nog genoeg dagen over om daaraan te komen?
-    if(tel(ds,E.T)+over<Q.top||bijnaT(ds)+over*(E.T===5?2:1)<Q.bijna)return;
-    if(ds.length===N-1){for(const d of uit(hier)){const bt=bustijd(s,d.b);if(E.rond?d.b!==s:!bt||bt[0]>E.bus)continue;if(!past(d,ds))continue;const al=[...ds,d];if(tel(al,E.T)<Q.top||bijnaT(al)<Q.bijna)continue;const t=maak(s,al,bt,E.T);if(t.gem<B.gem||!E.los&&(t.dal+t.asfalt>Math.max(B.tocht,N*B.perdag)||t.laag>Math.max(B.laag,N*B.laag/5)||!past2(t)))continue;const k=ben.join(),o=gevonden.get(k);if(!o||t.score>o.score)gevonden.set(k,t)}return}
+    if(tel(ds,E.T)+over<Q.top||tel(ds,E.T-1)+over<Q.bijna)return;
+    if(ds.length===N-1){for(const d of uit(hier)){const bt=bustijd(s,d.b);if(E.rond?d.b!==s:!bt||bt[0]>E.bus)continue;if(!past(d,ds))continue;const al=[...ds,d];if(tel(al,E.T)<Q.top||tel(al,E.T-1)<Q.bijna)continue;const t=maak(s,al,bt,E.T);if(t.gem<B.gem||!E.los&&(t.dal+t.asfalt>Math.max(B.tocht,N*B.perdag)||t.laag>Math.max(B.laag,N*B.laag/5)||!past2(t)))continue;const k=ben.join(),o=gevonden.get(k);if(!o||t.score>o.score)gevonden.set(k,t)}return}
     for(const d of volg(dag(hier))){if(ben.includes(d.b)||!past(d,ds))continue;
      // te ver van het dal om in de dagen die over zijn nog terug te komen
      if(afst(P[d.b],P[s])>(over-1)*16000+28000)continue;ga([...ds,d],[...ben,d.b])}};
