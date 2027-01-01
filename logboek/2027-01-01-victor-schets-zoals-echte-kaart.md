@@ -54,6 +54,11 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
 - **Inzoomen naast de panelen** (Victor: een geopende tocht viel onder Mijn tochten):
   - `padK` meet nu de open panelen en de legenda. De kaart zoomt in op het vrije deel: links van Mijn tochten, rechts van de filters en boven de legenda. Op een telefoon is dat boven het paneel.
   - Dat geldt voor alles wat inzoomt: tocht openen, beklimming, Alles.
+- **Bekijken, bewerken, opslaan** (op verzoek van Victor):
+  - Een tocht uit Mijn tochten open je eerst om te **bekijken** (`S.zien`). Je ziet naam, regio en land, dagen, km, uren, omhoog en omlaag, hoogste T, hoogste punt, prijs, gletsjer en klettersteig, en dag voor dag.
+  - De knop **Bewerken** zet hem in bewerken, met een kopie (`S.kopie`). Daarna kies je **Opslaan**, of **Annuleren** om terug te gaan naar de kopie.
+  - Een nieuwe tocht is eerst niet opgeslagen. Hij heeft **Opslaan** en **Weggooien**, en in de lijst staat "niet opgeslagen".
+  - Het Tochtoverzicht toont alleen opgeslagen tochten (`ok`). Tochten die al bestonden, gelden als opgeslagen. Een ingelezen link en een voorgestelde tocht die je opslaat, zijn ook meteen opgeslagen.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
