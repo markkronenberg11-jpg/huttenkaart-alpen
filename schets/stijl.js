@@ -1,5 +1,5 @@
 /* Kaartstijl van de echte huttenkaart, overgenomen uit ../index.html (regels "---------- style ----------" t/m placeLayers).
-   Zonder luchtfoto en hellingskaart. Pas je de stijl van de echte kaart aan, neem het dan hier ook over. */
+   Met luchtfoto en hellingskaart (aan en uit in de schets), zonder 3D. Pas je de stijl van de echte kaart aan, neem het dan hier ook over. */
 const ROOT=new URL('../',location.href).href;
 const font=w=>[w==='m'?'Noto Sans Bold':w==='i'?'Noto Sans Italic':'Noto Sans Regular'];
 const BB=[5.0,43.4,16.6,48.5];
@@ -9,6 +9,28 @@ const OFM='https://tiles.openfreemap.org/planet';
 const DEM='https://tiles.mapterhorn.com/{z}/{x}/{y}.webp';
 const demSource=new mlcontour.DemSource({url:DEM,encoding:'terrarium',maxzoom:11,worker:true,cacheSize:120});
 demSource.setupMaplibre(maplibregl);
+// hellingshoek, in de browser berekend uit de hoogtedata (zoals op de echte kaart)
+const SLC=[[45,[85,85,85]],[40,[155,63,181]],[35,[224,54,44]],[30,[245,166,35]],[27,[242,232,75]]];
+maplibregl.addProtocol('slope',async(p,ac)=>{
+ const [z,x,y]=p.url.slice(8).split('/').map(Number);
+ const r=await fetch(DEM.replace('{z}',z).replace('{x}',x).replace('{y}',y),{signal:ac.signal});
+ if(!r.ok)throw new Error('dem '+r.status);
+ const bmp=await createImageBitmap(await r.blob()),N=bmp.width,M=N-1;
+ const cv=new OffscreenCanvas(N,N),g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);
+ const im=g.getImageData(0,0,N,N),d=im.data,h=new Float32Array(N*N);
+ for(let i=0;i<N*N;i++)h[i]=d[4*i]*256+d[4*i+1]+d[4*i+2]/256-32768;
+ const lat=Math.atan(Math.sinh(Math.PI*(1-2*(y+.5)/2**z)));
+ const px=40075016.7*Math.cos(lat)/(N*2**z);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+  const l=h[j*N+Math.max(i-1,0)],rr=h[j*N+Math.min(i+1,M)],u=h[Math.max(j-1,0)*N+i],dd=h[Math.min(j+1,M)*N+i];
+  const dx=(rr-l)/((Math.min(i+1,M)-Math.max(i-1,0))*px),dy=(dd-u)/((Math.min(j+1,M)-Math.max(j-1,0))*px);
+  const a=Math.atan(Math.hypot(dx,dy))*57.2958,k=4*(j*N+i);
+  const c=SLC.find(q=>a>=q[0]);
+  if(c){d[k]=c[1][0];d[k+1]=c[1][1];d[k+2]=c[1][2];d[k+3]=255}else d[k+3]=0;
+ }
+ g.putImageData(im,0,0);
+ return {data:await (await cv.convertToBlob({type:'image/png'})).arrayBuffer()};
+});
 const NM=['coalesce',['get','name:latin'],['get','name']];
 const Z=(...a)=>['interpolate',['linear'],['zoom'],...a];
 const ZE=(...a)=>['interpolate',['exponential',1.5],['zoom'],...a];
@@ -22,6 +44,8 @@ const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{
   o:{type:'vector',tiles:[ROOT+'o/{z}/{x}/{y}.pbf'],minzoom:10,maxzoom:13,bounds:BB},
   dem:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:12,attribution:'reliëf: <a href="https://mapterhorn.com/attribution" target="_blank">Mapterhorn</a>'},
   dem3d:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:11},
+  slope:{type:'raster',tiles:['slope://{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13,bounds:BB},
+  sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Luchtfoto: Esri, Maxar, Earthstar Geographics'},
   ct:{type:'vector',tiles:[demSource.contourProtocolUrl({thresholds:{10:[200,1000],11:[100,500],12:[50,250],13:[20,100],14:[20,100]},elevationKey:'ele',levelKey:'level',contourLayer:'c',buffer:1})],maxzoom:15}
  },
  layers:[
@@ -33,6 +57,8 @@ const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{
   {id:'hill',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':Z(6,.45,13,.3),'hillshade-shadow-color':'#5c5240','hillshade-highlight-color':'#fffdf5','hillshade-accent-color':'#6d6250','hillshade-illumination-direction':315}},
   {id:'water',type:'fill',source:'b','source-layer':'water',paint:{'fill-color':'#9fcdee'}},
   {id:'waterway',type:'line',source:'b','source-layer':'waterway',paint:{'line-color':'#7db6e4','line-width':Z(8,['match',['get','class'],'river',.8,.2],12,['match',['get','class'],'river',2,.6],16,['match',['get','class'],'river',5,1.8])}},
+  {id:'sat',type:'raster',source:'sat',layout:{visibility:'none'},paint:{'raster-fade-duration':150}},
+  {id:'slope',type:'raster',source:'slope',layout:{visibility:'none'},paint:{'raster-opacity':.5}},
   {id:'contour',type:'line',source:'ct','source-layer':'c',minzoom:10,paint:{'line-color':'#b88d5c','line-opacity':['match',['get','level'],1,.6,.35],'line-width':Z(10,['match',['get','level'],1,.6,.3],15,['match',['get','level'],1,1.1,.6])}},
   {id:'building',type:'fill',source:'b','source-layer':'building',minzoom:13,paint:{'fill-color':'#d6ccc4','fill-outline-color':'#b9aca2'}},
   {id:'border4',type:'line',source:'b','source-layer':'boundary',minzoom:5,filter:['all',['==',['get','admin_level'],4],['!=',['get','maritime'],1]],paint:{'line-color':'#8a4f85','line-opacity':Z(5,.55,12,.45),'line-width':Z(5,.9,9,1.3,13,1.8),'line-dasharray':[3,2]}},
