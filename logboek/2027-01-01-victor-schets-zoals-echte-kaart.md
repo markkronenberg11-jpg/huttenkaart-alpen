@@ -17,7 +17,7 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - **Link delen:** de link bevat dezelfde tochtcode als de echte kaart (`#deel=…`). Alleen in de schets komt er `&d=…` bij, voor etappes waar je doorloopt. Een voorgestelde tocht wordt `#voorbeeld=id`. Wie de link opent, krijgt de tocht in Mijn tochten.
   - **Opslaan** (bij een voorgestelde tocht): de tocht komt als eigen tocht in Mijn tochten, zodat je hem kunt aanpassen. Eigen tochten worden al vanzelf bewaard.
   - **GPX:** per dag een spoor, en hutten en toppen als waypoints. Het stuk zonder pad staat er niet in. Bij een skilijn staat een waarschuwing in de beschrijving.
-- **Zoeken** naar een hut of top, in de kop van de kaartpagina.
+- **Zoeken** naar een hut of top, in de kop van de kaartpagina. Het is een eigen keuzelijst (geen datalist): hoofdletters, accenten en kleine tikfouten maken niet uit ("rimpfishhorn" vindt de Rimpfischhorn), met pijltjes en Enter te kiezen. Op verzoek van Victor, die de Rimpfischhorn niet vond.
 - **Luchtfoto en hellingshoek:** aan en uit met knoppen boven de zoomknoppen, met een legenda voor de hellingshoek. De lagen en het `slope://`-protocol staan in `schets/stijl.js`, overgenomen uit `index.html`.
 - **Pop-ups met de muis** bij een route (hutten, T, km, ↑↓) en bij een gletsjer (jaar van de laatste bewerking in OpenStreetMap).
 - **Filters → Verder:**
