@@ -24,6 +24,10 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - Nieuw filter: "Alleen hutten met foto".
   - Onder "Op de kaart": Huttenroutes, Bivakken en Parkeerplaatsen aan of uit. "Alle filters wissen" verandert die niet.
 - **Hoogte van de hut** (filter, op verzoek van Victor): het bereik is nu 100 tot 4600 m, zodat alle hutten en bivakken erin vallen (190 tot 4554 m, de Capanna Margherita). Eerst was het 500 tot 3500 m, en vielen er 46 buiten, ook zonder filter. Staat een schuifje aan de rand, dan is er aan die kant geen grens ("alle hoogtes", "tot 3.500 m", "vanaf 2.500 m"). Opgeslagen filters met de oude randen 500 of 3500 worden omgezet.
+- **Indeling van de kaart** (op verzoek van Victor):
+  - "Een plek op de kaart" en een aangeklikte parkeerplaats staan in het paneel Mijn tochten, niet meer in een los venster.
+  - De knoppen rechtsonder (Luchtfoto, Helling, zoom) en de legenda blijven op hun plek. Ze schuiven alleen opzij als een open paneel eroverheen zou vallen (functie `schuif`).
+  - De legenda is iets doorzichtig, het i-knopje van de bronnen kleiner.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
