@@ -1,7 +1,7 @@
 # Kaart van "niet in de bergen" voor de willekeurige tochten: dorpen, weiden en akkers, en de vlakke dalbodem.
 # python3 tools/tochtplanner/dalmasker.py    (na dal.js: gebruikt de tegels in /tmp/w/tegels en de plaatsen uit ov_extract.py)
 # -> /tmp/w/tocht/masker.bin: één byte per vakje van ongeveer 50 m (64 x 64 per z13-tegel, vanaf tegel X0,Y0, NX tegels breed)
-#    bit 1 = dorp, 2 = weide, akker of wijngaard onder 1500 m, 4 = dalbodem onder 1500 m (hooguit 80 m boven het laagste punt binnen 1,5 km)
+#    bit 1 = dorp, 2 = weide, akker of wijngaard onder 1700 m, 4 = dalbodem onder 2000 m (hooguit 80 m boven het laagste punt binnen 1,5 km)
 import glob,json,math,os,pickle
 from multiprocessing import Pool
 import numpy as np,mapbox_vector_tile as mvt
@@ -33,7 +33,7 @@ if __name__=='__main__':
         for x,y,h in P.imap_unordered(hoogte,[f for f in glob.glob(T+'d11_*') if os.path.getsize(f)],8):
             r,c=(y*4-Y0)*S,(x*4-X0)*S;a,b=max(0,r),max(0,c);e,f=min(NY*S,r+256),min(NX*S,c+256)
             if a<e and b<f:H[a:e,b:f]=h[a-r:e-r,b-c:f-c]
-    laag=H<1500;V=minimum_filter(H,size=61);M[~laag&(M>=2)]&=1;M[laag&(H-V<80)]|=4
+    V=minimum_filter(H,size=61);M[(H>=1700)&(M>=2)]&=1;M[(H<2000)&(H-V<80)]|=4 # ook hoge dalen zoals bij Vent of Livigno
     # ook een cirkel rond de naam van een dorp of gehucht, want niet elk dorp is als bebouwd ingetekend
     R={'city':600,'town':500,'village':350,'suburb':350,'hamlet':200};n=0
     for f in glob.glob('/tmp/w/data/ov_*.pkl'):

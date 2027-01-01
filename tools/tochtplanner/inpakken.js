@@ -3,7 +3,7 @@
 // proef/willekeurige-tocht/d/<x>_<y>.json = {h: hutten, s: beginpunten, r: routes}; een route staat in het vak van punt a.
 // d/index.json = {v: {vak: aantal beginpunten}, s: [[naam, lat, lon, regio, land, vak, id], ...]}
 const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..','..'),W='/tmp/w/tocht/',J=f=>JSON.parse(fs.readFileSync(f));
-const UIT=ROOT+'/proef/willekeurige-tocht/d/',DX=.5,DY=.35,DP=14,MAXDAL=9;
+const UIT=ROOT+'/proef/willekeurige-tocht/d/',DX=.5,DY=.35,DP=14,MAXDAL=8;
 const mx=111320*Math.cos(46.5*Math.PI/180),my=110540,afst=(a,b)=>Math.hypot((a.la-b.la)*my,(a.lo-b.lo)*mx),vak=p=>Math.floor(p.lo/DX)+'_'+Math.floor(p.la/DY);
 const I=J(ROOT+'/info.json');
 const H=J(ROOT+'/huts.json').map(h=>{const f=I[h.i]||{},o={i:h.i,n:h.n,la:h.la,lo:h.lo,e:h.e,l:h.c,r:h.r,s:h.k!=='b'&&!/winterraum/i.test(h.n)&&!'zgso'.includes(f.c||'-')?1:0};
@@ -31,8 +31,8 @@ for(const h of H)if(h.s&&masker(h.la,h.lo)&1)h.s=0;
 const R=[];for(const r of J(ROOT+'/routes.json'))if(M.has(r.a)&&M.has(r.b)&&Math.min(r.tab,r.tba)<=9.5)R.push(kort({...r,t:r.tab,u:r.tba},plat(r.g),som(r.e)));
 const nh=R.length,per=new Map();
 for(const f of fs.readdirSync(W).filter(f=>/^dal_/.test(f)))for(const r of J(W+f)){if(!M.get(r.b).s)continue;if(!per.has(r.b))per.set(r.b,[]);per.get(r.b).push(r)}
-// per hut de beste punten: snel bij de hut en weinig door dorp en dal; van elk punt ook de makkelijkere weg
-const inG=new Set();for(const l of per.values()){const t={};for(const r of l){const [v,d]=dalkm(r.g,r.km);t[r.a]=Math.min(t[r.a]||99,r.t+.3*v+.3*d)}const ok=new Set(Object.keys(t).sort((a,b)=>t[a]-t[b]).slice(0,MAXDAL));for(const r of l)if(ok.has(r.a)){R.push(kort(r,r.g,r.e));inG.add(r.a)}}
+// per hut de beste punten, met tot vier haltes erbij voor tochten met de bus terug: snel bij de hut en weinig door dorp en dal; van elk punt ook de makkelijkere weg
+const inG=new Set();for(const l of per.values()){const t={};for(const r of l){const [v,d]=dalkm(r.g,r.km);t[r.a]=Math.min(t[r.a]||99,r.t+.3*v+.3*d)}const q=Object.keys(t).sort((a,b)=>t[a]-t[b]),ok=new Set([...q.slice(0,MAXDAL),...q.filter(i=>M.get(i).s!=='p').slice(0,4)]);for(const r of l)if(ok.has(r.a)){R.push(kort(r,r.g,r.e));inG.add(r.a)}}
 fs.rmSync(UIT,{recursive:true,force:true});fs.mkdirSync(UIT,{recursive:true});
 const V={},v=k=>V[k]=V[k]||{h:[],s:[],r:[]},met=new Set(R.flatMap(r=>[r.a,r.b]));
 for(const h of H)if(met.has(h.i))v(vak(h)).h.push(h);
