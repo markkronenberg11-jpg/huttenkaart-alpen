@@ -36,6 +36,14 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - De 843 routes in `schets/data.json` zijn door `tools/schets/build.py` vereenvoudigd, tot ongeveer een punt per 300 m. De schets neemt nu voor die routes de lijn uit `routes.json` (zoals de echte kaart), in de juiste richting.
   - De kleuren per stuk gaan naar verhouding mee. Innsbrucker → Bremer heeft nu 123 punten in plaats van 34.
   - `routes.json` zelf is ook licht vereenvoudigd (ongeveer 10 punten per km). Van dichtbij volgt de lijn het pad dus nog niet bocht voor bocht, net als op de echte kaart.
+- **Routelijn over het pad** (Victor zag na het vorige stuk nog steeds een hoekige lijn):
+  - Ook `routes.json` heeft maar ongeveer 10 punten per km.
+  - Een standaardroute in je tocht wordt nu op de achtergrond opnieuw uitgerekend over de paden (`fijn()` met router.js). Dat gebeurt langs dezelfde route, in stukken van ongeveer 1,5 km, en verandert alleen de lijn: tijd, km en moeilijkheid blijven.
+  - Wijkt de nieuwe lijn meer dan 120 m af, of is hij veel langer, dan blijft de oude. Innsbrucker → Bremer gaat zo van 123 naar ongeveer 1700 punten.
+- **Dubbele hutten** (Victor zag de Magdeburger Hütte twee keer bij Volgende hut):
+  - In `huts.json` staan 39 hutten twee keer. Het zijn twee OpenStreetMap-objecten, een punt en een gebouw, met dezelfde naam en vlak bij elkaar, elk met hun eigen routes.
+  - De schets voegt bij het laden hutten met dezelfde naam op minder dan 150 m samen (36 stuks). Routes die daardoor dubbel zijn, doen niet meer mee, maar blijven in de lijst, zodat opgeslagen tochten blijven werken.
+  - **Voorstel:** dit ook oplossen in de data van de echte kaart (`build_data3.py`), daar staan ze er ook dubbel in.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
