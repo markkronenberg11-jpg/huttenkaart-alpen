@@ -353,6 +353,9 @@ class Kaart{
   this.map=new maplibregl.Map({container:d,style,bounds:[[all[0],all[1]],[all[2],all[3]]],minZoom:4,maxZoom:17.5,maxBounds:[[-2,38],[24,54]],
    attributionControl:{compact:true,customAttribution:'© OpenStreetMap-bijdragers'},dragRotate:false,pitchWithRotate:false,touchPitch:false,doubleClickZoom:false,interactive:!!wheel,fadeDuration:0});
   this.map.touchZoomRotate.disableRotation();this.map.keyboard.disableRotation();
+  /* de bronvermelding (i) begint dicht; MapLibre klapt hem op een breed scherm vanzelf open. Klik je er zelf op, dan blijft hij zoals jij hem zet. */
+  {const ad=()=>{if(this.attU)return;const d=el.querySelector('.maplibregl-ctrl-attrib');if(d?.classList.contains('maplibregl-compact-show')||d?.hasAttribute('open')){d.classList.remove('maplibregl-compact-show');d.removeAttribute('open')}};
+   ad();this.map.on('load',ad);this.map.on('resize',ad);this.map.once('idle',ad);el.addEventListener('click',e=>{if(e.target.closest('.maplibregl-ctrl-attrib-button'))this.attU=1},true)}
   this.c=this.map.getCanvas(); // voor de cursor
   this.cv=el.appendChild(document.createElement('canvas'));this.cv.className='ov';
   this.map.on('move',()=>this.now());this.map.on('resize',()=>this.now());

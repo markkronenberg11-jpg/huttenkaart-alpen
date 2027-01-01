@@ -59,6 +59,7 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - De knop **Bewerken** zet hem in bewerken, met een kopie (`S.kopie`). Daarna kies je **Opslaan**, of **Annuleren** om terug te gaan naar de kopie.
   - Een nieuwe tocht is eerst niet opgeslagen. Hij heeft **Opslaan** en **Weggooien**, en in de lijst staat "niet opgeslagen".
   - Het Tochtoverzicht toont alleen opgeslagen tochten (`ok`). Tochten die al bestonden, gelden als opgeslagen. Een ingelezen link en een voorgestelde tocht die je opslaat, zijn ook meteen opgeslagen.
+- **Bronvermelding dicht bij het laden** (op verzoek van Victor): MapLibre klapt hem op een breed scherm vanzelf open. De schets klapt hem dicht; met het i-knopje gaat hij open.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
