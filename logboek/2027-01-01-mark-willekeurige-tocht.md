@@ -8,7 +8,7 @@
 - **`zoek.js`:** maakt kettingen van hutten uit `routes.json` en gooit weg wat niet aan de eisen voldoet. De rest krijgt een score:
   - meer punten voor een rondje of hoefijzer, ruimte binnen de lijn, gelijke dagen en lopen hoog in de bergen;
   - minder punten voor een stuk dubbel, een zware eerste dag, lang in de bus, overstappen, asfalt, hutten in lage heuvels en hutten die alleen op aanvraag slaapplaatsen hebben.
-- **Echt in de bergen, bij elk niveau:** van elke route is gemeten hoeveel er door een dorp, een lage weide of de dalbodem gaat, ook in hoge dalen tot 2000 m (`dalmasker.py`). De grenzen staan bij `BERG` en `BERG5` in `zoek.js`. Bij T2 tot T4 hoogstens 1,2 km dal per dag tussen hutten, 3 km op de eerste en laatste dag, en 4 km dal plus asfalt in een tocht van 5 dagen. Bij T5 is dat 1, 2,5 en 3,5 km. Ook km onder 1500 m zijn begrensd. Wat binnen die grenzen valt, kost nog punten.
+- **Echt in de bergen, bij elk niveau:** van elke route is gemeten hoeveel er door een dorp, een lage weide of de dalbodem gaat, ook in hoge dalen tot 2000 m (`dalmasker.py`). De grenzen staan bij `BERG` en `BERG5` in `zoek.js`. Bij T2 tot T4 hoogstens 1,2 km dal per dag tussen hutten, 3 km op de eerste en laatste dag, en 4 km dal plus asfalt in een tocht van 5 dagen. Bij T5 is dat 1,2, 2,5 en 3,5 km. Ook km onder 1500 m zijn begrensd. Wat binnen die grenzen valt, kost nog punten.
 - **Niveau bepaalt de hele tocht:** techniek, uren, hoogtemeters en hoogte samen (`NIV` in `zoek.js`). Kies je een niveau, dan gaan de uren per dag mee; die kun je daarna zelf aanpassen. Gemeten bij de beste tochten, per dag:
 
   | Niveau | Uren | Omhoog | Hoogste punt van de tocht |
@@ -18,7 +18,7 @@
   | T4 | ca. 5,0 | ca. 700 m | ca. 2720 m (minstens 2400) |
   | T5 | ca. 6,4 | ca. 920 m | ca. 3300 m (minstens 2900) |
 
-- **T5 is alpineren:** gletsjers en klettersteigen gaan vanzelf aan (je kunt ze uitzetten). Minstens de helft van de dagen tussen de hutten duurt 7 tot 10 uur. Bij de tocht staat op welke dagen een gletsjer of klettersteig zit en welke uitrusting je nodig hebt. Minstens de helft van de dagen is T4 of zwaarder, met minstens één dag T5, en je slaapt gemiddeld op minstens 1900 m. Zwaarder dan de gekozen T wordt een pad nooit.
+- **T5 is alpineren:** gletsjers en klettersteigen gaan vanzelf aan (je kunt ze uitzetten). Minstens de helft van de dagen tussen de hutten duurt 7 tot 10 uur. Bij de tocht staat op welke dagen een gletsjer of klettersteig zit en welke uitrusting je nodig hebt. Minstens de helft van de dagen is T4 of zwaarder, met minstens één dag T5, en je slaapt gemiddeld op minstens 1900 m. Bij T2 tot T4 wordt een pad nooit zwaarder dan de gekozen T. Bij T5 mag ook T6, want in Frankrijk zijn de routes over de gletsjers bijna allemaal T6; een dag T6 telt dubbel voor het aantal zware dagen.
 - **Dal naar hut:** 5037 beginpunten (bushaltes, stations en parkeerplaatsen) met ruim 17.000 wegen naar 2652 hutten. Bij elke hut horen ook de twee dichtstbijzijnde parkeerplaatsen, want die liggen vaak hoger dan de bus.
 - **Bus:** uit OpenStreetMap weten we of twee haltes een rechtstreekse lijn hebben. De reistijd is geschat op de afstand over de weg (30 km/u plus 5 minuten, en 20 minuten extra zonder rechtstreekse lijn). Taxi's en pendelbusjes tellen niet.
 - **Data:** `proef/willekeurige-tocht/d/`, 23 MB in 138 vakken. In `index.json` staat per vak of er bij elk niveau tochten zijn (`rang.js`), zodat de pagina daar het eerst zoekt. De pagina laadt alleen de vakken rond de tocht.
@@ -35,7 +35,8 @@
 - `stijl.js` is een kopie van `schets/stijl.js`. Verandert de kaartstijl, dan moet die hier ook mee.
 - Victor: dit raakt aan "Tocht vinden" in de schets en aan #27. Waar moet het later komen?
 
-- Door de strenge grenzen is er minder keuze. T5 van 3 dagen kan maar in een paar gebieden en T5 van 5 dagen vonden we niet in Frankrijk. Dan doet de pagina voorstellen.
+- Door de strenge grenzen is er minder keuze. T5 van 3 dagen kan maar in een paar gebieden en T5 van 5 dagen in Frankrijk alleen rond La Grave. Daar ontbreken veel gletsjerroutes in OpenStreetMap, en rond de Mont Blanc loopt het begin of eind te lang door het dal.
+- Voorstel: bij T5 ook in bivakken slapen. In een proef gaf dat bij 5 dagen ongeveer twee keer zoveel tochten (315 in plaats van 163). Dan doet de pagina voorstellen.
 
 ## Besloten
 - Mark: gebruikers kiezen zelf of ze terug willen komen bij het startpunt. Met de bus terug mag, maar niet te lang.
