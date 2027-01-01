@@ -167,7 +167,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 28px));
 .lnk{border:0;background:none;padding:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:36px;justify-self:start;font-weight:600}.lnk:hover{color:var(--ink)}
 .tl{display:grid;gap:8px}.tl button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;display:grid;gap:2px}.tl button:hover{border-color:var(--ink)}.tl b{font-size:17px}.tl span{font-size:14px;color:var(--mute)}
 .kd .kt{grid-row:1;grid-column:2;display:flex;gap:8px;align-items:center;white-space:nowrap;color:var(--mute)}.kd .kt .t{font-size:12px;padding:3px 6px;min-width:0}.kd button{padding:9px 12px}.kd .t{color:#fff}.kd .t1,.kd .t2{color:#14273b}
-.mr{border:0;padding:0!important;grid-column:auto}img.oi{display:inline-block;width:16px;height:16px;vertical-align:-3px;flex:none}.leg img.oi{width:14px;height:14px;margin-right:6px;vertical-align:-2px}.hls{display:grid;gap:6px}.hls button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}.hls button:hover{border-color:#14273b}.hls button img.oi{margin-top:2px}.hls span{display:grid;gap:2px}.hls small{display:block;color:var(--mute);font-size:13px}.hsk{margin:0;font-size:15px}small.tw{display:block;color:#a2521a;font-weight:600;margin-top:2px}.io{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px}.io .b{flex:1;min-height:40px;font-size:15px}.io-t{font-size:13px;margin:0}.lnks{display:flex;gap:18px;flex-wrap:wrap}.bwl{font-size:14px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.tv h2{font-size:24px;margin:0}.tv p{margin:4px 0 0}.cfs{display:flex;gap:6px;flex-wrap:wrap;margin:0}.cpt{font-size:12px;font-weight:600;color:#a2521a;margin-left:4px}.acts.bwk .b{flex:1}.vh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.b.klein{min-height:34px;padding:0 12px;font-size:14px}h4.sub{margin:6px 0 0;font-size:15px}.mr summary{min-height:38px;font-size:15px;color:var(--mute)}.mr .kd{margin-top:4px}
+.mr{border:0;padding:0!important;grid-column:auto}img.oi{display:inline-block;width:16px;height:16px;vertical-align:-3px;flex:none}.leg img.oi{width:14px;height:14px;margin-right:6px;vertical-align:-2px}.hls{display:grid;gap:6px}.hls button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}.hls button:hover{border-color:#14273b}.hls button img.oi{margin-top:2px}.hls span{display:grid;gap:2px}i.hsn{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#12794a;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}.bl{margin:4px 0 0;font-size:14px}.hls small{display:block;color:var(--mute);font-size:13px}.hsk{margin:0;font-size:15px}small.tw{display:block;color:#a2521a;font-weight:600;margin-top:2px}.io{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px}.io .b{flex:1;min-height:40px;font-size:15px}.io-t{font-size:13px;margin:0}.lnks{display:flex;gap:18px;flex-wrap:wrap}.bwl{font-size:14px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.tv h2{font-size:24px;margin:0}.tv p{margin:4px 0 0}.cfs{display:flex;gap:6px;flex-wrap:wrap;margin:0}.cpt{font-size:12px;font-weight:600;color:#a2521a;margin-left:4px}.acts.bwk .b{flex:1}.vh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.b.klein{min-height:34px;padding:0 12px;font-size:14px}h4.sub{margin:6px 0 0;font-size:15px}.mr summary{min-height:38px;font-size:15px;color:var(--mute)}.mr .kd{margin-top:4px}
 .tk{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}.tk select{background:#14273b66;color:#fff;border-color:#fff8;max-width:min(420px,70vw)}.tk option,.tk optgroup{color:#14273b;background:#fff}
 .dn2{display:grid;gap:6px}.dn2 h4{margin:0;font-size:15px}.dn2>ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}.dn2 .mute{font-size:13px}
 .tp{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px}.tp li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.tp li>span:last-child{white-space:nowrap;color:var(--mute)}.tp .t{font-size:12px;padding:3px 5px;min-width:0}
@@ -423,14 +423,17 @@ function pLagen(m){const M=m.map;M.addImage('park',parkIcon(),{pixelRatio:2});M.
  for(const [id,z,r] of [['pkg',13,0],['pkg-r',11,1]])M.addLayer({id,type:'symbol',source:'parking',minzoom:z,filter:['==',['get','r'],r],layout:{'icon-image':'park','icon-size':Z(11,.7,14,1,17,1.25),'icon-padding':1,'icon-allow-overlap':['step',['zoom'],false,14.5,true],'symbol-sort-key':['-',0,['get','c']]}},'peak');
  m.pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12,maxWidth:'260px'});
  M.on('moveend',()=>pLaad(m));pZie(m)}
-function pZie(m){if(!m?.map.getLayer('pkg'))return;for(const id of PKL)m.map.setLayoutProperty(id,'visibility',S.kf.pkt?'visible':'none');if(!S.kf.pkt)m.pop.remove();pLaad(m)}
-function pLaad(m){if(!S.kf.pkt||m.map.getZoom()<10.8)return;
+/* P's en haltes alleen als je ze nodig hebt: zolang je nog geen route hebt, of als je een parkeerplaats aangeeft */
+const nodig=()=>{if(pMode)return true;const P=S.own;if(P.start)return !P.plan.length;return !zT()};
+let ZV='';function lZie(){const m=maps.m2;if(!m)return;const k=(S.kf.pkt&&nodig())+'|'+(S.kf.ovk&&nodig());if(k===ZV)return;ZV=k;pZie(m);ovZie(m)}
+function pZie(m){if(!m?.map.getLayer('pkg'))return;const v=S.kf.pkt&&nodig();for(const id of PKL)m.map.setLayoutProperty(id,'visibility',v?'visible':'none');if(!v)m.pop.remove();pLaad(m)}
+function pLaad(m){if(!S.kf.pkt||!nodig()||m.map.getZoom()<10.8)return;
  if(!PKD)PKD=fetch('../parking.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(({d,f,c,n})=>{let a=0,b=0;const F=[];
   for(let i=0;i<f.length;i++){a+=d[2*i];b+=d[2*i+1];F.push({type:'Feature',properties:{f:f[i]%3,r:f[i]>2?1:0,c:c[i]||0,n:n[i]||''},geometry:{type:'Point',coordinates:[b/1e5,a/1e5]}})}
   return {type:'FeatureCollection',features:F}}).catch(e=>{PKD=null;console.warn('parkeerplaatsen',e);return null});
  PKD.then(fc=>{if(fc&&!m.pk){m.pk=1;m.map.getSource('parking')?.setData(fc)}})}
 /* de P onder de muis of vinger (alleen als hij zichtbaar is) */
-const pAt=(m,p)=>S.kf.pkt&&m.map.getLayer('pkg')?m.map.queryRenderedFeatures([[p[0]-7,p[1]-7],[p[0]+7,p[1]+7]],{layers:PKL})[0]:null;
+const pAt=(m,p)=>S.kf.pkt&&nodig()&&m.map.getLayer('pkg')?m.map.queryRenderedFeatures([[p[0]-7,p[1]-7],[p[0]+7,p[1]+7]],{layers:PKL})[0]:null;
 const pkLL=f=>({lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]});
 /* ---- bushaltes en stations: uit de laag poi van OpenFreeMap (vanaf z13). Klik erop om erheen te lopen, of om er een tocht te beginnen. ---- */
 const OVC={bus:'#12794a',trein:'#7a2a57'},OVI={};
@@ -442,8 +445,8 @@ function ovIcon(k){const s=2,c=document.createElement('canvas');c.width=c.height
 const OVF=['any',['==',['get','class'],'bus'],['in',['get','subclass'],['literal',['bus_stop','bus_station']]],['all',['==',['get','class'],'railway'],['in',['get','subclass'],['literal',['station','halt']]]]];
 function ovLagen(m){const M=m.map;M.addImage('ov-bus',ovIcon('bus'),{pixelRatio:2});M.addImage('ov-trein',ovIcon('trein'),{pixelRatio:2});
  M.addLayer({id:'ov',type:'symbol',source:'b','source-layer':'poi',minzoom:13,filter:OVF,layout:{'icon-image':['case',['==',['get','class'],'railway'],'ov-trein','ov-bus'],'icon-size':Z(13,.75,16,1.1),'icon-padding':1,'icon-allow-overlap':['step',['zoom'],false,15,true]}},'peak');ovZie(m)}
-function ovZie(m){if(m?.map.getLayer('ov'))m.map.setLayoutProperty('ov','visibility',S.kf.ovk?'visible':'none')}
-const ovAt=(m,p)=>S.kf.ovk&&m.map.getLayer('ov')?m.map.queryRenderedFeatures([[p[0]-7,p[1]-7],[p[0]+7,p[1]+7]],{layers:['ov']})[0]:null;
+function ovZie(m){if(m?.map.getLayer('ov'))m.map.setLayoutProperty('ov','visibility',S.kf.ovk&&nodig()?'visible':'none')}
+const ovAt=(m,p)=>S.kf.ovk&&nodig()&&m.map.getLayer('ov')?m.map.queryRenderedFeatures([[p[0]-7,p[1]-7],[p[0]+7,p[1]+7]],{layers:['ov']})[0]:null;
 const ovK=f=>f.properties.class==='railway'?'trein':'bus',ovNm=f=>f.properties.name||(ovK(f)==='bus'?'Bushalte':'Station');
 const ovSoort=k=>k==='trein'?'Station':'Bushalte';
 const ovTxt=f=>`<b>${esc(ovNm(f))}</b><br>${ovSoort(ovK(f))}${S.own.start?' · klik om erheen te lopen':''}`;
@@ -744,11 +747,40 @@ function naarPunt(ll){return bezig(async()=>{const P=S.own,e=pEnd(),[id,d]=await
 function naarHalte(ll,q){return bezig(async()=>{const P=S.own,e=pEnd(),[id]=await nieuwPt(ll,q.n,{ov:q.k});if(id===e)return;const l=await padLeg(e,id);zetE(id,l,true);P.plan.push(vl(l,1));HS=null;
  toast(`Naar ${ovSoort(q.k).toLowerCase()} ${q.n}: ${hm(l.t)} uur${l.tun?', met een stuk door een tunnel':''}.`)})}
 /* haltes in de buurt van het eind van je tocht: de vier die je het snelst bereikt */
-let HS=null;
+let HS=null,HSP=[];
+/* ---- waar de bus rijdt: de lijn uit OpenStreetMap (Overpass, open en zonder sleutel), pas opgehaald als je tocht bij een halte eindigt.
+   We zoeken een lijn (route=bus/train) die bij jouw halte stopt en daarna het dichtst bij je auto (of het begin) komt,
+   en nemen het stuk van de lijn tussen instappen en uitstappen. Geen dienstregeling: daarvoor blijft de link naar Google Maps. ---- */
+const BR={},OVP='https://overpass-api.de/api/interpreter';
+const brKey=(E,d)=>E.la.toFixed(4)+','+E.lo.toFixed(4)+'>'+d.la.toFixed(3)+','+d.lo.toFixed(3);
+function naai(W){let L=[];for(const w0 of W){let w=w0;if(!L.length){L=w.slice();continue}const e=L[L.length-1],b0=L[0];
+  const d=[kmd(e,w[0]),kmd(e,w[w.length-1]),kmd(b0,w[0]),kmd(b0,w[w.length-1])],m=Math.min(...d);
+  if(m===d[0])L.push(...w.slice(1));else if(m===d[1])L.push(...w.slice().reverse().slice(1));else if(m===d[2]){L.reverse();L.push(...w.slice(1))}else{L.reverse();L.push(...w.slice().reverse().slice(1))}}return L}
+function busRit(E,doel){const k=brKey(E,doel);if(BR[k])return BR[k];BR[k]={st:'laden'};
+ (async()=>{const q=`[out:json][timeout:25];(node(around:80,${E.la},${E.lo})[highway=bus_stop];node(around:80,${E.la},${E.lo})[public_transport];node(around:150,${E.la},${E.lo})[railway~"^(station|halt|stop)$"];)->.s;rel(bn.s)[type=route][route~"^(bus|trolleybus|train|light_rail|tram)$"];out geom;`;
+  const r=await fetch(OVP,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw new Error(r.status);
+  const j=await r.json(),ver=kmd([E.la,E.lo],[doel.la,doel.lo]);let best=null;
+  for(const R of j.elements||[]){if(R.type!=='relation')continue;const St=R.members.filter(m=>m.type==='node'&&/^(stop|platform)/.test(m.role||'')&&isFinite(m.lat)).map(m=>[m.lat,m.lon]);if(St.length<2)continue;
+   let i0=-1,d0=1e9;St.forEach((p,i)=>{const d=kmd(p,[E.la,E.lo]);if(d<d0){d0=d;i0=i}});if(d0>.3)continue;
+   let i1=-1,d1=1e9;for(let i=i0+1;i<St.length;i++){const d=kmd(St[i],[doel.la,doel.lo]);if(d<d1){d1=d;i1=i}}
+   if(i1<0||d1>ver-.3)continue;if(!best||d1<best.d1)best={R,St,i0,i1,d1}}
+  if(!best){BR[k]={st:'geen'};return}
+  const L=naai(best.R.members.filter(m=>m.type==='way'&&m.geometry?.length>1&&!/platform/.test(m.role||'')).map(m=>m.geometry.map(p=>[p.lat,p.lon])));
+  const ni=(p,f=0)=>{let b=f,bd=1e9;for(let i=f;i<L.length;i++){const d=kmd(L[i],p);if(d<bd){bd=d;b=i}}return b},a=ni(best.St[best.i0]),b=ni(best.St[best.i1],a),U=best.St[best.i1];
+  let un='';try{un=(await PathRouter.stops([U[1],U[0]],.25))[0]?.n||''}catch(e){}
+  const T=best.R.tags||{};BR[k]={st:'ok',ref:T.ref||'',nm:T.name||'',van:T.from||'',naar:T.to||'',soort:/train|rail/.test(T.route)?'trein':'bus',uit:{la:U[0],lo:U[1],n:un},g:L.slice(a,b+1).flat(),lopen:best.d1}
+ })().catch(e=>{console.warn('buslijn',e);BR[k]={st:'fout'}}).finally(()=>{ppanel();maps.m2?.paint()});
+ return BR[k]}
+const doelVan=P=>P.park?{la:P.park[0],lo:P.park[1],auto:1}:D.huts[P.start];
+function busHtml(E,P){const doel=doelVan(P);if(!E?.ov||!doel||kmd([E.la,E.lo],[doel.la,doel.lo])<.3)return '';const B=busRit(E,doel),w=doel.auto?'je auto':esc(D.huts[P.start].n);
+ if(B.st==='laden')return '<p class="mute bl">Buslijn zoeken in OpenStreetMap…</p>';
+ if(B.st!=='ok')return `<p class="mute bl">${B.st==='geen'?'In OpenStreetMap vind ik geen lijn die van deze halte naar '+w+' rijdt.':'De buslijn kon ik niet ophalen.'} Kijk in de reisplanner.</p>`;
+ const lijn=[B.soort==='trein'?'Trein':'Bus',B.ref].filter(Boolean).join(' '),r=B.van&&B.naar?` (${esc(B.van)} – ${esc(B.naar)})`:B.nm?` (${esc(B.nm)})`:'';
+ return `<p class="bl">${ovI(B.soort)} <b>${esc(lijn)}</b>${r}: instappen bij <b>${esc(E.n)}</b>, uitstappen bij <b>${esc(B.uit.n||'de halte bij '+w)}</b>${B.lopen>.05?`, dan ${B.lopen<1?nm(Math.round(B.lopen*100)*10)+' m':nm(B.lopen,1)+' km'} lopen naar ${w}`:''}. <span class="mute">Lijn uit OpenStreetMap, zonder dienstregeling.</span></p>`}
 function haltes(){return bezig(async()=>{const e=pEnd(),E=D.huts[e];HS={e,L:[],bezig:1};ppanel();
  const L=(await PathRouter.stops([E.lo,E.la],8)).filter(q=>q.d>.1).slice(0,7),uit=[];
  for(const q of L){try{const [id]=await nieuwPt({lat:q.la,lng:q.lo},q.n,{ov:q.k});if(id===e)continue;const l=await padLeg(e,id);uit.push({q,id,l})}catch(x){}}
- uit.sort((a,b)=>a.l.t-b.l.t);HS={e,L:uit.slice(0,4)};if(!uit.length)toast('Ik vind geen bushalte of station binnen 8 km dat je over de paden of langs de weg bereikt.')})}
+ uit.sort((a,b)=>a.l.t-b.l.t);HS={e,L:uit.slice(0,4)};if(HS.L.length&&maps.m2)maps.m2.fit(bounds([...HS.L.map(o=>o.l.g),[E.la,E.lo]]),padK);if(!uit.length)toast('Ik vind geen bushalte of station binnen 8 km dat je over de paden of langs de weg bereikt.')})}
 const kiesHalte=k=>{const o=HS?.L[k];if(!o||HS.e!==pEnd())return;zetE(o.id,o.l,true);S.own.plan.push(vl(o.l,1));HS=null;save();ppanel();maps.m2?.paint();fitT()};
 /* klik op een hut zonder standaardroute erheen, of Over de paden in de pop-up */
 function naarHut(b){return bezig(async()=>{const l=await padLeg(pEnd(),b);S.own.plan.push(vl(l,0));selH=null;toast(l.cl?'Terug over de beklimming naar '+D.huts[b].n+'.':'Hier is geen standaardroute, dus ik heb hem over de paden berekend.')})}
@@ -784,10 +816,10 @@ function dal(){return bezig(async()=>{const P=S.own,e=pEnd(),E=D.huts[e],L=(awai
 /* bus en trein: we rekenen zelf geen dienstregeling uit; de link opent de reisplanner van Google Maps */
 const gmOV=(o,d)=>'https://www.google.com/maps/dir/?api=1'+(o?'&origin='+o.la.toFixed(5)+','+o.lo.toFixed(5):'')+'&destination='+d.la.toFixed(5)+','+d.lo.toFixed(5)+'&travelmode=transit';
 /* terug naar het dal: de haltes die je het snelst bereikt, of het dichtstbijzijnde dorp */
-function dalHtml(P,e){const E=D.huts[e];if(E?.ov){const pk=P.park&&kmd([E.la,E.lo],P.park)<.3;return `<p class="hsk">${ovI(E.ov)} Je tocht eindigt bij ${ovSoort(E.ov).toLowerCase()} <b>${esc(E.n)}</b>.${pk?' Je auto staat vlakbij.':''}</p>`}
+function dalHtml(P,e){const E=D.huts[e];if(E?.ov){const pk=P.park&&kmd([E.la,E.lo],P.park)<.3;return `<p class="hsk">${ovI(E.ov)} Je tocht eindigt bij ${ovSoort(E.ov).toLowerCase()} <b>${esc(E.n)}</b>.${pk?' Je auto staat vlakbij.':''}</p>${busHtml(E,P)}`}
  const H=HS&&HS.e===e?HS:null;
  if(H?.bezig)return '<p class="mute" style="margin:0;font-size:14px">Haltes in de buurt zoeken…</p>';
- if(H&&H.L.length)return `<div class="hls">${H.L.map((o,k)=>`<button data-hs="${k}">${ovI(o.q.k)}<span><b>${esc(o.q.n)}</b><small>${hm(o.l.t)} uur lopen, ${nm(o.l.km,1)} km, ↓ ${nm(o.l.dn)} m${o.l.wg?`, ${nm(o.l.wg,1)} km langs de weg`:''}${o.l.tun?`, ${nm(o.l.tun*1000)} m door een tunnel`:''}</small></span></button>`).join('')}</div><button class="lnk" id="pdal">Liever naar het dichtstbijzijnde dorp</button>`;
+ if(H&&H.L.length)return `<div class="hls">${H.L.map((o,k)=>`<button data-hs="${k}"><i class="hsn">${k+1}</i><span><b>${ovI(o.q.k)} ${esc(o.q.n)}</b><small>${hm(o.l.t)} uur lopen, ${nm(o.l.km,1)} km, ↓ ${nm(o.l.dn)} m${o.l.wg?`, ${nm(o.l.wg,1)} km langs de weg`:''}${o.l.tun?`, ${nm(o.l.tun*1000)} m door een tunnel`:''}</small></span></button>`).join('')}</div><button class="lnk" id="pdal">Liever naar het dichtstbijzijnde dorp</button>`;
  if(isPt(e))return '<p class="mute" style="margin:0;font-size:14px">Je tocht eindigt al op een plek op de kaart.</p>';
  return `<div class="acts"><button class="b p" id="phs">Naar een bushalte of station</button><button class="b" id="pdal">Naar het dorp</button></div><p class="mute" style="margin:0;font-size:13px">Je kunt ook op de kaart op een halte klikken (${ovI('bus')} vanaf zoom 13).</p>`}
 const ovHtml=(a,b,P)=>{const pk=P?.park&&{la:P.park[0],lo:P.park[1],n:'je auto'},doel=pk||a,ov=b?.ov;return `<div class="tov"><h3>Met bus of trein</h3><ul>${ov&&kmd([b.la,b.lo],[doel.la,doel.lo])>.3?`<li><a href="${gmOV(b,doel)}" target="_blank" rel="noopener"><b>Van ${esc(b.n)} terug naar ${pk?'je auto':esc(a.n)}</b></a></li>`:''}<li><a href="${gmOV(null,a)}" target="_blank" rel="noopener">Naar het begin: ${esc(a.n)}</a></li>${!ov&&kmd([a.la,a.lo],[b.la,b.lo])>.3?`<li><a href="${gmOV(b,doel)}" target="_blank" rel="noopener">Terug van ${esc(b.n)} naar ${pk?'je auto':esc(a.n)}</a></li>`:''}</ul><p class="mute" style="font-size:13px">Opent de reisplanner van Google Maps. Kijk ook of de liften en bussen rijden: veel rijden alleen in het seizoen.</p></div>`};
@@ -823,6 +855,17 @@ function own(P=S.own){if(!P.start||!P.plan.length)return null;const k=JSON.strin
  const c=D.huts[P.start],d=t=>{const h=D.huts[t.R[0].a];return Math.hypot(h.la-c.la,(h.lo-c.lo)*.7)},m=[...D.tours].sort((a,b)=>d(a)-d(b))[0].m;
  const t={id:'eigen-'+P.id,n:tNaam(P),d:`Zelf gemaakt op de kaart, vanaf ${c.n}.`,R,L:R,X:XX,k:'',m,park:P.park,eigen:1};OC.set(P.id,{k,t});return t}
 
+/* voorgestelde haltes (genummerd, met de looproute), en de bus van je halte tot waar je uitstapt, dan lopen naar je auto */
+function ovTeken(g,m,P,st,Z){HSP=[];const e=st&&pEnd();
+ if(st&&HS&&HS.e===e&&HS.L?.length){HS.L.forEach((o,k)=>{o.q_=o.q_||pts(o.l.g);g.setLineDash([2,6]);m.line(g,o.q_,'#12794a',3.5,.9,'#fff');g.setLineDash([])});
+  HS.L.forEach((o,k)=>{const h=D.huts[o.id],q=m.px(hq(h));HSP.push([q[0],q[1],k]);g.beginPath();g.arc(q[0],q[1],12,0,7);g.fillStyle=OVC[o.q.k]||OVC.bus;g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();
+   g.fillStyle='#fff';g.font='800 14px "Rethink Sans",sans-serif';g.textAlign='center';g.fillText(String(k+1),q[0],q[1]+5);g.textAlign='left';
+   const t=o.q.n;g.font='700 13px "Rethink Sans",sans-serif';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(t,q[0]+16,q[1]+5);g.fillStyle='#12321f';g.fillText(t,q[0]+16,q[1]+5)});return}
+ const T=st?P:Z;if(!T?.start||!T.plan.length)return;const E=D.huts[ref(T.plan[T.plan.length-1]).b],doel=doelVan(T);if(!E?.ov||!doel)return;const B=BR[brKey(E,doel)];if(B?.st!=='ok')return;
+ B.q=B.q||pts(B.g);m.line(g,B.q,OVC[B.soort],6,.95,'#fff');
+ const u=m.px([X(B.uit.lo),Y(B.uit.la)]),d=m.px([X(doel.lo),Y(doel.la)]);if(B.lopen>.05){g.setLineDash([3,7]);g.beginPath();g.moveTo(u[0],u[1]);g.lineTo(d[0],d[1]);g.lineWidth=2.5;g.strokeStyle='#1467c4';g.stroke();g.setLineDash([])}
+ const c=OVI[B.soort]||(OVI[B.soort]=(()=>{const im=new Image();im.src=ovU(B.soort);im.onload=()=>m.paint();return im})());if(c.complete)g.drawImage(c,u[0]-11,u[1]-11,22,22);
+ const t='Uitstappen'+(B.uit.n?': '+B.uit.n:'');g.font='700 13px "Rethink Sans",sans-serif';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(t,u[0]+15,u[1]+5);g.fillStyle='#12321f';g.fillText(t,u[0]+15,u[1]+5)}
 function drawMap(g,m){
  const W=m.el.clientWidth,H=m.el.clientHeight,vrij=(bx,w,h,q)=>q.find(q=>q[0]>2&&q[0]+w<W-2&&!bx.some(d=>q[0]<d[0]+d[2]&&d[0]<q[0]+w&&q[1]<d[1]+d[3]&&d[1]<q[1]+h));
  const P=S.own,st=P.start,cd=AM?[]:cands(),eind=st&&pEnd(),Z=!st&&zT(),mijn=own()||(Z?own(Z):null),tH=new Set(st?[st,...P.plan.map(x=>ref(x).b)]:Z?[Z.start,...Z.plan.map(x=>ref(x).b)]:[]),cH=new Map(cd.map(c=>[c.b,c])),dim=!!st;
@@ -842,7 +885,7 @@ function drawMap(g,m){
    const a=g.globalAlpha;if(!OKH.has(i))g.globalAlpha=a*.3;hutDot(g,p,HROOD,r);g.globalAlpha=a}g.globalAlpha=1}
   tocht(3);pk();return}
  const hr=hutR(m);
- tocht(5);
+ tocht(5);ovTeken(g,m,P,st,Z);
  for(const c of [...cd].sort((a,b)=>(a.b===hov)-(b.b===hov))){const on=hov===c.b,v=c.l.length>1;if(v&&!on)continue;for(const l of c.l){const x=ref(l);x.q=x.q||pts(x.g);m.line(g,x.q,on?'#14273b':'#fff',on?11:9,c.ok?(v&&!on?.5:1):.6);m.line(g,x.q,TC[rT(x)],on?6:5,c.ok?(v&&!on?.5:1):.6)}}
  const bx=[],lb=[],eerst=[];
  for(const [i,h] of Object.entries(D.huts)){if(!zie(i)&&!tH.has(i)&&!cH.has(i))continue;const p=m.px(hq(h));if(p[0]<-20||p[1]<-20||p[0]>W+20||p[1]>H+20)continue;
@@ -854,6 +897,7 @@ function drawMap(g,m){
  /* hutnamen vanaf z10.5, zoals op de echte kaart */
  eerst.forEach(zet);if(m.v.s>512*2**10.5){lb.forEach(([p,s])=>zet([p,s,700,HL]))}tochtX();pk();if(AM)drawAct(g,m)}
 function clickMap(p,m){
+ if(HSP.length&&S.own.start){const h=HSP.find(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<16);if(h){kiesHalte(h[2]);return}}
  if(AM){const k=hitAct(p,m);if(k)pick(k);return}
  if(pMode&&S.own.start&&m.v.s>near){const pa=pAt(m,p);S.own.park=pa?[+pkLL(pa).lat.toFixed(5),+pkLL(pa).lng.toFixed(5)]:unpx(m,p);if(pa)S.own.pkn=(pa.properties.n||'Parkeerplaats')+', '+pkInfo(pa.properties);else delete S.own.pkn;pMode=false;m.c.style.cursor='';save();ppanel();m.paint();toast('Parkeerplaats aangegeven.');return}
  if(m.v.s<=near){m.zoom(Math.max(2,near*1.6/m.v.s),p);return}
@@ -977,10 +1021,10 @@ function zienHtml(Z,dicht){const t=own(Z),i=info(t),H=huts(t),rg=[...new Set(H.m
  <p class="sl"><span><b>${i.n}</b> ${i.n===1?'dag':'dagen'}</span><span><b>${nm(i.km)}</b> km</span><span><b>${hm(i.t)}</b> uur</span><span>↑ <b>${nm(i.up)}</b> m</span><span>↓ <b>${nm(i.dn)}</b> m</span><span>${chip(i.T)}</span><span>hoogste punt <b>${nm(Math.max(i.hi,...H.map(h=>D.huts[h].e||0)))}</b> m</span><span>hutten <b>${cst(t)}</b></span></p>
  ${vl?`<p class="cfs">${vl}</p>`:''}
  <ol class="pd zv"><li><span class="nr">Start</span><div><b>${esc(hn(Z.start).n)}</b><small>${Z.park?'P '+pkTekst(Z):nm(D.huts[Z.start].e||0)+' m'}</small></div><span></span></li>${dg.join('')}</ol>
- ${(()=>{const E=D.huts[t.L[t.L.length-1].b];if(!E?.ov)return '';const doel=Z.park?{la:Z.park[0],lo:Z.park[1]}:D.huts[Z.start];return `<p class="hsk">${ovI(E.ov)} Eindigt bij ${ovSoort(E.ov).toLowerCase()} <b>${esc(E.n)}</b>. ${kmd([E.la,E.lo],[doel.la,doel.lo])<.3?(Z.park?'Je auto staat vlakbij.':''):`<a href="${gmOV(E,doel)}" target="_blank" rel="noopener">Met de ${E.ov==='trein'?'trein':'bus'} terug naar ${Z.park?'je auto':esc(D.huts[Z.start].n)}</a>`}</p>`})()}
+ ${(()=>{const E=D.huts[t.L[t.L.length-1].b];if(!E?.ov)return '';const doel=Z.park?{la:Z.park[0],lo:Z.park[1]}:D.huts[Z.start];return `<p class="hsk">${ovI(E.ov)} Eindigt bij ${ovSoort(E.ov).toLowerCase()} <b>${esc(E.n)}</b>. ${kmd([E.la,E.lo],[doel.la,doel.lo])<.3?(Z.park?'Je auto staat vlakbij.':''):`<a href="${gmOV(E,doel)}" target="_blank" rel="noopener">Met de ${E.ov==='trein'?'trein':'bus'} terug naar ${Z.park?'je auto':esc(D.huts[Z.start].n)}</a>`}</p>${busHtml(E,Z)}`})()}
  <div class="acts"><button class="b p" data-bw="${Z.id}">Bewerken</button><button class="b" data-ov="${Z.id}">Tochtoverzicht</button></div>
  <div class="lnks"><button class="lnk" data-exp="${Z.id}">Exporteren naar een bestand</button><button class="lnk" id="pdel">Tocht verwijderen</button></div>`}
-function ppanel(){queueMicrotask(schuif);queueMicrotask(fijnTocht);const el=$('pl');if(!el||!D)return;npop();queueMicrotask(liftSug);const P=S.own,st=P.start,N=S.tochten.filter(T=>T.start);el.classList.toggle('dicht',!S.po);$('k').classList.toggle('po',!!S.po);
+function ppanel(){queueMicrotask(schuif);queueMicrotask(lZie);queueMicrotask(fijnTocht);const el=$('pl');if(!el||!D)return;npop();queueMicrotask(liftSug);const P=S.own,st=P.start,N=S.tochten.filter(T=>T.start);el.classList.toggle('dicht',!S.po);$('k').classList.toggle('po',!!S.po);
  const som=t=>{const i=info(t);return `${i.n} ${i.n===1?'dag':'dagen'}, ${nm(i.km)} km`};
  if(!S.po){const t=own();el.innerHTML=`<button class="pil" id="po" aria-expanded="false"><span>${st?`<b>${esc(tNaam(P))}</b><small>${t?som(t)+'. Kies de volgende hut.':'Kies de eerste hut.'}</small>`:`<b>Mijn tochten${N.length?' ('+N.length+')':''}</b><small>${zT()?esc(tNaam(zT()))+' bekijken':selP?(selP.pk?'Parkeerplaats':'Plek op de kaart')+' gekozen':selT&&TOPS?.[selT]?'▲ '+esc(TOPS[selT].n)+' gekozen':selH?esc(D.huts[selH].n)+' gekozen':N.length?'Open een tocht, of klik op een hut voor een nieuwe.':'Nog leeg. Klik op een hut om te beginnen.'}</small>`}</span></button>`;return}
  const dicht='<button class="kn" id="po" aria-expanded="true" aria-label="Paneel inklappen">−</button>';
@@ -1278,7 +1322,7 @@ function echt(d,H,R,I,E){const HM={},kort=v=>Math.round(v*1e5)/1e5;
   for(const r of d.routes){r.a=naar[r.a]||r.a;r.b=naar[r.b]||r.b;const k=r.a<r.b?r.a+'|'+r.b:r.b+'|'+r.a;if(r.a===r.b||zag.has(k))r.dub=1;else zag.add(k)}
   d.naar=naar}
  d.dots=[]}
-window.__BASE=ROOT;window.__schets={maps,S,importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
+window.__BASE=ROOT;window.__schets={maps,S,get HSP(){return HSP},get BR(){return BR},importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
 Promise.all(['data.json','parkeren.json','doen.json',ROOT+'huts.json',ROOT+'routes.json',ROOT+'est.json'].map(u=>fetch(u).then(r=>r.json())).concat(fetch(ROOT+'info.json').then(r=>r.json()).catch(()=>({})))).then(([d,pk,dn,eh,er,ee,ei])=>{echt(d,eh,er,ei,ee);D=d;D.park=pk;D.doen=dn;D.tours.forEach(t=>{t.R=t.L;t.L=heel(t.R)});D.pd=[];for(let i=0;i<d.dots.length;i+=2)D.pd.push([X(d.dots[i+1]),Y(d.dots[i])]);
  D.routes.forEach((r,i)=>{if(r.dub)return;(ADJ[r.a]??=[]).push([i,1]);(ADJ[r.b]??=[]).push([i,0])});for(const [w,k] of Object.entries(D.naar||{}))ADJ[w]=ADJ[k]||[]; // een opgeslagen tocht die bij de weggelaten dubbele hut eindigt, gaat verder vanaf de andere
  for(const [id,o] of Object.entries(S.pts))addPt(id,o);

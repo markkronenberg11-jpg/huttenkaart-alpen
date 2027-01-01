@@ -23,6 +23,14 @@
   - Op de kaart klikken op de halte Stausee loopt erheen, met een waarschuwing voor de tunnels.
   - De andere 71 controles slagen nog.
 
+- **Tweede ronde** (Victor):
+  - **P's en haltes alleen als je ze nodig hebt:** zolang je nog geen route hebt, of als je een parkeerplaats aangeeft (`nodig()`). De filterschakelaars werken daarbovenop.
+  - **Voorgestelde haltes op de kaart:** genummerd (1–4, net als in de lijst), met de looproute erheen als stippellijn. De kaart zoomt erop in, en je kiest ze ook met een klik op de kaart.
+  - **Waar de bus rijdt:** eindigt de tocht bij een halte, dan haalt de schets uit OpenStreetMap (Overpass API, open en zonder sleutel) de lijnen op die daar stoppen. Hij neemt de lijn die daarna het dichtst bij je auto komt, of bij het begin.
+  - Op de kaart staat het stuk van instappen tot uitstappen, met een bordje "Uitstappen: …" en een stippellijn naar je auto. In het paneel staat bijvoorbeeld: "Bus 4102 (Schlegeis, Stausee – Mayrhofen, Bahnhof): instappen bij Abzw. Gh Breitlahner, uitstappen bij Mayrhofen, Umfahrungsstraße Spar, dan 420 m lopen naar je auto."
+  - Er is geen dienstregeling; daarvoor blijft de link naar Google Maps.
+  - Overpass wordt alleen gevraagd als een tocht bij een halte eindigt, één keer per halte en bestemming.
+
 ## Voorstellen en open vragen
 - Moet de echte kaart ook langs de weg mogen lopen (optie `weg` in `router.js`)? Zie issue #73.
 - Er is geen dienstregeling: de link gaat naar Google Maps. Een open bron met dienstregelingen zonder sleutel heb ik niet gevonden.
