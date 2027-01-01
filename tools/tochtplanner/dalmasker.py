@@ -1,7 +1,7 @@
 # Kaart van "niet in de bergen" voor de willekeurige tochten: dorpen, weiden en akkers, en de vlakke dalbodem.
 # python3 tools/tochtplanner/dalmasker.py    (na dal.js: gebruikt de tegels in /tmp/w/tegels en de plaatsen uit ov_extract.py)
 # -> /tmp/w/tocht/masker.bin: één byte per vakje van ongeveer 50 m (64 x 64 per z13-tegel, vanaf tegel X0,Y0, NX tegels breed)
-#    bit 1 = dorp, 2 = weide, akker of wijngaard onder 1700 m, 4 = dalbodem onder 2000 m (hooguit 80 m boven het laagste punt binnen 1,5 km)
+#    bit 1 = dorp, 2 = weide, akker of wijngaard onder 1700 m, 4 = dalbodem onder 1500 m, of tot 2000 m bij een dorp (hooguit 80 m boven het laagste punt binnen 1,5 km)
 import glob,json,math,os,pickle
 from multiprocessing import Pool
 import numpy as np,mapbox_vector_tile as mvt
@@ -33,7 +33,7 @@ if __name__=='__main__':
         for x,y,h in P.imap_unordered(hoogte,[f for f in glob.glob(T+'d11_*') if os.path.getsize(f)],8):
             r,c=(y*4-Y0)*S,(x*4-X0)*S;a,b=max(0,r),max(0,c);e,f=min(NY*S,r+256),min(NX*S,c+256)
             if a<e and b<f:H[a:e,b:f]=h[a-r:e-r,b-c:f-c]
-    V=minimum_filter(H,size=61);M[(H>=1700)&(M>=2)]&=1;M[(H<2000)&(H-V<80)]|=4 # ook hoge dalen zoals bij Vent of Livigno
+    V=minimum_filter(H,size=61);M[(H>=1700)&(M>=2)]&=1;vloer=H-V<80;M[(H<1500)&vloer]|=4
     # ook een cirkel rond de naam van een dorp of gehucht, want niet elk dorp is als bebouwd ingetekend
     R={'city':600,'town':500,'village':350,'suburb':350,'hamlet':200};n=0
     for f in glob.glob('/tmp/w/data/ov_*.pkl'):
@@ -41,4 +41,8 @@ if __name__=='__main__':
             r=math.radians(la);c=int(((lo+180)/360*8192-X0)*S);q=int(((1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*8192-Y0)*S);k=max(1,round(R[s]/(4891.97*math.cos(r)/S)))
             if k<c<NX*S-k and k<q<NY*S-k:
                 yy,xx=np.ogrid[-k:k+1,-k:k+1];M[q-k:q+k+1,c-k:c+k+1][(xx*xx+yy*yy)<=k*k]|=1;n+=1
+    # hoge dalen (1500 tot 2000 m) tellen alleen mee waar mensen wonen, zoals bij Vent of Livigno: binnen 1,5 km van een dorp of gehucht.
+    # Een leeg gletsjerdal, zoals achter La Bérarde, is gewoon hooggebergte.
+    from scipy.ndimage import maximum_filter
+    M[(H>=1500)&(H<2000)&vloer&(maximum_filter(M&1,size=61)>0)]|=4
     M.tofile('/tmp/w/tocht/masker.bin');json.dump(dict(X0=X0,Y0=Y0,NX=NX,NY=NY,S=S),open('/tmp/w/tocht/masker.json','w'));print(M.shape,n,'plaatsen; dorp %.1f%%, weide %.1f%%, dalbodem %.1f%%'%tuple(100*np.mean(M&b>0) for b in(1,2,4)))

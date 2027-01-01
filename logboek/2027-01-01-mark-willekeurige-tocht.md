@@ -8,7 +8,7 @@
 - **`zoek.js`:** maakt kettingen van hutten uit `routes.json` en gooit weg wat niet aan de eisen voldoet. De rest krijgt een score:
   - meer punten voor een rondje of hoefijzer, ruimte binnen de lijn, gelijke dagen en lopen hoog in de bergen;
   - minder punten voor een stuk dubbel, een zware eerste dag, lang in de bus, overstappen, asfalt, hutten in lage heuvels en hutten die alleen op aanvraag slaapplaatsen hebben.
-- **Echt in de bergen, bij elk niveau:** van elke route is gemeten hoeveel er door een dorp, een lage weide of de dalbodem gaat, ook in hoge dalen tot 2000 m (`dalmasker.py`). De grenzen staan bij `BERG` en `BERG5` in `zoek.js`. Bij T2 tot T4 hoogstens 1,2 km dal per dag tussen hutten, 3 km op de eerste en laatste dag, en 4 km dal plus asfalt in een tocht van 5 dagen. Bij T5 is dat 1,2, 2,5 en 3,5 km. Ook km onder 1500 m zijn begrensd. Wat binnen die grenzen valt, kost nog punten.
+- **Echt in de bergen, bij elk niveau:** van elke route is gemeten hoeveel er door een dorp, een lage weide of de dalbodem gaat, ook in hoge dalen tot 2000 m (`dalmasker.py`). De grenzen staan bij `BERG` en `BERG5` in `zoek.js`. Bij T2 tot T4 hoogstens 1,2 km dal per dag tussen hutten, 3 km op de eerste en laatste dag, en 4 km dal plus asfalt in een tocht van 5 dagen. Bij T5 en T6 mag een dag tussen hutten 2,2 km dal hebben en de eerste en laatste dag 3,2 km, maar in totaal hoogstens 3,5 km. Dalen boven 1500 m tellen alleen mee binnen 1,5 km van een dorp of gehucht, dus een leeg gletsjerdal niet. Ook km onder 1500 m zijn begrensd. Wat binnen die grenzen valt, kost nog punten.
 - **Niveau bepaalt de hele tocht:** techniek, uren, hoogtemeters en hoogte samen (`NIV` in `zoek.js`). Kies je een niveau, dan gaan de uren per dag mee; die kun je daarna zelf aanpassen. Gemeten bij de beste tochten, per dag:
 
   | Niveau | Uren | Omhoog | Hoogste punt van de tocht |
@@ -20,6 +20,8 @@
 
 - **T5 is alpineren:** gletsjers en klettersteigen gaan vanzelf aan (je kunt ze uitzetten). Minstens de helft van de dagen tussen de hutten duurt 7 tot 10 uur. Bij de tocht staat op welke dagen een gletsjer of klettersteig zit en welke uitrusting je nodig hebt. Minstens de helft van de dagen is T4 of zwaarder, met minstens één dag T5, en je slaapt gemiddeld op minstens 1900 m. Een pad wordt nooit zwaarder dan de gekozen T.
 - **T6 is een eigen keuze:** boven de 3000 m, minstens één dag T6 en minstens 40% van de dagen T5 of zwaarder. Ongeveer even lang en hoog als T5, maar technischer. Bij de dag staat een waarschuwing.
+- **Bivak:** bij T5 en T6 kun je "Bivak mag" aanzetten (staat standaard uit). Bij die nacht staat dat er niemand is en dat je eten en een slaapzak meeneemt. De eerste en laatste nacht zijn nog altijd in een gewone hut, want van bivakken is de weg uit het dal niet berekend.
+- **Camptocamp:** 855 routes met een lijn bekeken, 423 bruikbaar (F tot en met PD+ en wandelen T2 tot T6). Dat gaf 242 nieuwe verbindingen tussen hutten (`camptocamp.py`). Alleen *routes* gebruikt (ODbL en CC BY-SA), geen *outings* (CC BY-NC-ND). Bij de tocht staat de bron met een link per dag. Gletsjers worden herkend met onze eigen gletsjerlaag.
 - **Dal naar hut:** 5037 beginpunten (bushaltes, stations en parkeerplaatsen) met ruim 17.000 wegen naar 2652 hutten. Bij elke hut horen ook de twee dichtstbijzijnde parkeerplaatsen, want die liggen vaak hoger dan de bus.
 - **Bus:** uit OpenStreetMap weten we of twee haltes een rechtstreekse lijn hebben. De reistijd is geschat op de afstand over de weg (30 km/u plus 5 minuten, en 20 minuten extra zonder rechtstreekse lijn). Taxi's en pendelbusjes tellen niet.
 - **Data:** `proef/willekeurige-tocht/d/`, 23 MB in 138 vakken. In `index.json` staat per vak of er bij elk niveau tochten zijn (`rang.js`), zodat de pagina daar het eerst zoekt. De pagina laadt alleen de vakken rond de tocht.
@@ -36,9 +38,9 @@
 - `stijl.js` is een kopie van `schets/stijl.js`. Verandert de kaartstijl, dan moet die hier ook mee.
 - Victor: dit raakt aan "Tocht vinden" in de schets en aan #27. Waar moet het later komen?
 
-- Door de strenge grenzen is er minder keuze. T5 van 3 dagen kan maar in een paar gebieden en T6 van 5 dagen in 5 startgebieden (in Frankrijk alleen rond La Grave, in Zwitserland geen). T5 van 5 dagen vonden we in 7 startgebieden, niet in Frankrijk. Daar ontbreken veel gletsjerroutes in OpenStreetMap, en rond de Mont Blanc loopt het begin of eind te lang door het dal.
-- Voorstel: gletsjerroutes aanvullen uit Camptocamp. De lijnen van *routes* vallen daar onder ODbL, net als OpenStreetMap; *outings* niet (die zijn CC BY-NC-ND). In een steekproef van 30 routes hadden er 9 een lijn.
-- Voorstel: bij T5 ook in bivakken slapen. In een proef gaf dat bij 5 dagen ongeveer twee keer zoveel tochten (210 in plaats van 104), ook in Frankrijk. Dan doet de pagina voorstellen.
+- Door de strenge grenzen is er minder keuze. T5 van 3 dagen kan maar in een paar gebieden en T6 van 5 dagen is er in 7 startgebieden (8 met bivak), T5 van 5 dagen in 9 (11 met bivak). In Frankrijk vonden we 21 T6-tochten van 4 tot 7 dagen, 34 met bivak; T5 lukt daar alleen met bivak (2). Daar ontbreken veel gletsjerroutes in OpenStreetMap, en rond de Mont Blanc loopt het begin of eind te lang door het dal.
+- Camptocamp is nu alleen gedaan rond de Mont Blanc en de Écrins. Andere gebieden toevoegen kan in `GEBIED` in `camptocamp.py`. De gewone huttenkaart kent deze routes nog niet.
+- De lijnen van Camptocamp zijn door gebruikers getekend en automatisch aan elkaar gekoppeld. Ze zijn niet stuk voor stuk nagekeken.
 
 ## Besloten
 - Mark: gebruikers kiezen zelf of ze terug willen komen bij het startpunt. Met de bus terug mag, maar niet te lang.
@@ -47,6 +49,7 @@
 - Mark: een tocht moet echt in de bergen liggen, bij elk niveau. De T is een indicatie van hoe zwaar de tocht is, geen bovengrens.
 - Mark: het verschil tussen de niveaus moet groot zijn. T5 is echt alpineren: gletsjers en klettersteigen horen er vanzelf bij, en een dag duurt doorgaans 7 tot 10 uur.
 - Mark: T5 nog strenger, en echt op het dal letten.
+- Mark: T6 als eigen keuze, bivak als keuze bij T5 en T6, en routes van Camptocamp toevoegen.
 
 ## Voor de volgende keer
 - Score bijstellen met wat Mark en Victor vinden, en daarna echte bustijden uit dienstregelingen (#70).
