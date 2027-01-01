@@ -6,4 +6,4 @@ if(isMainThread){const n=Math.max(1,require('os').cpus().length-1),K=Object.keys
  Promise.all([...Array(n)].map((_,i)=>new Promise((ok,nee)=>new Worker(__filename,{workerData:K.filter((_,j)=>j%n===i)}).on('message',o=>Object.assign(g,o)).on('error',nee).on('exit',ok)))).then(()=>{
   IX.g=g;fs.writeFileSync(M+'d/index.json',JSON.stringify(IX));console.log('vakken met een tocht (3 dagen T2-T5, 5 dagen T2-T5):',[...Array(8)].map((_,i)=>Object.values(g).filter(x=>x[i]).length).join(' '))})}
 else{const o={};for(const k of workerData){const z=T(T.rondom(k).filter(q=>q in IX.v).map(q=>JSON.parse(fs.readFileSync(M+`d/${q}.json`))));
- o[k]=[3,5].flatMap(dagen=>[2,3,4,5].map(t=>Math.round(z.zoek({...T.standaard,dagen,T:t},per[k],250).alle.reduce((m,x)=>Math.max(m,x.score),0))))}parentPort.postMessage(o)}
+ o[k]=[3,5].flatMap(dagen=>[2,3,4,5].map(t=>Math.round(z.zoek({...T.standaard,dagen,...T.niveau(t)},per[k],t===5?600:250).alle.reduce((m,x)=>Math.max(m,x.score),0))))}parentPort.postMessage(o)}

@@ -3,13 +3,16 @@
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),T=Tochtzoeker;
 const uur=t=>{const m=Math.round(t*12)*5;return (m/60|0)+':'+String(m%60).padStart(2,'0')},getal=n=>Math.round(n).toLocaleString('nl-NL'),km=n=>n.toFixed(1).replace('.',',');
 const LAND={AT:'Oostenrijk',CH:'Zwitserland',IT:'Italië',FR:'Frankrijk'};
-const TT={2:'Bergpaden, soms steil. Nergens zwaarder dan T2.',3:'Smalle, steile paden, soms met een kabel. Goede schoenen en geen hoogtevrees.',4:'Soms handen nodig, steil en open terrein. Meestal twee dagen T4, de rest is makkelijker.',5:'Klauteren in lastig terrein, alleen met ervaring. Minstens één dag T5 en verder veel T4.'};
+const TT={2:'Rustig: korte dagen over bergpaden, weinig klimmen.',3:'Stevig: smalle, steile paden en elke tocht komt boven de 2000 m.',4:'Zwaar: lange dagen, veel klimmen en soms handen nodig. Komt boven de 2400 m.',5:'Alpineren: boven de 2800 m, meestal 7 tot 10 uur per dag en klauteren. Gletsjers en klettersteigen kunnen erbij zitten, dus alleen met ervaring en uitrusting.'};
 $('Ts').innerHTML=[2,3,4,5].map(t=>`<label><input type="radio" name="T" value="${t}" id="T${t}"><span>T${t}</span></label>`).join('');
 // ---- eisen ----
 const LEEG={...T.standaard,waar:'alles',plek:''};let E={...LEEG};
-try{const o=JSON.parse(localStorage.getItem('wt-eisen2')||'{}');for(const k in E)if(typeof o[k]===typeof E[k])E[k]=o[k]}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('wt-eisen3')||'{}');for(const k in E)if(typeof o[k]===typeof E[k])E[k]=o[k]}catch(e){}
 function vul(){$('dagen').textContent=E.dagen;$('min1').disabled=E.dagen<=2;$('plus1').disabled=E.dagen>=9;$(E.rond?'rond1':'rond0').checked=true;$('busv').hidden=E.rond;const b=$('bus'+E.bus);if(b)b.checked=true;$('min').value=E.min;$('max').value=E.max;$('T'+E.T).checked=true;$('Tt').textContent=TT[E.T];$('gl').checked=E.gl;$('vf').checked=E.vf;$('waar').value=E.waar;$('zoekv').hidden=E.waar!=='plek'}
-function zet(o){Object.assign(E,o);if(E.min>E.max)E.min=E.max;vul();try{localStorage.setItem('wt-eisen2',JSON.stringify(E))}catch(e){}}
+// een ander niveau past ook de uren per dag aan; die kun je daarna zelf nog veranderen
+// bij T5 (alpineren) gaan gletsjer en klettersteig vanzelf aan, en daaronder weer uit
+const uren=t=>({min:T.NIV[t].uren[0],max:T.NIV[t].uren[1]}),bijT=(t,nu)=>({T:t,...uren(t),...(t===5||nu===5?{gl:t===5,vf:t===5}:{})});
+function zet(o){if(o.T&&o.T!==E.T)o={...bijT(o.T,E.T),...o};Object.assign(E,o);if(E.min>E.max)E.min=E.max;vul();try{localStorage.setItem('wt-eisen3',JSON.stringify(E))}catch(e){}}
 $('min1').onclick=()=>zet({dagen:Math.max(2,E.dagen-1)});$('plus1').onclick=()=>zet({dagen:Math.min(9,E.dagen+1)});
 $('f').addEventListener('change',e=>{const t=e.target;if(t.id==='plaats')return;if(t.id==='waar'){zet({waar:t.value});if(t.value==='plek')$('plaats').focus();return}
  if(t.name==='rond')zet({rond:t.value==='1'});else if(t.name)zet({[t.name]:+t.value});else if(t.type==='checkbox')zet({[t.id]:t.checked});else zet({[t.id]:+t.value})});
@@ -48,7 +51,7 @@ async function verras(){if(bezig)return;bezig=true;const kn=$('gaan'),was=kn.tex
  finally{bezig=false;kn.disabled=false;kn.textContent=was}}
 async function geen(gedaan){const vb=[],proef=[];const bij=(o,tx)=>proef.push([o,tx]);
  if(E.rond)bij({rond:false},'Niet terug bij het startpunt');else if(E.bus<60)bij({bus:60},'Tot 60 minuten in de bus');
- if(E.T>2)bij({T:E.T-1},'Makkelijker: niveau T'+(E.T-1));if(E.T<5)bij({T:E.T+1},'Zwaarder: niveau T'+(E.T+1));if(E.max<9)bij({max:E.max+1},`Tot ${E.max+1} uur lopen per dag`);if(E.min>2)bij({min:E.min-1},`Vanaf ${E.min-1} uur lopen per dag`);if(!E.gl)bij({gl:true},'Gletsjer mag');if(!E.vf)bij({vf:true},'Klettersteig mag');if(E.dagen>2)bij({dagen:E.dagen-1},`${E.dagen-1} dagen`);if(E.dagen<9)bij({dagen:E.dagen+1},`${E.dagen+1} dagen`);
+ if(E.T>2)bij(bijT(E.T-1,E.T),'Makkelijker: niveau T'+(E.T-1));if(E.T<5)bij(bijT(E.T+1,E.T),'Zwaarder: niveau T'+(E.T+1));const ur=uren(E.T);if(E.min!==ur.min||E.max!==ur.max)bij(ur,`${ur.min} tot ${ur.max} uur lopen per dag, passend bij T${E.T}`);if(E.max<10)bij({max:E.max+1},`Tot ${E.max+1} uur lopen per dag`);if(E.min>2)bij({min:E.min-1},`Vanaf ${E.min-1} uur lopen per dag`);if(!E.gl)bij({gl:true},'Gletsjer mag');if(!E.vf)bij({vf:true},'Klettersteig mag');if(E.dagen>2)bij({dagen:E.dagen-1},`${E.dagen-1} dagen`);if(E.dagen<9)bij({dagen:E.dagen+1},`${E.dagen+1} dagen`);
  for(const [o,tx] of proef){await adem();if(gedaan.slice(0,3).some(([z,s])=>z.zoek({...E,...o},s,150).alle.length))vb.push([o,tx])}
  if(E.waar!=='alles')vb.push([{waar:'alles'},'In de hele Alpen zoeken']);
  const u=$('uit');u.innerHTML=`<h2>Geen tocht gevonden</h2><p>Hier past niets bij al je eisen samen. ${vb.length?'Dit kun je proberen:':'Verander een paar eisen en probeer het opnieuw.'}</p><div class="tips">${vb.map((v,i)=>`<button type="button" data-i="${i}">${v[1]}</button>`).join('')}</div>`;
@@ -60,13 +63,16 @@ const moeil=d=>(d.T?'T'+d.T:'moeilijkheid onbekend')+(d.T&&d.onb/d.km>.3?' (deel
 const code=t=>['@'+P[t.s].la+','+P[t.s].lo,...t.d.map((d,i)=>i===t.d.length-1?'~@'+P[t.e].la+','+P[t.e].lo:(i&&d.st.length===1?'':'~')+d.b)].join('|');
 const rij=a=>a.length>1?a.slice(0,-1).join(', ')+' en '+a[a.length-1]:a[0];
 const niveau=t=>{const top=t.T,op=T=>t.d.map((d,i)=>d.T===T?i+1:0).filter(Boolean),z=(T,a)=>`T${T} op dag ${rij(a)}`,b=op(top-1);return top?`Zwaarste stukken: ${z(top,op(top))}${top>3&&b.length?', '+z(top-1,b):''}.`:''};
+// waar zit een gletsjer of klettersteig, en wat heb je daar nodig?
+const dagen=(t,k)=>t.d.map((d,i)=>d[k]?i+1:0).filter(Boolean);
+const alpien=t=>{const g=dagen(t,'gl'),v=dagen(t,'vf');return g.length||v.length?`<div class="let" id="alpien">${g.length?`<p><b>Gletsjer op dag ${rij(g)}.</b> Je hebt touw, gordel, stijgijzers en ervaring nodig, of een gids.</p>`:''}${v.length?`<p><b>Klettersteig op dag ${rij(v)}.</b> Je hebt een klettersteigset, gordel en helm nodig.</p>`:''}</div>`:''};
 function toon(){const b=lijst[nr],t=b.t;P=b.P;huidig=t;sel=-1;const naam={rond:'Rondje',hoef:'Hoefijzer',lijn:'Van A naar B'}[t.vorm],tel=k=>{const c={};for(const h of t.hutten)c[P[h][k]]=(c[P[h][k]]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a])},[l0,...ld]=E.waar.startsWith('l:')?[E.waar.slice(2),...tel('l').filter(l=>l!==E.waar.slice(2))]:tel('l'),r0=E.waar.startsWith('r:')?E.waar.slice(2):tel('r').find(r=>t.hutten.some(h=>P[h].r===r&&P[h].l===l0)),gebied=[r0,LAND[l0]].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', ')+(ld.length?', deels in '+ld.map(l=>LAND[l]||P[t.hutten.find(h=>P[h].l===l)].r).join(' en '):''),park=P[t.s].k==='p';
  const terug=t.s===t.e?`<p>Je begint en eindigt bij ${esc(P[t.s].n)}.${park?' Dit is een parkeerplaats: reken op de auto.':''}</p>`:
   `<div class="let"><p><b>Terug met de bus of trein: ongeveer ${t.bus} minuten</b>, van ${esc(P[t.e].n)} naar ${esc(P[t.s].n)}. ${t.recht?'Er is een rechtstreekse lijn volgens OpenStreetMap.':'Waarschijnlijk moet je overstappen.'} De tijd is een schatting; kijk hem nog na in de <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=${P[t.e].la},${P[t.e].lo}&destination=${P[t.s].la},${P[t.s].lo}">reisplanner</a>.</p><p>Met de auto? Zet hem bij ${esc(P[t.e].n)} en neem de eerste ochtend de bus naar het begin.</p></div>`;
  const q=t.hutten.some(h=>P[h].q);
  $('uit').innerHTML=`<div class="kop"><div><h2>${naam} van ${t.d.length} dagen</h2><p class="klein">${esc(gebied)}. ${b.n===1?'De enige tocht hier die aan je eisen voldoet':`Eén van de ${b.klaar?'':'minstens '}${b.n} tochten hier die aan je eisen voldoen`}</p></div><button type="button" class="tk" id="terug" ${nr?'':'disabled'}>Vorige</button></div>
- <p class="cijf"><span>${km(t.km)} km</span><span>${uur(t.t)} uur lopen</span><span>${getal(t.up)} m omhoog</span><span>${t.T?'tot T'+t.T:'moeilijkheid onbekend'}</span></p>
- <p>${niveau(t)} ${t.dal>=.3?`In totaal loop je ${km(t.dal)} km door een dorp of het dal, vooral aan het begin en eind.`:'Je loopt nergens door een dorp of het dal.'}</p>${terug}
+ <p class="cijf"><span>${km(t.km)} km</span><span>${uur(t.t)} uur lopen</span><span>${getal(t.up)} m omhoog</span><span>hoogste punt ${getal(t.top)} m</span><span>${t.T?'tot T'+t.T:'moeilijkheid onbekend'}</span></p>
+ <p>${niveau(t)} ${t.dal>=.3?`In totaal loop je ${km(t.dal)} km door een dorp of het dal, vooral aan het begin en eind.`:'Je loopt nergens door een dorp of het dal.'}</p>${alpien(t)}${terug}
  <ol>${t.d.map((d,i)=>{const van=i?t.d[i-1].b:t.s,h=P[d.b],via=d.st.slice(0,-1).map(s=>P[s.n].n),x=[d.gl&&'gletsjer',d.vf&&'klettersteig'].filter(Boolean);
   return `<li><button type="button" data-i="${i}"><i>${i+1}</i><b>${esc(P[van].n)} naar ${esc(h.n)}</b><span>${uur(d.t)} uur, ${km(d.km)} km, ↑ ${getal(d.up)} m, ↓ ${getal(d.dn)} m, ${moeil(d)}${x.length?', '+x.join(', '):''}</span><span class="klein">${via.length?'Langs '+esc(via.join(' en '))+'. ':''}${i<t.d.length-1?[h.q?'Slapen nog niet nagekeken.':'',h.o?'Open '+esc(h.o)+'.':'Openingstijd onbekend.',h.t?'Slapen alleen op aanvraag.':'',h.p?'Nacht '+esc(h.p)+'.':''].filter(Boolean).join(' '):''}</span></button></li>`}).join('')}</ol>
  ${q?'<p class="klein">Bij "slapen nog niet nagekeken" staat de hut als berghut in OpenStreetMap, maar hebben wij nog niet gekeken of je er echt kunt slapen.</p>':''}
