@@ -7,7 +7,7 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
 
 - **Toppen en beklimmingen** (`../peaks.json`, `../climbs.json`, geometrie uit `../cg/`):
   - Rondjes vanaf zoom 9, lichter als er geen route bekend is. Met de muis erop: naam, hoogte en het aantal beklimmingen.
-  - **Klik op een top:** een pop-up met de beklimmingen. Die geven niet-passende beklimmingen gestippeld aan (volgens de filters voor moeilijkheid, gletsjer en klettersteig), met labels voor gletsjer, klettersteig, skitour en "pad stopt … m voor de top".
+  - **Klik op een top:** de beklimmingen staan in het paneel Mijn tochten, op dezelfde plek als een aangeklikte hut, als er geen tocht open is (op verzoek van Victor, eerst was het een los venster). Die geven niet-passende beklimmingen gestippeld aan (volgens de filters voor moeilijkheid, gletsjer en klettersteig), met labels voor gletsjer, klettersteig, skitour en "pad stopt … m voor de top".
   - **Klik op een beklimming:** de lijn op de kaart en een hoogteprofiel, met de waarschuwing voor een skilijn of voor een pad dat stopt, en de knop **Tocht: hut → top**.
   - **Skilijn** (#66): het pad in de gewone kleur, de skilijn blauwgroen (op de kaart, in het profiel en in de legenda), met een link naar de SAC.
   - **Pad stopt voor de top:** dat stuk staat niet op de kaart. In het profiel is het lichtgrijs met "geen pad".
