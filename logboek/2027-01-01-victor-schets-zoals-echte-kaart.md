@@ -47,6 +47,10 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
 - **Tocht vanaf een P** (op verzoek van Victor):
   - Begin je een tocht met "Tocht vanaf hier" bij een parkeerplaats, dan is die P ook de parkeerplaats van de tocht, met naam en prijs (`pkn`). Het beginpunt heet naar de P.
   - "Heen en terug" staat dan al in het paneel voordat er een etappe is. Kies je later een P met "Verplaatsen", dan gaan naam en prijs mee.
+- **Knoppen rechtsonder compacter** (Victor vond ze rommelig, vooral naast een open paneel):
+  - Eén kolom van 42 px breed: een knop **Kaartlagen**, dan **+/−** samen in één knop, dan **Alles** als pictogram.
+  - Kaartlagen opent een klein menu met schakelaars voor Luchtfoto en Hellingen, en is donker als er een laag aan staat. Het menu gaat dicht bij een klik ernaast of met Esc.
+  - De kolom is ongeveer de helft zo hoog als eerst.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):

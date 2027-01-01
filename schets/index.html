@@ -172,9 +172,9 @@ dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 28px));
 .dn2{display:grid;gap:6px}.dn2 h4{margin:0;font-size:15px}.dn2>ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}.dn2 .mute{font-size:13px}
 .tp{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px}.tp li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.tp li>span:last-child{white-space:nowrap;color:var(--mute)}.tp .t{font-size:12px;padding:3px 5px;min-width:0}
 .mk{font-style:normal;font-size:12px;font-weight:700;background:var(--soft);border-radius:6px;padding:2px 6px;color:var(--ink)}.pl .acts .b{flex:1}
-.zoom{position:absolute;right:16px;bottom:34px;display:grid;gap:8px;z-index:3}
-.zoom button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#14273b;font-size:24px;box-shadow:0 3px 14px #14273b44}
-.zoom .vw{width:auto;height:38px;border-radius:99px;font-size:13px;font-weight:700;padding:0 10px;justify-self:end}.zoom .vw[aria-pressed=true]{background:#14273b;color:#fff}
+.zoom{position:absolute;right:16px;bottom:34px;display:grid;gap:8px;z-index:3;justify-items:end}
+.zoom button{width:42px;height:42px;border:0;background:#fff;color:#14273b;font-size:22px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}.zoom .k1{border-radius:50%;box-shadow:0 3px 14px #14273b44}.zoom .k1.aan{background:#14273b;color:#fff}.zoom .zg{display:grid;border-radius:21px;overflow:hidden;box-shadow:0 3px 14px #14273b44}.zoom .zg button+button{border-top:1px solid var(--line)}.zoom button:hover{background:#f1efe9}.zoom .k1.aan:hover{background:#24394f}.lw{position:relative}.lgm{position:absolute;right:52px;bottom:0;width:240px;background:#fff;color:#14273b;border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px #14273b44;display:grid;gap:2px;font-size:14px}.lgm[hidden]{display:none}.lgm>b{font-size:13px;color:var(--mute);font-weight:600}.lgm .sw{min-height:40px;font-size:15px}.lgm .sw small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+
 .slg{position:absolute;right:80px;bottom:34px;z-index:3;background:#fffffff2;color:#14273b;border-radius:14px;padding:8px 12px;font-size:13px;display:grid;gap:2px;box-shadow:0 3px 14px #14273b33}.slg[hidden]{display:none}.slg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}.slg small{color:var(--mute);max-width:130px}
 .leg{position:absolute;left:16px;bottom:34px;z-index:3;background:#ffffffc4;backdrop-filter:blur(3px);color:#14273b;border-radius:99px;padding:8px 18px;font-size:14px;display:flex;flex-wrap:wrap;gap:3px 13px;max-width:min(470px,45%);box-shadow:0 3px 14px #14273b33}
 .leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:18px;height:5px;border-radius:3px}.leg i.pi,i.pi{display:inline-block;vertical-align:-1px;width:14px;height:14px;border-radius:3px;background:#1f6fd1;color:#fff;font:700 11px/14px sans-serif;font-style:normal;text-align:center}
@@ -268,7 +268,10 @@ ol .pf{height:118px}
  <div class="mw"><div class="map" id="m2"></div>
  <div class="leg" id="leg"></div>
  <div class="slg" id="slg" hidden><b>Hellingshoek</b><span><i style="background:#f2e84b"></i>27–30°</span><span><i style="background:#f5a623"></i>30–35°</span><span><i style="background:#e0362c"></i>35–40°</span><span><i style="background:#9b3fb5"></i>40–45°</span><span><i style="background:#555"></i>&gt; 45°</span><small>Hulpmiddel, geen lawinebeoordeling.</small></div>
- <div class="zoom"><button class="vw" id="vsat" aria-pressed="false" title="Wissel tussen wandelkaart en luchtfoto">Luchtfoto</button><button class="vw" id="vslp" aria-pressed="false" title="Toon steile hellingen (lawinegevaar)">Helling</button><button id="zi" aria-label="Inzoomen">+</button><button id="zo" aria-label="Uitzoomen">−</button><button id="za" aria-label="Hele Alpen tonen" style="font-size:14px;font-weight:700">Alles</button></div><div class="npop" id="npop" role="dialog" aria-labelledby="npk" hidden></div></div>
+ <div class="zoom"><div class="lw"><button id="vlg" class="k1" aria-expanded="false" aria-controls="lgm" aria-label="Kaartlagen" title="Kaartlagen: luchtfoto en hellingen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8.5 12 14l10-5.5Z"/><path d="m2 13 10 5.5L22 13"/></svg></button>
+  <div class="lgm" id="lgm" hidden><b>Kaartlagen</b><label class="sw"><span>Luchtfoto</span><input type="checkbox" id="vsat"></label><label class="sw"><span>Hellingen<small>steil terrein, lawinegevaar</small></span><input type="checkbox" id="vslp"></label></div></div>
+  <div class="zg"><button id="zi" aria-label="Inzoomen" title="Inzoomen">+</button><button id="zo" aria-label="Uitzoomen" title="Uitzoomen">−</button></div>
+  <button id="za" class="k1" aria-label="Hele Alpen tonen" title="Hele Alpen tonen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="npop" id="npop" role="dialog" aria-labelledby="npk" hidden></div></div>
  <aside class="side pl" id="pl" aria-label="Jouw tocht"></aside>
 </section>
 <section id="o" hidden></section>
@@ -377,7 +380,7 @@ function rLagen(m){const M=m.map,mz=RZ();
  m.rk='';rStijl(m);pLagen(m);tLagen(m);rZie(m)}
 /* weergave: luchtfoto en hellingshoek (zoals op de echte kaart; 3D niet, want hutten en tochten liggen op een plat vlak boven de kaart) */
 S.vw={sat:0,slope:0,...(S.vw||{})};
-function vZie(m){const M=m?.map;$('vsat')?.setAttribute('aria-pressed',!!S.vw.sat);$('vslp')?.setAttribute('aria-pressed',!!S.vw.slope);$('slg').hidden=!S.vw.slope;schuif();if(!M?.getLayer('sat'))return;
+function vZie(m){const M=m?.map;if($('vsat')){$('vsat').checked=!!S.vw.sat;$('vslp').checked=!!S.vw.slope;$('vlg').classList.toggle('aan',!!(S.vw.sat||S.vw.slope))}$('slg').hidden=!S.vw.slope;schuif();if(!M?.getLayer('sat'))return;
  const v=(id,on)=>M.getLayer(id)&&M.setLayoutProperty(id,'visibility',on?'visible':'none');v('sat',S.vw.sat);['contour','contour-lbl','building','landuse','landcover','hill','ice-line'].forEach(id=>v(id,!S.vw.sat));v('slope',S.vw.slope)}
 /* knoppen rechtsonder en de legenda blijven op hun plek; alleen als een open paneel eroverheen zou vallen, schuiven ze opzij */
 function schuif(){const z=document.querySelector('#k .zoom'),lg=$('leg'),sg=$('slg'),pl=$('pl'),fl=$('fl');if(!z||$('k').hidden)return;
@@ -385,7 +388,10 @@ function schuif(){const z=document.querySelector('#k .zoom'),lg=$('leg'),sg=$('s
  const open=S.po&&!pl.classList.contains('dicht'),P=open&&R(pl);if(P&&raak(P,R(z)))z.style.right=(W.right-P.left+16)+'px';
  if(!sg.hidden){sg.style.right=(W.right-R(z).left+12)+'px';if(P&&raak(P,R(sg)))sg.style.right=(W.right-Math.min(P.left,R(z).left)+12)+'px'}
  if(S.fo&&!fl.classList.contains('dicht')){const F=R(fl);if(raak(F,R(lg)))lg.style.left=(F.right-W.left+16)+'px'}}
-addEventListener('resize',schuif);{const ro=new ResizeObserver(()=>schuif());ro.observe($('pl'));ro.observe($('fl'))}
+addEventListener('resize',schuif);
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='vsat'||t.id==='vslp'){S.vw[t.id==='vsat'?'sat':'slope']=t.checked?1:0;save();vZie(maps.m2)}});
+const lgDicht=()=>{if($('lgm')&&!$('lgm').hidden){$('lgm').hidden=true;$('vlg').setAttribute('aria-expanded','false')}};
+document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.lw'))lgDicht()});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lgDicht()});{const ro=new ResizeObserver(()=>schuif());ro.observe($('pl'));ro.observe($('fl'))}
 function rZie(m){if(!m?.map.getLayer('r'))return;for(const id of ['r-gl','r-case','r','r-vf'])m.map.setLayoutProperty(id,'visibility',S.kf.rt?'visible':'none')}
 /* pop-ups met de muis: route tussen twee hutten, gletsjer (jaar van de laatste bewerking in OpenStreetMap) */
 const rAt=(m,p)=>S.kf.rt&&m.map.getLayer('r')&&m.v.s>near?m.map.queryRenderedFeatures([[p[0]-4,p[1]-4],[p[0]+4,p[1]+4]],{layers:['r']})[0]:null;
@@ -1030,7 +1036,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.x)toast(d.x+' werkt nog niet in deze schets.');
  else if(d.tx){const t=get(S.tour);if(t)({bewaar,deel,gpx})[d.tx](t)}
  else if(d.add)voeg(cands().find(c=>c.b===d.add));
- else if(b.id==='vsat'||b.id==='vslp'){const k=b.id==='vsat'?'sat':'slope';S.vw[k]=S.vw[k]?0:1;save();vZie(maps.m2)}
+ else if(b.id==='vlg'){const o=$('lgm').hidden;$('lgm').hidden=!o;b.setAttribute('aria-expanded',o)}
  else if(d.cl){const r=TOPS?.[selT]?.cs.find(x=>x.id===+d.cl);if(r){selC=r.id;geo([r]).then(()=>{toonCl([r]);ppanel();if(r.g)maps.m2.fit(bounds([r.g.flatMap(q=>q)]),padK)})}}
  else if(d.ctour){const r=TOPS?.[selT]?.cs.find(x=>x.id===+d.ctour);if(r&&r.a){const i=selT;topWeg();begin(r.a);topPt(i);S.own.plan.push(vl(clLeg(r,true),1));save();ppanel();fitT()}}
   else if(d.toch)voeg(toch(d.toch));
