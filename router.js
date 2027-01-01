@@ -152,7 +152,7 @@ async function route(a,b,opt={}){
  const m=Math.max(Math.min(d*0.35,4200/mpu),1500/mpu);
  const g=await graph(Math.floor((Math.min(ax,bx)-m)/EXT),Math.floor((Math.max(ax,bx)+m)/EXT),Math.floor((Math.min(ay,by)-m)/EXT),Math.floor((Math.max(ay,by)+m)/EXT),mpu,!!opt.lift);
  const {NX,NY,adj}=g,lim=opt.snap||400;
- const A=nearest(g,ax,ay,lim),B=nearest(g,bx,by,lim);
+ const A=nearest(g,ax,ay,opt.snapA||lim),B=nearest(g,bx,by,opt.snapB||lim);
  if(!A.size||!B.size)throw new Error('geenpad');
  let na=null,nb=null;for(const [c,n] of A){const o=B.get(c);if(o&&(!na||n.d+o.d<na.d+nb.d)){na=n;nb=o}}
  if(!na)throw new Error('geenverbinding');
