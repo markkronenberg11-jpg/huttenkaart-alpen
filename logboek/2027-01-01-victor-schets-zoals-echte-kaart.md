@@ -28,6 +28,10 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - "Een plek op de kaart" en een aangeklikte parkeerplaats staan in het paneel Mijn tochten, niet meer in een los venster.
   - De knoppen rechtsonder (Luchtfoto, Helling, zoom) en de legenda blijven op hun plek. Ze schuiven alleen opzij als een open paneel eroverheen zou vallen (functie `schuif`).
   - De legenda is iets doorzichtig, het i-knopje van de bronnen kleiner.
+- **Tochtpaneel overzichtelijker** (Victor vond het rommelig):
+  - De volgorde is nu: naam en totalen, dan **Volgende hut**, dan **Dag voor dag**, dan **Heen en terug** (parkeerplaats, route naar het dal, bus of trein), en onderaan **Tochtoverzicht**.
+  - "Laatste etappe weg" is een knop "↶ Galtalm weghalen" direct onder Volgende hut, waar je kiest.
+  - "Nog 4 hutten" heet nu "Toon nog 4 buurhutten". "Verder, onderweg doorlopen" heet nu "9 hutten verder weg, langs een hut onderweg", met uitleg.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
