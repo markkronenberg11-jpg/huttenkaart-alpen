@@ -4,9 +4,9 @@
 
 ## Gedaan
 - Nieuwe losse proefpagina `proef/willekeurige-tocht/`, eerst voor het Stubaital en nu voor de hele Alpen. Je vult je eisen in, drukt op "Verras me met een tocht" en krijgt elke keer een andere tocht. `index.html` en `schets/` zijn niet veranderd.
-- **Drie keuzes:** *Huttentocht* (T2 tot T4), *Combinatie* (van hut naar hut met 1 of meer toppen: T voor de looproutes, graad voor de toppen) en *Bergbeklimmen* (één vaste hut, elke dag een andere top boven de 3000 m). T5 en T6 bestaan niet meer als huttentocht, alleen nog voor de looproutes bij Combinatie. Wat hieronder over T5 en T6 als niveau staat, is de eerdere opzet; de grenzen staan nog in `zoek.js`.
+- **Drie keuzes:** *Huttentocht* (T2 tot T6), *Combinatie* (van hut naar hut met 1 of meer toppen: T voor de looproutes, graad voor de toppen) en *Bergbeklimmen* (één vaste hut, elke dag een andere top boven de 3000 m).
 - **Graad van de toppen:** F, PD of AD, zoals Camptocamp die geeft. Toppen zonder graad doen niet mee. Dit kan nu rond de Mont Blanc en in de Écrins: 97 toppen, 564 topdagen vanuit een hut. Een topdag duurt hoogstens 11 uur. Controle: `bergtest.js`.
-- **Paarse lijnen:** bij Combinatie en Bergbeklimmen staan alle routes van Camptocamp op de kaart, met graad en een link.
+- **Paarse lijnen:** alleen de stukken van Camptocamp in de gekozen tocht. Alle routes tegelijk tonen was te druk.
 - **Eisen:** waar (hele Alpen, een land, een regio, wat op de kaart te zien is, of een beginplaats), aantal dagen (2 tot 9), terug bij het startpunt of maakt niet uit, hoogste bustijd, uren per dag, niveau, gletsjer en klettersteig. Past er niets, dan doet de pagina voorstellen.
 - **`zoek.js`:** maakt kettingen van hutten uit `routes.json` en gooit weg wat niet aan de eisen voldoet. De rest krijgt een score:
   - meer punten voor een rondje of hoefijzer, ruimte binnen de lijn, gelijke dagen en lopen hoog in de bergen;
@@ -54,6 +54,7 @@
 - Mark: T5 nog strenger, en echt op het dal letten.
 - Mark: T6 als eigen keuze, bivak als keuze bij T5 en T6, en routes van Camptocamp toevoegen.
 - Mark: T5 en T6 zijn beklimmingen van bergen. Huttentocht en bergbeklimmen worden aparte keuzes, met Combinatie ertussenin.
+- Mark: niet alle paarse lijnen tegelijk, T5 en T6 terug bij Huttentocht. De opzet gaat terug naar de tekentafel, want het moet bruikbaar zijn voor gebruikers. Tot dan niet verder bouwen.
 
 ## Voor de volgende keer
 - Score bijstellen met wat Mark en Victor vinden, en daarna echte bustijden uit dienstregelingen (#70).

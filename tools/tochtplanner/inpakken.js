@@ -56,5 +56,4 @@ let tot=0,gr=0;for(const k in V){const t=JSON.stringify(V[k]);tot+=t.length;gr=M
 const zw=x=>[4,5].map(T=>x.r.filter(r=>r.T===T&&!r.gl&&!r.vf).length);
 fs.writeFileSync(UIT+'index.json',JSON.stringify({t:Object.fromEntries(Object.entries(V).map(([k,x])=>[k,zw(x)])),v:Object.fromEntries(Object.entries(V).map(([k,x])=>[k,x.s.length])),s:S,k:Object.keys(V).filter(k=>V[k].k)}));
 // alle routes van Camptocamp als lijnen voor op de kaart: [id, naam, graad, hoogste punt, lijnen]
-if(fs.existsSync(W+'c2c_laag.json'))fs.writeFileSync(UIT+'camptocamp.json',JSON.stringify(J(W+'c2c_laag.json').map(r=>[r.i,r.n,r.g,r.e,r.l.map(code)])));
 console.log(nh,'huttenroutes,',R.length-nh,'wegen van en naar het dal,',S.length,'beginpunten,',H.filter(h=>h.s&&per.has(h.i)).length,'slaaphutten bereikbaar,',KL.length,'topdagen,',ALP.length,'wegen naar hoge hutten,',Object.keys(V).length,'vakken,',(tot/1e6).toFixed(1)+' MB, grootste',(gr/1e3|0)+' kB');
