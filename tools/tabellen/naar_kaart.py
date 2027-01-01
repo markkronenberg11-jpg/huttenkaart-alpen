@@ -12,7 +12,7 @@ def soort(r):
     if r['Type'] == 'anders': return ''
     return {'berghut': 'b', 'alm': 'm'}.get(r['Type'], 's') if r['Slapen'] else 's'
 # opmerkingen die voor onszelf zijn en niet voor bezoekers van de kaart
-INTERN = re.compile(r'navragen|nakijken|niet gevonden|overnemen|opvragen|op de kaart|mogelijk dubbel|automatisch te lezen|gokreclame|gehackt|deze bron|'
+INTERN = re.compile(r'navragen|nakijken|niet gevonden|overnemen|opvragen|op de kaart|mogelijk dubbel|automatisch te lezen|gokreclame|gehackt|oude website|link weg|deze bron|'
                     r'slapen is niet bekend|winterruimte|niet op de website|over slapen staat|OpenStreetMap|gevonden websites|bronnen spreken|bezoeker|noemt ze niet|noemt alleen|'
                     r'\d\d:\d\d|\boff\b|\bclosed\b|is niet bekend|Wikimedia|noemt de sluiting|deels bewaard', re.I)
 
