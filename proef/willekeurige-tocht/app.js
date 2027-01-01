@@ -8,14 +8,14 @@ const TT={2:'Rustig: korte dagen over bergpaden, weinig klimmen.',3:'Stevig: sma
 const TC={2:'Tussen de hutten: rustige bergpaden.',3:'Tussen de hutten: hoogstens smalle, steile paden.',4:'Tussen de hutten: ook stukken waar je handen nodig hebt.',5:'Tussen de hutten: klauteren, en ook gletsjers en klettersteigen.',6:'Tussen de hutten: ook heel steil terrein en gletsjers.'};
 const ST={hut:'Van hut naar hut lopen, zonder toppen die moeten.',combi:'Van hut naar hut, met onderweg een of meer toppen.',berg:'Je slaapt in één hut en gaat elke dag naar een andere top, steeds boven de 3000 m.'};
 const GT={F:'F (facile): de makkelijkste alpiene graad. Vaak een gletsjer zonder steile stukken, maar wel met touw en stijgijzers.',P:'PD (peu difficile): steilere sneeuw, spleten en korte stukken klimmen. Je moet zelf kunnen zekeren.',A:'AD (assez difficile): lange, steile sneeuw of ijs en klimmen op graten. Alleen voor ervaren alpinisten.'},GN={F:'F',P:'PD',A:'AD'};
-const klim=()=>E.soort!=='hut',berg=()=>E.soort==='berg',waar=()=>klim()?'alles':E.waar;
+const klim=()=>E.soort!=='hut',berg=()=>E.soort==='berg',waar=()=>E.waar;
 $('Ts').innerHTML=[2,3,4,5,6].map(t=>`<label><input type="radio" name="T" value="${t}" id="T${t}"><span>T${t}</span></label>`).join('');
 // ---- eisen ----
-const LEEG={...T.standaard,waar:'alles',plek:'',bg:0};let E={...LEEG};
+const LEEG={...T.standaard,waar:'alles',plek:''};let E={...LEEG};
 try{const o=JSON.parse(localStorage.getItem('wt-eisen4')||'{}');for(const k in E)if(typeof o[k]===typeof E[k])E[k]=o[k]}catch(e){}
-function vul(){const k=klim(),b0=berg();$('s-'+E.soort).checked=true;$('soortt').textContent=ST[E.soort];$('bg'+E.bg).checked=true;$('g-'+E.graad).checked=true;$('grt').textContent=GT[E.graad];$('toppen').textContent=E.toppen;$('tmin').disabled=E.toppen<=1;$('tplus').disabled=E.toppen>=E.dagen-2;
- $('bgv').hidden=$('grv').hidden=!k;$('waarv').hidden=k;$('topv').hidden=E.soort!=='combi';$('rondv').hidden=$('Tv').hidden=$('urenv').hidden=$('glv').hidden=$('vfv').hidden=b0;$('urent').hidden=!k;$('Tl').textContent=k?'Looproutes tussen de hutten':'Niveau van de tocht';
- $('dagen').textContent=E.dagen;$('min1').disabled=E.dagen<=(k?3:2);$('plus1').disabled=E.dagen>=9;$(E.rond?'rond1':'rond0').checked=true;$('busv').hidden=E.rond||b0;const b=$('bus'+E.bus);if(b)b.checked=true;$('min').value=E.min;$('max').value=E.max;$('T'+E.T).checked=true;$('Tt').textContent=(k?TC:TT)[E.T];$('gl').checked=E.gl;$('vf').checked=E.vf;$('biv').checked=E.biv;$('bivv').hidden=!k&&E.T<5;$('waar').value=E.waar;$('zoekv').hidden=k||E.waar!=='plek'}
+function vul(){const k=klim(),b0=berg();$('s-'+E.soort).checked=true;$('soortt').textContent=ST[E.soort];$('g-'+E.graad).checked=true;$('grt').textContent=GT[E.graad];$('toppen').textContent=E.toppen;$('tmin').disabled=E.toppen<=1;$('tplus').disabled=E.toppen>=E.dagen-2;
+ $('grv').hidden=!k;$('topv').hidden=E.soort!=='combi';$('rondv').hidden=$('Tv').hidden=$('urenv').hidden=$('glv').hidden=$('vfv').hidden=b0;$('urent').hidden=!k;$('Tl').textContent=k?'Looproutes tussen de hutten':'Niveau van de tocht';
+ $('dagen').textContent=E.dagen;$('min1').disabled=E.dagen<=(k?3:2);$('plus1').disabled=E.dagen>=9;$(E.rond?'rond1':'rond0').checked=true;$('busv').hidden=E.rond||b0;const b=$('bus'+E.bus);if(b)b.checked=true;$('min').value=E.min;$('max').value=E.max;$('T'+E.T).checked=true;$('Tt').textContent=(k?TC:TT)[E.T];$('gl').checked=E.gl;$('vf').checked=E.vf;$('biv').checked=E.biv;$('bivv').hidden=!k&&E.T<5;$('waar').value=E.waar;$('zoekv').hidden=E.waar!=='plek'}
 // een ander niveau past ook de uren per dag aan; die kun je daarna zelf nog veranderen
 // bij T5 en T6 (alpineren) gaan gletsjer en klettersteig vanzelf aan, en daaronder weer uit
 const uren=t=>({min:T.NIV[t].uren[0],max:T.NIV[t].uren[1]}),bijT=(t,nu)=>({T:t,...uren(t),...(t>4!==nu>4?{gl:t>4,vf:t>4,}:{})});
@@ -33,8 +33,9 @@ function plekUit(){const s=IX.s.find(s=>s[0]===E.plek);return s||null}
 $('plaats').oninput=()=>{if(!IX)return;const l=zoekPlek($('plaats').value);E.plek='';$('sug').innerHTML=l.map((s,i)=>`<button type="button" data-i="${i}">${esc(s[0])} <span class="klein">${esc(s[3])}</span></button>`).join('');$('sug').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=l[b.dataset.i];$('plaats').value=s[0];$('sug').innerHTML='';zet({plek:s[0]})})};
 $('plaats').onkeydown=e=>{if(e.key==='Enter'){const b=$('sug').querySelector('button');if(b){e.preventDefault();b.click()}}};
 // welke beginpunten mogen?
-let bij0=null;function punten(){if(klim()){bij0=bij0||new Set(IX.k.flatMap(k=>T.rondom(k)));return IX.s.filter(s=>bij0.has(s[5])&&(!E.bg||(s[1]>45.4)===(E.bg===1)))}
- const w=E.waar;let f=()=>true;if(w==='beeld'){const b=map.getBounds();f=s=>b.contains([s[2],s[1]])}else if(w==='plek'){const p=plekUit();if(!p)return null;f=s=>Math.hypot((s[1]-p[1])*110.5,(s[2]-p[2])*76)<=3}else if(w.startsWith('l:'))f=s=>s[4]===w.slice(2);else if(w.startsWith('r:'))f=s=>s[3]===w.slice(2);return IX.s.filter(f)}
+let bij0=null;function punten(){const w=E.waar;let f=()=>true;if(w==='beeld'){const b=map.getBounds();f=s=>b.contains([s[2],s[1]])}else if(w==='plek'){const p=plekUit();if(!p)return null;f=s=>Math.hypot((s[1]-p[1])*110.5,(s[2]-p[2])*76)<=3}else if(w.startsWith('l:'))f=s=>s[4]===w.slice(2);else if(w.startsWith('r:'))f=s=>s[3]===w.slice(2);if(!klim())return IX.s.filter(f);
+ // toppen zijn er alleen in en rond de vakken met topdagen
+ bij0=bij0||new Set(IX.k.flatMap(k=>T.rondom(k)));return IX.s.filter(s=>bij0.has(s[5])&&f(s))}
 // ---- vakken laden ----
 const VK=new Map(),laad=k=>{if(!(k in IX.v))return Promise.resolve(null);if(!VK.has(k)){const p=fetch('d/'+k+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});p.catch(()=>VK.delete(k));VK.set(k,p)}return VK.get(k)};
 const ZK=new Map();async function zoeker(k){if(ZK.has(k))return ZK.get(k);const v=(await Promise.all(T.rondom(k).map(laad))).filter(Boolean),z=T(v);if(ZK.size>5)ZK.delete(ZK.keys().next().value);ZK.set(k,z);return z}
@@ -62,7 +63,7 @@ async function geen(gedaan){const vb=[],proef=[];const bij=(o,tx)=>proef.push([o
  if(!berg()){if(E.rond)bij({rond:false},'Niet terug bij het startpunt');else if(E.bus<60)bij({bus:60},'Tot 60 minuten in de bus');
  if(E.T>2)bij(bijT(E.T-1,E.T),'Makkelijker: niveau T'+(E.T-1));if(E.T<6)bij(bijT(E.T+1,E.T),'Zwaarder: niveau T'+(E.T+1));const ur=uren(E.T);if(E.min!==ur.min||E.max!==ur.max)bij(ur,`${ur.min} tot ${ur.max} uur lopen per dag, passend bij T${E.T}`);if(E.max<10)bij({max:E.max+1},`Tot ${E.max+1} uur lopen per dag`);if(E.min>2)bij({min:E.min-1},`Vanaf ${E.min-1} uur lopen per dag`);if(!E.gl)bij({gl:true},'Gletsjer mag');if(!E.vf)bij({vf:true},'Klettersteig mag');if(!klim()&&E.T>4&&!E.biv)bij({biv:true},'Slapen in een bivak mag')}if(E.dagen>(klim()?3:2))bij({dagen:E.dagen-1},`${E.dagen-1} dagen`);if(E.dagen<9)bij({dagen:E.dagen+1},`${E.dagen+1} dagen`);
  for(const [o,tx] of proef){await adem();if(gedaan.slice(0,3).some(([z,s])=>z.zoek({...E,...o},s,150).alle.length))vb.push([o,tx])}
- if(klim()&&E.bg)vb.push([{bg:0},'Zoek bij de Mont Blanc en in de Écrins']);if(!klim()&&E.waar!=='alles')vb.push([{waar:'alles'},'In de hele Alpen zoeken']);
+ if(E.waar!=='alles')vb.push([{waar:'alles'},'In de hele Alpen zoeken']);
  const u=$('uit');u.innerHTML=`<h2>Geen tocht gevonden</h2><p>Hier past niets bij al je eisen samen. ${vb.length?'Dit kun je proberen:':'Verander een paar eisen en probeer het opnieuw.'}</p><div class="tips">${vb.map((v,i)=>`<button type="button" data-i="${i}">${v[1]}</button>`).join('')}</div>`;
  u.querySelectorAll('.tips button').forEach(b=>b.onclick=()=>{zet(vb[b.dataset.i][0]);verras()});huidig=null;teken();profiel()}
 $('f').onsubmit=async e=>{e.preventDefault();if(await verras()&&innerWidth<=800)$('rechts').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
