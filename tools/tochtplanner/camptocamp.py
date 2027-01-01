@@ -1,12 +1,13 @@
 # Gletsjer- en klimroutes van Camptocamp (https://www.camptocamp.org) als extra verbindingen tussen hutten, voor T5 en T6.
 # De lijnen van 'routes' vallen onder ODbL en CC BY-SA (artikel 106728 op die site), dus altijd met bronvermelding. 'Outings' niet gebruiken: die zijn CC BY-NC-ND.
 # python3 tools/tochtplanner/camptocamp.py ophalen   -> /tmp/w/c2c/lijst.json en /tmp/w/c2c/r/<id>.json (rustig aan; wat er al is, blijft staan)
-# python3 tools/tochtplanner/camptocamp.py routes    -> /tmp/w/tocht/c2c.json, daarna inpakken.js
-# Alleen F tot en met PD+ (makkelijk tot matig alpien) en wandelroutes T2 tot T6; geen moeilijker klimwerk. De lijnen worden gekoppeld aan de routes uit routes.json.
+# python3 tools/tochtplanner/camptocamp.py routes    -> /tmp/w/tocht/c2c.json (verbindingen), c2c_laag.json (lijnen op de kaart) en
+#                                                       c2c_top.json (topdagen F tot en met AD+ en wegen naar hoge hutten), daarna inpakken.js
+# Verbindingen tussen hutten: alleen F tot en met PD+ en wandelroutes T2 tot T6. Topdagen: alleen routes met een graad van F tot en met AD+; zonder graad raden we niet. De lijnen worden gekoppeld aan de routes uit routes.json.
 import glob,heapq,json,math,os,re,subprocess,sys,time
 import numpy as np
 W='/tmp/w/c2c/';GEBIED={'montblanc':(6.65,45.7,7.25,46.1),'ecrins':(6.0,44.7,6.6,45.1)}
-GRAAD={'F':5,'F+':6,'PD-':6,'PD':6,'PD+':6};RANG=['F','F+','PD-','PD','PD+']
+GRAAD={'F':5,'F+':6,'PD-':6,'PD':6,'PD+':6,'AD-':6,'AD':6,'AD+':6};RANG=['F','F+','PD-','PD','PD+','AD-','AD','AD+'];BAND={'F':1,'P':4,'A':7};TRAAG={'F':1.25,'P':1.4,'A':1.7}
 def haal(u):
     r=subprocess.run(['curl','-s','-f','-m','25','-A','hut-map-builder/0.1 (personal project)','https://api.camptocamp.org/'+u],capture_output=True,text=True);time.sleep(.3)
     return json.loads(r.stdout) if r.returncode==0 else None
@@ -69,20 +70,30 @@ def routes():
             N[k]=len(XY);XY.append((la*KY,lo*KX));EL.append(h);BU.append([]);SOORT.append(s)
         return N[k]
     def lijn(g,s,eig):
-        v=None
+        v=None;kn=[]
         for (a,b),(c,d) in zip(g,g[1:]):
             n=max(1,math.ceil(math.hypot((a-c)*KY,(b-d)*KX)/30))
             for j in range(n+1):
                 u=knoop(a+(c-a)*j/n,b+(d-b)*j/n,s)
                 if u is not None and v is not None and u!=v:BU[v].append((u,eig));BU[u].append((v,eig))
+                if u is not None and(not kn or kn[-1]!=u):kn.append(u)
                 v=u
+        return kn
     oud={};RR=json.load(open('routes.json'))
     for r in RR:
         if inb(H[r['a']]['la'],H[r['a']]['lo']):
             oud[r['a'],r['b']]=oud[r['b'],r['a']]=r;lijn(plat(r['g']),0,('o',r['T'],r.get('gl',0),r.get('vf',0),r.get('unk',0),None,None))
-    met=0
+    # ook de wegen uit het dal, om van de hoge hutten beneden te komen
+    for f in glob.glob('/tmp/w/tocht/dal_*.json'):
+        for r in json.load(open(f)):
+            if r['b'] in H and inb(H[r['b']]['la'],H[r['b']]['lo']):lijn(r['g'],0,('o',r['T'],r.get('gl',0),r.get('vf',0),r.get('unk',0),None,None))
+    met=0;laag=[];TOP=[]
     for f in sorted(glob.glob(W+'r/*.json')):
         d=json.load(open(f));gr=d.get('global_rating');hr=d.get('hiking_rating')
+        # voor de paarse lijnen op de kaart: alles met een alpiene graad, en wandelroutes vanaf T5
+        if gr or hr in('T5','T6'):
+            g=json.loads(d['geometry']['geom_detail']);o={l['lang']:l for l in d['locales']};l=o.get('fr') or o.get('en') or d['locales'][0];i=int(d['document_id'])
+            laag.append(dict(i=i,n=' : '.join(x for x in(l.get('title_prefix'),l['title']) if x),g=gr or hr,e=d.get('elevation_max'),l=[[[math.degrees(2*math.atan(math.exp(q[1]/6378137))-math.pi/2),q[0]/111319.49] for q in k] for k in(g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]) if len(k)>1]))
         if gr:
             if gr not in GRAAD:continue
             T=GRAAD[gr]
@@ -93,7 +104,14 @@ def routes():
             p=[(math.degrees(2*math.atan(math.exp(q[1]/6378137))-math.pi/2),q[0]/111319.49) for q in l]
             # te grof getekend: stukken van meer dan 500 m rechtuit
             if len(p)<2 or max(math.hypot((a-c)*KY,(b-e)*KX) for (a,b),(c,e) in zip(p,p[1:]))>500:continue
-            lijn(p,1,('c',T,gl,0,0,int(d['document_id']),gr));ok=True
+            kn=lijn(p,1,('c',T,gl,0,0,int(d['document_id']),gr));ok=True
+            # is dit een route naar een top? dan de plek van de top op de lijn zoeken
+            w=[q for q in d['associations'].get('waypoints',[]) if q.get('waypoint_type')=='summit'];w=[q for q in w if q['document_id']==d.get('main_waypoint_id')] or sorted(w,key=lambda q:-(q.get('elevation')or 0))[:1]
+            if gr and w and kn:
+                x,y=json.loads(w[0]['geometry']['geom'])['coordinates'][:2];t=(math.degrees(2*math.atan(math.exp(y/6378137))-math.pi/2)*KY,x/111319.49*KX)
+                a=[math.hypot(XY[k][0]-t[0],XY[k][1]-t[1]) for k in kn];j=min(range(len(a)),key=a.__getitem__)
+                if a[j]<=150:
+                    o={l['lang']:l for l in w[0]['locales']};TOP.append(dict(i=int(d['document_id']),gr=gr,kn=kn,j=j,top=(o.get('fr') or w[0]['locales'][0])['title'],e=w[0].get('elevation') or round(EL[kn[j]])))
         met+=ok
     X=np.array(XY);S=np.array(SOORT);ic,io=np.where(S==1)[0],np.where(S==0)[0];tc,to=cKDTree(X[ic]),cKDTree(X[io])
     brug=('b',0,0,0,0,None,None)
@@ -119,6 +137,7 @@ def routes():
                 doel.append(u)
                 continue  # via een hut is een losse verbinding
             for v,e in BU[u]:
+                if e[6] and RANG.index(e[6])>4:continue  # AD is alleen voor topdagen
                 n=t+uur(u,v,e)
                 if n<9.5 and n<D.get(v,99):D[v]=n;V[v]=(u,e);heapq.heappush(q,(n,v))
         for z in doel:
@@ -134,6 +153,13 @@ def routes():
                 elif r0-h>10:dn+=r0-h;r0=h
             T=max(e[1] for e in es);gl=max(e[2] for e in es) or int(sum(l for l,i in zip(ln,p) if ijs(X[i][0]/KY,X[i][1]/KX))>100)
             if T<5 and not gl:continue  # alleen bedoeld voor zware tochten
+            # de stukken die van Camptocamp komen, om ze paars te tekenen
+            stuk=[]
+            for i,e in zip(range(len(es)),es):
+                if e[0]!='c':continue
+                c=[[round(X[q][0]/KY,5),round(X[q][1]/KX,5)] for q in p[i:i+2]]
+                if stuk and i and es[i-1][0]=='c':stuk[-1].append(c[1])
+                else:stuk.append(c)
             tt=sum(uur(b,a,e) for a,b,e in zip(p,p[1:],es));gezien.add(kk)
             for a in ids:
                 for b in bij[z]:
@@ -144,7 +170,91 @@ def routes():
                         if e[5]:bl[e[5]]=bl.get(e[5],0)+l
                     bron=[i for i in sorted(bl,key=lambda i:-bl[i]) if bl[i]>200][:4];gr=[e[6] for e in es if e[6]]
                     k=max(1,len(E_)//40);uit.append(dict(a=a,b=b,km=round(km,2),up=round(up),dn=round(dn),tab=round(t,2),tba=round(tt,2),T=max(T,5) if gl else T,gl=gl,vf=max(e[3] for e in es),unk=round(sum(l*e[4] for l,e in zip(ln,es))/1000/km,2),
-                        cc=bron,al=max(gr,key=RANG.index) if gr else None,ck=round(ck,1),g=[[round(X[i][0]/KY,5),round(X[i][1]/KX,5)] for i in p],e=[int(x) for x in E_[::k]]+[int(E_[-1])]))
-    json.dump(uit,open('/tmp/w/tocht/c2c.json','w'));print(met,'bruikbare routes,',len(XY),'knopen,',len(uit),'nieuwe verbindingen tussen hutten')
+                        cc=bron,cl=stuk,al=max(gr,key=RANG.index) if gr else None,ck=round(ck,1),g=[[round(X[i][0]/KY,5),round(X[i][1]/KX,5)] for i in p],e=[int(x) for x in E_[::k]]+[int(E_[-1])]))
+    toppen(TOP,X,EL,BU,S,bij,H,ijs,al,KX,KY)
+    json.dump(laag,open('/tmp/w/tocht/c2c_laag.json','w'));json.dump(uit,open('/tmp/w/tocht/c2c.json','w'));print(met,'bruikbare routes,',len(XY),'knopen,',len(uit),'nieuwe verbindingen tussen hutten')
     for r in sorted(uit,key=lambda r:-r['ck'])[:60]:print(H[r['a']]['n'],'>',H[r['b']]['n'],r['km'],'km',r['tab'],r['tba'],'u +%d -%d'%(r['up'],r['dn']),'T%d'%r['T'],r['al'],'gl' if r['gl'] else '','top',max(r['e']),'c2c',r['ck'],r['cc'])
+def toppen(TOP,X,EL,BU,S,bij,H,ijs,al,KX,KY):
+    """Topdagen: van een hut langs de route van Camptocamp naar de top, en dan de snelste weg (hooguit dezelfde graad) terug naar die hut of naar een andere."""
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import dijkstra
+    N=len(X);E=np.array(EL);info=json.load(open('info.json'))
+    hk=[(k,[i for i in ids if (H[i].get('e') or 0)>=1300]) for k,ids in bij.items()];hk=[(k,i) for k,i in hk if i];kn=[k for k,_ in hk]
+    def duur(u,v,e,f):
+        m=math.hypot(X[u][0]-X[v][0],X[u][1]-X[v][1])/4000;z=E[v]-E[u];w=z/300 if z>0 else -z/500
+        return max(1e-5,(m+w/2 if m>w else w+m/2)*(f if e[6] else 1.25 if e[2] else 1))
+    def maak(pad,f,mx_):
+        es=[min((e for v,e in BU[a] if v==b and not(e[6] and RANG.index(e[6])>mx_)),key=lambda e:duur(a,b,e,f)) for a,b in zip(pad,pad[1:])];ln=[float(math.hypot(*(X[a]-X[b]))) for a,b in zip(pad,pad[1:])]
+        h=E[pad];h=np.convolve(np.pad(h,3,'edge'),np.ones(7)/7,'valid') if len(h)>7 else h;up=dn=0;r=h[0]
+        for q in h:
+            if q-r>10:up+=q-r;r=q
+            elif r-q>10:dn+=r-q;r=q
+        st=[];bl={}
+        for n,(a,b,e) in enumerate(zip(pad,pad[1:],es)):
+            if e[5]:bl[e[5]]=bl.get(e[5],0)+ln[n]
+            if e[0]!='c':continue
+            c=[[round(X[q][0]/KY,5),round(X[q][1]/KX,5)] for q in(a,b)]
+            if st and n and es[n-1][0]=='c':st[-1].append(c[1])
+            else:st.append(c)
+        km=sum(ln)/1000;k=max(1,len(h)//40);gl=int(any(e[2] for e in es) or sum(l for l,i in zip(ln,pad) if ijs(X[i][0]/KY,X[i][1]/KX))>100)
+        gr=[e[6] for e in es if e[6]]
+        return dict(km=round(km,2),up=round(up),dn=round(dn),tab=round(sum(duur(a,b,e,f) for a,b,e in zip(pad,pad[1:],es)),2),tba=round(sum(duur(b,a,e,f) for a,b,e in zip(pad,pad[1:],es)),2),T=max(e[1] for e in es),gl=gl,vf=max(e[3] for e in es),
+            unk=round(sum(l*e[4] for l,e in zip(ln,es))/1000/km,2),cc=[i for i in sorted(bl,key=lambda i:-bl[i]) if bl[i]>200][:4],cl=st,al=max(gr,key=RANG.index) if gr else None,g=[[round(X[i][0]/KY,5),round(X[i][1]/KX,5)] for i in pad],e=[int(q) for q in h[::k]]+[int(h[-1])])
+    def pad(pr,a,b):
+        p=[b]
+        while p[-1]!=a:
+            q=int(pr[p[-1]])
+            if q<0:return None
+            p.append(q)
+        return p[::-1]
+    dagen=[];weg=[]
+    for band in 'FPA':
+        mx_=BAND[band];f=TRAAG[band];r_,c_,w_={},0,0;best={}
+        for u in range(N):
+            for v,e in BU[u]:
+                if e[6] and RANG.index(e[6])>mx_:continue
+                t=duur(u,v,e,f)
+                if t<best.get((u,v),99):best[u,v]=t
+        ij=np.array(list(best.keys()));G=csr_matrix((np.array(list(best.values())),(ij[:,0],ij[:,1])),shape=(N,N));del best
+        U,PU=dijkstra(G,indices=kn,limit=9,return_predecessors=True);V,PV=dijkstra(G.T.tocsr(),indices=kn,limit=9,return_predecessors=True)  # U: hut -> punt, V: punt -> hut
+        for t in TOP:
+            if t['gr'][0]!=band:continue
+            k=t['kn'];j=t['j'];s=k[j];klim=[]
+            for zij in(k[:j+1][::-1],k[j:]):  # van de top naar beneden langs de route
+                if len(zij)<6:continue
+                L=np.cumsum([0]+[math.hypot(*(X[a]-X[b])) for a,b in zip(zij,zij[1:])]);eis=min(800,.5*L[-1])
+                op=np.cumsum([0]+[min((duur(b,a,e,f) for v,e in BU[b] if v==a and not(e[6] and RANG.index(e[6])>mx_)),default=9) for a,b in zip(zij,zij[1:])])
+                m=np.where(L>=eis)[0]
+                for h in range(len(kn)):
+                    a=U[h][[zij[q] for q in m]]+op[m];q=int(np.argmin(a))
+                    if a[q]<8:klim.append((float(a[q]),h,zij[:m[q]+1]))
+            gehad={}
+            for a,h,z in sorted(klim,key=lambda x:x[0]):
+                if h in gehad or len(gehad)>=4:continue
+                gehad[h]=1;p=pad(PU[h],kn[h],z[-1])
+                if not p:continue
+                heen=p+z[::-1][1:]
+                for h2 in [h]+[q for q in np.argsort(V[:,s])[:5] if q!=h]:
+                    b=float(V[h2][s])
+                    if b>7 or not 3.5<=a+b<=12:continue
+                    p2=pad(PV[h2],kn[h2],s)
+                    if not p2:continue
+                    rond=heen+p2[::-1][1:];m_=maak(rond,f,mx_)
+                    # de top moet echt op deze route liggen en boven de hut uitkomen
+                    if t['e']-E[kn[h]]<300 or m_['al'] is None:continue
+                    for i1 in hk[h][1]:
+                        for i2 in(hk[h2][1] if h2!=h else [i1]):dagen.append(dict(m_,a=i1,b=i2,top=t['top'],te=t['e'],tp=[round(X[s][0]/KY,5),round(X[s][1]/KX,5)],gr=max(t['gr'],m_['al'],key=RANG.index),rid=t['i'],th=round(a,2)))
+        if band=='P':  # wegen uit het dal naar hoge hutten, hooguit PD
+            P=[p for p in json.load(open('/tmp/w/tocht/punten.json')) if abs(p['la']-45.4)<.8 and p['lo']<7.4];d,q=al.query([(p['la']*KY,p['lo']*KX) for p in P])
+            for h in range(len(kn)):
+                o=sorted((float(V[h][q[n]]),n) for n in range(len(P)) if d[n]<150 and .7<V[h][q[n]]<8.5)[:10];z=[]
+                for t,n in o:
+                    if len(z)>=5 or any(math.hypot((P[n]['la']-P[m]['la'])*KY,(P[n]['lo']-P[m]['lo'])*KX)<1200 for m in z):continue
+                    p=pad(PV[h],kn[h],int(q[n]))
+                    if not p or len(p)<4:continue
+                    z.append(n);m_=maak(p[::-1],f,mx_)
+                    for i in hk[h][1]:weg.append(dict(m_,a=P[n]['i'],b=i))
+        del U,V,PU,PV
+    json.dump(dict(top=dagen,weg=weg),open('/tmp/w/tocht/c2c_top.json','w'))
+    print(len(TOP),'routes naar een top,',len(dagen),'topdagen,',len({d['top'] for d in dagen}),'toppen,',len({d['a'] for d in dagen}),'hutten;',len(weg),'wegen naar hutten')
 if __name__=='__main__':{'ophalen':ophalen,'routes':routes}[sys.argv[1]]()

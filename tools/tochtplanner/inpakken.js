@@ -34,19 +34,27 @@ const kort=(r,g,e)=>{const o={a:r.a,b:r.b,km:+r.km.toFixed(1),up:r.up,dn:r.dn,t:
 for(const h of H)if((h.s||h.bv)&&masker(h.la,h.lo)&1){h.s=0;delete h.bv}
 const R=[];for(const r of J(ROOT+'/routes.json'))if(M.has(r.a)&&M.has(r.b)&&Math.min(r.tab,r.tba)<=9.5)R.push(kort({...r,t:r.tab,u:r.tba},plat(r.g),som(r.e)));
 // gletsjer- en klimroutes van Camptocamp (camptocamp.py), met de bron (cc) en de alpiene moeilijkheid (al)
-if(fs.existsSync(W+'c2c.json'))for(const r of J(W+'c2c.json'))if(M.has(r.a)&&M.has(r.b)){const o=kort({...r,t:r.tab,u:r.tba},r.g,r.e);o.cc=r.cc;if(r.al)o.al=r.al;R.push(o)}
+if(fs.existsSync(W+'c2c.json'))for(const r of J(W+'c2c.json'))if(M.has(r.a)&&M.has(r.b)){const o=kort({...r,t:r.tab,u:r.tba},r.g,r.e);o.cc=r.cc;o.cl=r.cl.map(code);if(r.al)o.al=r.al;R.push(o)}
+// topdagen (k) en wegen uit het dal naar hoge hutten (alp), alleen voor Combinatie en Bergbeklimmen
+const KL=[],ALP=[];if(fs.existsSync(W+'c2c_top.json')){const q=J(W+'c2c_top.json'),om=r=>{const o=kort({...r,t:r.tab,u:r.tba},r.g,r.e);if(r.cc.length){o.cc=r.cc;o.cl=r.cl.map(code)}if(r.al)o.al=r.al;return o};
+ for(const r of q.top){const a=M.get(r.a),b=M.get(r.b);if(a&&b&&(a.s||a.bv)&&(b.s||b.bv))KL.push({...om(r),top:r.top.trim(),te:r.te,tp:r.tp,gr:r.gr,id:r.rid})}
+ for(const r of q.weg)if(M.has(r.a)&&M.has(r.b)&&(M.get(r.b).s||M.get(r.b).bv)&&KL.some(k=>k.a===r.b||k.b===r.b))ALP.push({...om(r),alp:1})}
 const nh=R.length,per=new Map();
 for(const f of fs.readdirSync(W).filter(f=>/^dal_/.test(f)))for(const r of J(W+f)){if(!M.get(r.b).s)continue;if(!per.has(r.b))per.set(r.b,[]);per.get(r.b).push(r)}
 // per hut de beste punten, met tot vier haltes erbij voor tochten met de bus terug: snel bij de hut en weinig door dorp en dal; van elk punt ook de makkelijkere weg
 const inG=new Set();for(const l of per.values()){const t={};for(const r of l){const [v,d]=dalkm(r.g,r.km);t[r.a]=Math.min(t[r.a]||99,r.t+.3*v+.3*d)}const q=Object.keys(t).sort((a,b)=>t[a]-t[b]),ok=new Set([...q.slice(0,MAXDAL),...q.filter(i=>M.get(i).s!=='p').slice(0,4)]);for(const r of l)if(ok.has(r.a)){R.push(kort(r,r.g,r.e));inG.add(r.a)}}
+for(const r of ALP){R.push(r);inG.add(r.a)}
 fs.rmSync(UIT,{recursive:true,force:true});fs.mkdirSync(UIT,{recursive:true});
 const V={},v=k=>V[k]=V[k]||{h:[],s:[],r:[]},met=new Set(R.flatMap(r=>[r.a,r.b]));
 for(const h of H)if(met.has(h.i))v(vak(h)).h.push(h);
 for(const r of R)v(vak(M.get(r.a))).r.push(r);
+for(const k of KL){const q=v(vak(M.get(k.a)));(q.k=q.k||[]).push(k);for(const i of [k.a,k.b])if(!met.has(i)){met.add(i);v(vak(M.get(i))).h.push(M.get(i))}}
 const S=[];for(const p of P){if(!inG.has(p.i))continue;let b=null,d=1e9;for(const r of R)if(r.a===p.i){const h=M.get(r.b),a=afst(h,p);if(a<d){d=a;b=h}}
  const e=R.find(r=>r.a===p.i).e[0],o={i:p.i,n:p.n,la:p.la,lo:p.lo,e,k:p.s,b:Object.fromEntries(Object.entries(p.b).filter(([k])=>inG.has(k)))};v(vak(p)).s.push(o);S.push([p.n,p.la,p.lo,b.r,b.l,vak(p),p.i])}
 let tot=0,gr=0;for(const k in V){const t=JSON.stringify(V[k]);tot+=t.length;gr=Math.max(gr,t.length);fs.writeFileSync(UIT+k+'.json',t)}
 // t = aantal routes met T4 en met T5 per vak, zodat de pagina weet waar zware tochten te vinden zijn
 const zw=x=>[4,5].map(T=>x.r.filter(r=>r.T===T&&!r.gl&&!r.vf).length);
-fs.writeFileSync(UIT+'index.json',JSON.stringify({t:Object.fromEntries(Object.entries(V).map(([k,x])=>[k,zw(x)])),v:Object.fromEntries(Object.entries(V).map(([k,x])=>[k,x.s.length])),s:S}));
-console.log(nh,'huttenroutes,',R.length-nh,'wegen van en naar het dal,',S.length,'beginpunten,',H.filter(h=>h.s&&per.has(h.i)).length,'slaaphutten bereikbaar,',Object.keys(V).length,'vakken,',(tot/1e6).toFixed(1)+' MB, grootste',(gr/1e3|0)+' kB');
+fs.writeFileSync(UIT+'index.json',JSON.stringify({t:Object.fromEntries(Object.entries(V).map(([k,x])=>[k,zw(x)])),v:Object.fromEntries(Object.entries(V).map(([k,x])=>[k,x.s.length])),s:S,k:Object.keys(V).filter(k=>V[k].k)}));
+// alle routes van Camptocamp als lijnen voor op de kaart: [id, naam, graad, hoogste punt, lijnen]
+if(fs.existsSync(W+'c2c_laag.json'))fs.writeFileSync(UIT+'camptocamp.json',JSON.stringify(J(W+'c2c_laag.json').map(r=>[r.i,r.n,r.g,r.e,r.l.map(code)])));
+console.log(nh,'huttenroutes,',R.length-nh,'wegen van en naar het dal,',S.length,'beginpunten,',H.filter(h=>h.s&&per.has(h.i)).length,'slaaphutten bereikbaar,',KL.length,'topdagen,',ALP.length,'wegen naar hoge hutten,',Object.keys(V).length,'vakken,',(tot/1e6).toFixed(1)+' MB, grootste',(gr/1e3|0)+' kB');
