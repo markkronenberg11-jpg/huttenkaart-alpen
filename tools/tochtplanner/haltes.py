@@ -3,7 +3,8 @@
 #    node tools/tochtplanner/dal.js kies               -> /tmp/w/tocht/kies_*.json (hoe lang lopen van elke hut naar die punten)
 # 2) python3 tools/tochtplanner/haltes.py kies         -> /tmp/w/tocht/punten.json (de gekozen punten met naam en bustijden)
 #    node tools/tochtplanner/dal.js lopen              -> /tmp/w/tocht/dal_*.json  (de wegen zelf)
-# 3) node tools/tochtplanner/inpakken.js               -> proef/willekeurige-tocht/d/
+# 3) node tools/tochtplanner/inpakken.js               -> proef/willekeurige-tocht/d/   (eerst: python3 tools/tochtplanner/dalmasker.py)
+#    node tools/tochtplanner/rang.js                   -> in welke vakken tochten te vinden zijn, per niveau
 import collections,glob,json,math,os,pickle,re,sys
 import numpy as np
 from scipy.spatial import cKDTree
@@ -52,8 +53,11 @@ else:
             for i,t in ov: # de snelste haltes, ver genoeg uit elkaar: zo krijgt een hut ook haltes in een ander dal
                 if len(nu)>=4 or t>min(6,max(ov[0][1]*1.8,ov[0][1]+1.5)):break
                 if all(np.hypot(*(XC[i]-XC[j]))>2000 for j in nu):nu.append(i);stem[i]+=3-min(2,len(nu)-1)
-            # parkeerplaats erbij als die duidelijk dichterbij ligt dan de bus
-            if pk and(not ov or pk[0][1]<ov[0][1]-.5):stem[pk[0][0]]+=2
+            # en de twee dichtstbijzijnde parkeerplaatsen: die liggen vaak hoger dan de bus, dus dan loop je minder door het dal
+            np_=[]
+            for i,t in pk:
+                if len(np_)>=2 or t>4:break
+                if all(np.hypot(*(XC[i]-XC[j]))>1500 for j in np_):np_.append(i);stem[i]+=2
     S=[];T=cKDTree(XC);weg=set()
     for i,_ in sorted(stem.items(),key=lambda q:-q[1]):
         if i in weg:continue

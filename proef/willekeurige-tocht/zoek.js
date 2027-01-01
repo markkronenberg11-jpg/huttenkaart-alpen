@@ -4,6 +4,10 @@
 (function(w){
 const my=110540,som=a=>{let v=0;return a.map(x=>v+=x)};
 const standaard={dagen:5,rond:false,bus:45,min:3,max:7,T:3,gl:false,vf:false};
+// Echt in de bergen, bij elke moeilijkheid: v = km door een dorp, d = km door dorp, lage weide of dalbodem samen.
+const BERG={hut:1300,gem:1550,dag:{v:.5,d:1.5},dal:{v:2,d:4,weg:3},tocht:4.5,perdag:.8};
+// De gekozen T is het niveau van de tocht, niet alleen een grens: hoeveel dagen moeten minstens zo zwaar zijn?
+const zwaar=(T,N)=>T===5?{top:1,bijna:Math.ceil(N*.4)}:T>2?{top:N<5?1:2,bijna:0}:{top:1,bijna:0};
 function Tochtzoeker(vakken){
  const P={},R=[];for(const v of vakken)for(const h of [...v.s,...v.h])P[h.i]=h;
  for(const v of vakken)for(const r of v.r){if(!P[r.a]||!P[r.b])continue;if(!r.L){let a=0,b=0;r.L=[];for(let k=0;k<r.g.length;k+=2){a+=r.g[k];b+=r.g[k+1];r.L.push([a/1e5,b/1e5])}r.H=som(r.e);r.dal=!!P[r.a].k}r.id=R.length;R.push(r)}
@@ -17,33 +21,38 @@ function Tochtzoeker(vakken){
  const DU=new Map(),dub1=(r,q)=>{if(r===q)return r.km;const c=kader(r),d=kader(q),e=.001;if(c[0]>d[2]+e||d[0]>c[2]+e||c[1]>d[3]+e||d[1]>c[3]+e)return 0;const k=r.id*1e6+q.id;let v=DU.get(k);if(v===undefined){const a=vak(r),b=vak(q);let n=0;for(const c of a.p)if(b.ring.has(c))n++;v=n/(a.p.length||1)*r.km;DU.set(k,v)}return v};
  const dubbel=(A,B)=>{let t=0;for(const x of A.st)for(const y of B.st)t+=dub1(x.r,y.r);return t};
  const keer=(r,a)=>r.a===a?{r,n:r.b,t:r.t,up:r.up,dn:r.dn,om:0}:{r,n:r.a,t:r.u,up:r.dn,dn:r.up,om:1};
- const sam=st=>{const o={st,t:0,km:0,up:0,dn:0,T:0,gl:0,vf:0,onb:0,weg:0,b:st[st.length-1].n};for(const s of st){const r=s.r;o.t+=s.t;o.km+=r.km;o.up+=s.up;o.dn+=s.dn;o.T=Math.max(o.T,r.T);o.gl|=r.gl||0;o.vf|=r.vf||0;o.onb+=r.km*(r.k||0);o.weg+=r.km*(r.w||0)}return o};
+ const sam=st=>{const o={st,v:0,d:0,t:0,km:0,up:0,dn:0,T:0,gl:0,vf:0,onb:0,weg:0,b:st[st.length-1].n};for(const s of st){const r=s.r;o.t+=s.t;o.km+=r.km;o.up+=s.up;o.dn+=s.dn;o.T=Math.max(o.T,r.T);o.gl|=r.gl||0;o.vf|=r.vf||0;o.onb+=r.km*(r.k||0);o.v+=r.v||0;o.d+=r.d||0;o.weg+=r.km*(r.w||0)}return o};
  const bustijd=(a,b)=>a===b?[0,1]:P[a].b[b]||null;
  const BU={};for(const r of R){(BU[r.a]=BU[r.a]||[]).push(r);if(r.a!==r.b)(BU[r.b]=BU[r.b]||[]).push(r)}
  const hus=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  function zoek(eis,starts,ms=1200){
   const E={...standaard,...eis},eind=Date.now()+ms,kl=Math.min(E.min,1.5),mag=r=>r.T<=E.T&&(E.gl||!r.gl)&&(E.vf||!r.vf);
-  const buren={},bij=a=>buren[a]||(buren[a]=(BU[a]||[]).filter(r=>!r.dal&&mag(r)).map(r=>keer(r,a)));
+  const slaap=h=>P[h].s&&P[h].e>=BERG.hut,dalOk=r=>(r.v||0)<=BERG.dal.v&&(r.d||0)<=BERG.dal.d&&(r.w||0)*r.km<=BERG.dal.weg,Q=E.los?{top:0,bijna:0}:zwaar(E.T,E.dagen); // los: alleen voor de controle met bekende tochten
+  const buren={},bij=a=>buren[a]||(buren[a]=(BU[a]||[]).filter(r=>!r.dal&&mag(r)&&(r.v||0)<=BERG.dag.v&&(r.d||0)<=BERG.dag.d).map(r=>keer(r,a)));
   // van en naar het dal; die dagen mogen korter, want je moet ook nog reizen
-  const uitM={},uit=h=>uitM[h]||(uitM[h]=(BU[h]||[]).filter(r=>r.dal&&mag(r)).map(r=>keer(r,h)).filter(s=>s.t<=E.max&&s.t>=kl).map(s=>sam([s])));
-  const heen=s=>(BU[s]||[]).filter(mag).map(r=>keer(r,s)).filter(x=>P[x.n].s&&x.t<=E.max&&x.t>=kl).map(x=>sam([x]));
+  const uitM={},uit=h=>uitM[h]||(uitM[h]=(BU[h]||[]).filter(r=>r.dal&&mag(r)).map(r=>keer(r,h)).filter(s=>s.t<=E.max&&s.t>=kl&&dalOk(s.r)).map(s=>sam([s])));
+  const heen=s=>(BU[s]||[]).filter(mag).map(r=>keer(r,s)).filter(x=>slaap(x.n)&&x.t<=E.max&&x.t>=kl&&dalOk(x.r)).map(x=>sam([x]));
   // dagen van hut naar hut: de snelste weg, hooguit langs twee andere hutten
   const dagM={};
   function dag(h){if(dagM[h])return dagM[h];const best={};const loop=(a,t,st)=>{for(const s of bij(a)){const n=s.n,tt=t+s.t;if(tt>E.max||n===h||st.some(x=>x.n===n)||best[n]&&best[n].t<=tt)continue;
      if(st.some(x=>dub1(s.r,x.r)>.6))continue;const q=[...st,s];best[n]={t:tt,st:q};if(q.length<3)loop(n,tt,q)}};loop(h,0,[]);
-   return dagM[h]=Object.entries(best).filter(([n,b])=>P[n].s&&b.t>=E.min&&afst(P[n],P[h])>500).map(([,b])=>sam(b.st))}
+   return dagM[h]=Object.entries(best).filter(([n,b])=>slaap(n)&&b.t>=E.min&&afst(P[n],P[h])>500).map(([,b])=>sam(b.st)).filter(d=>d.v<=BERG.dag.v&&d.d<=BERG.dag.d)}
   const past=(d,ds)=>ds.every(x=>dubbel(d,x)<Math.max(2,.25*Math.min(d.km,x.km)));
+  // zware dagen eerst proberen: die zijn zeldzaam
+  const tel=(ds,T)=>{let n=0;for(const x of ds)if(x.T>=T)n++;return n},volg=a=>a.map(d=>[Math.random()+(E.T>3?.5*(d.T>=E.T)+.3*(d.T>=E.T-1):0),d]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
   const gevonden=new Map(),N=E.dagen;let klaar=true;
-  const ga0=(s,tot)=>{const ga=(ds,ben)=>{if(Date.now()>tot){klaar=false;return}const hier=ds[ds.length-1].b;
-    if(ds.length===N-1){for(const d of uit(hier)){const bt=bustijd(s,d.b);if(E.rond?d.b!==s:!bt||bt[0]>E.bus)continue;if(!past(d,ds))continue;const t=maak(s,[...ds,d],bt),k=ben.join(),o=gevonden.get(k);if(!o||t.score>o.score)gevonden.set(k,t)}return}
-    for(const d of hus(dag(hier))){if(ben.includes(d.b)||!past(d,ds))continue;
+  const ga0=(s,tot)=>{const ga=(ds,ben)=>{if(Date.now()>tot){klaar=false;return}const hier=ds[ds.length-1].b,over=N-ds.length;
+    // genoeg zware dagen, of nog genoeg dagen over om daaraan te komen?
+    if(tel(ds,E.T)+over<Q.top||tel(ds,E.T-1)+over<Q.bijna)return;
+    if(ds.length===N-1){for(const d of uit(hier)){const bt=bustijd(s,d.b);if(E.rond?d.b!==s:!bt||bt[0]>E.bus)continue;if(!past(d,ds))continue;const al=[...ds,d];if(tel(al,E.T)<Q.top||tel(al,E.T-1)<Q.bijna)continue;const t=maak(s,al,bt,E.T);if(t.gem<BERG.gem||(!E.los&&t.dal>Math.max(BERG.tocht,N*BERG.perdag)))continue;const k=ben.join(),o=gevonden.get(k);if(!o||t.score>o.score)gevonden.set(k,t)}return}
+    for(const d of volg(dag(hier))){if(ben.includes(d.b)||!past(d,ds))continue;
      // te ver van het dal om in de dagen die over zijn nog terug te komen
-     const over=N-1-ds.length;if(afst(P[d.b],P[s])>over*16000+28000)continue;ga([...ds,d],[...ben,d.b])}};
-   for(const d of hus(heen(s)))ga([d],[d.b])};
+     if(afst(P[d.b],P[s])>(over-1)*16000+28000)continue;ga([...ds,d],[...ben,d.b])}};
+   for(const d of volg(heen(s)))ga([d],[d.b])};
   const S=hus(starts.filter(s=>P[s]));S.forEach((s,i)=>{const nu=Date.now();if(nu<eind)ga0(s,nu+(eind-nu)/Math.max(1,(S.length-i)*.35));else klaar=false});
   return {alle:[...gevonden.values()].sort((a,b)=>b.score-a.score),klaar}}
  // score van 0 tot 100 met de redenen erbij
- function maak(s,d,bt){
+ function maak(s,d,bt,TT){
   const e=d[d.length-1].b,som=k=>d.reduce((a,x)=>a+x[k],0),km=som('km'),t=som('t'),g=t/d.length,bus=bt[0],hutten=d.slice(0,-1).map(x=>x.b);
   let dub=0;for(let i=0;i<d.length;i++)for(let j=0;j<i;j++)dub+=dubbel(d[i],d[j]);
   // ruimte binnen de lijn: 1 = cirkel, 0 = heen en weer of zigzag
@@ -52,17 +61,17 @@ function Tochtzoeker(vakken){
   const ruim=Math.min(1,Math.abs(op)/2*4*Math.PI/(om*om)/.45),vorm=s===e?'rond':afst(P[s],P[e])/ver<.6?'hoef':'lijn';
   const sp=Math.sqrt(d.reduce((a,x)=>a+(x.t-g)**2,0)/d.length),eerste=Math.max(0,d[0].t-g);
   // deel dat hoog in de bergen loopt: boven 1900 m, of bij lage hutten niet veel lager dan de hutten zelf
-  // (maar nooit onder 1300 m). Met hutten in de heuvels aan de rand van de Alpen gaan er punten af.
+  // (maar nooit onder 1300 m)
   const gem=hutten.reduce((a,h)=>a+P[h].e,0)/hutten.length,grens=Math.min(1900,Math.max(1300,gem-250));let hoog=0;
   for(const x of d)for(const q of x.st){let n=0;for(const v of q.r.H)if(v>grens)n++;hoog+=q.r.km*n/q.r.H.length/km}
-  const pnt={vorm:(s===e?18:vorm==='hoef'?15:8)+12*ruim,bus:-bus*.1-(bt[1]?0:5),dubbel:-90*dub/km,balans:20-7*sp,eerste:-4*eerste,hoog:45*hoog,weg:-25*som('weg')/km-10*som('onb')/km,laag:-Math.max(0,1300-gem)/20,vraag:-3*hutten.filter(h=>P[h].t).length};
+  const pnt={vorm:(s===e?18:vorm==='hoef'?15:8)+12*ruim,bus:-bus*.1-(bt[1]?0:5),dubbel:-90*dub/km,balans:20-7*sp,eerste:-4*eerste,hoog:35*hoog,dal:-6*som('v')-3*(som('d')-som('v')),niveau:20*d.filter(x=>x.T>=TT).length/d.length+15*d.filter(x=>x.T>=TT-1).length/d.length,weg:-25*som('weg')/km-10*som('onb')/km,vraag:-3*hutten.filter(h=>P[h].t).length};
   const score=Math.max(0,Math.min(100,10+Object.values(pnt).reduce((a,b)=>a+b,0)));
-  return {s,e,d,bus,recht:bt[1],km,t,up:som('up'),dn:som('dn'),T:Math.max(...d.map(x=>x.T)),onb:som('onb')/km,gl:d.some(x=>x.gl),vf:d.some(x=>x.vf),dub,ruim,vorm,score,pnt,hutten}}
+  return {s,e,d,bus,recht:bt[1],km,t,up:som('up'),dn:som('dn'),T:Math.max(...d.map(x=>x.T)),onb:som('onb')/km,gl:d.some(x=>x.gl),vf:d.some(x=>x.vf),dub,ruim,vorm,gem,dal:som('d'),dorp:som('v'),score,pnt,hutten}}
  return {P,zoek}}
 // willekeurig uit de beste: hoe hoger de score, hoe meer kans; niet wat je net al zag
 Tochtzoeker.kies=(alle,gezien=[])=>{if(!alle.length)return null;let p=alle.filter((t,i)=>i<40&&t.score>=alle[0].score-15);const n=p.filter(t=>!gezien.includes(t.hutten.join()));if(n.length)p=n;
  const g=p.map(t=>Math.exp((t.score-alle[0].score)/8));let r=Math.random()*g.reduce((a,b)=>a+b,0);for(let i=0;i<p.length;i++)if((r-=g[i])<=0)return p[i];return p[0]};
-Tochtzoeker.standaard=standaard;
+Tochtzoeker.standaard=standaard;Tochtzoeker.BERG=BERG;Tochtzoeker.zwaar=zwaar;
 Tochtzoeker.rondom=k=>{const [x,y]=k.split('_').map(Number),o=[];for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)o.push((x+i)+'_'+(y+j));return o};
 if(typeof module!=='undefined')module.exports=Tochtzoeker;else w.Tochtzoeker=Tochtzoeker;
 })(typeof window!=='undefined'?window:globalThis);
