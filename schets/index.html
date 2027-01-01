@@ -1136,8 +1136,11 @@ function echt(d,H,R,I,E){const HM={},kort=v=>Math.round(v*1e5)/1e5;
   const p=tPrijs(f.p,h.c);if(p)o.p=p;if(f.b&&!o.pu&&f.p)o.pu=f.b;
   const im=f.img!==undefined?f.img:h.img;if(im!==undefined&&!o.f){o.f=1;o.fu=ROOT+'img/'+encodeURIComponent(h.i)+(im===2?'.webp':'.jpg');o.ic=f.ic||h.ic;o.iu=f.iu||h.iu}}
  const al=new Set(d.routes.map(r=>r.a+'|'+r.b));
+ const dg=r=>{const g=[];let la=0,lo=0;for(let i=0;i<r.g.length;i+=2){la+=r.g[i];lo+=r.g[i+1];g.push(la/1e5,lo/1e5)}return g};
+ /* de routes in data.json zijn vereenvoudigd (een punt per 300 m): neem de lijn uit routes.json, die het pad veel beter volgt. De kleuren per stuk gaan naar verhouding mee. */
+ {const RM=new Map(R.map(r=>[r.a+'|'+r.b,r]));for(const x of d.routes){const f=RM.get(x.a+'|'+x.b),o=!f&&RM.get(x.b+'|'+x.a);if(f)x.g=dg(f);else if(o){const g=dg(o),h=[];for(let i=g.length-2;i>=0;i-=2)h.push(g[i],g[i+1]);x.g=h}}}
  for(const r of R){const a=HM[r.a],b=HM[r.b];if(!a||!b||al.has(r.a+'|'+r.b)||al.has(r.b+'|'+r.a)||d.huts[r.a].k==='b'||d.huts[r.b].k==='b')continue;al.add(r.a+'|'+r.b);
-  const g=[];let la=0,lo=0;for(let i=0;i<r.g.length;i+=2){la+=r.g[i];lo+=r.g[i+1];g.push(la/1e5,lo/1e5)}
+  const g=dg(r);
   const e=[];let z=0;for(const v of r.e){z+=v;e.push(z)}const n=e.length,st=Math.max(1,Math.floor(n/16)),ix=[];for(let j=0;j<n;j+=st)ix.push(j);if(ix[ix.length-1]!==n-1)ix.push(n-1);
   d.routes.push({a:r.a,b:r.b,km:Math.round(r.km*10)/10,up:r.up,dn:r.dn,t:r.tab,u:r.tba,T:r.T,gl:r.gl?1:0,vf:r.vf?1:0,g,p:ix.flatMap(j=>[Math.round(r.km*j/Math.max(1,n-1)*100)/100,e[j]]),s:[r.T,Math.round(r.km*100)/100]})}
  d.dots=[]}

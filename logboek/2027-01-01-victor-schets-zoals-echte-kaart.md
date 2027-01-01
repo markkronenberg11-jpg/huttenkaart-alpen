@@ -32,6 +32,10 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - De volgorde is nu: naam en totalen, dan **Volgende hut**, dan **Dag voor dag**, dan **Heen en terug** (parkeerplaats, route naar het dal, bus of trein), en onderaan **Tochtoverzicht**.
   - "Laatste etappe weg" is een knop "↶ Galtalm weghalen" direct onder Volgende hut, waar je kiest.
   - "Nog 4 hutten" heet nu "Toon nog 4 buurhutten". "Verder, onderweg doorlopen" heet nu "9 hutten verder weg, langs een hut onderweg", met uitleg.
+- **Fijnere routelijnen** (Victor zag dat Innsbrucker Hütte → Bremer Hütte hoekig was):
+  - De 843 routes in `schets/data.json` zijn door `tools/schets/build.py` vereenvoudigd, tot ongeveer een punt per 300 m. De schets neemt nu voor die routes de lijn uit `routes.json` (zoals de echte kaart), in de juiste richting.
+  - De kleuren per stuk gaan naar verhouding mee. Innsbrucker → Bremer heeft nu 123 punten in plaats van 34.
+  - `routes.json` zelf is ook licht vereenvoudigd (ongeveer 10 punten per km). Van dichtbij volgt de lijn het pad dus nog niet bocht voor bocht, net als op de echte kaart.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
