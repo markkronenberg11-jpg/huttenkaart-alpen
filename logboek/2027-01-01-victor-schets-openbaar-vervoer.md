@@ -24,7 +24,7 @@
   - De andere 71 controles slagen nog.
 
 ## Voorstellen en open vragen
-- Moet de echte kaart ook langs de weg mogen lopen (optie `weg` in `router.js`)? Zie het issue met label `voorstel`.
+- Moet de echte kaart ook langs de weg mogen lopen (optie `weg` in `router.js`)? Zie issue #73.
 - Er is geen dienstregeling: de link gaat naar Google Maps. Een open bron met dienstregelingen zonder sleutel heb ik niet gevonden.
 - Bushaltes komen uit de OpenFreeMap-tegels. Bij ver uitzoomen laat OpenFreeMap er minder zien, daarom pas vanaf zoom 13.
 
