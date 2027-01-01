@@ -318,8 +318,11 @@ const chip=T=>`<span class="t t${T}" style="--c:${TC[T]}">${T?'T'+T:'?'}</span>`
 const safe=u=>/^https?:\/\//.test(u||'')?esc(u):'';
 const S={d0:3,d1:5,T:3,h:6.5,b:45,cur:'EUR',g:false,v:false,l:false,c:[],sort:'past',tour:'rondje-ratikon',pers:2,mon:7,car:'auto',food:40,first:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem('schets3')||'{}'))}catch(e){}
-const KF0={grijs:1,r:[],pmax:90,e0:500,e1:3500,T:6,gl:true,vf:true,park:false,bk:false,dg:false,df:false,dt:false,dth:3,h:10,pkt:true,foto:false,biv:true,rt:true};
-S.kf={...KF0,...(S.kf||{})};delete S.kf.pk;S.tochten=Array.isArray(S.tochten)?S.tochten:[];const nid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+/* hoogte van de hut: het bereik omvat alle hutten en bivakken (190 tot 4554 m); aan de rand is er aan die kant geen grens */
+const EMIN=100,EMAX=4600;
+const KF0={grijs:1,r:[],pmax:90,e0:EMIN,e1:EMAX,T:6,gl:true,vf:true,park:false,bk:false,dg:false,df:false,dt:false,dth:3,h:10,pkt:true,foto:false,biv:true,rt:true};
+S.kf={...KF0,...(S.kf||{})};if(S.kf.e0===500)S.kf.e0=EMIN;if(S.kf.e1===3500)S.kf.e1=EMAX; // 500 en 3500 waren de oude randen
+delete S.kf.pk;S.tochten=Array.isArray(S.tochten)?S.tochten:[];const nid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 if(S.own&&S.own.start){const id=nid();S.tochten.push({id,n:'Mijn eigen tocht',start:S.own.start,plan:S.own.plan});S.actief=id}delete S.own;
 Object.defineProperty(S,'own',{get(){return S.tochten.find(t=>t.id===S.actief)||{start:null,plan:[]}},enumerable:false}); // de tocht die je nu bewerkt
 S.fo=false;S.po??=false; // de filters beginnen dicht, zodat de kaart voorop staat
@@ -583,10 +586,11 @@ const DG=1000,DF=2000; // gletsjer en klettersteig: hemelsbreed binnen zoveel me
 const doe=i=>D.doen[i]||{};
 const bijG=i=>(doe(i).g??1e9)<=DG,bijF=i=>(doe(i).f?.[0]??1e9)<=DF||(doe(i).t||[]).some(t=>t[5]),
  topen=(i,u=S.kf.dth)=>(doe(i).t||[]).filter(t=>t[2]<=u&&t[3]<=S.kf.T);
-const hutOk=i=>{const h=D.huts[i],f=S.kf;return (!f.dg||bijG(i))&&(!f.df||bijF(i))&&(!f.dt||topen(i).length>0)&&(!f.r.length||f.r.includes(h.r))&&(f.pmax>=90||night(h)<=f.pmax)&&h.e>=f.e0&&h.e<=f.e1&&(!f.park||!!D.park[i])&&(!f.bk||!!h.bk)&&(!f.foto||!!h.f)};
+const hutOk=i=>{const h=D.huts[i],f=S.kf;return (!f.dg||bijG(i))&&(!f.df||bijF(i))&&(!f.dt||topen(i).length>0)&&(!f.r.length||f.r.includes(h.r))&&(f.pmax>=90||night(h)<=f.pmax)&&(f.e0<=EMIN||h.e>=f.e0)&&(f.e1>=EMAX||h.e<=f.e1)&&(!f.park||!!D.park[i])&&(!f.bk||!!h.bk)&&(!f.foto||!!h.f)};
 /* OKP: de route zelf past (moeilijkheid, gletsjer, klettersteig), los van de hutten aan de uiteinden */
 let OKP=[];
 const calc=()=>{CV++;OKH=new Set(Object.keys(D.huts).filter(hutOk));const f=S.kf;OKP=D.routes.map(r=>rT(r)<=f.T&&(f.gl||!r.gl)&&(f.vf||!r.vf));OKR=D.routes.map((r,i)=>OKP[i]&&(f.h>=10||Math.min(r.t,r.u)<=f.h)&&OKH.has(r.a)&&OKH.has(r.b))};
+const ehT=f=>f.e0<=EMIN&&f.e1>=EMAX?'alle hoogtes':f.e0<=EMIN?'tot '+nm(f.e1)+' m':f.e1>=EMAX?'vanaf '+nm(f.e0)+' m':nm(f.e0)+' tot '+nm(f.e1)+' m';
 const nAan=()=>{const f=S.kf;return [f.r.length,f.pmax<90,f.e0>KF0.e0||f.e1<KF0.e1,f.T<6,f.h<10,!f.gl,!f.vf,f.park,f.bk,f.foto,f.dg,f.df,f.dt].filter(Boolean).length};
 const zie=i=>(OKH.has(i)||S.kf.grijs)&&(S.kf.biv||D.huts[i].k!=='b'); // zichtbaar op de kaart (passend of grijs; bivakken alleen als ze aan staan)
 
@@ -805,7 +809,7 @@ function fpanel(){const f=S.kf,el=$('fl'),n=nAan();el.classList.toggle('dicht',!
  <p class="tel" id="ftel"></p>
  <div class="ch kl" role="group" aria-label="Wat niet past">${box('radio','fgr','1','Rest grijs',f.grijs)}${box('radio','fgr','0','Rest verbergen',!f.grijs)}</div>
  <div>${sec('r','Regio',`<div class="rg">${Object.keys(CN).filter(c=>R[c]).map(c=>`<b>${CN[c]}</b>`+Object.entries(R[c]).sort((a,b)=>b[1]-a[1]).map(([r,k])=>`<label><input type="checkbox" name="fr" value="${esc(r)}" ${f.r.includes(r)?'checked':''}>${esc(r)}<small>${k}</small></label>`).join('')).join('')}</div>`)}
- ${sec('e','Hoogte van de hut',`<div class="lab" style="margin:0"><span>Van en tot</span><span id="fev"></span></div><div class="du"><input type="range" id="fe0" min="500" max="3500" step="100" aria-label="Laagste hut"><input type="range" id="fe1" min="500" max="3500" step="100" aria-label="Hoogste hut"></div>`)}
+ ${sec('e','Hoogte van de hut',`<div class="lab" style="margin:0"><span>Van en tot</span><span id="fev"></span></div><div class="du"><input type="range" id="fe0" min="${EMIN}" max="${EMAX}" step="100" aria-label="Laagste hut"><input type="range" id="fe1" min="${EMIN}" max="${EMAX}" step="100" aria-label="Hoogste hut"></div>`)}
  ${sec('t','Routes',`<div class="ch ts" role="group" aria-label="Routes tot en met">${[1,2,3,4,5,6].map(T=>`<label><input type="radio" name="fT" value="${T}" aria-label="Tot en met T${T}" ${f.T===T?'checked':''}><span style="--c:${TC[T]}">T${T}</span></label>`).join('')}</div>
  <label class="lab" for="fh2" style="margin:6px 0 0"><span>Langste wandeldag</span><span id="fh2v"></span></label><input type="range" id="fh2" min="2" max="10" step=".5" value="${f.h}"><p class="hint" style="margin:0">Etappes van hut tot hut die langer duren, vallen weg.</p>
  <label class="sw" for="fgl">Over een gletsjer<input type="checkbox" id="fgl" ${f.gl?'checked':''}></label><label class="sw" for="fvf">Met klettersteig<input type="checkbox" id="fvf" ${f.vf?'checked':''}></label>`)}
@@ -818,11 +822,11 @@ function fpanel(){const f=S.kf,el=$('fl'),n=nAan();el.classList.toggle('dicht',!
  <button class="b" id="fx">Alle filters wissen</button>`;fupd()}
 function fupd(){if(!$('ftel'))return;const f=S.kf,n=OKR.filter(Boolean).length;
  $('ftel').innerHTML=`<b>${OKH.size}</b> van ${Object.keys(D.huts).length} hutten en <b>${n}</b> van ${D.routes.length} routes passen.`;
- $('fpv').textContent=f.pmax>=90?'maakt niet uit':geld()+f.pmax;$('fev').textContent=nm(f.e0)+' tot '+nm(f.e1)+' m';duo('fe0','fe1',f.e0,f.e1,500,3500);$('fx').disabled=!nAan();
+ $('fpv').textContent=f.pmax>=90?'maakt niet uit':geld()+f.pmax;$('fev').textContent=ehT(f);duo('fe0','fe1',f.e0,f.e1,EMIN,EMAX);$('fx').disabled=!nAan();
  $('fdhv').textContent=hm(f.dth)+' uur';$('fh2v').textContent=f.h>=10?'maakt niet uit':'tot '+hm(f.h)+' uur';const dd=[f.dg&&'gletsjer',f.df&&'klettersteig',f.dt&&'top tot '+hm(f.dth)+' uur'].filter(Boolean);
  const he=f.e0>KF0.e0||f.e1<KF0.e1,rt=[f.T<6&&'tot T'+f.T,f.h<10&&'dag tot '+hm(f.h)+' uur',!f.gl&&'geen gletsjer',!f.vf&&'geen klettersteig'].filter(Boolean),vd=[f.park&&'parkeerplek',f.bk&&'reserveerlink',f.foto&&'foto'].filter(Boolean);
  const W={d:[dd.length,dd.length?dd.join(', '):'—'],r:[f.r.length,f.r.length?(f.r.length<3?f.r.join(', '):f.r.length+' regio\u2019s'):'overal'],p:[f.pmax<90,f.pmax<90?'tot '+geld()+f.pmax:'maakt niet uit'],
-  e:[he,he?nm(f.e0)+'–'+nm(f.e1)+' m':'alle hoogtes'],t:[rt.length,rt.length?rt.join(', '):'alle'],v:[vd.length,vd.length?'met '+vd.join(' en '):'—']};
+  e:[he,ehT(f)],t:[rt.length,rt.length?rt.join(', '):'alle'],v:[vd.length,vd.length?'met '+vd.join(' en '):'—']};
  for(const [k,[on,t]] of Object.entries(W)){$('fs-'+k).textContent=t;document.querySelector(`.fd[data-f="${k}"]`).classList.toggle('on',!!on)}}
 
 /* ---- extra dag bij een hut: rust, top, klettersteig of gletsjer ---- */
