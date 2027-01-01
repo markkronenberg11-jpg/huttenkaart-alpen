@@ -44,6 +44,9 @@ Victor vroeg om na te kijken welke functies de echte kaart (`index.html`) heeft 
   - In `huts.json` staan 39 hutten twee keer. Het zijn twee OpenStreetMap-objecten, een punt en een gebouw, met dezelfde naam en vlak bij elkaar, elk met hun eigen routes.
   - De schets voegt bij het laden hutten met dezelfde naam op minder dan 150 m samen (36 stuks). Routes die daardoor dubbel zijn, doen niet meer mee, maar blijven in de lijst, zodat opgeslagen tochten blijven werken.
   - **Voorstel:** dit ook oplossen in de data van de echte kaart (`build_data3.py`), daar staan ze er ook dubbel in.
+- **Tocht vanaf een P** (op verzoek van Victor):
+  - Begin je een tocht met "Tocht vanaf hier" bij een parkeerplaats, dan is die P ook de parkeerplaats van de tocht, met naam en prijs (`pkn`). Het beginpunt heet naar de P.
+  - "Heen en terug" staat dan al in het paneel voordat er een etappe is. Kies je later een P met "Verplaatsen", dan gaan naam en prijs mee.
 - **Prijslijst van de hut** (`../prices.json`) in het venster "Alle gegevens", uitklapbaar.
 - **Legenda:** gletsjer, skitour (winter) en klettersteig erbij.
 - **Getest in headless Firefox** (computer en telefoon):
