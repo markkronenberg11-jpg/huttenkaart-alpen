@@ -34,7 +34,8 @@ nav{display:flex;gap:4px}
 nav a{color:#fff;text-decoration:none;font-weight:600;padding:9px 15px;border-radius:99px;margin:14px 0}
 nav a:hover{background:#ffffff22}nav a[aria-current]{background:#fff;color:var(--night)}
 header small{margin-left:auto;font-size:14px}
-#zk{margin-left:auto;width:min(300px,32vw);min-height:40px;border-radius:99px;border:0;padding:0 16px;font:inherit;font-size:15px;background:#fff;color:#14273b}#zk:not([hidden])+datalist+small{margin-left:0}
+.zkw{margin-left:auto;position:relative}.zkw[hidden]{display:none}#zk{width:min(300px,32vw);min-height:40px;border-radius:99px;border:0;padding:0 16px;font:inherit;font-size:15px;background:#fff;color:#14273b}.zkw:not([hidden])+small{margin-left:0}
+.zkr{position:absolute;right:0;top:calc(100% + 6px);width:max(100%,320px);margin:0;padding:6px;list-style:none;background:#fff;color:#14273b;border-radius:16px;box-shadow:0 6px 24px #14273b55;z-index:30;display:grid;gap:2px}.zkr[hidden]{display:none}.zkr li{padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.zkr li[aria-selected=true],.zkr li:hover{background:var(--soft)}.zkr small{color:var(--mute);font-size:13px;margin-left:auto}.zkr .geen{color:var(--mute);cursor:default}
 main{flex:1;min-height:0}
 .b{min-height:46px;padding:8px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s}
 .b:hover{border-color:var(--ink)}
@@ -231,7 +232,7 @@ ol .pf{height:118px}
 }
 @media(max-width:700px){
  header{flex-wrap:wrap;padding-top:12px;gap:0 14px}header small{font-size:13px}
- nav{width:100%;order:3;gap:0;justify-content:space-between}#zk{order:4;width:100%;margin:0 0 10px}nav a{padding:8px 12px;margin:8px 0 10px;font-size:15px}
+ nav{width:100%;order:3;gap:0;justify-content:space-between}.zkw{order:4;width:100%;margin:0 0 10px}#zk{width:100%}.zkr{width:100%}nav a{padding:8px 12px;margin:8px 0 10px;font-size:15px}
  #v .hero{height:470px;padding-top:116px;background-position:center 122px;background-size:1050px auto}#v .hero p{font-size:17px}
  form{padding:22px 18px;margin-top:-140px;grid-template-columns:minmax(0,1fr);gap:24px}form>*,form>.w5,form>.w7{grid-column:auto}
  .bd{padding:18px 16px 12px}details{padding-left:16px!important;padding-right:16px}.bd .hd,ol .hd{flex-wrap:wrap}.bd .acts{width:100%}.bd .acts .b{flex:1}
@@ -247,7 +248,7 @@ ol .pf{height:118px}
 <body class="sky">
 <header><span class="logo"><i></i>Huttenkaart Alpen</span>
 <nav aria-label="Pagina's"><a href="#voorkeuren">Tocht vinden</a><a href="#kaart">Kaart</a><a href="#tocht">Tochtoverzicht</a></nav>
-<input id="zk" type="search" placeholder="Zoek een hut of top…" list="zkl" autocomplete="off" aria-label="Zoek een hut of top" hidden><datalist id="zkl"></datalist><small>Schets, geen echte site</small></header>
+<div class="zkw" hidden><input id="zk" type="search" placeholder="Zoek een hut of top…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="zkr" aria-label="Zoek een hut of top"><ul id="zkr" class="zkr" role="listbox" aria-label="Gevonden hutten en toppen" hidden></ul></div><small>Schets, geen echte site</small></header>
 <main>
 <section id="v">
  <div class="hero"><div class="wrap"><h1>Welke huttentocht past bij jou?</h1><p>Vul in wat je zoekt. Dan stellen wij bestaande tochten voor. Liever zelf een tocht maken? <a href="#kaart" style="color:inherit;font-weight:700">Plan hem op de kaart</a></p></div></div>
@@ -991,7 +992,7 @@ function over(){save();let t=get(S.tour);if(!t){S.tour='rondje-ratikon';t=get(S.
  maps.m3.fit(bounds([...t.L.map(x=>x.g),...xG(t),...(pi?[pi.g]:[]),...(pu?[pu.g]:[]),...(EP?[EP.park]:[])]),()=>[40,60,45,45]);plot($('o'))}
 
 /* ---- navigatie en knoppen ---- */
-function page(){const h=location.hash.slice(1),p=h==='kaart'?'k':h==='tocht'?'o':'v';for(const i of 'vko')$(i).hidden=i!==p;$('zk').hidden=p!=='k';if(p==='k')zkLijst();document.body.classList.toggle('sky',p!=='k');
+function page(){const h=location.hash.slice(1),p=h==='kaart'?'k':h==='tocht'?'o':'v';for(const i of 'vko')$(i).hidden=i!==p;$('zk').parentNode.hidden=p!=='k';if(p==='k')zkLijst();document.body.classList.toggle('sky',p!=='k');
  document.querySelectorAll('nav a').forEach((a,i)=>i==='vko'.indexOf(p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(h!=='list')scrollTo(0,0);if(p==='k'){calc();fpanel();ppanel();if(!maps.m2){maps.m2=sleepIn(new Kaart($('m2'),drawMap,clickMap,true,true));const t=own(),h=D.huts[S.own.start];maps.m2.fit(t?bounds(t.L.map(x=>x.g)):h?[h.lo-.22,h.la-.14,h.lo+.22,h.la+.14]:all,padK)}else maps.m2.paint()}if(p==='o')over();}
 const open=id=>{S.tour=id;save();if(location.hash==='#tocht')page();else location.hash='tocht'};
@@ -1073,14 +1074,30 @@ function bewaar(t){if(t.eigen){toast('Deze tocht staat al bij Mijn tochten. Wat 
 function leesLink(){const h=location.hash.slice(1);if(h.startsWith('deel=')){const q=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search+'#kaart');page();leesCode(q.get('deel')||'',q.get('n')||'',(q.get('d')||'').split(',').filter(Boolean).map(Number));return true}
  if(h.startsWith('voorbeeld=')){const id=decodeURIComponent(h.slice(10));history.replaceState(null,'',location.pathname+location.search+'#tocht');if(get(id))S.tour=id;page();return true}return false}
 addEventListener('hashchange',()=>{if(D&&leesLink())return;page()});
-/* ---- zoeken naar een hut of top (zoals op de echte kaart): naar de plek vliegen en hem kiezen ---- */
-let ZK=null;function zkLijst(){if(!D||ZK&&(ZK.t||!TOPS))return;const M=new Map(),add=(n,o)=>{if(!M.has(n))M.set(n,[]);M.get(n).push(o)};
- for(const [i,h] of Object.entries(D.huts))add(h.n,{k:'h',i,l:'hut · '+h.r});if(TOPS)for(const p of Object.values(TOPS))add(p.n,{k:'t',i:p.i,l:'top · '+nm(p.e)+' m'});
- ZK={M,t:!!TOPS};$('zkl').innerHTML=[...M].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,l])=>`<option value="${esc(n)}">${esc(l[0].l)}</option>`).join('');if(!TOPS)topLaad().then(()=>zkLijst())}
-$('zk').addEventListener('change',e=>{const n=e.target.value.trim(),o=ZK?.M.get(n)?.[0];if(!o){if(n)toast('Geen hut of top met die naam.');return}const m=maps.m2;if(!m)return;
+/* ---- zoeken naar een hut of top (zoals op de echte kaart): naar de plek vliegen en hem kiezen ----
+   Eigen keuzelijst in plaats van een datalist: hoofdletters, accenten en kleine tikfouten maken niet uit (Rimpfishhorn vindt de Rimpfischhorn). */
+const zkN=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+/* kleinste aantal tikfouten tussen q en een stuk van naam n (zoekt q als deel van n) */
+function zkAf(q,n){const m=q.length;let v=new Array(m+1);for(let j=0;j<=m;j++)v[j]=j;let best=m;
+ for(let i=1;i<=n.length;i++){const w=[0];for(let j=1;j<=m;j++)w[j]=Math.min(v[j]+1,w[j-1]+1,v[j-1]+(q[j-1]===n[i-1]?0:1));best=Math.min(best,w[m]);v=w}return best}
+let ZK=null,ZR=[],ZI=0;function zkLijst(){if(!D||ZK&&(ZK.t||!TOPS))return;const L=[];
+ for(const [i,h] of Object.entries(D.huts))L.push({k:'h',i,n:h.n,l:'hut · '+h.r,z:zkN(h.n)});if(TOPS)for(const p of Object.values(TOPS))L.push({k:'t',i:p.i,n:p.n,l:'top · '+nm(p.e)+' m',e:p.e,z:zkN(p.n)});
+ ZK={L,t:!!TOPS};if(!TOPS)topLaad().then(()=>{zkLijst();if($('zk').value)zkZoek()})}
+function zkZoek(){const q=zkN($('zk').value),el=$('zkr');if(!q||!ZK){el.hidden=true;ZR=[];return}
+ const fout=q.length<4?0:q.length<8?1:2,R=[];
+ for(const o of ZK.L){const z=o.z;let sc;if(z===q)sc=0;else if(z.startsWith(q)||z.includes(' '+q))sc=1;else if(z.includes(q))sc=3;else if(fout&&Math.abs(z.length-q.length)<=q.length+12){const d=zkAf(q,z);if(d>fout)continue;sc=3+d}else continue;R.push([sc,o])}
+ R.sort((a,b)=>a[0]-b[0]||(b[1].k==='h')-(a[1].k==='h')||(b[1].e||0)-(a[1].e||0)||a[1].n.localeCompare(b[1].n));ZR=R.slice(0,8).map(x=>x[1]);ZI=0;
+ el.innerHTML=ZR.length?ZR.map((o,k)=>`<li role="option" id="zko${k}" data-zk="${k}" aria-selected="${k===0}">${o.k==='t'?'▲ ':''}<b>${esc(o.n)}</b><small>${esc(o.l)}</small></li>`).join(''):`<li class="geen">${ZK.t?'Geen hut of top gevonden.':'Toppen laden…'}</li>`;
+ el.hidden=false;$('zk').setAttribute('aria-expanded','true')}
+function zkKies(o){const m=maps.m2;$('zk').value='';$('zkr').hidden=true;$('zk').setAttribute('aria-expanded','false');$('zk').blur();if(!o||!m)return;
  if(o.k==='h'){const h=D.huts[o.i];topWeg();selP=null;if(!zie(o.i))toast('Deze hut past niet bij je filters, dus hij staat niet op de kaart.');m.map.jumpTo({center:[h.lo,h.la],zoom:13});if(!S.own.start){selH=o.i;S.po=true}save();ppanel();m.paint()}
- else{const p=TOPS[o.i];m.map.jumpTo({center:[p.lo,p.la],zoom:13});if(S.own.start){m.map.setFilter('tops-sel',['==',['get','i'],o.i]);toast('Klik op de top om hem aan je tocht toe te voegen.')}else kiesTop(o.i)}
- e.target.value='';e.target.blur()});
+ else{const p=TOPS[o.i];m.map.jumpTo({center:[p.lo,p.la],zoom:13});if(S.own.start){m.map.setFilter('tops-sel',['==',['get','i'],o.i]);toast('Klik op de top om hem aan je tocht toe te voegen.')}else kiesTop(o.i)}}
+$('zk').addEventListener('input',zkZoek);
+$('zk').addEventListener('keydown',e=>{const el=$('zkr');if(e.key==='Escape'){el.hidden=true;return}if(!ZR.length)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ZI=(ZI+(e.key==='ArrowDown'?1:ZR.length-1))%ZR.length;el.querySelectorAll('li').forEach((li,k)=>li.setAttribute('aria-selected',k===ZI));$('zk').setAttribute('aria-activedescendant','zko'+ZI)}
+ else if(e.key==='Enter'){e.preventDefault();zkKies(ZR[ZI])}});
+$('zkr').addEventListener('mousedown',e=>{const li=e.target.closest('[data-zk]');if(li){e.preventDefault();zkKies(ZR[+li.dataset.zk])}});
+$('zk').addEventListener('blur',()=>setTimeout(()=>{$('zkr').hidden=true},150));
 const box=(t,n,v,l,on,st='')=>`<label${st}><input type="${t}" name="${n}" value="${v}" ${on?'checked':''}><span>${l}</span></label>`;
 $('fc').innerHTML=Object.entries(CN).map(([k,v])=>box('checkbox','c',k,v,S.c.includes(k))).join('');
 $('tg').innerHTML=[2,3,4,5,6].map(T=>`<label><input type="radio" name="t" value="${T}" aria-label="Tot en met T${T}, ${TN[T].toLowerCase()}" ${S.T===T?'checked':''}>${pic(T)}<b>T${T}</b>${TN[T]}</label>`).join('');
