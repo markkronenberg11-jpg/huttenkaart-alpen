@@ -1,9 +1,9 @@
 # Huttenkaart Alpen — uitleg voor Claude en voor ons
 
-Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tussen hutten, beklimmingen van toppen, een tochtplanner en prijzen per hut.
+Interactieve wandelkaart van de Alpen (AT, DE, LI, CH, IT, SI, FR) met berghutten, routes tussen hutten, beklimmingen van toppen, een tochtplanner en prijzen per hut.
 
 - **Live:** https://markkronenberg11-jpg.github.io/huttenkaart-alpen/ (GitHub Pages, branch `main`, map `/`).
-- **Taal:** alle tekst in de kaart is Nederlands. Houd dat zo.
+- **Taal:** we schrijven alle tekst in het Nederlands. De schets (`schets/`) is ook in het Duits en Engels te bekijken: zet voor elke nieuwe of gewijzigde tekst daar een regel in `schets/teksten.js` (uitleg bovenin dat bestand) en controleer met `node tools/tests/taaltest.js`. De echte kaart is alleen Nederlands.
 - **Geen build-stap:** de site is statisch. `index.html` bevat alle HTML, CSS en JavaScript; de data staat als JSON en vectortegels ernaast.
 
 ## Werkwijze (we werken met z'n tweeën, elk met een eigen Claude)
@@ -16,7 +16,7 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 3. **`CLAUDE.md` alleen met akkoord van allebei.** Dit bestand en `.github/CODEOWNERS` hebben twee eigenaren (`@markkronenberg11-jpg` en `@VvWijhe`). Een pull request die ze wijzigt, kan pas samengevoegd worden als de ander hem heeft goedgekeurd. Pas ze dus nooit stilletjes aan als onderdeel van een andere wijziging, maar in een eigen pull request.
 4. **Verdeel het werk** zodat jullie niet tegelijk in hetzelfde stuk van `index.html` zitten. Spreek af wie wat doet; de to-dolijst staat in de GitHub-issues. Zet `Closes #nummer` in je pull request.
 5. **Data opnieuw maken** gaat met de scripts in `tools/` (zie hieronder). Zet nieuwe of gewijzigde scripts ook in `tools/`, zodat de ander ze heeft.
-6. **Grote bestanden:** GitHub Pages stopt bij 1 GB. De site is nu ongeveer 300 MB, waarvan `o/` (vectortegels) 243 MB. Voeg geen grote data toe zonder te overleggen.
+6. **Grote bestanden:** GitHub Pages stopt bij 1 GB. De site is nu ongeveer 490 MB, waarvan `o/` (vectortegels) 265 MB en `img/` (foto's) 160 MB. Voeg geen grote data toe zonder te overleggen.
 7. **Na een push:** Pages bouwt in 1–2 minuten (`gh api repos/markkronenberg11-jpg/huttenkaart-alpen/actions/runs`). Browsers bewaren de pagina tot 10 minuten: herlaad met Ctrl+Shift+R.
 8. **Geen geheimen** (sleutels, wachtwoorden) in de repository. De site gebruikt alleen open bronnen zonder sleutel.
 9. **Bijpraten aan het begin:** draai `tools/recap.sh` (wat is er veranderd sinds de vorige keer), lees de nieuwe bestanden in `logboek/` en geef een korte samenvatting: wat de ander gedaan heeft, wat er voorgesteld is en waar een besluit voor nodig is.
@@ -30,11 +30,11 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 | `maplibre-gl.js/.css` | MapLibre GL JS 5.6.0, lokaal. |
 | `mlcontour.js` | maplibre-contour 0.2.0: hoogtelijnen worden in de browser berekend. |
 | `router.js` | Routeplanner in de browser voor "Zelf kiezen over paden" (Dijkstra over paden uit `o/` en wegen van OpenFreeMap, z13). |
-| `huts.json` | 5134 hutten en bivakken. |
-| `routes.json` | 10.578 routes tussen buurhutten (met geometrie). |
-| `peaks.json` | 15.926 toppen met naam en hoogte. |
-| `climbs.json` + `cg/*.json` | 38.943 beklimmingen hut → top; de geometrie staat per z8-tegel in `cg/` en wordt pas geladen als het nodig is. |
-| `prices.json` | Uitgelezen prijslijsten per hut (509 hutten). |
+| `huts.json` | 5442 hutten en bivakken. |
+| `routes.json` | 12.871 routes tussen buurhutten (met geometrie). |
+| `peaks.json` | 26.253 toppen met naam en hoogte. |
+| `climbs.json` + `cg/*.json` | 55.993 beklimmingen hut → top; de geometrie staat per z8-tegel in `cg/` en wordt pas geladen als het nodig is. |
+| `prices.json` | Uitgelezen prijslijsten per hut (490 hutten). |
 | `est.json` | Regionale prijsschatting (bandbreedte per regio/land). |
 | `classics.json` | Kant-en-klare tochten (Stubaier Höhenweg, Alta Via 1, …). |
 | `o/{z}/{x}/{y}.pbf` | Eigen vectortegels z10–13: lagen `path` (c, s = SAC 0–6, n), `aerial` (liften), `glacier` (y = jaar laatste bewerking). |
@@ -46,7 +46,7 @@ Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tu
 ### Dataformaten
 
 **`huts.json`** — lijst van objecten:
-`i` id (`n`/`w` + OSM-id), `n` naam, `la`/`lo`, `e` hoogte (m), `c` land (AT/CH/IT/FR), `r` regio (Nederlandse naam), `k:'b'` = bivak, `w` website, `bk` reserveringslink, `res` reserveren-tag, `op` beheerder/vereniging, `ph` telefoon, `em` e-mail, `beds`, `oh` openingstijden, `wr` winterruimte, `wp` Wikipedia, `img`/`ic`/`iu` foto, maker en bron.
+`i` id (`n`/`w` + OSM-id), `n` naam, `la`/`lo`, `e` hoogte (m), `c` land (AT/DE/LI/CH/IT/SI/FR), `r` regio (Nederlandse naam), `k:'b'` = bivak, `w` website, `bk` reserveringslink, `res` reserveren-tag, `op` beheerder/vereniging, `ph` telefoon, `em` e-mail, `beds`, `oh` openingstijden, `wr` winterruimte, `wp` Wikipedia, `img`/`ic`/`iu` foto, maker en bron.
 
 **`routes.json`** — `id`, `a`/`b` hut-id's, `km`, `up`/`dn` (m, van a naar b), `tab`/`tba` looptijd in uren, `T` moeilijkheid 0–6 (0 = onbekend), `unk` aandeel zonder SAC-tag, `gl` gletsjer, `vf` klettersteig, `g` geometrie (delta-gecodeerd lat/lon × 1e5), `e` hoogteprofiel (delta-gecodeerd). Decodering: `dec()` in `index.html`.
 
@@ -84,6 +84,8 @@ De scripts gaan uit van een werkmap `/tmp/w` (paden staan hard in de scripts; pa
 8. `photos.py`: foto's van Wikimedia Commons (alleen Tirol gedaan; Wikimedia remde af).
 9. `classics.py`: `classics.json` (hut-id's van de bekende tochten).
 
+**`tools/pipeline/nieuwe-landen/`** — een land erbij zetten zonder de rest opnieuw te berekenen. Zo zijn Duitsland, Slovenië en Liechtenstein toegevoegd. `alles.sh` beschrijft de stappen. Duitsland komt uit het extract van het hele land (6 GB), Slovenië en Liechtenstein komen via Overpass, omdat openstreetmap.fr daar geen extract van heeft. De nieuwe gegevens komen achter de bestaande; id's veranderen niet. `build_data3.py` en `build_peaks.py` kennen deze drie landen nog niet: wie daarmee alles opnieuw maakt, moet daarna `nieuwe-landen/` nog draaien.
+
 **`tools/prices/`** — prijzen:
 1. `wd_fetch.py` → `wd_match.py`: Wikidata-koppeling, vult ontbrekende `op` en `w` in `huts.json` aan.
 2. `prices_crawl.py` (gewone HTTP) en `render_crawl.js` (Playwright, voor sites die met JavaScript laden) → `/tmp/w/prices/*.jsonl`; `fetch_pdfs.py` haalt gevonden PDF's op.
@@ -98,11 +100,11 @@ Afspraken bij het ophalen van data: gebruik de algemene user-agent `hut-map-buil
 
 ## Bekende beperkingen
 
-- Duitsland, Slovenië en Liechtenstein ontbreken (geen extract bij openstreetmap.fr).
+- De 282 hutten die in januari 2027 in Duitsland, Slovenië en Liechtenstein zijn toegevoegd, hebben nog geen foto's en prijslijsten.
 - Routes zijn berekend over het padennet van OpenStreetMap, niet de officiële gemarkeerde routes. Over gletsjers zonder pad kan de planner niet routeren.
 - Foto's alleen voor Tirol.
 - Prijzen zijn automatisch uitgelezen en kunnen fouten bevatten; de bron-URL staat erbij.
 
 ## Ideeën die nog openstaan
 
-Eigen locatie en weer per hut, offline gebruik, bus/trein/bergbanen bij routes, waterpunten, filter op prijs en tochtkosten, lawinebulletin, favorieten, app op startscherm, DE/SI/LI toevoegen.
+Eigen locatie en weer per hut, offline gebruik, bus/trein/bergbanen bij routes, waterpunten, filter op prijs en tochtkosten, lawinebulletin, favorieten, app op startscherm.
