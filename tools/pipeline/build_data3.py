@@ -1,6 +1,7 @@
 # Merge tile routes, prune, and write compact huts.json / routes.json for the whole-Alps site
 import pickle, json, os, re, zlib, glob, collections, subprocess, sys
 from shapely.geometry import LineString
+from snoeien import snoei
 OUT=sys_out='/tmp/w/site2'
 FILES={'tirol':('AT','Tirol'),'salzburg':('AT','Salzburg'),'karnten':('AT','Karinthië'),'steiermark':('AT','Stiermarken'),'vorarlberg':('AT','Vorarlberg'),
  'oberosterreich':('AT','Opper-Oostenrijk'),'niederosterreich':('AT','Neder-Oostenrijk'),'switzerland':('CH','Zwitserland'),'piemonte':('IT','Piëmont'),
@@ -22,11 +23,7 @@ for r in R:
     if k in seen: continue
     seen.add(k);R2.append(r)
 R=R2
-t={}
-for r in R: t[(r['a'],r['b'])]=t[(r['b'],r['a'])]=min(r['tab'],r['tba'])
-adj=collections.defaultdict(set)
-for r in R: adj[r['a']].add(r['b']); adj[r['b']].add(r['a'])
-keep=[r for r in R if min(r['tab'],r['tba'])<=9 and not any(max(t[(r['a'],c)],t[(c,r['b'])])<min(r['tab'],r['tba'])*0.85 for c in adj[r['a']]&adj[r['b']])]
+keep=snoei(R) # weg als het via andere hutten bijna even snel kan, zie snoeien.py
 print('routes',len(R),'kept',len(keep),collections.Counter(r['T'] for r in keep))
 ph=json.load(open('/tmp/w/data/photos_alps.json' if os.path.exists('/tmp/w/data/photos_alps.json') else '/tmp/w/data/photos.json'))
 def num(s):

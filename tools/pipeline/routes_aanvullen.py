@@ -15,6 +15,7 @@ Opties: --url http://localhost:8765/  --hut <id> (alleen deze hut)  --km 12  --m
 Nodig: Firefox en het Python-pakket websockets. Het rekenen kan worden onderbroken en gaat daarna verder.
 """
 import asyncio, json, math, os, subprocess, sys, tempfile, time, collections
+from snoeien import snoei
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
@@ -58,7 +59,8 @@ JS_LADEN = r"""(async()=>{window.__BASE=%s;const src=await (await fetch(__BASE+'
  // wegen en karrensporen zonder SAC-schaal tellen als T1, zoals in route2.py (anders als onbekend)
  const s1=src.replace('sl[e[3]]+=e[1];',"sl[!e[3]&&(e[4]==='road'||e[4]==='track')?1:e[3]]+=e[1];");if(s1===src)throw new Error('router.js is veranderd');(0,eval)(s1);
  // tweede kopie van de tegeldecoder die ook vlakken leest, voor de gletsjers
- (0,eval)(src.replace('(type!==2&&type!==1)||!geom','(type!==2&&type!==1&&type!==3)||!geom').replace('window.PathRouter={route,profile,snap,place,MAXKM};','window.__dec3=decode;'));
+ const s2=src.replace('(type!==2&&type!==1)||!geom','(type!==2&&type!==1&&type!==3)||!geom'),s3=s2.replace(/window\.PathRouter=\{[^}]*\};/,'window.__dec3=decode;');
+ if(s2===src||s3===s2)throw new Error('router.js is veranderd');(0,eval)(s3);
  const GT={};window.__gl=async(g)=>{const Z=13,n=2**Z,out=new Set();
   for(const [la,lo] of g){const x=(lo+180)/360*n,r=la*Math.PI/180,y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n,k=Math.floor(x)+'/'+Math.floor(y);
    if(!GT[k])GT[k]=fetch(__BASE+'o/13/'+k+'.pbf').then(r=>r.ok?r.arrayBuffer():null).then(b=>b?(__dec3(b,['glacier']).glacier||null):null).catch(()=>null);
@@ -131,11 +133,8 @@ for (a, b) in paren:
     km = round(x['km'], 2)
     nieuw.append(dict(a=a, b=b, km=km, up=x['up'], dn=x['dn'], tab=round(tijd(km, x['up'], x['dn']), 2), tba=round(tijd(km, x['dn'], x['up']), 2),
                       T=x['T'], unk=round(x['unk'], 2), gl=x['gl'], vf=x['vf'], g=x['g'], p=x['p']))
-# snoeien zoals build_data3.py: weg als het via een gezamenlijke buurhut duidelijk sneller kan, of langer dan 9 uur
-t = {}; adj = collections.defaultdict(set)
-for r in R + nieuw:
-    v = min(r['tab'], r['tba']); t[(r['a'], r['b'])] = t[(r['b'], r['a'])] = min(v, t.get((r['a'], r['b']), 99)); adj[r['a']].add(r['b']); adj[r['b']].add(r['a'])
-houd = [r for r in nieuw if min(r['tab'], r['tba']) <= 9 and not any(max(t[(r['a'], c)], t[(c, r['b'])]) < min(r['tab'], r['tba']) * .85 for c in adj[r['a']] & adj[r['b']])]
+# snoeien zoals build_data3.py: weg als het via andere hutten bijna even snel kan, of langer dan 9 uur
+houd = snoei(nieuw, R)
 waarom['gesnoeid'] = len(nieuw) - len(houd)
 
 def dp(p, tol):  # Douglas-Peucker in graden, zoals shapely simplify in build_data3.py
