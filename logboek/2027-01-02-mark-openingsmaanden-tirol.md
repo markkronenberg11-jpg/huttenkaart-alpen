@@ -19,4 +19,3 @@
 
 ## Voor de volgende keer
 - `open.js` en `ob` toevoegen aan `CLAUDE.md`, in een eigen pull request met akkoord van allebei.
-- De rest van Oostenrijk, daarna de andere landen.
