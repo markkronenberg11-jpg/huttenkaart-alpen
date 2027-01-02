@@ -19,7 +19,7 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .weer .wb a{color:inherit}
 .weer .wo{min-height:40px;padding:0 14px;margin-top:8px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
 `}));
-const WEER={},WSVG=(()=>{
+const WEER={},WDAG={},WSVG=(()=>{
  const zon='<g stroke="#eda10c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#f6b820"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>';
  const wolk='<path d="M7 16a4 4 0 0 1-.3-8A5.5 5.5 0 0 1 17 8.6 3.8 3.8 0 0 1 17 16z" fill="#98a3ac"/>',half='<circle cx="16" cy="7" r="4.5" fill="#f6b820"/><path d="M6.5 19a3.8 3.8 0 0 1-.2-7.6 5.2 5.2 0 0 1 9.9.5A3.6 3.6 0 0 1 16.5 19z" fill="#98a3ac"/>';
  const s=x=>`<svg viewBox="0 0 24 24" aria-hidden="true">${x}</svg>`,str=d=>`<path d="${d}" stroke="#2f7fc4" stroke-width="2" stroke-linecap="round"/>`;
@@ -53,4 +53,5 @@ async function toonWeer(h,el,kop='<h3>Weer op de hut</h3>'){
   bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
   const s=[x.w[1],sn(x)?`${nat(x)} verse sneeuw`:x.mm>=.1?`${nat(x)} neerslag`:'',x.kans!=null&&(x.mm>=.1||x.kans>=20)?`${x.kans}% kans op neerslag`:'',x.wind!=null?`windstoten tot ${x.wind} km/u`:'',n].filter(Boolean).join(', ');
   const q=el.querySelector('.wtxt');q.textContent=` ${s}.`;const b=document.createElement('b');b.textContent=dag(x.t,{weekday:'long',day:'numeric',month:'long'})+':';q.prepend(b)};
- bs.forEach((b,k)=>b.onclick=()=>kies(k));kies(0)}
+ // onthoud de gekozen dag: de schets tekent het venster soms opnieuw, bijvoorbeeld als de prijslijst binnen is
+ bs.forEach((b,k)=>b.onclick=()=>{WDAG[h.i]=d[k].t;kies(k)});kies(Math.max(0,d.findIndex(x=>x.t===WDAG[h.i])))}

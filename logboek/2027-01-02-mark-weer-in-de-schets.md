@@ -8,6 +8,7 @@
 - Maak je een tocht, dan staat er een blok "Weer" van de laatst gekozen hut. Je kunt het dichtklappen.
 - Het weer staat nu in een eigen bestand, `weer.js`, dat de echte kaart en de schets allebei gebruiken. Op de echte kaart verandert er niets voor bezoekers.
 - Op een smal scherm is de foto in het kaartje lager (100 in plaats van 150 pixels), zodat het weer in beeld komt.
+- De dag die je aanklikt, blijft gekozen als het venster opnieuw getekend wordt. Eerst sprong hij terug naar de eerste dag als de prijslijst van de hut binnenkwam.
 - Nieuwe test: `tools/tests/weerschets.js`.
 
 ## Voor de volgende keer
