@@ -16,7 +16,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 12px;background:var(--red);color:#fff;position:relative;z-index:3}
 header h1{font-size:28px;display:flex;align-items:center;gap:10px}
-header h1 i{display:inline-block;width:26px;height:18px;background:linear-gradient(#fff 0 0) 0 50%/100% 34% no-repeat,var(--red);border:2px solid #fff;border-radius:3px}
+/* vlaggen van de Alpenlanden: klik en de kaart laat dat land zien */
+.lnd{display:flex}.lnd button{width:34px;height:44px;border:0;padding:0;background:none;border-radius:8px;display:grid;place-items:center;cursor:pointer}.lnd button:hover{background:#ffffff33}.lnd button:focus-visible{outline:3px solid #f3b33d}.lnd svg{width:26px;height:auto;border-radius:3px;display:block;box-shadow:0 0 0 1.5px #fff}
 header .stat{font-size:14px;opacity:.92}
 header .sp{flex:1}
 #q{font:16px Barlow,sans-serif;padding:0 12px;height:44px;border-radius:8px;border:0;width:100%;background:#fff;color:#1b1f22}
@@ -136,19 +137,22 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .pi{width:14px;height:14px;border-radius:3px;background:#1f6fd1;color:#fff;font:700 11px/14px Barlow,sans-serif;text-align:center;flex:none}
 .ptxt{margin:0 0 6px}.pgo{min-height:40px;padding:0 12px;border-radius:8px;border:0;background:var(--red);color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
 #shareurl{width:100%;font-size:13px;padding:6px;border:1px solid var(--line);border-radius:6px;margin-top:4px}
+@media(max-width:1100px){header .stat,header .sp{display:none}.zkw{width:auto;flex:1 1 120px}}
 @media(max-width:820px){
  aside{top:auto;left:0;right:0;bottom:0;width:auto;max-height:62%;border-radius:14px 14px 0 0}
  aside.slim{max-height:36%}
  header h1{font-size:23px}
- header .stat{display:none}
- .zkw{width:100%;order:5}.zkr{width:100%}
+ header .sp{display:block}
+ .lnd{width:100%;order:6;justify-content:space-between;margin:-4px 0}.lnd button{width:44px;height:40px}.lnd svg{width:30px}
+ .zkw{width:100%;flex:none;order:5}.zkr{width:100%}
  #legend{bottom:auto;top:10px;left:10px;font-size:12px;max-width:calc(100% - 70px)}
 }
 </style>
 </head>
 <body>
 <header>
- <h1><i></i>Huttenkaart Alpen</h1>
+ <h1>Huttenkaart Alpen</h1>
+ <div class="lnd" id="lnd" role="group" aria-label="Land op de kaart tonen"></div>
  <span class="stat" id="stat">Laden…</span>
  <span class="sp"></span>
  <div class="zkw"><input id="q" type="search" placeholder="Zoek een hut, top of plaats…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="zkr" aria-label="Zoek een hut, top, stad of dorp"><ul id="zkr" class="zkr" role="listbox" aria-label="Gevonden hutten, toppen en plaatsen" hidden></ul></div>
@@ -309,7 +313,7 @@ const placeLayers=[
 // MapLibre gebruikt hier standaard één worker; met meer workers worden tegels van basiskaart, paden en routes
 // tegelijk verwerkt in plaats van na elkaar (issue #23). Moet vóór het maken van de kaart.
 maplibregl.setWorkerCount(2);
-const map=new maplibregl.Map({container:'map',style,bounds:[[5.6,43.8],[16.2,48.2]],fitBoundsOptions:{padding:10},minZoom:5.5,maxZoom:17.5,maxBounds:[[2.5,42.0],[19.5,50.0]],attributionControl:{compact:true,customAttribution:'© OpenStreetMap-bijdragers'},dragRotate:false,pitchWithRotate:false,maxPitch:75});
+const map=new maplibregl.Map({container:'map',style,bounds:[[5.6,43.8],[16.2,48.2]],fitBoundsOptions:{padding:10},minZoom:4.8,maxZoom:17.5,maxBounds:[[1,40],[21,52]],attributionControl:{compact:true,customAttribution:'© OpenStreetMap-bijdragers'},dragRotate:false,pitchWithRotate:false,maxPitch:75});
 window.__map=map;map.touchZoomRotate.disableRotation();map.touchPitch.disable();
 map.addControl(new maplibregl.NavigationControl({showCompass:true,visualizePitch:true}),'top-left');
 // ---------- layer switcher: luchtfoto, helling, 3D ----------
@@ -585,6 +589,18 @@ function openHut(id,fly){
  }
 }
 const pad=()=>innerWidth>820?{top:50,bottom:50,left:50,right:420}:{top:40,bottom:Math.round(innerHeight*.62)+20,left:30,right:30};
+/* de Alpenlanden: vlag (30×20) en kaartvak, hetzelfde als in de schets. Van Frankrijk, Italië en Duitsland het deel in de Alpen, want daar liggen de hutten. */
+const LAND={AT:[[9.53,46.37,17.16,49.02],'<path fill="#d3281e" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.67H0z"/>'],
+ CH:[[5.96,45.82,10.49,47.81],'<path fill="#da291c" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M15 4v12M9 10h12"/>'],
+ IT:[[6.6,43.8,13.95,47.1],'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#008c45" d="M0 0h10v20H0z"/><path fill="#cd212a" d="M20 0h10v20H20z"/>'],
+ FR:[[5.3,43.6,7.75,46.45],'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#00267f" d="M0 0h10v20H0z"/><path fill="#e1000f" d="M20 0h10v20H20z"/>'],
+ DE:[[9.9,47.25,13.1,47.85],'<path d="M0 0h30v20H0z"/><path fill="#d00" d="M0 6.67h30V20H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/>'],
+ SI:[[13.37,45.42,16.61,46.88],'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#005da4" d="M0 6.67h30V20H0z"/><path fill="#ed1c24" d="M0 13.33h30V20H0z"/><path fill="#005da4" stroke="#ed1c24" stroke-width=".7" d="M5.5 3.2h6v5q0 2.800-3 4-3-1.200-3-4z"/><path fill="#fff" d="m6.100 9 1.300-2 .6.800.5-1.800.5 1.800.6-.8 1.300 2q-.8 1.700-2.400 2.400Q6.900 10.700 6.100 9z"/>'],
+ LI:[[9.47,47.04,9.64,47.28],'<path fill="#002780" d="M0 0h30v20H0z"/><path fill="#cf0921" d="M0 10h30v10H0z"/><path fill="#ffd83d" d="M4 8q0-3.500 2.300-3.500Q7.200 3 8 3q.8 0 1.700 1.500Q12 4.500 12 8z"/>']};
+const landPad=()=>$('side').classList.contains('open')?pad():innerWidth>820?{top:20,bottom:50,left:100,right:20}:{top:12,bottom:30,left:10,right:10};
+const naarLand=c=>{map.resize();const [w,s,e,n]=LAND[c][0];map.fitBounds([[w,s],[e,n]],{padding:landPad(),duration:700,pitch:map.getPitch(),bearing:map.getBearing()})};
+$('lnd').innerHTML=Object.keys(LAND).map(c=>`<button type="button" data-land="${c}" title="${CN[c]} op de kaart" aria-label="${CN[c]} op de kaart"><svg viewBox="0 0 30 20" aria-hidden="true">${LAND[c][1]}</svg></button>`).join('');
+$('lnd').addEventListener('click',e=>{const b=e.target.closest('[data-land]');if(b)naarLand(b.dataset.land)});
 
 const CG={};
 async function geo(rs){const need=rs.filter(r=>r.c&&!r.g);if(!need.length)return;
