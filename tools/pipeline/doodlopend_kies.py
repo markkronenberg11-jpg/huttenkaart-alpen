@@ -1,5 +1,5 @@
 """Stap 2: welke paden lopen niet door.  python3 -I doodlopend_kies.py <map met pkl's> <map van de site> <uit.pkl>
-Geeft de plekken voor gaten_gip.py; er verdwijnt niets van de kaart. Gezocht worden:
+Geeft de plekken voor gaten_officieel.py; er verdwijnt niets van de kaart. Gezocht worden:
 - paden tot en met T3 die volgens OSM nauwelijks te zien zijn (trail_visibility horrible/no) en in het niets eindigen;
 - losse stukjes pad tot 300 m die nergens op aansluiten.
 Niet: wat eindigt bij een top of pas, gebouw, water, bron, uitzichtpunt, gletsjer of vlak bij een andere weg."""

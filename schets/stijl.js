@@ -41,7 +41,7 @@ const PC=['case',['==',['get','c'],'ferrata'],'#111',['>=',['get','s'],4],'#2b2b
 const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
  sources:{
   b:{type:'vector',url:OFM,attribution:'<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a>'},
-  o:{type:'vector',attribution:'officiële paden Oostenrijk: <a href="https://basemap.at" target="_blank">basemap.at</a>',tiles:[ROOT+'o/{z}/{x}/{y}.pbf'],minzoom:10,maxzoom:13,bounds:BB},
+  o:{type:'vector',attribution:'officiële paden: <a href="https://basemap.at" target="_blank">basemap.at</a>, <a href="https://www.swisstopo.admin.ch" target="_blank">swisstopo</a>, <a href="https://geoservices.ign.fr" target="_blank">IGN</a>, <a href="https://basemap.de" target="_blank">GeoBasis-DE / BKG</a>, Regione Piemonte',tiles:[ROOT+'o/{z}/{x}/{y}.pbf'],minzoom:10,maxzoom:13,bounds:BB},
   dem:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:12,attribution:'reliëf: <a href="https://mapterhorn.com/attribution" target="_blank">Mapterhorn</a>'},
   dem3d:{type:'raster-dem',tiles:[DEM],encoding:'terrarium',tileSize:512,maxzoom:11},
   slope:{type:'raster',tiles:['slope://{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13,bounds:BB},
