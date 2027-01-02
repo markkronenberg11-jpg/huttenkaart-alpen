@@ -1,5 +1,5 @@
 /* Kaartstijl van de echte huttenkaart, overgenomen uit ../index.html (regels "---------- style ----------" t/m placeLayers).
-   Met luchtfoto en hellingskaart (aan en uit in de schets), zonder 3D. Pas je de stijl van de echte kaart aan, neem het dan hier ook over. */
+   Met luchtfoto en hellingskaart (aan en uit in de schets), en het terrein voor 3D (dem3d; zie drie-d.js). Pas je de stijl van de echte kaart aan, neem het dan hier ook over. */
 const ROOT=new URL('../',location.href).href;
 const font=w=>[w==='m'?'Noto Sans Bold':w==='i'?'Noto Sans Italic':'Noto Sans Regular'];
 const BB=[5.0,43.4,16.6,48.5];
