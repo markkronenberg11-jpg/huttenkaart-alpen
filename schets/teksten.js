@@ -562,6 +562,17 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
+Bus of trein | Bus oder Zug | Bus or train
+Vertrektijden in de reisplanner ↗ | Abfahrtszeiten im Reiseplaner ↗ | Departure times in the journey planner ↗
+Je auto staat vlakbij de halte. | Dein Auto steht nahe der Haltestelle. | Your car is close to the stop.
+Buslijn zoeken… | Buslinie suchen… | Looking for the bus line…
+Geen lijn gevonden in OpenStreetMap. | Keine Linie in OpenStreetMap gefunden. | No line found in OpenStreetMap.
+In | Ein | On
+Uit | Aus | Off
+{} naar je auto | {} zu deinem Auto | {} to your car
+{} naar {} | {} nach {} | {} to {}
+Andere halte? Klik hem aan op de kaart. | Andere Haltestelle? Klicke sie auf der Karte an. | Another stop? Click it on the map.
+Vanaf {} | Ab {} | From {}
 Je loopt door bij | Du gehst weiter bei | You keep walking at
 Toch slapen in {} | Doch in {} übernachten | Stay at {} after all
 Naar {} | Nach {} | To {}
