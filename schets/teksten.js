@@ -801,8 +801,6 @@ er kan nog sneeuw liggen op de hoge overgangen, en veel hutten gaan pas halverwe
 Oktober: | Oktober: | October:
 de meeste hutten zijn dan dicht. | Die meisten Hütten sind dann geschlossen. | most huts are closed by then.
 Met hoeveel mensen? | Mit wie vielen Personen? | How many people?
-Eten en drinken per persoon per dag (€) | Essen und Trinken pro Person und Tag (€) | Food and drink per person per day (€)
-Lid van een alpenvereniging | Mitglied in einem Alpenverein | Member of an alpine club
 Hoe kom je er? | Wie kommst du hin? | How will you get there?
 Met de auto | Mit dem Auto | By car
 Met trein en bus | Mit Bahn und Bus | By train and bus
@@ -812,10 +810,7 @@ Totaal, # personen | Gesamt, # Personen | Total, # people
 Per persoon | Pro Person | Per person
 Hutten, # nacht | Hütten, # Nacht | Huts, # night
 Hutten, # nachten | Hütten, # Nächte | Huts, # nights
-Eten en drinken, # dag | Essen und Trinken, # Tag | Food and drink, # day
-Eten en drinken, # dagen | Essen und Trinken, # Tage | Food and drink, # days
 Samen ongeveer | Zusammen etwa | Approximately in total
-Dit zijn richtprijzen, zonder reiskosten en parkeren. | Das sind Richtpreise, ohne Reisekosten und Parken. | These are guide prices, excluding travel and parking.
 Trein en bus | Bahn und Bus | Train and bus
 Je parkeerplaats | Dein Parkplatz | Your car park
 De looproute ernaartoe rekenen we nog niet uit. | Den Fußweg dorthin berechnen wir noch nicht. | We do not calculate the walk there yet.
@@ -832,7 +827,7 @@ De parkeerplekken komen uit OpenStreetMap. Controleer zelf of je er met de auto 
 Zoek haltes in de buurt | Haltestellen in der Nähe suchen | Find stops nearby
 De meeste hutten zijn open van half juni tot eind september. Reserveer op tijd. | Die meisten Hütten sind von Mitte Juni bis Ende September geöffnet. Reserviere rechtzeitig. | Most huts are open from mid-June to the end of September. Book in time.
 
-officiële paden Oostenrijk | offizielle Wege Österreich | official paths Austria
+officiële paden | offizielle Wege | official paths
 // ---- tab Tochtoverzicht: lijst, dagen en Nog te regelen ----
 Kies een tocht om hem voor te bereiden: data, hutten, vervoer en wat je nog moet regelen. | Wähle eine Tour, um sie vorzubereiten: Termine, Hütten, Anreise und was noch zu erledigen ist. | Choose a tour to prepare it: dates, huts, transport and what you still need to arrange.
 Bereid hier je tocht voor: data, hutten, vervoer en wat je nog moet regelen. | Bereite hier deine Tour vor: Termine, Hütten, Anreise und was noch zu erledigen ist. | Prepare your tour here: dates, huts, transport and what you still need to arrange.
@@ -960,6 +955,21 @@ Noodgeval: | Notfall: | Emergency:
 bel 112, dat werkt in alle Alpenlanden. De bergredding is in Oostenrijk ook 140 en in Zwitserland 1414. | Ruf 112 an, das funktioniert in allen Alpenländern. Die Bergrettung erreichst du in Österreich auch unter 140 und in der Schweiz unter 1414. | call 112, which works in all Alpine countries. Mountain rescue is also 140 in Austria and 1414 in Switzerland.
 Huttenkaart Alpen. Looptijden zijn zonder pauzes. Controleer de gegevens bij de hut. | Hüttenkarte Alpen. Gehzeiten sind ohne Pausen. Prüfe die Angaben bei der Hütte. | Alpine Hut Map. Walking times exclude breaks. Check the details with the hut.
 
+Alpenvereniging | Alpenverein | Alpine club
+Wij zijn lid | Wir sind Mitglied | We are members
+We rekenen met de ledenprijs. | Wir rechnen mit dem Mitgliederpreis. | We use the member price.
+Leden slapen in veel hutten goedkoper. | Mitglieder übernachten in vielen Hütten günstiger. | Members sleep more cheaply in many huts.
+Hoogteprofiel | Höhenprofil | Elevation profile
+Weergave van het hoogteprofiel | Ansicht des Höhenprofils | Elevation profile view
+Met moeilijkheid | Mit Schwierigkeit | With difficulty
+Alleen hoogte en hutten | Nur Höhe und Hütten | Elevation and huts only
+Dit zijn richtprijzen voor alleen slapen, voor leden van een alpenvereniging. | Das sind Richtpreise nur für die Übernachtung, für Mitglieder eines Alpenvereins. | These are guide prices for sleeping only, for alpine club members.
+Dit zijn richtprijzen voor alleen slapen, zonder lidmaatschap. | Das sind Richtpreise nur für die Übernachtung, ohne Mitgliedschaft. | These are guide prices for sleeping only, without membership.
+Bijvoorbeeld eten of benzine | Zum Beispiel Essen oder Benzin | For example food or petrol
+€ totaal | € gesamt | € total
+Zelf kosten toevoegen | Selbst Kosten hinzufügen | Add your own costs
+Bedrag voor de hele groep | Betrag für die ganze Gruppe | Amount for the whole group
+Vul in waarvoor het is en wat het kost. | Gib an, wofür es ist und was es kostet. | Enter what it is for and what it costs.
 // ---- delen, bestanden en GPX ----
 {} werkt nog niet in deze schets. | {} funktioniert in diesem Entwurf noch nicht. | {} does not work in this draft yet.
 Deze link bevat geen tocht die de schets kent. | Dieser Link enthält keine Tour, die der Entwurf kennt. | This link does not contain a tour the draft knows.

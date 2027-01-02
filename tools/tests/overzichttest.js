@@ -7,7 +7,7 @@ const weer={daily:{time:[...Array(7)].map((_,k)=>iso(k)),weather_code:[0,2,51,63
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.HTTPS_PROXY&&!/localhost/.test(U)?{proxy:{server:process.env.HTTPS_PROXY}}:{})});let fout=0;
  const ok=(n,v,x='')=>{console.log(v?'goed':'FOUT',n,v?'':JSON.stringify(x));if(!v)fout++};
- for(const [wie,opt] of [['computer',{viewport:{width:1280,height:860}}],['telefoon',{viewport:{width:375,height:760},hasTouch:true,isMobile:true,colorScheme:'dark'}]].filter(x=>!WIE||x[0]===WIE)){
+ for(const [wie,opt] of [['computer',{viewport:{width:+process.env.BREED||1280,height:860}}],['telefoon',{viewport:{width:375,height:760},hasTouch:true,isMobile:true,colorScheme:'dark'}]].filter(x=>!WIE||x[0]===WIE)){
   const c=await b.newContext({...opt,reducedMotion:'reduce',deviceScaleFactor:OUT?2:1}),p=await c.newPage();p.setDefaultTimeout(15000);const o=(n,v,x)=>ok(wie+': '+n,v,x);p.on('pageerror',e=>o('geen paginafout',false,e.message));
   await p.route('https://api.open-meteo.com/**',r=>r.fulfill({json:weer,headers:{'access-control-allow-origin':'*'}}));
   const foto=(n,a={})=>OUT?p.screenshot({path:`${OUT}/overzicht-${wie}-${n}.png`,...a}):0,ev=(f,a)=>p.evaluate(f,a),past=async n=>o('past in de breedte: '+n,await ev(()=>document.documentElement.scrollWidth<=innerWidth),await ev(()=>[...document.querySelectorAll('#o *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.className||e.tagName)));
@@ -26,6 +26,9 @@ const weer={daily:{time:[...Array(7)].map((_,k)=>iso(k)),weather_code:[0,2,51,63
   o('vinkje bij de dag telt mee',v0!==await vg(),[v0,await vg()]);o('en staat in de lijst',await p.locator('#s-regel [data-vk^="h:"]').first().isChecked());o('gereserveerd staat in de kop',await p.locator('.dgb').filter({hasText:'✓ gereserveerd'}).count()===1);
   await p.fill('#rgt','Hond <b>uitbesteden</b>');await p.press('#rgt','Enter');o('eigen regel, veilig',/Hond <b>uitbesteden<\/b>/.test(await p.innerText('#s-regel')));
   await p.click('[data-pak]');await p.locator('#s-regel [data-vk^="p:"]').first().check();o('paklijst telt',/1 van 13 ingepakt/.test(await p.innerText('#s-regel')));
+  const ko=()=>p.innerText('#s-kost');o('geen eten en drinken in de kosten',!/Eten en drinken/.test(await ko())&&!await p.locator('#qe').count());await p.fill('#kot','Benzine');await p.fill('#kob','90,00');await p.press('#kob','Enter');o('eigen kosten tellen mee',/Benzine[\s\S]*€ 90\s+€ 30/.test(await ko())&&/Samen ongeveer/.test(await ko()),await ko());
+  const k0=await ko();await p.check('#og #ql');o('lid bovenaan verandert de prijs',k0!==await ko()&&/voor leden/.test(await ko()));await p.uncheck('#og #ql');
+  const kl=()=>ev(()=>new Set([...document.querySelectorAll('#opf svg path[fill]')].map(e=>e.getAttribute('fill'))).size);const k1=await kl();await foto('profiel-moeilijkheid');await p.locator('#opf [value=h]').check();o('rustig profiel: één kleur, hutten erin',await kl()<k1&&await p.locator('#opf svg g').count()>=5,[k1,await kl()]);await ev(()=>document.querySelector('#og').scrollIntoView());await foto('profiel-rustig');
   await past('ingevuld');if(OUT){await p.locator('#s-regel').scrollIntoViewIfNeeded();await ev(()=>document.querySelector('#s-regel').scrollIntoView());await foto('regelen')}
   // de kaart loopt mee
   await p.mouse.move(2,2);await ev(()=>document.querySelector('.dgb:nth-child(3)').scrollIntoView());await p.waitForTimeout(300);
