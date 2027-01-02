@@ -3,7 +3,7 @@
 Interactieve wandelkaart van de Alpen (AT, CH, IT, FR) met berghutten, routes tussen hutten, beklimmingen van toppen, een tochtplanner en prijzen per hut.
 
 - **Live:** https://markkronenberg11-jpg.github.io/huttenkaart-alpen/ (GitHub Pages, branch `main`, map `/`).
-- **Taal:** alle tekst in de kaart is Nederlands. Houd dat zo.
+- **Taal:** we schrijven alle tekst in het Nederlands. De schets (`schets/`) is ook in het Duits en Engels te bekijken: zet voor elke nieuwe of gewijzigde tekst daar een regel in `schets/teksten.js` (uitleg bovenin dat bestand) en controleer met `node tools/tests/taaltest.js`. De echte kaart is alleen Nederlands.
 - **Geen build-stap:** de site is statisch. `index.html` bevat alle HTML, CSS en JavaScript; de data staat als JSON en vectortegels ernaast.
 
 ## Werkwijze (we werken met z'n tweeën, elk met een eigen Claude)
