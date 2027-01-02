@@ -411,6 +411,26 @@ function rZie(m){if(!m?.map.getLayer('r'))return;for(const id of ['r-gl','r-case
 const rAt=(m,p)=>S.kf.rt&&m.map.getLayer('r')&&m.v.s>near?m.map.queryRenderedFeatures([[p[0]-4,p[1]-4],[p[0]+4,p[1]+4]],{layers:['r']})[0]:null;
 const rTxt=f=>{const r=D.routes[f.id];return r?`<b>${esc(D.huts[r.a].n)} ↔ ${esc(D.huts[r.b].n)}</b><br>T${rT(r)} · ${nm(r.km,1)} km · ↑ ${nm(r.up)} ↓ ${nm(r.dn)} m${r.gl?' · gletsjer':''}${r.vf?' · klettersteig':''}`:''};
 const gAt=(m,p)=>m.map.getLayer('o-glacier')?m.map.queryRenderedFeatures(p,{layers:['o-glacier']})[0]:null;
+/* hover op een gletsjer: de gletsjer zelf blauw, zodat je ziet waar de informatie over gaat.
+   De tegels knippen een gletsjer in stukken en hebben geen id: we nemen het stuk onder de muis en de aangrenzende stukken met dezelfde naam en hetzelfde jaar. */
+const glLagen=M=>{if(M.getSource('glhov'))return;M.addSource('glhov',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ M.addLayer({id:'glhov-f',type:'fill',source:'glhov',paint:{'fill-color':'#3d97dc','fill-opacity':.38,'fill-antialias':false}})}; // geen rand: die zou ook de naden tussen de tegels tekenen
+const bbx=g=>{let a=[1e9,1e9,-1e9,-1e9];const w=c=>typeof c[0]==='number'?(a=[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[2],c[0]),Math.max(a[3],c[1])]):c.forEach(w);w(g.coordinates);return a};
+/* elk stuk knippen op de rand van zijn eigen tegel: de tegels overlappen een beetje, en dubbel blauw gaf donkere banen */
+const tKader=v=>{const n=2**v._z,lo=x=>x/n*360-180,la=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;return [lo(v._x),la(v._y+1),lo(v._x+1),la(v._y)]};
+function knip(ring,[x0,y0,x1,y1]){let R=ring;for(const [i,v,bin] of [[0,x0,1],[0,x1,0],[1,y0,1],[1,y1,0]]){const uit=[],isIn=p=>bin?p[i]>=v:p[i]<=v;
+  for(let k=0;k<R.length;k++){const a=R[k],b=R[(k+1)%R.length],ia=isIn(a),ib=isIn(b);if(ia)uit.push(a);
+   if(ia!==ib){const t=(v-a[i])/(b[i]-a[i]);uit.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])}}R=uit;if(!R.length)break}
+ return R.length>2?[...R,R[0]]:null}
+function glStuk(x){const v=x._vectorTileFeature,g=x.geometry;if(!v||v._z==null)return g;const K=tKader(v),P=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+ const out=P.map(pl=>pl.map(rg=>knip(rg.slice(0,-1),K)).filter(Boolean)).filter(pl=>pl.length);return out.length?{type:'MultiPolygon',coordinates:out}:null}
+let GLK=null;
+function glHov(m,f){const M=m.map,src=M.getSource('glhov');if(!src)return;const k=f?JSON.stringify(f.properties)+bbx(f.geometry).map(v=>v.toFixed(3)):null;if(k===GLK)return;GLK=k;
+ if(!f){src.setData({type:'FeatureCollection',features:[]});return}
+ const pk=JSON.stringify(f.properties),A=M.queryRenderedFeatures({layers:['o-glacier']}).filter(x=>JSON.stringify(x.properties)===pk).map(x=>({x,b:bbx(x.geometry)}));
+ const e=1e-5,raak=(a,b)=>a[0]<=b[2]+e&&b[0]<=a[2]+e&&a[1]<=b[3]+e&&b[1]<=a[3]+e,G=[{x:f,b:bbx(f.geometry)}];let rest=A,gr=true;
+ while(gr){gr=false;rest=rest.filter(o=>{if(G.some(g=>raak(g.b,o.b))){G.push(o);gr=true;return false}return true})}
+ const gz=new Set();src.setData({type:'FeatureCollection',features:G.filter(o=>{const v=o.x._vectorTileFeature,k=(v?v._z+'/'+v._x+'/'+v._y:'')+JSON.stringify(o.x.geometry).slice(0,200);if(gz.has(k))return false;gz.add(k);return true}).map(o=>({type:'Feature',properties:{},geometry:glStuk(o.x)})).filter(f=>f.geometry)})}
 const glTxt=p=>`<b>${p.n?esc(p.n):'Gletsjer'}</b><br>Laatst bijgewerkt in OpenStreetMap: <b>${p.y}</b>`;
 /* ---- parkeerplaatsen, zoals op de echte kaart: blauwe P vanaf z11 bij een huttenroute, vanaf z13 allemaal.
    ../parking.json komt pas als je ver genoeg bent ingezoomd (formaat: tools/pipeline/build_parking.py). */
@@ -467,7 +487,7 @@ async function geo(rs){const need=rs.filter(r=>!r.g);await Promise.all([...new S
   const p=[];let e=0;const n=d[1].length;for(let i=0;i<n;i++){e+=d[1][i];p.push([n>1?r.km*i/(n-1):0,e])}r.g=g;r.p=p}}
 /* de toppen in de kaartlaag zetten, ook als de data er al was voordat de kaart klaar was */
 const tData=m=>{const src=m.map.getSource('tops');if(!TOPS||!src||m.tk)return;m.tk=1;src.setData({type:'FeatureCollection',features:Object.values(TOPS).map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))})};
-const tLagen=m=>{const M=m.map;M.addSource('tops',{type:'geojson',data:{type:'FeatureCollection',features:[]}});M.addSource('climb',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+const tLagen=m=>{const M=m.map;glLagen(M);M.addSource('tops',{type:'geojson',data:{type:'FeatureCollection',features:[]}});M.addSource('climb',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  M.addLayer({id:'c-line',type:'line',source:'climb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','c'],'line-width':LW(1.5,4),'line-dasharray':[2,1.2],'line-opacity':.9}});
  /* onzichtbaar: alleen om een top aan te klikken. Het ▲ en de naam komen van de achtergrondkaart; de kringen maakten de kaart te druk. */
  M.addLayer({id:'tops',type:'circle',source:'tops',minzoom:9,paint:{'circle-radius':Z(9,4,14,9),'circle-color':'rgba(255,255,255,.01)','circle-stroke-width':0}});
@@ -877,8 +897,8 @@ function lijnHit(m,p){const P=S.own;if(!P.start||AM||pMode||m.v.s<=near)return -
  if(best>=0){for(const x of [P.start,...P.plan.map(x=>ref(x).b)]){const q=m.px(hq(D.huts[x]));if(Math.hypot(q[0]-p[0],q[1]-p[1])<12)return -1}}return best}
 function sleepIn(m){const M=m.map,stop=()=>{if(!DRAG)return;const d=DRAG;DRAG=null;M.dragPan.enable();if(d.p)viaIn(d.k,M.unproject(d.p));m.paint()};
  M.on('mousedown',e=>{if(e.originalEvent.button!==0)return;const k=lijnHit(m,[e.point.x,e.point.y]);if(k<0)return;DRAG={k,p0:[e.point.x,e.point.y],p:null};M.dragPan.disable()});
- M.on('mousemove',e=>{const p=[e.point.x,e.point.y];if(!DRAG){const lh=lijnHit(m,p)>=0,hh=!lh&&!AM&&m.v.s>near&&D?hutAt(m,p):null,pa=!lh&&!hh&&pAt(m,p),ov=!lh&&!hh&&!pa&&ovAt(m,p),tp=!lh&&!hh&&!pa&&!ov&&tAt(m,p);zetHov(m,hh,tp?tp.properties.i:null);m.c.style.cursor=lh?'grab':hh||pa||ov||tp?'pointer':'';if(hh){m.pop?.remove();return}if(pa)m.pop.setLngLat(pkLL(pa)).setHTML(parkTxt(pa.properties)).addTo(M);else if(ov)m.pop.setLngLat(pkLL(ov)).setHTML(ovTxt(ov)).addTo(M);else if(tp)m.pop.setLngLat(pkLL(tp)).setHTML(topTxt(tp.properties)).addTo(M);else{const ll=M.unproject(p),rr=!lh&&!AM&&rAt(m,p),gl=!lh&&!rr&&gAt(m,p);if(rr)m.pop.setLngLat(ll).setHTML(rTxt(rr)).addTo(M);else if(gl)m.pop.setLngLat(ll).setHTML(glTxt(gl.properties)).addTo(M);else m.pop?.remove()}return}if(!DRAG.p&&Math.hypot(p[0]-DRAG.p0[0],p[1]-DRAG.p0[1])<5)return;DRAG.p=p;m.c.style.cursor='grabbing';m.paint()});
- M.on('mouseout',()=>{m.pop?.remove();zetHov(m,null,null)});M.on('mouseup',stop);M.getCanvasContainer().addEventListener('mouseleave',stop);return m}
+ M.on('mousemove',e=>{const p=[e.point.x,e.point.y];if(!DRAG){const lh=lijnHit(m,p)>=0,hh=!lh&&!AM&&m.v.s>near&&D?hutAt(m,p):null,pa=!lh&&!hh&&pAt(m,p),ov=!lh&&!hh&&!pa&&ovAt(m,p),tp=!lh&&!hh&&!pa&&!ov&&tAt(m,p);zetHov(m,hh,tp?tp.properties.i:null);if(lh||hh||pa||ov||tp)glHov(m,null);m.c.style.cursor=lh?'grab':hh||pa||ov||tp?'pointer':'';if(hh){m.pop?.remove();return}if(pa)m.pop.setLngLat(pkLL(pa)).setHTML(parkTxt(pa.properties)).addTo(M);else if(ov)m.pop.setLngLat(pkLL(ov)).setHTML(ovTxt(ov)).addTo(M);else if(tp)m.pop.setLngLat(pkLL(tp)).setHTML(topTxt(tp.properties)).addTo(M);else{const ll=M.unproject(p),rr=!lh&&!AM&&rAt(m,p),gl=!lh&&!rr&&gAt(m,p);glHov(m,gl||null);if(rr)m.pop.setLngLat(ll).setHTML(rTxt(rr)).addTo(M);else if(gl)m.pop.setLngLat(ll).setHTML(glTxt(gl.properties)).addTo(M);else m.pop?.remove()}return}if(!DRAG.p&&Math.hypot(p[0]-DRAG.p0[0],p[1]-DRAG.p0[1])<5)return;DRAG.p=p;m.c.style.cursor='grabbing';m.paint()});
+ M.on('mouseout',()=>{m.pop?.remove();zetHov(m,null,null);glHov(m,null)});M.on('mouseup',stop);M.getCanvasContainer().addEventListener('mouseleave',stop);return m}
 const tNaam=P=>P.n||(D.huts[P.start]?'Tocht vanaf '+D.huts[P.start].n:'Naamloze tocht');
 /* Fijne lijn: de standaardroutes in routes.json hebben ongeveer 10 punten per km, dus van dichtbij snijden ze bochten af.
    Voor een route in je tocht rekenen we de lijn op de achtergrond opnieuw uit over de paden (router.js), langs dezelfde route:
