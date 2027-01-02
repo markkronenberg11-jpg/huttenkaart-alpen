@@ -696,6 +696,23 @@ de website van de hut | der Website der Hütte | the hut's website
 . Prijzen kunnen veranderd zijn en de indeling kan fouten bevatten: controleer altijd de site van de hut. | . Preise können sich geändert haben und die Einteilung kann Fehler enthalten: Prüfe immer die Website der Hütte. | . Prices may have changed and the categories may contain errors: always check the hut's website.
 (#). Prijzen kunnen veranderd zijn en de indeling kan fouten bevatten: controleer altijd de site van de hut. | (#). Preise können sich geändert haben und die Einteilung kann Fehler enthalten: Prüfe immer die Website der Hütte. | (#). Prices may have changed and the categories may contain errors: always check the hut's website.
 
+// ---- openingsmaanden (open.js) ----
+Niet bekend, vraag het na bij de hut | Nicht bekannt, frag bei der Hütte nach | Not known, please ask the hut
+open | geöffnet | open
+deels open | teilweise geöffnet | partly open
+dicht | geschlossen | closed
+deels open (begin of eind seizoen) | teilweise geöffnet (Saisonbeginn oder -ende) | partly open (start or end of season)
+Dicht in {}: | Geschlossen im {}: | Closed in {}:
+Nu gesloten: | Derzeit geschlossen: | Currently closed:
+. Vraag na of en wanneer de hut weer opengaat. | . Frag nach, ob und wann die Hütte wieder öffnet. | . Ask whether and when the hut will reopen.
+Misschien nog dicht in {}: | Vielleicht noch geschlossen im {}: | May still be closed in {}:
+is vaak maar een deel van de maand open. | ist oft nur einen Teil des Monats geöffnet. | is often open for only part of the month.
+zijn vaak maar een deel van de maand open. | sind oft nur einen Teil des Monats geöffnet. | are often open for only part of the month.
+van | von | for
+weten we de openingsmaanden niet. | kennen wir die Öffnungsmonate nicht. | we do not know the opening months.
+en | und | and
+De rode rand is de maand die je hierboven koos. Controleer altijd bij de hut zelf en reserveer op tijd. | Der rote Rand ist der Monat, den du oben gewählt hast. Frag immer bei der Hütte selbst nach und reserviere rechtzeitig. | The red outline is the month you chose above. Always check with the hut itself and book in time.
+
 // ---- weer (weer.js) ----
 Weer op de hut | Wetter auf der Hütte | Weather at the hut
 Weerbericht laden… | Wetterbericht wird geladen… | Loading forecast…
