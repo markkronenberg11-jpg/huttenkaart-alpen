@@ -9,7 +9,7 @@
 - Zelfde werkwijze als Duitsland en Slovenië (`tools/pipeline/nieuwe-landen/alles.sh`); Liechtenstein komt via Overpass.
 
 ## Voorstellen en open vragen
-- Geen richtprijs voor de twee hutten: de Liechtensteinse Alpenvereniging heeft geen vaste tarieven in onze gegevens.
+- De Gafadurahütte heeft nog geen richtprijs: de beheerder staat in OpenStreetMap als "L.A.C", dat de kaart niet als alpenvereniging herkent. De Pfälzerhütte heeft die wel.
 
 ## Besloten
 - Mark: Liechtenstein ook erbij. Daarmee is #8 klaar.

@@ -19,7 +19,11 @@ header h1{font-size:28px;display:flex;align-items:center;gap:10px}
 header h1 i{display:inline-block;width:26px;height:18px;background:linear-gradient(#fff 0 0) 0 50%/100% 34% no-repeat,var(--red);border:2px solid #fff;border-radius:3px}
 header .stat{font-size:14px;opacity:.92}
 header .sp{flex:1}
-#q{font:16px Barlow,sans-serif;padding:0 12px;height:44px;border-radius:8px;border:0;width:min(280px,100%);background:#fff;color:#1b1f22}
+#q{font:16px Barlow,sans-serif;padding:0 12px;height:44px;border-radius:8px;border:0;width:100%;background:#fff;color:#1b1f22}
+.zkw{position:relative;width:min(280px,100%)}
+.zkr{position:absolute;right:0;top:calc(100% + 6px);width:max(100%,340px);margin:0;padding:6px;list-style:none;background:#fff;color:#1b1f22;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:30;display:grid;gap:2px;font-size:15px}.zkr[hidden]{display:none}
+.zkr li{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.zkr li[aria-selected=true],.zkr li:hover{background:#eee9dd}.zkr small{color:#5c625f;font-size:13px;margin-left:auto}.zkr .geen{color:#5c625f;cursor:default}
+.speld{display:grid;justify-items:center;gap:2px;pointer-events:none;z-index:3}.speld b{background:#fff;color:#1b1f22;border-radius:6px;padding:2px 8px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
 button,select,input{font:inherit}
 .btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
 header .btn{background:#fff;color:#1b1f22;border:0}
@@ -137,7 +141,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
  aside.slim{max-height:36%}
  header h1{font-size:23px}
  header .stat{display:none}
- #q{width:100%;order:5}
+ .zkw{width:100%;order:5}.zkr{width:100%}
  #legend{bottom:auto;top:10px;left:10px;font-size:12px;max-width:calc(100% - 70px)}
 }
 </style>
@@ -147,8 +151,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
  <h1><i></i>Huttenkaart Alpen</h1>
  <span class="stat" id="stat">Laden…</span>
  <span class="sp"></span>
- <input id="q" type="search" placeholder="Zoek een hut of top…" list="names" autocomplete="off" aria-label="Zoek een hut">
- <datalist id="names"></datalist>
+ <div class="zkw"><input id="q" type="search" placeholder="Zoek een hut, top of plaats…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="zkr" aria-label="Zoek een hut, top, stad of dorp"><ul id="zkr" class="zkr" role="listbox" aria-label="Gevonden hutten, toppen en plaatsen" hidden></ul></div>
  <button class="btn" id="tbtn" aria-pressed="false" title="Stel een meerdaagse huttentocht samen">Tocht</button>
  <button class="btn" id="fbtn" aria-pressed="false">Filters</button>
 </header>
@@ -195,6 +198,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <script src="mlcontour.js"></script>
 <script src="router.js"></script>
 <script src="weer.js"></script>
+<script src="zoek.js"></script>
 <script>
 {
 const SKC='#0a8794'; // skitochten (winter)
@@ -457,7 +461,7 @@ map.on('load',async()=>{
   CL=cl.filter(x=>(HM[x.a]||x.k&&!x.a)&&PM[x.b]);CL.forEach(x=>{x.c=1;RM[x.id]=x;HM[x.a]?.cs.push(x);PM[x.b].cs.push(x)});
   await pauze();map.getSource('peaks').setData({type:'FeatureCollection',features:PK.map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))});
   await pauze();setMapData();buildFilters();apply();
-  await pauze();$('names').innerHTML=[...H,...PK].sort((a,b)=>a.n.localeCompare(b.n)).map(h=>`<option value="${esc(h.n)}">${h.pk?'top '+h.e+' m':'hut'}</option>`).join('');
+  await pauze();ZV.vers();$('q').dataset.klaar=1;
   const hs=location.hash.slice(1);if(hs.startsWith('tocht=')){tour=splitT(hs.slice(6)).filter(validId);tourEnter(true)}else if(HM[hs])openHut(hs,true);else if(PM[hs])openPeak(hs,true);
  }catch(e){$('stat').textContent='Laden mislukt, herlaad de pagina';console.error(e)}
 });
@@ -480,7 +484,7 @@ map.on('mousemove',e=>{
  if(f)pop.setLngLat(e.lngLat).setHTML(glTxt(f.properties)).addTo(map);else if(pop.isOpen()&&pop._gl)pop.remove();
  pop._gl=!!f;
 });
-map.on('click',e=>{
+map.on('click',e=>{Zoek.speldWeg();
  const f=map.queryRenderedFeatures([[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]],{layers:['huts','huts-lo','r','peaks','c-line','pkg','pkg-r']});
  const pk=f.find(x=>x.layer.id==='peaks'),cl=f.find(x=>x.layer.id==='c-line');
  const h=f.find(x=>['huts','huts-lo'].includes(x.layer.id));
@@ -732,7 +736,7 @@ async function tourLegs(){const L=[];
 function tourEnter(fit){tour=tour.filter(validId);if(tour.length&&!(HM[tour[0]]||tour[0][0]==='@'))tour=[];
  for(let i=1;i<tour.length;i++)if(!isCustom(tour[i])&&!legOf(raw(tour[i-1]),tour[i]))tour[i]='~'+tour[i];
  tmode=true;tmsg='';tgen++;THIST=[];$('map').classList.add('plan');openPanel('tour');return renderTour(fit)}
-function tourExit(){tmode=false;tgen++;dragShow(null);side.classList.remove('slim');$('map').classList.remove('plan');showClimbs([]);map.getSource('tour')?.setData({type:'FeatureCollection',features:[]});setDim(null);
+function tourExit(){Zoek.speldWeg();tmode=false;tgen++;dragShow(null);side.classList.remove('slim');$('map').classList.remove('plan');showClimbs([]);map.getSource('tour')?.setData({type:'FeatureCollection',features:[]});setDim(null);
  if(location.hash.startsWith('#tocht='))history.replaceState(null,'',location.pathname+location.search)}
 // Elke wijziging gaat via tourDo: na elkaar, zodat een tweede klik tijdens het rekenen niet verloren gaat.
 let tq=Promise.resolve(),THIST=[],tgen=0;
@@ -921,7 +925,14 @@ function downloadGPX(L){
  a.download=('tocht-'+name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)+'.gpx';
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
-$('q').addEventListener('change',e=>{const v=e.target.value.trim().toLowerCase();if(!v)return;const A=[...H,...PK];const h=A.find(x=>x.n.toLowerCase()===v)||A.find(x=>x.n.toLowerCase().includes(v));if(h){if(tmode)tourAdd(h.i);else if(h.pk)openPeak(h.i,true);else openHut(h.i,true);e.target.blur()}});
+// Zoeken (zoek.js, ook van de schets). Een hut of top gaat open of komt in je tocht; bij een plaats gaat alleen de kaart erheen.
+const ZV=Zoek.veld({q:$('q'),lijst:$('zkr'),root:'',
+ items:()=>H.length&&PK.length?{t:1,L:[...H.map(h=>({k:'h',i:h.i,n:h.n,l:'hut · '+h.r})),...PK.map(p=>({k:'t',i:p.i,n:p.n,l:'top · '+p.e.toLocaleString('nl-NL')+' m',e:p.e}))]}:null,
+ kies:o=>{if(o.k!=='p'){if(tmode)tourAdd(o.i);else if(o.k==='t')openPeak(o.i,true);else openHut(o.i,true);return}
+  if(sel&&!tmode)closePanel();
+  if(tmode)Zoek.speld(map,o);else herePopup({lng:o.lo,lat:o.la},`<b style="display:block;padding-right:16px">${esc(o.n)}</b><p class="ptxt">${esc(o.l[0].toUpperCase()+o.l.slice(1))}</p>`);
+  const M=map.getContainer().getBoundingClientRect(),P=side.classList.contains('open')&&side.getBoundingClientRect(),smal=innerWidth<=820; // naast of boven het open paneel
+  map.easeTo({center:[o.lo,o.la],zoom:Zoek.ZOOM[o.s],offset:!P?[0,0]:smal?[0,-(M.bottom-P.top)/2]:[-(M.right-P.left)/2,0],duration:0})}});
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id.startsWith('tocht=')){const t=splitT(id.slice(6)).filter(validId);if(t.join()!==tour.join()){tour=t;if(sel)closePanel();tourEnter(true)}}else if(HM[id]&&sel?.i!==id)openHut(id,true);else if(PM[id]&&sel?.i!==id)openPeak(id,true)});
 addEventListener('claude:export',e=>e.detail.setRows('#hut',H.map(h=>({Hut:h.n,Hoogte:h.e+' m',Regio:h.r,Website:h.w||'',Routes:h.rs.length}))));
 }
