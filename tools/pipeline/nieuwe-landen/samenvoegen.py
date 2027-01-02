@@ -6,6 +6,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString,Point
 from shapely.prepared import prep
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));from snoeien import snoei
 S=sys.argv[1]+'/';W=f'/tmp/w/nl/{sys.argv[2]}/';REG={'DE':'Beieren','SI':'Slovenië','LI':'Liechtenstein'}
 def lees(n): return json.load(open(S+n,encoding='utf-8'))
 def schrijf(n,d): json.dump(d,open(S+n,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
@@ -37,19 +38,11 @@ def prof(p,m):
 def kern(x): return dict(a=x['a'],b=x['b'],km=float(x['km']),up=int(x['up']),dn=int(x['dn']),tab=float(x['tab']),tba=float(x['tba']),T=x['T'],unk=float(x['unk']),gl=int(bool(x['gl'])),vf=int(bool(x['vf'])))
 def langs(x): # loopt minstens een kwart van de lijn door het nieuwe land
     p=x['g'][::max(1,len(x['g'])//24)];return sum(any(v.contains(Point(b,a)) for v in LAND.values()) for a,b in p)*4>=len(p)
-L=N['landen'];HM={h['i']:h for h in H};t={};staat=set()
-for r in NR:
-    q=float(min(r['tab'],r['tba']))
-    for k in((r['a'],r['b']),(r['b'],r['a'])):t[k]=min(q,t.get(k,99))
-for r in R:t[r['a'],r['b']]=t[r['b'],r['a']]=min(r['tab'],r['tba']);staat.add(tuple(sorted((r['a'],r['b']))))
-adj=collections.defaultdict(set)
-for a,b in t:adj[a].add(b)
+L=N['landen'];HM={h['i']:h for h in H};staat={tuple(sorted((r['a'],r['b']))) for r in R}
 rid=max(r['id'] for r in R)+1;oudR=len(R);tel=collections.Counter()
-for x in NR:
-    k=tuple(sorted((x['a'],x['b'])));q=min(x['tab'],x['tba'])
-    if k in staat or not(L[x['a']] or L[x['b']] or langs(x)):continue
-    if q>9 or any(max(t[x['a'],c],t[c,x['b']])<q*.85 for c in adj[x['a']]&adj[x['b']]):continue
-    staat.add(k);R.append(dict(id=rid,**kern(x),g=delta(x),e=prof(x['p'],60)));rid+=1;tel.update(k)
+kand=[x for x in NR if tuple(sorted((x['a'],x['b']))) not in staat and(L[x['a']] or L[x['b']] or langs(x))]
+for x in snoei(kand,R):
+    R.append(dict(id=rid,**kern(x),g=delta(x),e=prof(x['p'],60)));rid+=1;tel.update((x['a'],x['b']))
 per=collections.defaultdict(list);paar=set()
 for c in C:
     if c.get('k') or c.get('x'):continue # skitocht of pad dat eerder stopt

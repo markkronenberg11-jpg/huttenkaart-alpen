@@ -1,8 +1,9 @@
 """Voegt nieuwe hutten met hun routes en beklimmingen toe aan huts.json, routes.json, climbs.json, peaks.json en cg/.
   python3 voegtoe.py <map van de site>      leest /tmp/w/nh/nieuw.json en r_*.pkl. Bestaande routes en id's blijven zoals ze zijn.
 Een route valt weg als het via een andere hut bijna net zo snel is (zelfde regel als build_data3.py)."""
-import json,glob,math,pickle,re,sys,collections
+import json,glob,math,os,pickle,re,sys,collections
 from shapely.geometry import LineString
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));from snoeien import snoei
 S=sys.argv[1]+'/';W='/tmp/w/nh/'
 def lees(n): return json.load(open(S+n,encoding='utf-8'))
 def schrijf(n,d): json.dump(d,open(S+n,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
@@ -24,20 +25,10 @@ def prof(p,m):
     for _,v in p: e.append(int(v)-q);q=int(v)
     return e
 def kern(x): return dict(a=x['a'],b=x['b'],km=float(x['km']),up=int(x['up']),dn=int(x['dn']),tab=float(x['tab']),tba=float(x['tba']),T=x['T'],unk=float(x['unk']),gl=int(bool(x['gl'])),vf=int(bool(x['vf'])))
-t={}
-for r in R: t[r['a'],r['b']]=t[r['b'],r['a']]=min(r['tab'],r['tba'])
-for d in D.values():
-    for a,b,q in d['hulp']: t.setdefault((a,b),q);t.setdefault((b,a),q)
-    for r in d['R']: t[r['a'],r['b']]=t[r['b'],r['a']]=float(min(r['tab'],r['tba']))
-adj=collections.defaultdict(set)
-for a,b in t: adj[a].add(b)
-rid=max(r['id'] for r in R)+1;gezien=set();tel={}
-for n in N:
-    for x in D[n['i']]['R']:
-        k=tuple(sorted((x['a'],x['b'])));q=min(x['tab'],x['tba'])
-        if k in gezien or q>9 or any(max(t[x['a'],c],t[c,x['b']])<q*.85 for c in adj[x['a']]&adj[x['b']]): continue
-        gezien.add(k);R.append(dict(id=rid,**kern(x),g=delta(x),e=prof(x['p'],60)));rid+=1
-        for i in k: tel[i]=tel.get(i,0)+1
+rid=max(r['id'] for r in R)+1;tel={};nr=0
+for x in snoei([x for n in N for x in D[n['i']]['R']],R):
+    R.append(dict(id=rid,**kern(x),g=delta(x),e=prof(x['p'],60)));rid+=1;nr+=1
+    for i in (x['a'],x['b']): tel[i]=tel.get(i,0)+1
 # beklimmingen: per top hoogstens de drie snelste hutten; wat er al stond blijft staan
 per=collections.defaultdict(list)
 for c in C: per[c['b']].append(c['tab'])
@@ -58,5 +49,5 @@ for s,v in SH.items():
     except FileNotFoundError: o={}
     schrijf(f'cg/{s}.json',{**o,**v})
 schrijf('huts.json',H);schrijf('routes.json',R);schrijf('climbs.json',C);schrijf('peaks.json',P)
-print(len(N),'hutten',len(gezien),'routes',sum(tc.values()),'beklimmingen',nt,'nieuwe toppen')
+print(len(N),'hutten',nr,'routes',sum(tc.values()),'beklimmingen',nt,'nieuwe toppen')
 for n in N: print(' ',n['n'],tel.get(n['i'],0),'routes',tc.get(n['i'],0),'beklimmingen')
