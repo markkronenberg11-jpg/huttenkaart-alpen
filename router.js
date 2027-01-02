@@ -56,15 +56,21 @@ const y2lat=y=>{const n=Math.PI-2*Math.PI*y/(Math.pow(2,Z)*EXT);return 180/Math.
 const ROADS={primary:4,secondary:3,tertiary:2.2,minor:1.4,service:1.3,unclassified:1.4,residential:1.4,living_street:1.3,pedestrian:1.2,track:1.05};
 // opt.weg (de schets): langs de weg lopen mag, bijvoorbeeld naar een bushalte. Wegen tellen maar licht zwaarder dan een pad,
 // en een tunnel van een gewone weg mag mee (klasse 'tunnel', de schets waarschuwt ervoor). Zonder opt.weg blijft alles als voorheen.
-const ROADW={primary:1.6,secondary:1.4,tertiary:1.2,minor:1.1,service:1.1,unclassified:1.1,residential:1.1,living_street:1.05,pedestrian:1,track:1.05},TUNW=1.5;
+const VOET=new Set(['footway','cycleway','steps','pedestrian']); // van de paden van OpenFreeMap alleen deze (in het dorp); bergpaden komen uit o/, met hun moeilijkheid
+const ROADW={primary:1.6,secondary:1.4,tertiary:1.2,minor:1.1,service:1.1,unclassified:1.1,residential:1.1,living_street:1.05,pedestrian:1,track:1.05,path:1.05},TUNW=1.5;
 const MAXKM=20;
 const SACF=[1,1,1,1.05,1.15,1.3,1.6];
 const mpuAt=la=>40075016.7*Math.cos(la*Math.PI/180)/(Math.pow(2,Z)*EXT);
 // Liften voor wandelaars: rijtijd = wachten + lengte / snelheid (m/s). Sleepliften en goederenliften doen niet mee.
 const LIFT={cable_car:5,gondola:5,mixed_lift:4,chair_lift:2.5},LWAIT=0.1,LLINK=200;
+// Met opt.weg (de schets) komen de wegen uit de tegels van z14: daarin staan ook de rijstroken van parkeerplaatsen, voetpaden
+// en kleine wegen die in z13 ontbreken. De vier tegels worden omgerekend naar de z13-tegel eromheen (halve eenheden).
+function wegen14(x,y){const key='b14/'+x+'/'+y;if(!cache[key])cache[key]=Promise.all([0,1].flatMap(i=>[0,1].map(j=>getTile('b',Z+1,2*x+i,2*y+j).then(t=>[i,j,t])))).then(T=>{const F=[];
+  for(const [i,j,t] of T)for(const ft of t.transportation?.features||[])F.push({props:ft.props,lines:ft.lines.map(ln=>ln.map(([px,py])=>[(i*EXT+px)/2,(j*EXT+py)/2]))});return {transportation:{features:F}}});
+ cache[key].catch(()=>delete cache[key]);return cache[key]}
 // Graph of all paths and roads in a block of tiles. adj[p] = [q, length m, factor, sac, class] (lift: + hours, name, kind).
 async function graph(x0,x1,y0,y1,mpu,lift,weg){
- const jobs=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){jobs.push(getTile('o',Z,x,y).then(t=>[x,y,'o',t]));jobs.push(getTile('b',Z,x,y).then(t=>[x,y,'b',t]))}
+ const jobs=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){jobs.push(getTile('o',Z,x,y).then(t=>[x,y,'o',t]));jobs.push((weg?wegen14(x,y):getTile('b',Z,x,y)).then(t=>[x,y,'b',t]))}
  const tiles=await Promise.all(jobs);
  const G=3,idx=new Map(),NX=[],NY=[],adj=[];
  const node=(x,y)=>{const k=Math.round(x/G)+','+Math.round(y/G);let i=idx.get(k);if(i===undefined){i=NX.length;idx.set(k,i);NX.push(x);NY.push(y);adj.push([])}return i};
@@ -72,7 +78,7 @@ async function graph(x0,x1,y0,y1,mpu,lift,weg){
    const q=node(ox+px,oy+py);if(p!==null&&p!==q){const l=Math.hypot(NX[p]-NX[q],NY[p]-NY[q])*mpu;adj[p].push([q,l,f,s,c]);adj[q].push([p,l,f,s,c])}p=q}}};
  for(const [x,y,src,t] of tiles){const ox=x*EXT,oy=y*EXT;
   if(src==='o'&&t.path)for(const ft of t.path.features){const s=ft.props.s|0,c=ft.props.c;add(ft.lines,ox,oy,(c==='ferrata'?1.6:c==='steps'?1.1:c==='track'?1.05:1)*SACF[s],s,c)}
-  if(src==='b'&&t.transportation)for(const ft of t.transportation.features){const c=ft.props.class,tu=ft.props.brunnel==='tunnel';if(!ROADS[c]||c==='track'||(tu&&!weg))continue;add(ft.lines,ox,oy,weg?ROADW[c]*(tu?TUNW:1):ROADS[c],0,tu?'tunnel':'road')}}
+  if(src==='b'&&t.transportation)for(const ft of t.transportation.features){const c=ft.props.class,tu=ft.props.brunnel==='tunnel';if(!(weg?ROADW:ROADS)[c]||c==='track'||(tu&&!weg)||c==='path'&&!VOET.has(ft.props.subclass))continue;add(ft.lines,ox,oy,weg?ROADW[c]*(tu?TUNW:1):ROADS[c],0,tu?'tunnel':'road')}}
  if(!NX.length)throw new Error('geen');
  knoop(NX,NY,adj,mpu);
  if(lift)lifts(tiles,x0,x1,y0,y1,mpu,NX,NY,adj);
