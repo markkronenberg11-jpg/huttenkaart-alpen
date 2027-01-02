@@ -933,8 +933,8 @@ function drawMap(g,m){
   if(i===selH||i===eind||kan){g.beginPath();g.arc(p[0],p[1],kan?15:16,0,7);g.lineWidth=kan?2.5:3.5;g.strokeStyle=kan?HROOD:'#14273b';g.stroke()}
   bx.push([p[0]-9,p[1]-9,18,18]);(inT||kan||i===selH?eerst:lb).push([p,h.n,inT||i===selH?800:700,'#14273b'])}
  const zet=([p,s,w,c])=>{const e=c===HL;g.font=e?'700 12.5px "Noto Sans","Rethink Sans",sans-serif':w+' 14px "Rethink Sans",sans-serif';const b=g.measureText(s).width,u=e?15:18,d=e?6:0,q=vrij(bx,b,u,[[p[0]+18-d,p[1]-9],[p[0]-b-18+d,p[1]-9],[p[0]-b/2,p[1]+17-d],[p[0]-b/2,p[1]-35+d]]);if(q){bx.push([...q,b,u]);label(g,[q[0],q[1]+(e?12:14)],s,c,w)}};
- /* hutnamen vanaf z10.5, zoals op de echte kaart */
- eerst.forEach(zet);if(m.v.s>512*2**10.5){lb.forEach(([p,s])=>zet([p,s,700,HL]))}tochtX();pk();if(AM)drawAct(g,m)}
+ /* hutnamen vanaf z11.5 (de echte kaart: z10.5); verder uitgezoomd alleen de stippen. Hutten in je tocht en keuzes krijgen altijd een naam. */
+ eerst.forEach(zet);if(m.v.s>512*2**11.5){lb.forEach(([p,s])=>zet([p,s,700,HL]))}tochtX();pk();if(AM)drawAct(g,m)}
 function clickMap(p,m){
  if(HSP.length&&S.own.start){const h=HSP.find(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<16);if(h){kiesHalte(h[2]);return}}
  if(AM){const k=hitAct(p,m);if(k)pick(k);return}
