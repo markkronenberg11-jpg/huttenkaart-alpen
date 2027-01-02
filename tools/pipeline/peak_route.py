@@ -73,6 +73,8 @@ class _E:
         return int(EE[i]) if i<len(KK) and KK[i]==q else None
 emap=_E()
 htree=cKDTree(hxy)
+# bijgebouw of dubbele invoer vlak bij de hut telt niet als "een andere hut" onderweg (zelfde regel als route2.py)
+buren=[set(htree.query_ball_point(hxy[k],150)) for k in range(H)]
 glac=[Polygon(g) for g in d['glac'] if len(g)>=4]
 glac=[g if g.is_valid else g.buffer(0) for g in glac]
 gtree=STRtree(glac)
@@ -110,7 +112,7 @@ for bi in range(0,len(src),B):
             if len(inner)<2 or max(inner)>=N: continue
             pts=XY[inner]; bad=False
             for q in htree.query_ball_point(pts,120):
-                if any(o!=k for o in q): bad=True;break
+                if any(o not in buren[k] for o in q): bad=True;break
             if bad: continue
             length=0; sacl=defaultdict(float); hwl=defaultdict(float); vf=False
             for a,b in zip(inner[:-1],inner[1:]):
