@@ -562,6 +562,7 @@ Volgende hut | Nächste Hütte | Next hut
 Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
+Een andere hut of plek? Klik hem aan op de kaart. | Eine andere Hütte oder ein anderer Ort? Klicke auf der Karte darauf. | Another hut or place? Click it on the map.
 Hoogteprofiel van de laatste etappe | Höhenprofil der letzten Etappe | Elevation profile of the last stage
 ↶ Etappe weghalen | ↶ Etappe entfernen | ↶ Remove stage
 je slaapt hier niet, je loopt door | du übernachtest hier nicht, du gehst weiter | you don't stay here, you walk on
