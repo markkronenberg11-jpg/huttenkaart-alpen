@@ -27,7 +27,7 @@ function zoek(s){if(!/[a-zà-ÿ]/i.test(s))return null;const k=nu+s;if(CA.has(k)
 function reken(s){const v=VAST.get(s);if(v)return v[nu];
  if(/\) en .*\)$/.test(s)){const R=s.split(' en ').map(zoek);if(R.every(r=>r!==null))return R.join(VGW[' en '][nu])} // twee liften: "A (gondel) en B (kabelbaan)"
  for(const p of PAT){const m=p.re.exec(s);if(m)return vul(p.v[nu],m.slice(1).map((g,i)=>p.num[i]?g:zoek(g)??g))}
- const q=/^([\s,.;:()·▲↶‹›+–"]*)(.*?)([\s,.;:()…"·]*)$/s.exec(s);if(q&&q[2]&&q[2]!==s){const r=zoek(q[2]);if(r!==null)return q[1]+r+q[3]}
+ const q=/^([\s,.;:()·▲↶‹›+–|"]*)(.*?)([\s,.;:()…"·]*)$/s.exec(s);if(q&&q[2]&&q[2]!==s){const r=zoek(q[2]);if(r!==null)return q[1]+r+q[3]}
  /* eindigt de tekst met een vaste tekst van meer zinnen, dan blijft die heel */
  for(let i=s.indexOf('. ');i>0;i=s.indexOf('. ',i+2)){const e=VAST.get(s.slice(i+2));if(e){const k=s.slice(0,i);return (zoek(k)??k)+'. '+e[nu]}}
  for(const d of DEEL){if(!s.includes(d))continue;const D=s.split(d),R=D.map(zoek),w=VGW[d];
