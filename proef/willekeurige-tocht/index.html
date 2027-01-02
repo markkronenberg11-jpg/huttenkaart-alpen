@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Willekeurige tocht</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../maplibre-gl.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191b);--ink:light-dark(#1b1f22,#eceae5);--mute:light-dark(#5a6167,#a9afb4);--line:light-dark(#dcd8d0,#3a4045);--chip:light-dark(#f3f0ea,#262b2f);--red:#c8261e;--dag:light-dark(#c8261e,#ff8d80);--dag2:light-dark(#1d4e89,#8fbdf2);--waar:light-dark(#fff0d6,#47361a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:32px}h2{font-size:28px}p{margin:0}a{color:var(--dag)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--dag2);outline-offset:2px}
+main{display:grid;grid-template-columns:390px minmax(0,1fr);height:100%}
+#paneel{overflow-y:auto;padding:20px 20px 32px;display:grid;gap:22px;align-content:start}
+form{display:grid;gap:15px}
+fieldset{border:0;padding:0;margin:0}legend,.lb{padding:0;font-weight:600;margin-bottom:6px;display:block}
+.seg{display:flex;gap:6px}.seg label{flex:1;position:relative;display:grid}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg span{min-height:44px;display:grid;place-items:center;text-align:center;padding:4px 6px;border-radius:8px;background:var(--chip);line-height:1.15}
+.seg input:checked+span{background:var(--ink);color:var(--bg);font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--dag2);outline-offset:2px}
+.rij{display:flex;align-items:center;gap:10px}.rij>.lb{flex:1;margin:0}
+.stap{display:grid;grid-template-columns:44px 40px 44px;align-items:center;text-align:center}
+.stap button,.zoom button{width:44px;height:44px;border:0;border-radius:8px;background:var(--chip);font-size:22px;cursor:pointer}
+.stap output{font:700 26px "Barlow Condensed",sans-serif}
+select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px}
+.vink{display:flex;gap:18px;flex-wrap:wrap}.vink label{display:flex;align-items:center;gap:8px;min-height:44px}.vink input{width:20px;height:20px;margin:0;accent-color:var(--red)}
+.klein{font-size:14px;color:var(--mute)}
+.gaan{min-height:54px;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 24px "Barlow Condensed",sans-serif;cursor:pointer}
+.gaan:hover{background:#a91d16}
+#uit{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.kop{display:flex;gap:10px;align-items:start;justify-content:space-between}
+.tk{border:0;background:var(--chip);border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer;flex:none}
+.tk:disabled{opacity:.4;cursor:default}
+.cijf{display:flex;flex-wrap:wrap;gap:2px 16px;font-weight:600}
+ol{list-style:none;margin:0;padding:0}
+ol button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;padding:10px 6px;border-top:1px solid var(--line)}
+ol button:hover,ol button.aan{background:var(--chip)}ol button:focus-visible{outline:3px solid var(--dag2);outline-offset:-3px}
+ol i{font:700 17px/30px "Barlow Condensed",sans-serif;width:30px;height:30px;border-radius:50%;background:#c8261e;color:#fff;text-align:center;grid-row:1/4}
+li:nth-child(even) i{background:#1d4e89}
+ol b{font-weight:600}
+.let{background:var(--waar);padding:10px 12px;border-radius:8px;display:grid;gap:8px}
+.tips{display:grid;gap:8px}.tips button{min-height:44px;text-align:left;border:0;border-radius:8px;background:var(--chip);padding:8px 12px;cursor:pointer}
+#rechts{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+#kaart{position:relative;background:#dcd3c4}
+#kaart .maplibregl-ctrl-group button{width:44px;height:44px}
+.nr{width:26px;height:26px;border-radius:50%;border:2px solid #fff;color:#fff;font:700 15px/22px "Barlow Condensed",sans-serif;text-align:center;cursor:pointer}
+#zoekv{position:relative}#zoekv input{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;padding:0 12px}
+#sug{display:grid;border:1px solid var(--line);border-radius:8px;margin-top:4px;overflow:hidden}#sug button{min-height:44px;border:0;background:var(--bg);text-align:left;padding:4px 12px;cursor:pointer}#sug button:hover,#sug button:focus{background:var(--chip)}#sug:empty{display:none}
+.gaan:disabled{opacity:.7;cursor:wait}
+.seg label:has(#s-berg){flex:1.25}
+#prof{padding:8px 14px 10px}#prof svg{display:block;width:100%;height:118px}#prof text{font:13px Barlow,sans-serif;fill:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:800px){html,body{height:auto}main{display:flex;flex-direction:column;height:auto}#paneel{display:contents}#paneel>header,#paneel>form,#uit{margin:0 16px}#paneel>header{order:1;padding-top:16px}form{order:2;margin-top:14px!important}#rechts{order:3;margin-top:18px;scroll-margin-top:0}#kaart{height:58vh;min-height:320px}#uit{order:4;border:0;padding:14px 0 32px}}
+</style></head><body>
+<main>
+<div id="paneel">
+ <header><h1>Willekeurige tocht</h1><p class="klein">Proef voor de hele Alpen. Vul in wat je wilt en laat je verrassen.</p></header>
+ <form id="f">
+  <fieldset><legend>Wat wil je doen?</legend><div class="seg"><label><input type="radio" name="soort" value="hut" id="s-hut"><span>Huttentocht</span></label><label><input type="radio" name="soort" value="combi" id="s-combi"><span>Combinatie</span></label><label><input type="radio" name="soort" value="berg" id="s-berg"><span>Bergbeklimmen</span></label></div><p class="klein" id="soortt" style="margin-top:6px"></p></fieldset>
+  <div id="waarv"><div class="rij"><label class="lb" for="waar" style="flex:none">Waar?</label><select id="waar" style="flex:1"></select></div>
+  <div id="zoekv" hidden style="margin-top:8px"><input id="plaats" type="text" autocomplete="off" placeholder="Zoek een dorp of halte" aria-label="Beginplaats"><div id="sug"></div></div></div>
+  <div class="rij"><span class="lb" id="dl">Aantal dagen</span><div class="stap" role="group" aria-labelledby="dl"><button type="button" id="min1" aria-label="Dag minder">−</button><output id="dagen">5</output><button type="button" id="plus1" aria-label="Dag meer">+</button></div></div>
+  <div class="rij" id="topv" hidden><span class="lb" id="tl">Aantal toppen</span><div class="stap" role="group" aria-labelledby="tl"><button type="button" id="tmin" aria-label="Top minder">−</button><output id="toppen">2</output><button type="button" id="tplus" aria-label="Top meer">+</button></div></div>
+  <fieldset id="grv" hidden><legend>Graad van de toppen</legend><div class="seg"><label><input type="radio" name="graad" value="F" id="g-F"><span>F</span></label><label><input type="radio" name="graad" value="P" id="g-P"><span>PD</span></label><label><input type="radio" name="graad" value="A" id="g-A"><span>AD</span></label></div><p class="klein" id="grt" style="margin-top:6px"></p></fieldset>
+  <fieldset id="rondv"><legend>Waar kom je uit?</legend><div class="seg"><label><input type="radio" name="rond" value="1" id="rond1"><span>Terug bij het startpunt</span></label><label><input type="radio" name="rond" value="0" id="rond0"><span>Maakt niet uit</span></label></div></fieldset>
+  <fieldset id="busv"><legend>Hoogstens in de bus terug</legend><div class="seg"><label><input type="radio" name="bus" value="20" id="bus20"><span>20 min</span></label><label><input type="radio" name="bus" value="45" id="bus45"><span>45 min</span></label><label><input type="radio" name="bus" value="60" id="bus60"><span>60 min</span></label></div></fieldset>
+  <fieldset id="Tv"><legend id="Tl">Niveau van de tocht</legend><div class="seg" id="Ts"></div><p class="klein" id="Tt" style="margin-top:6px"></p></fieldset>
+  <div id="urenv"><div class="rij"><span class="lb">Uren lopen per dag</span><select id="min" aria-label="Minstens"><option>2<option>3<option>4<option>5</select><span>tot</span><select id="max" aria-label="Hoogstens"><option>5<option>6<option>7<option>8<option>9<option>10</select></div><p class="klein" style="margin-top:4px">De eerste en laatste dag mogen korter zijn. Pauzes tellen niet mee.<span id="urent"> Een dag met een top mag tot 11 uur duren.</span></p></div>
+  <div class="vink"><label id="glv"><input type="checkbox" id="gl">Gletsjer mag</label><label id="vfv"><input type="checkbox" id="vf">Klettersteig mag</label><label id="bivv" hidden><input type="checkbox" id="biv">Bivak mag</label></div>
+  <button class="gaan" id="gaan">Verras me met een tocht</button>
+ </form>
+ <section id="uit" aria-live="polite"></section>
+</div>
+<div id="rechts">
+ <div id="kaart" role="region" aria-label="Kaart met de gekozen tocht"></div>
+ <div id="prof"><svg role="img" aria-label="Hoogteprofiel"></svg></div>
+</div>
+</main>
+<script src="../../maplibre-gl.js"></script><script src="../../mlcontour.js"></script><script src="stijl.js"></script><script src="zoek.js"></script><script src="app.js"></script></body></html>
