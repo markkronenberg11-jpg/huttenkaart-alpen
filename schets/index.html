@@ -849,7 +849,14 @@ let HS=null,HSP=[],BSP=[],BUH=null; // BSP: haltes van de buslijn op het scherm,
    en nemen het stuk van de lijn tussen instappen en uitstappen. Geen dienstregeling: daarvoor blijft de link naar Google Maps. ---- */
 const BR={},OVP='https://overpass-api.de/api/interpreter';
 const brKey=(E,d)=>E.la.toFixed(4)+','+E.lo.toFixed(4)+'>'+d.la.toFixed(3)+','+d.lo.toFixed(3);
-function naai(W){let L=[];for(const w0 of W){let w=w0;if(!L.length){L=w.slice();continue}const e=L[L.length-1],b0=L[0];
+/* een rotonde is een gesloten weg: neem alleen het stuk tussen waar je erop komt en waar je eraf gaat, in de rijrichting van de rotonde */
+const ring=w=>w.length>3&&kmd(w[0],w[w.length-1])<.005;
+function rondStuk(R,a,b){const n=R.length-1,ix=p=>{let k=0,bd=1e9;for(let i=0;i<n;i++){const d=kmd(p,R[i]);if(d<bd){bd=d;k=i}}return k};
+ const i=ix(a),j=ix(b),out=[];for(let k=i;;k=(k+1)%n){out.push(R[k]);if(k===j)break}return out}
+function naai(W){let L=[];W=W.slice();for(let x=0;x<W.length;x++){let w=W[x];if(!L.length){L=w.slice();continue}
+  if(ring(w)&&x+1<W.length){const e=L[L.length-1],v=W[x+1],nx=Math.min(...w.map(p=>kmd(p,v[0])))<Math.min(...w.map(p=>kmd(p,v[v.length-1])))?v[0]:v[v.length-1];
+   L.push(...rondStuk(w,e,nx).slice(1));continue}
+  const e=L[L.length-1],b0=L[0];
   const d=[kmd(e,w[0]),kmd(e,w[w.length-1]),kmd(b0,w[0]),kmd(b0,w[w.length-1])],m=Math.min(...d);
   if(m===d[0])L.push(...w.slice(1));else if(m===d[1])L.push(...w.slice().reverse().slice(1));else if(m===d[2]){L.reverse();L.push(...w.slice(1))}else{L.reverse();L.push(...w.slice().reverse().slice(1))}}return L}
 function busRit(E,doel,P){const k=brKey(E,doel);if(!BR[k]){BR[k]={st:'laden'};
