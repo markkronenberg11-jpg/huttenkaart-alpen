@@ -13,6 +13,8 @@ Schets, geen echte site | Entwurf, keine echte Website | Draft, not a real site
 Pagina's | Seiten | Pages
 Tocht vinden | Tour finden | Find a tour
 Kaart | Karte | Map
+zoom # | Zoom # | zoom #
+Zoomniveau | Zoomstufe | Zoom level
 Tochtoverzicht | Tourübersicht | Tour overview
 Taal: {} | Sprache: {} | Language: {}
 Kies een taal | Sprache wählen | Choose a language
