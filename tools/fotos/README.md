@@ -11,6 +11,8 @@ Vrije foto's voor hutten en toppen, van Wikimedia Commons. Werkmap `/tmp/w/foto`
 7. `download.py`: miniaturen van 500 px naar webp. Hervatbaar.
 8. `bouw.py` (of `bouw.py hutten` voor alleen de hutten): zet de foto's in `img/`, vult `img`, `ic` en `iu` in `huts.json` en schrijft `peakpics.json`.
 
+**Bovenaan het Tochtoverzicht (schets):** `bergen.py` haalt de grote foto's op die in `bergen-keuze.json` staan (zelfde bron als `peakpics.json`, 1920 px breed) en schrijft `schets/bergen/` en `schets/bergen.json`. Een andere foto kiezen: zet het top-id in `bergen-keuze.json` en draai het script opnieuw.
+
 Controle: `node tools/tests/ftest.js <url> <map> <id> [id ...]`.
 
 **Tempo:** Wikimedia laat zonder contactgegevens 10 API-verzoeken per minuut toe en ongeveer één miniatuur per seconde. De scripts houden zich daaraan; maak ze niet sneller.
