@@ -358,6 +358,14 @@ via {} | über {} | via {}
 met de lift, # sneller | mit dem Lift, # schneller | by lift, # faster
 Uitstappen | Aussteigen | Get off
 Uitstappen: {} | Aussteigen: {} | Get off: {}
+Hier uitstappen: {} | Hier aussteigen: {} | Get off here: {}
+Halte zonder naam | Haltestelle ohne Namen | Stop without a name
+Waar stap je uit? | Wo steigst du aus? | Where do you get off?
+# haltes | # Haltestellen | # stops
+{} van je auto | {} von deinem Auto | {} from your car
+{} van {} | {} von {} | {} from {}
+voorgesteld | vorgeschlagen | suggested
+(looproute uitrekenen…) | (Fußweg wird berechnet…) | (working out the walk…)
 
 // ---- kaart: filters ----
 Filters | Filter | Filters
