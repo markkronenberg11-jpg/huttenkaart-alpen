@@ -815,6 +815,11 @@ const zetE=(id,l,eind)=>{const h=D.huts[id];if(h?.pt&&!h.e){h.e=S.pts[id].e=Math
 /* alles wat rekent gaat na elkaar, zodat een tweede klik niet verloren gaat */
 let VQ=Promise.resolve();
 const bezig=f=>{VQ=VQ.then(async()=>{const tm=setTimeout(()=>toast('Route over de paden berekenen…'),250);try{await f()}catch(e){console.error(e);toast(RERR[e.message]||'De route kon niet berekend worden.')}finally{clearTimeout(tm)}save();ppanel();maps.m2?.paint()});return VQ};
+/* begon je tocht bij de parkeerplaats en verplaats je die, dan gaat het begin mee en rekenen we de eerste wandeling opnieuw uit */
+function startNaarPark(oud){const P=S.own,h=D.huts[P.start];if(!oud||!P.park||!h||!isPt(P.start)||kmd(oud,[h.la,h.lo])>.08)return;
+ return bezig(async()=>{const [id]=await nieuwPt({lat:P.park[0],lng:P.park[1]},(P.pkn||'').split(',')[0]||'Parkeerplaats');if(id===P.start)return;P.start=id;
+  if(P.plan.length){const x=P.plan[0],r=ref(x),l=await padLeg(id,r.b,!!r.lift?.length);if(isPt(r.b))zetE(r.b,l,true);P.plan[0]=vl(l,x[2])}
+  TS={k:''};toast('Begin van je tocht verplaatst naar de parkeerplaats.')})}
 async function nieuwPt(ll,naam,ex){const s=await PathRouter.snap([ll.lng,ll.lat]),id=pId(s.la,s.lo);
  if(D.huts[id]?.pt&&ex){Object.assign(D.huts[id],ex,naam?{n:naam}:{});Object.assign(S.pts[id],ex,naam?{n:naam}:{})}
  if(!D.huts[id]){let n=naam;if(!n){try{const q=await PathRouter.place([s.lo,s.la]);n=q?'Punt bij '+q:''}catch(e){}}addPt(id,{n:n||'Eigen punt',la:+s.la.toFixed(5),lo:+s.lo.toFixed(5),e:0,...(ex||{})})}return [id,s.d]}
@@ -1064,7 +1069,7 @@ function clickMap(p,m){Zoek.speldWeg();
  if(HSP.length&&S.own.start){const h=HSP.find(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<16);if(h){kiesHalte(h[2]);return}}
  if(BSP.length&&S.own.start){const h=BSP.find(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<10);if(h){BUH=null;m.pop?.remove();kiesUit(h[2]);return}}
  if(AM){const k=hitAct(p,m);if(k)pick(k);return}
- if(pMode&&S.own.start&&m.v.s>near){const pa=pAt(m,p);S.own.park=pa?[+pkLL(pa).lat.toFixed(5),+pkLL(pa).lng.toFixed(5)]:unpx(m,p);if(pa)S.own.pkn=(pa.properties.n||'Parkeerplaats')+', '+pkInfo(pa.properties);else delete S.own.pkn;pMode=false;m.c.style.cursor='';save();ppanel();m.paint();toast('Parkeerplaats aangegeven.');return}
+ if(pMode&&S.own.start&&m.v.s>near){const pa=pAt(m,p),oud=S.own.park;S.own.park=pa?[+pkLL(pa).lat.toFixed(5),+pkLL(pa).lng.toFixed(5)]:unpx(m,p);if(pa)S.own.pkn=(pa.properties.n||'Parkeerplaats')+', '+pkInfo(pa.properties);else delete S.own.pkn;pMode=false;m.c.style.cursor='';save();ppanel();m.paint();toast(oud?'Parkeerplaats verplaatst.':'Parkeerplaats aangegeven.');startNaarPark(oud);return}
  if(m.v.s<=near){m.zoom(Math.max(2,near*1.6/m.v.s),p);return}
  if(S.own.start){const P=S.own;for(let k=0;k<P.plan.length;k++){const h=D.huts[ref(P.plan[k]).b];if(!h.pt)continue;const q=m.px(hq(h));if(Math.hypot(q[0]-p[0],q[1]-p[1])<11){viaWeg(k);return}}
   if(lijnHit(m,p)>=0)return;const lz=liftHit(m,p);if(lz!==null){m.pop?.remove();LSH=null;metLift(lz);return}const kz=keuzeHit(m,p);if(kz){m.pop?.remove();voeg(kz);return}}
