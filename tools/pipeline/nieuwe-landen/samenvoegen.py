@@ -6,7 +6,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString,Point
 from shapely.prepared import prep
-S=sys.argv[1]+'/';W=f'/tmp/w/nl/{sys.argv[2]}/';REG={'DE':'Beieren','SI':'Slovenië'}
+S=sys.argv[1]+'/';W=f'/tmp/w/nl/{sys.argv[2]}/';REG={'DE':'Beieren','SI':'Slovenië','LI':'Liechtenstein'}
 def lees(n): return json.load(open(S+n,encoding='utf-8'))
 def schrijf(n,d): json.dump(d,open(S+n,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 N=pickle.load(open(W+'nieuw.pkl','rb'));LAND={k:prep(v.buffer(-.002)) for k,v in pickle.load(open(W+'land.pkl','rb')).items()}
