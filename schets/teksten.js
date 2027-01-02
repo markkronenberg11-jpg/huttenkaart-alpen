@@ -561,6 +561,9 @@ Start bij | Start bei | Start at
 Volgende hut | Nächste Hütte | Next hut
 Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
+Laatste etappe | Letzte Etappe | Last stage
+↶ Etappe weghalen | ↶ Etappe entfernen | ↶ Remove stage
+je slaapt hier niet, je loopt door | du übernachtest hier nicht, du gehst weiter | you don't stay here, you walk on
 ↶ {} weghalen | ↶ {} entfernen | ↶ Remove {}
 je tocht | deine Tour | your tour
 kan hierna (wijs aan of klik) | als Nächstes möglich (zeigen oder klicken) | possible next (point or click)
