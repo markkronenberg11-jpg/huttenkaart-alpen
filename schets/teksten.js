@@ -356,7 +356,6 @@ Sneller met de lift | Schneller mit dem Lift | Faster by lift
 naar {} | nach {} | to {}
 Klik om de lift te nemen | Klicken, um den Lift zu nehmen | Click to take the lift
 Klik om deze kant op te gaan | Klicken, um hierhin zu gehen | Click to go this way
-Naar {} | Nach {} | To {}
 via {} | über {} | via {}
 met de lift, # sneller | mit dem Lift, # schneller | by lift, # faster
 Uitstappen | Aussteigen | Get off
@@ -563,6 +562,9 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
+Je loopt door bij | Du gehst weiter bei | You keep walking at
+Toch slapen in {} | Doch in {} übernachten | Stay at {} after all
+Naar {} | Nach {} | To {}
 Niet slapen, doorlopen | Nicht übernachten, weitergehen | Don't stay, keep walking
 Je slaapt niet in {}, je loopt door | Du übernachtest nicht in {}, du gehst weiter | You don't stay at {}, you keep walking
 Eind van je tocht verplaatst naar de parkeerplaats. | Ende deiner Tour zum Parkplatz verschoben. | End of your tour moved to the car park.
