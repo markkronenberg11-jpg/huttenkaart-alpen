@@ -12,6 +12,7 @@
 <script src="../weer.js"></script>
 <script src="../zoek.js"></script>
 <script src="stijl.js"></script>
+<script src="drie-d.js"></script>
 <link rel="preload" href="fonts/rethink-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Rethink Sans (SIL Open Font License, zie fonts/OFL.txt), lokaal zodat de pagina overal hetzelfde oogt */
@@ -176,7 +177,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 28px));
 .tp{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px}.tp li{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.tp li>span:last-child{white-space:nowrap;color:var(--mute)}.tp .t{font-size:12px;padding:3px 5px;min-width:0}
 .mk{font-style:normal;font-size:12px;font-weight:700;background:var(--soft);border-radius:6px;padding:2px 6px;color:var(--ink)}.pl .acts .b{flex:1}
 .zoom{position:absolute;right:16px;bottom:34px;display:grid;gap:8px;z-index:3;justify-items:end}
-.zoom button{width:42px;height:42px;border:0;background:#fff;color:#14273b;font-size:22px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}.zoom .k1{border-radius:50%;box-shadow:0 3px 14px #14273b44}.zoom .k1.aan{background:#14273b;color:#fff}.zoom .zg{display:grid;border-radius:21px;overflow:hidden;box-shadow:0 3px 14px #14273b44}.zoom .zg button+button{border-top:1px solid var(--line)}.zoom button:hover{background:#f1efe9}.zoom .k1.aan:hover{background:#24394f}.lw{position:relative}.lgm{position:absolute;right:52px;bottom:0;width:240px;background:#fff;color:#14273b;border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px #14273b44;display:grid;gap:2px;font-size:14px}.lgm[hidden]{display:none}.lgm>b{font-size:13px;color:var(--mute);font-weight:600}.lgm .sw{min-height:40px;font-size:15px}.lgm .sw small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.zoom button{width:42px;height:42px;border:0;background:#fff;color:#14273b;font-size:22px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer}.zoom .k1{border-radius:50%;box-shadow:0 3px 14px #14273b44}.zoom .k1.aan{background:#14273b;color:#fff}.zoom .zg{display:grid;border-radius:21px;overflow:hidden;box-shadow:0 3px 14px #14273b44}.zoom .zg button+button{border-top:1px solid var(--line)}.zoom button:hover{background:#f1efe9}.zoom .k1.aan:hover{background:#24394f}.lw{position:relative}.lgm{position:absolute;right:52px;bottom:0;width:240px;background:#fff;color:#14273b;border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px #14273b44;display:grid;gap:2px;font-size:14px}.lgm[hidden]{display:none}.lgm>b{font-size:13px;color:var(--mute);font-weight:600}.lgm .sw{min-height:40px;font-size:15px}.lgm .sw small{display:block;font-weight:500;color:var(--mute);font-size:12px}.lgm .sw .mv,.zoom [hidden]{display:none}@media(pointer:coarse){.lgm .sw .mv{display:block}.lgm .sw .mm{display:none}}
 
 .slg{position:absolute;right:80px;bottom:34px;z-index:3;background:#fffffff2;color:#14273b;border-radius:14px;padding:8px 12px;font-size:13px;display:grid;gap:2px;box-shadow:0 3px 14px #14273b33}.slg[hidden]{display:none}.slg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}.slg small{color:var(--mute);max-width:130px}
 .leg{position:absolute;left:16px;bottom:34px;z-index:3;background:#ffffffc4;backdrop-filter:blur(3px);color:#14273b;border-radius:99px;padding:8px 18px;font-size:14px;display:flex;flex-wrap:wrap;gap:3px 13px;max-width:min(470px,45%);box-shadow:0 3px 14px #14273b33}
@@ -271,8 +272,8 @@ ol .pf{height:118px}
  <div class="mw"><div class="map" id="m2"></div>
  <div class="leg" id="leg"></div>
  <div class="slg" id="slg" hidden><b>Hellingshoek</b><span><i style="background:#f2e84b"></i>27–30°</span><span><i style="background:#f5a623"></i>30–35°</span><span><i style="background:#e0362c"></i>35–40°</span><span><i style="background:#9b3fb5"></i>40–45°</span><span><i style="background:#555"></i>&gt; 45°</span><small>Hulpmiddel, geen lawinebeoordeling.</small></div>
- <div class="zoom"><div class="lw"><button id="vlg" class="k1" aria-expanded="false" aria-controls="lgm" aria-label="Kaartlagen" title="Kaartlagen: luchtfoto en hellingen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8.5 12 14l10-5.5Z"/><path d="m2 13 10 5.5L22 13"/></svg></button>
-  <div class="lgm" id="lgm" hidden><b>Kaartlagen</b><label class="sw"><span>Luchtfoto</span><input type="checkbox" id="vsat"></label><label class="sw"><span>Hellingen<small>steil terrein, lawinegevaar</small></span><input type="checkbox" id="vslp"></label></div></div>
+ <div class="zoom"><button id="vkp" class="k1" aria-label="Noorden boven" title="Noorden boven" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 16 12H8Z" fill="#d3281e"/><path d="M12 22 8 12h8Z" fill="#9aa5b1"/></svg></button><div class="lw"><button id="vlg" class="k1" aria-expanded="false" aria-controls="lgm" aria-label="Kaartlagen" title="Kaartlagen: luchtfoto, hellingen en 3D"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8.5 12 14l10-5.5Z"/><path d="m2 13 10 5.5L22 13"/></svg></button>
+  <div class="lgm" id="lgm" hidden><b>Kaartlagen</b><label class="sw"><span>Luchtfoto</span><input type="checkbox" id="vsat"></label><label class="sw"><span>Hellingen<small>steil terrein, lawinegevaar</small></span><input type="checkbox" id="vslp"></label><label class="sw"><span>3D<small class="mm">draaien en kantelen: sleep met de rechtermuisknop</small><small class="mv">draaien en kantelen: met twee vingers</small></span><input type="checkbox" id="v3d"></label></div></div>
   <div class="zg"><button id="zi" aria-label="Inzoomen" title="Inzoomen">+</button><button id="zo" aria-label="Uitzoomen" title="Uitzoomen">−</button></div>
   <button id="za" class="k1" aria-label="Hele Alpen tonen" title="Hele Alpen tonen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="npop" id="npop" role="dialog" aria-labelledby="npk" hidden></div><input type="file" id="impf" accept=".json,application/json" hidden></div>
  <aside class="side pl" id="pl" aria-label="Jouw tocht"></aside>
@@ -361,25 +362,27 @@ class Kaart{
    ad();this.map.on('load',ad);this.map.on('resize',ad);this.map.once('idle',ad);el.addEventListener('click',e=>{if(e.target.closest('.maplibregl-ctrl-attrib-button'))this.attU=1},true)}
   this.c=this.map.getCanvas(); // voor de cursor
   this.cv=el.appendChild(document.createElement('canvas'));this.cv.className='ov';
-  this.map.on('move',()=>this.now());this.map.on('resize',()=>this.now());
+  this.map.on('move',()=>{if(!this.d3)this.now()});this.map.on('resize',()=>this.now());
   this.map.on('movestart',e=>{if(e.originalEvent)this.want=null});
-  this.map.on('load',()=>{this.ok=1;if(routes){rLagen(this);vZie(this)}if(!wheel)el.querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show');this.paint()});
+  this.map.on('load',()=>{this.ok=1;if(routes){this.map.on('rotate',()=>kompas(this.map));rLagen(this);vZie(this)}if(!wheel)el.querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show');this.paint()});
   this.ro=new ResizeObserver(()=>{if(!el.clientWidth)return;this.map.resize();if(this.want)this.fit(this.want);else this.paint()});this.ro.observe(el);
   if(click)this.map.on('click',e=>{this.vv=this.v;click([e.point.x,e.point.y],this)});
  }
  get v(){const m=this.map,c=m.getCenter();return {s:512*2**m.getZoom(),x:X(c.lng),y:Y(c.lat)}}
  fit(b,pad){this.want=b;if(pad)this.pad=pad;const w=this.el.clientWidth,h=this.el.clientHeight;if(!w)return;let [l,r,t,o]=(this.pad||(()=>[24,24,24,24]))();
   if(l+r>w-40)l=r=Math.max(0,(w-40)/2);if(t+o>h-40)t=o=Math.max(0,(h-40)/2);
-  this.map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{left:l,right:r,top:t,bottom:o},animate:false,maxZoom:15});this.want=b;this.paint()}
+  this.map.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:{left:l,right:r,top:t,bottom:o},animate:false,maxZoom:this.d3?13.5:15});this.want=b;this.paint()}
  zoom(f,p){this.want=null;const z=this.map.getZoom()+Math.log2(f);this.map.easeTo(p?{zoom:z,around:this.map.unproject(p),duration:350}:{zoom:z,duration:350})}
- px(q){const v=this.vv||(this.vv=this.v);return [(q[0]-v.x)*v.s+this.el.clientWidth/2,(q[1]-v.y)*v.s+this.el.clientHeight/2]}
+ /* 3D (drie-d.js): punten via de camera en de hoogte van het terrein, lijnen als kaartlagen. ziet: er staat geen berg voor. */
+ ziet(q){return !this.d3||this.d3.ziet(q)}
+ px(q){if(this.d3)return this.d3.px(q);const v=this.vv||(this.vv=this.v);return [(q[0]-v.x)*v.s+this.el.clientWidth/2,(q[1]-v.y)*v.s+this.el.clientHeight/2]}
  paint(){if(this.rq)return;this.rq=requestAnimationFrame(()=>{this.rq=0;this.now()})}
  now(){const w=this.el.clientWidth,h=this.el.clientHeight,k=Math.min(2,devicePixelRatio||1);if(!w)return;this.vv=this.v;
   if(this.cv.width!==Math.round(w*k)||this.cv.height!==Math.round(h*k)){this.cv.width=Math.round(w*k);this.cv.height=Math.round(h*k)}
   const g=this.cv.getContext('2d');g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);if(!D)return;
-  g.lineJoin=g.lineCap='round';this.draw(g,this)}
+  g.lineJoin=g.lineCap='round';if(this.d3)this.d3.camera();this.draw(g,this);this.d3?.lijnen()}
  weg(){this.ro.disconnect();this.map.remove()}
- line(g,p,c,w,al=1,halo){g.globalAlpha=al;g.beginPath();p.forEach((q,i)=>{const a=this.px(q);i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1])});
+ line(g,p,c,w,al=1,halo){if(this.d3){this.d3.lijn(p,c,w,al,halo,g.getLineDash(),g.lineCap);return}g.globalAlpha=al;g.beginPath();p.forEach((q,i)=>{const a=this.px(q);i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1])});
   if(halo){g.strokeStyle=halo;g.lineWidth=w+3.5;g.stroke()}g.strokeStyle=c;g.lineWidth=w;g.stroke();g.globalAlpha=1}
  near(p,l){let m=1e9;for(let i=0;i+1<l.length;i++){const a=this.px(l[i]),b=this.px(l[i+1]),dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(a[0]+t*dx-p[0],a[1]+t*dy-p[1]))}return m}
 }
@@ -393,10 +396,12 @@ function rLagen(m){const M=m.map,mz=RZ();
  M.addLayer({id:'r',type:'line',source:'routes',minzoom:mz,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['case',ok,['match',['get','T'],1,TC[1],2,TC[2],3,TC[3],4,TC[4],5,TC[5],6,TC[6],TC[0]],'#8d8378'],'line-width':LW(1.2,4)}},b);
  M.addLayer({id:'r-vf',type:'line',source:'routes',minzoom:mz,filter:['==',['get','vf'],1],paint:{'line-color':'#111','line-width':LW(1.4,4.4),'line-dasharray':[.6,1.4]}},b);
  m.rk='';rStijl(m);pLagen(m);ovLagen(m);tLagen(m);rZie(m)}
-/* weergave: luchtfoto en hellingshoek (zoals op de echte kaart; 3D niet, want hutten en tochten liggen op een plat vlak boven de kaart) */
-S.vw={sat:0,slope:0,...(S.vw||{})};
-function vZie(m){const M=m?.map;if($('vsat')){$('vsat').checked=!!S.vw.sat;$('vslp').checked=!!S.vw.slope;$('vlg').classList.toggle('aan',!!(S.vw.sat||S.vw.slope))}$('slg').hidden=!S.vw.slope;schuif();if(!M?.getLayer('sat'))return;
- const v=(id,on)=>M.getLayer(id)&&M.setLayoutProperty(id,'visibility',on?'visible':'none');v('sat',S.vw.sat);['contour','contour-lbl','building','landuse','landcover','hill','ice-line'].forEach(id=>v(id,!S.vw.sat));v('slope',S.vw.slope)}
+/* weergave: luchtfoto en hellingshoek en 3D (drie-d.js), zoals op de echte kaart. 3D begint altijd uit, zodat de kaart snel opent. */
+S.vw={sat:0,slope:0,...(S.vw||{}),d3:0};
+function vZie3(m){if(!m?.ok||!m.routes||!!S.vw.d3===!!m.d3?.aan)return;if(S.vw.d3)(m.d3=m.d3||new DrieD(m)).start();else m.d3.stop()}
+function kompas(M){const b=$('vkp');b.hidden=!S.vw.d3;b.firstElementChild.style.transform=`rotate(${-M.getBearing()}deg)`}
+function vZie(m){const M=m?.map;if($('vsat')){$('vsat').checked=!!S.vw.sat;$('vslp').checked=!!S.vw.slope;$('v3d').checked=!!S.vw.d3;$('vlg').classList.toggle('aan',!!(S.vw.sat||S.vw.slope||S.vw.d3))}$('slg').hidden=!S.vw.slope;schuif();if(!M?.getLayer('sat'))return;
+ const v=(id,on)=>M.getLayer(id)&&M.setLayoutProperty(id,'visibility',on?'visible':'none');v('sat',S.vw.sat);['contour','contour-lbl','building','landuse','landcover','hill','ice-line'].forEach(id=>v(id,!S.vw.sat));v('slope',S.vw.slope);vZie3(m);kompas(M)}
 /* knoppen rechtsonder en de legenda blijven op hun plek; alleen als een open paneel eroverheen zou vallen, schuiven ze opzij */
 function schuif(){const z=document.querySelector('#k .zoom'),lg=$('leg'),sg=$('slg'),pl=$('pl'),fl=$('fl');if(!z||$('k').hidden)return;
  z.style.right=sg.style.right=lg.style.left='';if(smal())return;const R=e=>e.getBoundingClientRect(),W=R(z.offsetParent),raak=(a,b)=>a.bottom+8>b.top&&a.top<b.bottom&&a.left<b.right+8&&a.right+8>b.left;
@@ -405,7 +410,7 @@ function schuif(){const z=document.querySelector('#k .zoom'),lg=$('leg'),sg=$('s
  if(S.fo&&!fl.classList.contains('dicht')){const F=R(fl);if(raak(F,R(lg)))lg.style.left=(F.right-W.left+16)+'px'}}
 addEventListener('resize',schuif);
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id!=='impf'||!t.files?.[0])return;const f=t.files[0];t.value='';if(f.size>5e6){toast('Dit bestand is te groot voor een tochtbestand.');return}f.text().then(importeer)});
-document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='vsat'||t.id==='vslp'){S.vw[t.id==='vsat'?'sat':'slope']=t.checked?1:0;save();vZie(maps.m2)}});
+document.addEventListener('change',ev=>{const t=ev.target;const vk={vsat:'sat',vslp:'slope',v3d:'d3'}[t.id];if(vk){S.vw[vk]=t.checked?1:0;save();vZie(maps.m2)}});
 const lgDicht=()=>{if($('lgm')&&!$('lgm').hidden){$('lgm').hidden=true;$('vlg').setAttribute('aria-expanded','false')}};
 document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.lw'))lgDicht()});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lgDicht()});{const ro=new ResizeObserver(()=>schuif());ro.observe($('pl'));ro.observe($('fl'))}
 function rZie(m){if(!m?.map.getLayer('r'))return;for(const id of ['r-gl','r-case','r','r-vf'])m.map.setLayoutProperty(id,'visibility',S.kf.rt?'visible':'none')}
@@ -845,7 +850,7 @@ function liftSug(){const P=S.own;if(!$('lsug')||!P.start)return;const v=++lsV,pl
 /* ---- de lift als keuze op de kaart: lopen gestippeld, de lift als kabel, met een label; aanwijzen laat hem oplichten, klikken neemt de lift ---- */
 let LSH=null;const lsOk=o=>{const x=S.own.plan[o.k];return !!x&&ref(x).a===o.r.a&&ref(x).b===o.r.b&&!ref(x).lift};
 function liftHit(m,p){if(!S.own.start||AM||pMode||m.v.s<=near||!LSO.length)return null;let best=null,bd=8;
- LSO.forEach((o,j)=>{if(!lsOk(o))return;const q=o.c.q||(o.c.q=pts(o.c.g));let a=m.px(q[0]);for(let i=1;i<q.length;i++){const b=m.px(q[i]),d=segD(p,a,b);if(d<bd){bd=d;best=j}a=b}});return best}
+ LSO.forEach((o,j)=>{if(!lsOk(o))return;const q=o.c.q||(o.c.q=pts(o.c.g));let a=m.px(q[0]);for(let i=1;i<q.length;i++){const b=m.px(q[i]),d=segD(p,a,b);if(d<bd&&m.ziet(q[i])){bd=d;best=j}a=b}});return best}
 function zetLift(m,j){if(j===LSH)return;LSH=j;document.querySelectorAll('#lsug .tlt').forEach(e=>e.classList.toggle('hv',+e.dataset.lsi===j));m.paint()}
 function tekenLift(g,m,on){LSO.forEach((o,j)=>{if((LSH===j)!==on||!lsOk(o))return;const q=o.c.q||(o.c.q=pts(o.c.g));
   /* lopen: gestippeld in de kleur van de moeilijkheid (zoals de andere keuzes); de lift zelf: een donkere kabel met witte stippen */
@@ -910,15 +915,15 @@ let DRAG=null;
 const segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,f=L?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)):0;return Math.hypot(a[0]+f*dx-p[0],a[1]+f*dy-p[1])};
 /* een keuze (gestippelde lijn naar een volgende hut) onder de muis; lijnen "langs een hut" alleen als ze al oplichten */
 function keuzeHit(m,p){if(!S.own.start||AM||pMode||m.v.s<=near)return null;let best=null,bd=8;
- for(const c of cands()){if(c.l.length>1&&c.b!==hov)continue;for(const l of c.l){const x=ref(l);x.q=x.q||pts(x.g);let a=m.px(x.q[0]);for(let i=1;i<x.q.length;i++){const b=m.px(x.q[i]),d=segD(p,a,b);if(d<bd){bd=d;best=c}a=b}}}return best}
+ for(const c of cands()){if(c.l.length>1&&c.b!==hov)continue;for(const l of c.l){const x=ref(l);x.q=x.q||pts(x.g);let a=m.px(x.q[0]);for(let i=1;i<x.q.length;i++){const b=m.px(x.q[i]),d=segD(p,a,b);if(d<bd&&m.ziet(x.q[i])){bd=d;best=c}a=b}}}return best}
 /* de keuze die oplicht (hov): op de kaart en in de lijst Volgende hut */
 function zetKeuze(m,b){if(b===hov)return;hov=b;document.querySelectorAll('#pl [data-add]').forEach(e=>e.classList.toggle('hv',e.dataset.add===b));m.paint()}
-function lijnHit(m,p){const P=S.own;if(!P.start||AM||pMode||m.v.s<=near)return -1;m.vv=m.v;let best=-1,bd=7;
- P.plan.forEach((x,k)=>{const r=ref(x);if(r.lift&&!r.km)return;r.q=r.q||pts(r.g);let a=m.px(r.q[0]);for(let i=1;i<r.q.length;i++){const b=m.px(r.q[i]),d=segD(p,a,b);if(d<bd){bd=d;best=k}a=b}});
+function lijnHit(m,p){const P=S.own;if(!P.start||AM||pMode||m.v.s<=near)return -1;if(!m.d3)m.vv=m.v;let best=-1,bd=7;
+ P.plan.forEach((x,k)=>{const r=ref(x);if(r.lift&&!r.km)return;r.q=r.q||pts(r.g);let a=m.px(r.q[0]);for(let i=1;i<r.q.length;i++){const b=m.px(r.q[i]),d=segD(p,a,b);if(d<bd&&m.ziet(r.q[i])){bd=d;best=k}a=b}});
  if(best>=0){for(const x of [P.start,...P.plan.map(x=>ref(x).b)]){const q=m.px(hq(D.huts[x]));if(Math.hypot(q[0]-p[0],q[1]-p[1])<12)return -1}}return best}
 function sleepIn(m){const M=m.map,stop=()=>{if(!DRAG)return;const d=DRAG;DRAG=null;M.dragPan.enable();if(d.p)viaIn(d.k,M.unproject(d.p));m.paint()};
- M.on('mousedown',e=>{if(e.originalEvent.button!==0)return;const k=lijnHit(m,[e.point.x,e.point.y]);if(k<0)return;DRAG={k,p0:[e.point.x,e.point.y],p:null};M.dragPan.disable()});
- M.on('mousemove',e=>{const p=[e.point.x,e.point.y];if(!DRAG){const lh=lijnHit(m,p)>=0,hh=!lh&&!AM&&m.v.s>near&&D?hutAt(m,p):null,pa=!lh&&!hh&&pAt(m,p),ov=!lh&&!hh&&!pa&&ovAt(m,p),tp=!lh&&!hh&&!pa&&!ov&&tAt(m,p),lz=!lh&&!hh?liftHit(m,p):null,kz=!lh&&!hh&&lz===null?keuzeHit(m,p):null;if(!AM)zetLift(m,lz);if(lz!==null){const o=LSO[lz];zetKeuze(m,null);zetHov(m,null,null);glHov(m,null);m.c.style.cursor='pointer';m.pop.setLngLat(M.unproject(p)).setHTML(`<b>Sneller met de lift</b> naar ${esc(D.huts[o.r.b].n)}<br>${esc(o.c.lift.map(liftNaam).join(' en '))}: ${hm(o.c.t)} uur in plaats van ${hm(o.r.t)}<br><span style="color:#5b6b7a">Klik om de lift te nemen</span>`).addTo(M);return}zetHov(m,hh,tp?tp.properties.i:null);if(!AM)zetKeuze(m,kz?kz.b:hh&&cands().some(c=>c.b===hh)?hh:null);if(kz){m.c.style.cursor='pointer';glHov(m,null);const r=cx(kz);m.pop.setLngLat(M.unproject(p)).setHTML(`<b>Naar ${esc(D.huts[kz.b].n)}</b><br>${hm(r.t)} uur · T${rT(r)} · ${nm(r.km,1)} km${kz.l.length>1?' · via '+esc(kz.l.slice(0,-1).map(l=>D.huts[ref(l).b].n).join(', ')):''}<br><span style="color:#5b6b7a">Klik om deze kant op te gaan</span>`).addTo(M);return}if(lh||hh||pa||ov||tp)glHov(m,null);m.c.style.cursor=lh?'grab':hh||pa||ov||tp?'pointer':'';if(hh){m.pop?.remove();return}if(pa)m.pop.setLngLat(pkLL(pa)).setHTML(parkTxt(pa.properties)).addTo(M);else if(ov)m.pop.setLngLat(pkLL(ov)).setHTML(ovTxt(ov)).addTo(M);else if(tp)m.pop.setLngLat(pkLL(tp)).setHTML(topTxt(tp.properties)).addTo(M);else{const ll=M.unproject(p),rr=!lh&&!AM&&rAt(m,p),gl=!lh&&!rr&&gAt(m,p);glHov(m,gl||null);if(rr)m.pop.setLngLat(ll).setHTML(rTxt(rr)).addTo(M);else if(gl)m.pop.setLngLat(ll).setHTML(glTxt(gl.properties)).addTo(M);else m.pop?.remove()}return}if(!DRAG.p&&Math.hypot(p[0]-DRAG.p0[0],p[1]-DRAG.p0[1])<5)return;DRAG.p=p;m.c.style.cursor='grabbing';m.paint()});
+ M.on('mousedown',e=>{if(e.originalEvent.button!==0||e.originalEvent.ctrlKey)return;const k=lijnHit(m,[e.point.x,e.point.y]);if(k<0)return;DRAG={k,p0:[e.point.x,e.point.y],p:null};M.dragPan.disable()});
+ M.on('mousemove',e=>{const p=[e.point.x,e.point.y];if(!DRAG){if(m.d3&&M.isMoving())return;const lh=lijnHit(m,p)>=0,hh=!lh&&!AM&&m.v.s>near&&D?hutAt(m,p):null,pa=!lh&&!hh&&pAt(m,p),ov=!lh&&!hh&&!pa&&ovAt(m,p),tp=!lh&&!hh&&!pa&&!ov&&tAt(m,p),lz=!lh&&!hh?liftHit(m,p):null,kz=!lh&&!hh&&lz===null?keuzeHit(m,p):null;if(!AM)zetLift(m,lz);if(lz!==null){const o=LSO[lz];zetKeuze(m,null);zetHov(m,null,null);glHov(m,null);m.c.style.cursor='pointer';m.pop.setLngLat(M.unproject(p)).setHTML(`<b>Sneller met de lift</b> naar ${esc(D.huts[o.r.b].n)}<br>${esc(o.c.lift.map(liftNaam).join(' en '))}: ${hm(o.c.t)} uur in plaats van ${hm(o.r.t)}<br><span style="color:#5b6b7a">Klik om de lift te nemen</span>`).addTo(M);return}zetHov(m,hh,tp?tp.properties.i:null);if(!AM)zetKeuze(m,kz?kz.b:hh&&cands().some(c=>c.b===hh)?hh:null);if(kz){m.c.style.cursor='pointer';glHov(m,null);const r=cx(kz);m.pop.setLngLat(M.unproject(p)).setHTML(`<b>Naar ${esc(D.huts[kz.b].n)}</b><br>${hm(r.t)} uur · T${rT(r)} · ${nm(r.km,1)} km${kz.l.length>1?' · via '+esc(kz.l.slice(0,-1).map(l=>D.huts[ref(l).b].n).join(', ')):''}<br><span style="color:#5b6b7a">Klik om deze kant op te gaan</span>`).addTo(M);return}if(lh||hh||pa||ov||tp)glHov(m,null);m.c.style.cursor=lh?'grab':hh||pa||ov||tp?'pointer':'';if(hh){m.pop?.remove();return}if(pa)m.pop.setLngLat(pkLL(pa)).setHTML(parkTxt(pa.properties)).addTo(M);else if(ov)m.pop.setLngLat(pkLL(ov)).setHTML(ovTxt(ov)).addTo(M);else if(tp)m.pop.setLngLat(pkLL(tp)).setHTML(topTxt(tp.properties)).addTo(M);else{const ll=M.unproject(p),rr=!lh&&!AM&&rAt(m,p),gl=!lh&&!rr&&gAt(m,p);glHov(m,gl||null);if(rr)m.pop.setLngLat(ll).setHTML(rTxt(rr)).addTo(M);else if(gl)m.pop.setLngLat(ll).setHTML(glTxt(gl.properties)).addTo(M);else m.pop?.remove()}return}if(!DRAG.p&&Math.hypot(p[0]-DRAG.p0[0],p[1]-DRAG.p0[1])<5)return;DRAG.p=p;m.c.style.cursor='grabbing';m.paint()});
  M.on('mouseout',()=>{m.pop?.remove();zetHov(m,null,null);glHov(m,null);if(!AM){zetKeuze(m,null);zetLift(m,null)}});M.on('movestart',()=>{zetHov(m,null,null);glHov(m,null);m.pop?.remove()}); /* de kaart schuift onder de muis weg */M.on('mouseup',stop);M.getCanvasContainer().addEventListener('mouseleave',stop);return m}
 const tNaam=P=>P.n||(D.huts[P.start]?'Tocht vanaf '+D.huts[P.start].n:'Naamloze tocht');
 /* Fijne lijn: de standaardroutes in routes.json hebben ongeveer 10 punten per km, dus van dichtbij snijden ze bochten af.
@@ -957,7 +962,7 @@ function drawMap(g,m){
  const W=m.el.clientWidth,H=m.el.clientHeight,vrij=(bx,w,h,q)=>q.find(q=>q[0]>2&&q[0]+w<W-2&&!bx.some(d=>q[0]<d[0]+d[2]&&d[0]<q[0]+w&&q[1]<d[1]+d[3]&&d[1]<q[1]+h));
  const P=S.own,st=P.start,cd=AM?[]:cands(),eind=st&&pEnd(),Z=!st&&zT(),mijn=own()||(Z?own(Z):null),tH=new Set(st?[st,...P.plan.map(x=>ref(x).b)]:Z?[Z.start,...Z.plan.map(x=>ref(x).b)]:[]),cH=new Map(cd.map(c=>[c.b,c])),dim=!!st;
 
- const pk=()=>{if(!P.park||!st)return;const a=m.px([X(P.park[1]),Y(P.park[0])]),b=m.px(hq(D.huts[st]));g.setLineDash([3,7]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineWidth=2.5;g.strokeStyle='#1467c4';g.stroke();g.setLineDash([]);pTeken(g,a)};
+ const pk=()=>{if(!P.park||!st)return;const a=m.px([X(P.park[1]),Y(P.park[0])]);g.setLineDash([3,7]);m.line(g,[[X(P.park[1]),Y(P.park[0])],hq(D.huts[st])],'#1467c4',2.5);g.setLineDash([]);pTeken(g,a)};
  const tocht=w=>{for(const T of S.tochten){if(T.id===S.actief||T.id===S.zien&&!st)continue;const o=own(T);if(o)o.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',Math.max(2,w-2),.3)})}if(mijn){mijn.R.forEach(x=>{x.q=x.q||pts(x.g);m.line(g,x.q,'#14273b',w+5,1,'#fff')});mijn.R.forEach(x=>cl(m,g,x,w));
    /* liften gestippeld, punten wit, en tijdens het slepen de nieuwe weg */
    if(m.v.s>near)(st?[st,...P.plan.map(x=>ref(x).b)]:Z?[Z.start,...Z.plan.map(x=>ref(x).b)]:[]).forEach(i=>{const h=D.huts[i];if(!h?.pt)return;const q=m.px(hq(h));if(h.ov){const c=OVI[h.ov]||(OVI[h.ov]=(()=>{const im=new Image();im.src=ovU(h.ov);im.onload=()=>m.paint();return im})());if(c.complete)g.drawImage(c,q[0]-11,q[1]-11,22,22);return}if(h.top){g.beginPath();g.moveTo(q[0],q[1]-10);g.lineTo(q[0]+9,q[1]+6);g.lineTo(q[0]-9,q[1]+6);g.closePath();g.fillStyle='#5b3a1e';g.fill();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();return}g.beginPath();g.arc(q[0],q[1],7,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=3;g.strokeStyle='#14273b';g.stroke()});
@@ -968,7 +973,7 @@ function drawMap(g,m){
  if(m.v.s<=near){const z=Math.log2(m.v.s/512),r=hutR(m,true),bz=[],vrijB=(p,d)=>!bz.some(q=>Math.abs(q[0]-p[0])<d&&Math.abs(q[1]-p[1])<d);
   /* uitgezoomd: hutten zonder overlap, zoals de laag huts-lo op de echte kaart (bivakken pas vanaf z10) */
   for(const i of tH){const p=m.px(hq(D.huts[i]));hutDot(g,p,'#14273b',5);bz.push(p)}
-  if(z>=6.3){g.globalAlpha=Math.min(1,.7+(z-6.3)/3);for(const [i,h] of Object.entries(D.huts)){if(!zie(i)||tH.has(i)||h.k==='b')continue;const p=m.px(hq(h));if(p[0]<-9||p[1]<-9||p[0]>W+9||p[1]>H+9||!vrijB(p,2*r*1.15+5))continue;bz.push(p);
+  if(z>=6.3){g.globalAlpha=Math.min(1,.7+(z-6.3)/3);for(const [i,h] of Object.entries(D.huts)){if(!zie(i)||tH.has(i)||h.k==='b')continue;const p=m.px(hq(h));if(p[0]<-9||p[1]<-9||p[0]>W+9||p[1]>H+9||p[2]>5||!vrijB(p,2*r*1.15+5))continue;bz.push(p);
    const a=g.globalAlpha;if(!OKH.has(i))g.globalAlpha=a*.3;hutDot(g,p,HROOD,r);g.globalAlpha=a}g.globalAlpha=1}
   tocht(3);pk();return}
  const hr=hutR(m);
@@ -976,19 +981,21 @@ function drawMap(g,m){
  /* volgorde: eerst de keuzes, dan je tocht erover (een keuze terug over dezelfde weg mag je tocht niet gestippeld maken), en de keuze die oplicht bovenop */
  const keuze=on=>{for(const c of cd){if((hov===c.b)!==on)continue;const v=c.l.length>1;if(v&&!on)continue;for(const l of c.l){const x=ref(l);x.q=x.q||pts(x.g);const a=c.ok?1:.6;
    if(on){m.line(g,x.q,'#14273b',13,a);m.line(g,x.q,TC[rT(x)],7,a)}else{m.line(g,x.q,'#fff',8,a*.85);g.setLineDash([9,7]);g.lineCap='butt';m.line(g,x.q,TC[rT(x)],5,a);g.setLineDash([]);g.lineCap='round'}}}};
- keuze(false);if(!AM)tekenLift(g,m,false);tocht(5);ovTeken(g,m,P,st,Z);keuze(true);if(!AM)tekenLift(g,m,true);
- const bx=[],lb=[],eerst=[];
- for(const [i,h] of Object.entries(D.huts)){if(!zie(i)&&!tH.has(i)&&!cH.has(i))continue;const p=m.px(hq(h));if(p[0]<-20||p[1]<-20||p[0]>W+20||p[1]>H+20)continue;
+ /* vak: in 3D komt elk deel in eigen kaartlagen, in deze volgorde */const vak=()=>{if(m.d3)m.d3.vak++};
+ keuze(false);vak();if(!AM)tekenLift(g,m,false);vak();tocht(5);vak();ovTeken(g,m,P,st,Z);vak();keuze(true);vak();if(!AM)tekenLift(g,m,true);vak();
+ const bx=[],lb=[],eerst=[],vast=i=>tH.has(i)||cH.has(i)||i===selH;
+ for(const [i,h] of m.d3?m.d3.hutten(Object.entries(D.huts),i=>zie(i)||tH.has(i)||cH.has(i),vast):Object.entries(D.huts)){if(!zie(i)&&!tH.has(i)&&!cH.has(i))continue;const p=m.px(hq(h));if(p[0]<-20||p[1]<-20||p[0]>W+20||p[1]>H+20)continue;
   const ok=OKH.has(i),inT=tH.has(i),kan=cH.has(i);g.globalAlpha=ok||inT||kan?1:.3;if(dim&&!inT&&!kan)g.globalAlpha*=.55;
-  const hv=i===HOVH||(!!hov&&i===hov&&!!st);if(hv)g.globalAlpha=1;hutDot(g,p,hv?(inT?'#000':h.k==='b'?'#2f3840':HL):inT?'#14273b':h.k==='b'?HBIV:HROOD,(kan||inT?9:hr)*(hv?1.2:1));g.globalAlpha=1;
-  if(i===selH||i===eind||kan){g.beginPath();g.arc(p[0],p[1],kan?15:16,0,7);g.lineWidth=kan?2.5:3.5;g.strokeStyle=kan?HROOD:'#14273b';g.stroke()}
+  const hv=i===HOVH||(!!hov&&i===hov&&!!st);if(hv)g.globalAlpha=1;const ach=m.d3&&!m.ziet(hq(h));if(ach)g.globalAlpha*=.4;hutDot(g,p,hv?(inT?'#000':h.k==='b'?'#2f3840':HL):inT?'#14273b':h.k==='b'?HBIV:HROOD,(kan||inT?9:hr)*(hv?1.2:1)*(m.d3?m.d3.maat(p):1));g.globalAlpha=ach?.4:1;
+  if(i===selH||i===eind||kan){g.beginPath();g.arc(p[0],p[1],kan?15:16,0,7);g.lineWidth=kan?2.5:3.5;g.strokeStyle=kan?HROOD:'#14273b';g.stroke()}g.globalAlpha=1;
   bx.push([p[0]-9,p[1]-9,18,18]);(inT||kan||i===selH||i===HOVH||i===hov?eerst:lb).push([p,h.n,inT||i===selH?800:700,'#14273b'])}
  const zet=([p,s,w,c])=>{const e=c===HL;g.font=e?'700 12.5px "Noto Sans","Rethink Sans",sans-serif':w+' 14px "Rethink Sans",sans-serif';const b=g.measureText(s).width,u=e?15:18,d=e?6:0,q=vrij(bx,b,u,[[p[0]+18-d,p[1]-9],[p[0]-b-18+d,p[1]-9],[p[0]-b/2,p[1]+17-d],[p[0]-b/2,p[1]-35+d]]);if(q){bx.push([...q,b,u]);label(g,[q[0],q[1]+(e?12:14)],s,c,w)}};
  /* hutnamen vanaf z11.5 (de echte kaart: z10.5); verder uitgezoomd alleen de stippen. Hutten in je tocht en keuzes krijgen altijd een naam. */
+ if(m.d3){eerst.reverse();lb.reverse()} // in 3D krijgen de hutten dichtbij als eerste hun naam
  eerst.forEach(zet);if(m.v.s>512*2**11.5){lb.forEach(([p,s])=>zet([p,s,700,HL]))}tochtX();pk();if(AM)drawAct(g,m)}
 /* de hut onder de muis (of vinger): dezelfde regel voor klikken en voor de hover */
 function hutAt(m,p,cH=new Set(cands().map(c=>c.b))){let b=null,d=22;
- for(const [i,h] of Object.entries(D.huts)){if(!h.q||!(zie(i)||cH.has(i)))continue;const q=m.px(h.q),k=Math.hypot(q[0]-p[0],q[1]-p[1])-(cH.has(i)?6:0);if(k<d){d=k;b=i}}return b}
+ for(const [i,h] of Object.entries(D.huts)){if(!h.q||!(zie(i)||cH.has(i)))continue;const q=m.px(h.q),k=Math.hypot(q[0]-p[0],q[1]-p[1])-(cH.has(i)?6:0);if(k<d&&(cH.has(i)||!m.d3||q[2]<5&&m.ziet(h.q))){d=k;b=i}}return b}
 /* hover: de hut onder de muis wordt donkerder en krijgt zijn naam, een top krijgt een donkere kring (laag tops-hov) */
 let HOVH=null,HOVT=null;
 function zetHov(m,h,t){if(h!==HOVH){HOVH=h;m.paint()}if(t!==HOVT){HOVT=t;m.map.getLayer('tops-hov')&&m.map.setFilter('tops-hov',['==',['get','i'],t||''])}}
@@ -1010,7 +1017,7 @@ function clickMap(p,m){Zoek.speldWeg();
  if(cH.has(b)){voeg(cH.get(b));return}
  if(S.own.start&&b!==pEnd()&&!snelst(pEnd(),b)){naarHut(b);return}
  topWeg();selH=b===selH?null:b;if(selH){S.po=true;if(smal()&&S.fo){S.fo=false;fpanel()}}save();ppanel();m.paint()}
-const unpx=(m,p)=>{const v=m.v,x=(p[0]-m.el.clientWidth/2)/v.s+v.x,y=(p[1]-m.el.clientHeight/2)/v.s+v.y;return [+(Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI).toFixed(5),+((x-.5)*360).toFixed(5)]};
+const unpx=(m,p)=>{if(m.d3){const q=m.map.unproject(p);return [+q.lat.toFixed(5),+q.lng.toFixed(5)]}const v=m.v,x=(p[0]-m.el.clientWidth/2)/v.s+v.x,y=(p[1]-m.el.clientHeight/2)/v.s+v.y;return [+(Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI).toFixed(5),+((x-.5)*360).toFixed(5)]};
 const hemel=(a,b)=>{const k=Math.cos(a[0]*Math.PI/180);return Math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*k)}; // km
 const pkTekst=P=>{const h=D.huts[P.start],d=hemel(P.park,[h.la,h.lo]);return (P.pkn?esc(P.pkn)+'. ':'')+(d<.05?'Hier begint je tocht.':`${nm(d,1)} km hemelsbreed van ${esc(h.n)}`)};
 const pkLink=P=>`https://www.google.com/maps/dir/?api=1&destination=${P.park.join(',')}`;
@@ -1270,7 +1277,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.edit){bewerk(d.edit);S.po=true;if(smal())S.fo=false;pMode=!!d.pk;pOpen=pMode;save();location.hash='kaart';setTimeout(()=>{fitT();if(pMode){maps.m2.c.style.cursor='crosshair';ppanel()}},80)}
  else if(b.id==='pun'){if(S.own.x)delete S.own.x[S.own.plan.length-1];S.own.plan.pop();if(S.own.plan.length)S.own.plan[S.own.plan.length-1][2]=0;save();ppanel();maps.m2.paint()}else if(b.id==='pov')open('eigen-'+S.actief);
  else if(b.id==='pkz'){pMode=true;pOpen=true;maps.m2.c.style.cursor='crosshair';ppanel();if(smal()){S.po=false;ppanel();toast('Klik op de kaart waar je de auto neerzet.')}}else if(b.id==='pkx'){pMode=false;maps.m2.c.style.cursor='';ppanel()}else if(b.id==='pkw'){delete S.own.park;delete S.own.pkn;save();ppanel();maps.m2.paint()}
- else if(b.id==='zi')maps.m2.zoom(1.7);else if(b.id==='zo')maps.m2.zoom(.6);else if(b.id==='za')maps.m2.fit(all,padK)});
+ else if(b.id==='zi')maps.m2.zoom(1.7);else if(b.id==='zo')maps.m2.zoom(.6);else if(b.id==='za')maps.m2.fit(all,padK);else if(b.id==='vkp')maps.m2.map.easeTo({bearing:0,duration:400})});
 $('list').addEventListener('change',e=>{if(e.target.id==='so'){S.sort=e.target.value;pref();$('so').focus()}});
 $('list').addEventListener('toggle',e=>{const i=e.target.dataset?.d;if(i)opn[e.target.open?'add':'delete'](i)},true);
 $('hd').addEventListener('click',e=>{if(e.target===$('hd'))$('hd').close()});
