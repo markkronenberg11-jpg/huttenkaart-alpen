@@ -9,7 +9,7 @@
 - Andere talen en schrijfwijzen werken ook: Milaan, Brixen, "Sankt Anton" en "St. Anton". Kleine tikfouten mogen.
 - Hutten en toppen blijven vindbaar: hoogstens 4 van de 8 resultaten zijn plaatsen, zolang er genoeg hutten en toppen passen.
 - Nieuw bestand `places.json` (2 MB, ingepakt 0,7 MB), pas geladen als je in het zoekveld klikt. Gemaakt met `tools/pipeline/places.py` uit OpenStreetMap.
-- Duitsland en Slovenië zitten er al in, dus #76 hoeft hier niets voor te doen.
+- Duitsland en Slovenië (#76) zitten er ook in.
 - Nieuwe test: `tools/tests/plaatstest.js`.
 
 ## Voorstellen en open vragen
