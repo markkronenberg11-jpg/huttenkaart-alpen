@@ -10,10 +10,10 @@ const weer={daily:{time:[...Array(7)].map((_,k)=>iso(k)),weather_code:[0,2,51,63
  for(const [wie,opt] of [['computer',{viewport:{width:+process.env.BREED||1280,height:860}}],['telefoon',{viewport:{width:375,height:760},hasTouch:true,isMobile:true,colorScheme:'dark'}]].filter(x=>!WIE||x[0]===WIE)){
   const c=await b.newContext({...opt,reducedMotion:'reduce',deviceScaleFactor:OUT?2:1}),p=await c.newPage();p.setDefaultTimeout(15000);const o=(n,v,x)=>ok(wie+': '+n,v,x);p.on('pageerror',e=>o('geen paginafout',false,e.message));
   await p.route('https://api.open-meteo.com/**',r=>r.fulfill({json:weer,headers:{'access-control-allow-origin':'*'}}));
-  const foto=(n,a={})=>OUT?p.screenshot({path:`${OUT}/overzicht-${wie}-${n}.png`,...a}):0,ev=(f,a)=>p.evaluate(f,a),past=async n=>o('past in de breedte: '+n,await ev(()=>document.documentElement.scrollWidth<=innerWidth),await ev(()=>[...document.querySelectorAll('#o *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.className||e.tagName)));
+  const foto=(n,a={})=>OUT?p.screenshot({path:`${OUT}/overzicht-${wie}-${n}.png`,...a}):0,ev=(f,a)=>p.evaluate(f,a),past=async n=>o('past in de breedte: '+n,await ev(()=>document.documentElement.scrollWidth<=Math.min(innerWidth,screen.width)),await ev(()=>[...document.querySelectorAll('#o *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.className||e.tagName)));
   await p.goto(U+'#tocht');await p.waitForSelector('.tkw',{timeout:60000});o('lege lijst legt uit wat je kunt doen',/nog geen tochten/.test(await p.innerText('#o')));await past('lege lijst');await foto('leeg');
   await p.click('#o [data-o=rondje-ratikon]');await p.waitForSelector('#oi .dgb');o('adres per tocht',await ev(()=>location.hash)==='#tocht/rondje-ratikon');
-  o('eerste dag open, de rest dicht',await p.locator('.dgk[aria-expanded=true]').count()===1);await past('tocht');
+  o('eerste dag open, de rest dicht',await p.locator('.dgk[aria-expanded=true]').count()===1);await past('tocht');o('dagen staan onder elkaar, over de hele breedte',await ev(()=>{const d=[...document.querySelectorAll('.dgb')].map(e=>e.getBoundingClientRect()),l=document.querySelector('#oi').clientWidth;return d.every((r,i)=>r.width>l-4&&(!i||r.top>=d[i-1].bottom-1))}));
   await p.waitForTimeout(OUT?5000:800);await foto('tocht');
   // invullen
   await p.click('[data-pers="1"]');o('aantal mensen',await p.innerText('#rp')==='3'&&/3 personen/.test(await p.innerText('#s-kost')));
