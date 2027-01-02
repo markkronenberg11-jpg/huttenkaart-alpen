@@ -563,6 +563,9 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
+Dit kun je niet ongedaan maken. | Das lässt sich nicht rückgängig machen. | This cannot be undone.
+Verwijderen | Löschen | Delete
+Niet verwijderen | Nicht löschen | Keep it
 Elke dag met hoogteprofiel en liften | Jeder Tag mit Höhenprofil und Liften | Every day with elevation profile and lifts
 Per dag | Tag für Tag | Day by day
 Dag # | Tag # | Day #
