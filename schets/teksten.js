@@ -563,6 +563,19 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
+Bekijk de opties: lopen of met bus en trein | Sieh dir die Möglichkeiten an: zu Fuß oder mit Bus und Bahn | See the options: on foot or by bus and train
+Zo teruglopen | So zurückgehen | Walk back this way
+Je tocht | Deine Tour | Your tour
+Terug naar je tocht | Zurück zu deiner Tour | Back to your tour
+Lopen naar {} | Zu Fuß nach {} | Walk to {}
+Vanaf {} naar {}. | Von {} nach {}. | From {} to {}.
+Vanaf {}. | Von {}. | From {}.
+Je tocht eindigt al bij je auto. | Deine Tour endet schon bei deinem Auto. | Your tour already ends at your car.
+Je tocht eindigt al bij de start. | Deine Tour endet schon am Start. | Your tour already ends at the start.
+Looproute uitrekenen… | Fußweg wird berechnet… | Working out the walk…
+Lopen gaat niet goed: {} is # km hemelsbreed hiervandaan. | Zu Fuß geht es schlecht: {} ist # km Luftlinie von hier. | Walking doesn't work well: {} is # km from here as the crow flies.
+Vandaag samen # uur. | Heute zusammen # Std. | Today # h in total.
+Let op: {}. | Achtung: {}. | Note: {}.
 Parkeerplaats verplaatst. | Parkplatz verschoben. | Car park moved.
 Begin van je tocht verplaatst naar de parkeerplaats. | Start deiner Tour zum Parkplatz verschoben. | Start of your tour moved to the car park.
 waar zet je de auto neer? | wo stellst du das Auto ab? | where do you leave the car?
