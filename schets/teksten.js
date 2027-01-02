@@ -563,7 +563,7 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
-Bekijk de opties: lopen of met bus en trein | Sieh dir die Möglichkeiten an: zu Fuß oder mit Bus und Bahn | See the options: on foot or by bus and train
+Bekijk de opties: lopen, bus of trein. | Sieh dir die Möglichkeiten an: zu Fuß, Bus oder Bahn. | See the options: walk, bus or train.
 Zo teruglopen | So zurückgehen | Walk back this way
 Je tocht | Deine Tour | Your tour
 Terug naar je tocht | Zurück zu deiner Tour | Back to your tour
