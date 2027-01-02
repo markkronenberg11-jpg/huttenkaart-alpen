@@ -172,7 +172,11 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
     <div class="chips" id="fc"></div>
     <label for="fe" class="muted" style="display:block;margin-top:14px">Hutten vanaf <b id="fev">0</b> m</label>
     <input type="range" id="fe" min="0" max="3200" step="100" value="0">
-    <div class="muted" style="margin-top:8px">Moeilijkheid van routes (SAC-schaal)</div>
+    <label for="fm" class="muted" style="display:block;margin-top:8px">Open in</label>
+    <select id="fm" class="btn" style="width:100%"><option value="0">Maakt niet uit</option></select>
+    <div id="fmu" hidden><div class="chips" style="margin-top:8px"><label class="chip"><input type="checkbox" id="fo">Ook hutten waarvan we het niet weten</label></div>
+    <p class="muted" style="margin:6px 0 0">De maanden kennen we nu alleen van hutten in Oostenrijk, en nog niet van allemaal. Bivakken blijven staan. Controleer altijd bij de hut.</p></div>
+    <div class="muted" style="margin-top:14px">Moeilijkheid van routes (SAC-schaal)</div>
     <div class="chips" id="ft"></div>
     <div class="chips" style="margin-top:10px">
      <label class="chip"><input type="checkbox" id="fg" checked>Over gletsjer</label>
@@ -198,6 +202,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <script src="mlcontour.js"></script>
 <script src="router.js"></script>
 <script src="weer.js"></script>
+<script src="open.js"></script>
 <script src="zoek.js"></script>
 <script>
 {
@@ -350,16 +355,20 @@ const SOORT={b:'berghut',m:'alm met slaapplaats',z:'alm zonder slaapplaats',o:'o
 function metInfo(h,f){h.nf=f;if(f.c==='o')h.k='b';if('w' in f)h.w=f.w;if(f.wr)h.wr='yes';if(f.img!==undefined){h.img=f.img;h.ic=f.ic;h.iu=f.iu}}
 const NODE=id=>HM[id]||PM[id];
 const climbOk=r=>(r.k&&!r.j||state.t[r.T])&&(state.g||!r.gl)&&(state.v||!r.vf);
-const state={c:{AT:1,CH:1,IT:1,DE:1,SI:1,FR:1,LI:1,MC:1},e:0,t:[1,1,1,1,1,1,1],g:1,v:1,p:0,r:1,b:1,k:1};
+const state={c:{AT:1,CH:1,IT:1,DE:1,SI:1,FR:1,LI:1,MC:1},e:0,t:[1,1,1,1,1,1,1],g:1,v:1,p:0,r:1,b:1,k:1,m:0,o:0};
 try{const o=JSON.parse(localStorage.getItem('hk4-f')||'{}');Object.assign(state,o,{c:Object.assign(state.c,o.c||{})})}catch(e){}
-const hutOk=h=>state.c[h.c]&&h.e>=state.e&&(!state.p||h.img!==undefined)&&(state.b||h.k!=='b');
+// openingsmaanden (open.js): 12 tekens o/r/d, of '' als we ze niet weten
+const hutM=h=>h.mnd??=Open.maanden(h.nf?.o)||'';
+const maandOk=h=>{if(!state.m||h.k==='b')return true;const s=hutM(h);return s?s[state.m-1]!=='d':!!state.o};
+const hutOk=h=>state.c[h.c]&&h.e>=state.e&&(!state.p||h.img!==undefined)&&(state.b||h.k!=='b')&&maandOk(h);
 const routeOk=r=>state.t[r.T]&&(state.g||!r.gl)&&(state.v||!r.vf)&&hutOk(HM[r.a])&&hutOk(HM[r.b]);
 // dezelfde filters als expressie voor de kaartlagen; s = '' (hut zelf) of 'a'/'b' (hut aan het begin/eind van een route)
 const hutF=s=>{const g=k=>['get',k+s],f=['all',['in',g('c'),['literal',Object.keys(state.c).filter(c=>state.c[c])]],['>=',g('e'),state.e]];
- if(state.p)f.push(['==',g('f'),1]);if(!state.b)f.push(['!=',g('k'),'b']);return f};
+ if(state.p)f.push(['==',g('f'),1]);if(!state.b)f.push(['!=',g('k'),'b']);
+ if(state.m){const o=['any',['==',g('k'),'b'],['in',['slice',g('m'),state.m-1,state.m],['literal',['o','r']]]];if(state.o)o.push(['==',g('m'),'']);f.push(o)}return f};
 const routeF=()=>{const f=['all',['in',['get','T'],['literal',state.t.map((v,i)=>v?i:-1).filter(i=>i>=0)]],hutF('a'),hutF('b')];
  if(!state.g)f.push(['==',['get','gl'],0]);if(!state.v)f.push(['==',['get','vf'],0]);return f};
-const hutP=(h,s='')=>({['c'+s]:h.c,['e'+s]:h.e,['k'+s]:h.k||'',['f'+s]:h.img!==undefined?1:0});
+const hutP=(h,s='')=>({['c'+s]:h.c,['e'+s]:h.e,['k'+s]:h.k||'',['f'+s]:h.img!==undefined?1:0,['m'+s]:hutM(h)});
 function setMapData(){
  map.getSource('huts').setData({type:'FeatureCollection',features:H.map(h=>({type:'Feature',id:h.ix,properties:{i:h.i,n:h.n,lbl:h.n,...hutP(h),q:(parseInt(h.beds)||0)+(h.w?25:0)+(h.rs.length*5)},geometry:{type:'Point',coordinates:[h.lo,h.la]}}))});
  map.getSource('routes').setData({type:'FeatureCollection',features:R.map(r=>({type:'Feature',id:r.id,properties:{id:r.id,T:r.T,gl:r.gl?1:0,vf:r.vf?1:0,...hutP(HM[r.a],'a'),...hutP(HM[r.b],'b')},geometry:{type:'LineString',coordinates:r.g.map(p=>[p[1],p[0]])}}))});
@@ -369,10 +378,12 @@ function buildFilters(){
  $('fc').innerHTML=Object.keys(CN).map(c=>`<label class="chip"><input type="checkbox" data-c="${c}" ${state.c[c]?'checked':''}>${CN[c]}</label>`).join('');
  $('ft').innerHTML=[1,2,3,4,5,6,0].map(t=>`<label class="chip"><input type="checkbox" data-t="${t}" ${state.t[t]?'checked':''} aria-label="${TN[t]}"><i class="sw" style="background:${TC[t]}"></i>${t?'T'+t:'?'}</label>`).join('');
  $('fe').value=state.e;$('fev').textContent=state.e;$('fg').checked=!!state.g;$('fv').checked=!!state.v;$('fp').checked=!!state.p;$('fr').checked=!!state.r;$('fb').checked=!!state.b;$('fk').checked=!!state.k;
+ $('fm').insertAdjacentHTML('beforeend',Open.M.map((m,i)=>`<option value="${i+1}">${m}</option>`).join(''));$('fm').value=state.m;$('fo').checked=!!state.o;$('fmu').hidden=!state.m;
  $('filters').addEventListener('change',e=>{const x=e.target;
   if(x.dataset.c)state.c[x.dataset.c]=x.checked?1:0;
   if(x.dataset.t)state.t[+x.dataset.t]=x.checked?1:0;
   ({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b',fk:'k'})[x.id]&&(state[({fg:'g',fv:'v',fp:'p',fr:'r',fb:'b',fk:'k'})[x.id]]=x.checked?1:0);
+  if(x.id==='fm'){state.m=+x.value;$('fmu').hidden=!state.m}if(x.id==='fo')state.o=x.checked?1:0;
   apply()});
  let feT=0;$('fe').addEventListener('input',e=>{state.e=+e.target.value;$('fev').textContent=state.e;if(!feT)feT=setTimeout(()=>{feT=0;apply()},150)});
  $('legend').innerHTML=[1,2,3,4,5,6].map(t=>`<span><i class="ln" style="background:${TC[t]}"></i>T${t}</span>`).join('')+`<span><i class="ln" style="background:repeating-linear-gradient(90deg,#4aa6e8 0 5px,transparent 5px 8px)"></i>gletsjer</span><span><i class="ln" style="background:${SKC}"></i>skitour (winter)</span><span><i class="ln" style="background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px)"></i>klettersteig</span><span><i class="pi">P</i>parkeren</span>`;
@@ -543,7 +554,8 @@ function openHut(id,fly){
  <div class="muted" style="margin-top:8px">${esc(h.r)}${SOORT[f.c]?' · '+SOORT[f.c]:h.k==='b'?' · bivak, onbemand':''}</div>
  <h2>${esc(h.n)}</h2>
  <div class="facts"><span><b>${h.e} m</b> hoogte</span>${h.beds?`<span><b>${esc(h.beds)}</b> slaapplaatsen</span>`:''}${h.wr==='yes'?'<span>Winterruimte</span>':''}${h.op?`<span>${esc(h.op)}</span>`:''}</div>
- ${f.o?(f.o==='gesloten'?'<div><b>Nu gesloten</b></div>':`<div>Open: <b>${f.o==='hele jaar'?'het hele jaar':esc(f.o)}</b></div>`):h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingstijden onbekend; de meeste hutten zijn open van half juni tot eind september.</div>'}
+ ${f.o?(f.o==='gesloten'?'<div><b>Nu gesloten</b></div>':`<div>Open: <b>${f.o==='hele jaar'?'het hele jaar':esc(f.o)}</b></div>`):h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingsmaanden onbekend. Vraag het na bij de hut.</div>'}
+ ${Open.balk(f.o,new Date().getMonth()+1)}${f.o&&f.o!=='gesloten'?`<div class="credit">De maanden kunnen per jaar verschillen, controleer bij de hut.${f.ob?` <a href="${safeUrl(f.ob)}" target="_blank" rel="noopener">Bron van de maanden</a>`:''}</div>`:''}
  ${f.p?`<div>Overnachting: <b>${esc(f.p)}</b></div>`:f.hp?`<div>Halfpension: <b>${esc(f.hp)}</b></div>`:''}
  ${f.t?`<div class="muted">${esc(f.t)}.</div>`:''}
  ${tels.length?`<div class="muted">Telefoon: ${tels.map(x=>`<a href="tel:${esc(x.replace(/[^+\d]/g,''))}">${esc(x)}</a>`).join(', ')}</div>`:''}
@@ -804,6 +816,14 @@ function mergeLegs(L){const M=[];let o=null;for(const x of L){
   if(!x.b.pt){M.push(o);o=null}}
  if(o)M.push(o);return M}
 // Geeft true als de tocht zo berekend kon worden. Lukt dat niet, dan komt de vorige tocht (old) terug.
+// Zijn de hutten open in de maand van je tocht? Alleen de hutten waar een dag eindigt; een bivak is onbemand en doet niet mee.
+let tmnd=+localStorage.getItem('hk4-tm')||0;
+function openTxt(D){const L=[...new Set(D.map(d=>d.legs[d.legs.length-1].b).filter(h=>HM[h.i]&&h.k!=='b'))];
+ if(!tmnd)return '<p class="muted" style="margin:6px 0 0">Kies een maand, dan kijk ik of de hutten op je tocht open zijn.</p>';
+ if(!L.length)return '<p class="muted" style="margin:6px 0 0">Je tocht eindigt nog niet bij een hut met bediening.</p>';
+ const Z=Open.zinnen(L.map(h=>({n:esc(h.n),o:h.nf?.o})),tmnd);
+ return (Z.length?Z.map(([e,z])=>e?`<div class="tmsg">${z}</div>`:`<p class="muted" style="margin:6px 0 0">${z}</p>`).join(''):`<p style="margin:6px 0 0">In ${Open.M[tmnd-1]} ${L.length===1?'is de hut':'zijn alle hutten'} op je tocht normaal open.</p>`)+'<p class="muted" style="margin:6px 0 0">Controleer altijd bij de hut zelf.</p>'}
+const openVak=D=>`<div style="margin:12px 0"><label for="tmnd" style="font-weight:600">Wanneer loop je?</label> <select id="tmnd" class="btn"><option value="0">Kies een maand</option>${Open.M.map((m,i)=>`<option value="${i+1}" ${tmnd===i+1?'selected':''}>${m}</option>`).join('')}</select><div id="topn" aria-live="polite">${openTxt(D)}</div></div>`;
 async function renderTour(fit,old){
  const T0=tour,g=tgen;let ok=true;
  {const ls=[];for(let i=0;i+1<tour.length;i++){if(isCustom(tour[i+1]))continue;const r=legOf(raw(tour[i]),tour[i+1]);if(r)ls.push(r)}await geo(ls)}
@@ -833,6 +853,7 @@ async function renderTour(fit,old){
  ${L.length?`<div class="tsum"><div><b>${D.length}</b><span>${D.length===1?'dag':'dagen'}</span></div><div><b>${tot.km.toFixed(1)}</b><span>km</span></div><div><b>${Math.round(tot.up)}</b><span>m stijgen</span></div><div><b>${fmtT(tot.t).replace(' u','')}</b><span>uur lopen</span></div></div>
  <p class="muted" style="margin:0">Zwaarste etappe: <b style="color:var(--ink)">${L.some(x=>x.r.k)?(tot.T?TN[tot.T]+' en ':'')+'skitour (winter)':TN[tot.T]}</b> · ${Math.round(tot.dn)} m dalen${gl?' · <span class="flag fg">gletsjer</span>':''}${vf?' · <span class="flag fv">klettersteig</span>':''}</p>`:''}
  ${tour.length?`<ul class="tl"><li><span class="start">Start: ${esc(TNODE(tour[0]).n)} <span class="muted">${TNODE(tour[0]).e!==''?'('+TNODE(tour[0]).e+' m)':''}</span></span></li>${D.map((d,i)=>`<li><span class="day">Dag ${i+1} · ${fmtT(d.t)} · ${d.km.toFixed(1)} km · ↑ ${d.up} m · ↓ ${d.dn} m${(d.legs[d.legs.length-1].b.pk||d.legs[d.legs.length-1].b.pt)?(PTD.has(d.legs[d.legs.length-1].b.i)?' · terug naar het dal':' · nog niet bij een hut'):''}</span></li>${d.legs.map(x=>`<li style="border-top:0;padding-top:2px">${tagT(x.r,x.T)}<span class="to">${x.b.pk?'▲ ':''}${esc(x.b.n)}${skiFlag(x.r)}${x.r.custom?'<span class="flag fc">eigen route</span>':''}${x.via?`<span class="muted"> via ${x.via} ${x.via===1?'punt':'punten'}</span>`:''}${x.lift?.length?'<span class="flag flt">met lift</span>':''}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}${gapFlag(Math.max(x.xa||0,x.xb||0))}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.km.toFixed(1)} km lopen · ↑ ${x.up} m · ↓ ${x.dn} m · ${x.b.pk?'top':'naar'} ${x.b.e} m${x.lift?.length?'<br>'+x.lift.map(l=>`${esc(l.n?l.n+' ('+LNAAM[l.c]+')':LNAAM[l.c])} ${l.up>l.dn?'omhoog':'omlaag'}, ongeveer ${fmtT(l.t)} met wachten`).join('<br>'):''}</span></li>`).join('')}`).join('')}</ul>`:''}
+ ${L.length?openVak(D):''}
  <div id="tlt"></div>
  ${tour.length&&HM[raw(tour[tour.length-1])]?`<button type="button" id="tdal" class="tdal">Terug naar het dal</button>`:''}
  ${L.length?ovHtml():''}
@@ -850,6 +871,7 @@ async function renderTour(fit,old){
  $('tgpx').onclick=()=>downloadGPX(L);
  $('tour').querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{tsel=b.dataset.ts;try{localStorage.setItem('hk4-ts',tsel)}catch(e){}renderTour(false)});
  $('tshare').onclick=shareTour;
+ if($('tmnd'))$('tmnd').onchange=e=>{tmnd=+e.target.value;try{localStorage.setItem('hk4-tm',tmnd)}catch(x){}$('topn').innerHTML=openTxt(D)};
  if($('tdal'))$('tdal').onclick=terugDal;
  $('tsavebtn').onclick=()=>{const n=($('tname').value||'').trim()||(TNODE(tour[0]).n+' → '+TNODE(tour[tour.length-1]).n);
   const d=new Date().toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});

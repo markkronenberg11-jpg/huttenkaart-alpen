@@ -10,6 +10,7 @@
 <script src="../mlcontour.js"></script>
 <script src="../router.js"></script>
 <script src="../weer.js"></script>
+<script src="../open.js"></script>
 <script src="../zoek.js"></script>
 <script src="stijl.js"></script>
 <script src="drie-d.js"></script>
@@ -1135,7 +1136,7 @@ function ppanel(){queueMicrotask(schuif);queueMicrotask(lZie);queueMicrotask(fij
  const dicht='<button class="kn" id="po" aria-expanded="true" aria-label="Paneel inklappen">−</button>';
  const kaart=i=>{const h=D.huts[i],k=D.park[i];return `<div class="hk">${foto(i)}<div><div><h3>${esc(h.n)}</h3><p class="mute">${esc(h.r)}, ${CN[h.c]}</p></div>
   ${weerVak(i)}
-  <dl><div><dt>Hoogte</dt><dd>${nm(h.e)} m</dd></div><div><dt>Richtprijs per nacht</dt><dd>${prijs(h)}</dd></div><div style="grid-column:1/-1"><dt>Parkeren</dt><dd style="font-weight:500">${k?(k.km<.4?'Vlak bij de hut':`${nm(k.km,1)} km lopen, ${hm(k.t)} uur, ↑ ${nm(k.up)} m`):'Geen parkeerplek gevonden'}</dd></div></dl>
+  <dl><div><dt>Hoogte</dt><dd>${nm(h.e)} m</dd></div><div><dt>Richtprijs per nacht</dt><dd>${prijs(h)}</dd></div><div style="grid-column:1/-1"><dt>Open</dt><dd style="font-weight:500">${h.oh?esc(h.oh):'Niet bekend, vraag het na bij de hut'}</dd>${Open.balk(h.oh,new Date().getMonth()+1)}</div><div style="grid-column:1/-1"><dt>Parkeren</dt><dd style="font-weight:500">${k?(k.km<.4?'Vlak bij de hut':`${nm(k.km,1)} km lopen, ${hm(k.t)} uur, ↑ ${nm(k.up)} m`):'Geen parkeerplek gevonden'}</dd></div></dl>
   ${doenHtml(i,3)}${OKH.has(i)?'':'<p class="mute" style="margin:0">Deze hut past niet bij je filters.</p>'}</div></div>`};
  /* geen tocht open: de lijst met tochten, of het kaartje van de gekozen hut */
  if(!st&&selT&&topPop(el))return;
@@ -1189,7 +1190,7 @@ function prLijst(i){if(!PRI){if(!PRP)PRP=fetch(ROOT+'prices.json').then(r=>r.jso
  return `<details class="prl"><summary>Prijslijst van de hut</summary>${PCAT.filter(([k])=>p.c[k]).map(([k,n])=>`<h4>${n}</h4><table>${p.c[k].map(x=>`<tr><td>${esc(x.t)}${tag(x)}</td><td>${esc(x.p||'')}</td></tr>`).join('')}</table>`).join('')}<p class="mute" style="font-size:13px">Automatisch uitgelezen van <a href="${safe(p.u)}" target="_blank" rel="noopener">de website van de hut</a>${p.y?' ('+p.y+')':''}. Prijzen kunnen veranderd zijn en de indeling kan fouten bevatten: controleer altijd de site van de hut.</p></details>`}
 function hut(i,blijf){const h=D.huts[i],k=D.park[i],w=safe(h.w),b=safe(h.bk),pu=safe(h.pu),a=(u,t,c='')=>`<a class="b ${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
  $('hd').innerHTML=`<div class="hxw"><button class="hx" id="hx" aria-label="Sluiten">×</button></div>${foto(i)}<div class="hb"><div>${h.f?`<p class="cr" style="margin:0 0 8px">Foto: <a href="${safe(h.iu)}" target="_blank" rel="noopener">${esc(h.ic)}</a></p>`:''}<h2 id="hn">${esc(h.n)}</h2><p class="mute">${esc(h.r)}, ${CN[h.c]}${h.op?'. '+esc(h.op):''}</p></div>
- <dl><div><dt>Richtprijs per nacht</dt><dd>${prijs(h)}</dd></div><div><dt>Hoogte</dt><dd>${nm(h.e)} m</dd></div>${h.beds?`<div><dt>Slaapplaatsen</dt><dd>${esc(h.beds)}</dd></div>`:''}${h.wr==='yes'?'<div><dt>Winterruimte</dt><dd>Ja</dd></div>':''}<div><dt>Open</dt><dd>${h.oh?esc(h.oh):'Niet bekend'}</dd></div>${h.ph?`<div><dt>Telefoon</dt><dd>${esc(h.ph)}</dd></div>`:''}${h.em?`<div style="grid-column:1/-1"><dt>E-mail</dt><dd>${esc(h.em)}</dd></div>`:''}</dl>
+ <dl><div><dt>Richtprijs per nacht</dt><dd>${prijs(h)}</dd></div><div><dt>Hoogte</dt><dd>${nm(h.e)} m</dd></div>${h.beds?`<div><dt>Slaapplaatsen</dt><dd>${esc(h.beds)}</dd></div>`:''}${h.wr==='yes'?'<div><dt>Winterruimte</dt><dd>Ja</dd></div>':''}<div style="grid-column:1/-1"><dt>Open</dt><dd>${h.oh?esc(h.oh):'Niet bekend, vraag het na bij de hut'}</dd>${Open.balk(h.oh,new Date().getMonth()+1)}</div>${h.ph?`<div><dt>Telefoon</dt><dd>${esc(h.ph)}</dd></div>`:''}${h.em?`<div style="grid-column:1/-1"><dt>E-mail</dt><dd>${esc(h.em)}</dd></div>`:''}</dl>
  <p class="mute">Per persoon, alleen slapen, ${S.l?'voor leden van een alpenvereniging':'zonder lidmaatschap van een alpenvereniging'}.</p>
  ${weerVak(i)}
  ${prLijst(i)}
@@ -1214,7 +1215,8 @@ function over(){save();let t=get(S.tour);if(t?.eigen&&!S.tochten.find(T=>'eigen-
  if(WD.gl)W.push(`<b>Gletsjer</b> op ${dgn('gl')}: touw, stijgijzers en ervaring of een gids nodig.`);
  if(WD.vf)W.push(`<b>Klettersteig</b> op ${dgn('vf')}: neem een klettersteigset en helm mee.`);
  if(WD.zw)W.push(`<b>Zware ${WD.zw.size===1?'dag':'dagen'}</b> (meer dan 8 uur of 1.200 m omhoog) op ${dgn('zw')}. Vertrek vroeg.`);
- if(S.mon===6)W.push('<b>Juni:</b> er kan nog sneeuw liggen op de hoge overgangen, en veel hutten gaan pas halverwege de maand open.');if(S.mon===10)W.push('<b>Oktober:</b> de meeste hutten zijn dan dicht.');
+ if(S.mon===6)W.push('<b>Juni:</b> er kan nog sneeuw liggen op de hoge overgangen, en veel hutten gaan pas halverwege de maand open.');
+ const OZ=Open.zinnen([...new Set(N)].filter(n=>!isPt(n)&&D.huts[n].k!=='b').map(n=>({n:hl(n),o:D.huts[n].oh})),S.mon);W.push(...OZ.filter(z=>z[0]).map(z=>z[1]));
  const sm=hi=>N.reduce((a,n)=>a+night(D.huts[n],hi),0)*S.pers,food=S.food*S.pers*i.n;
  const ll=H.la+','+H.lo,hs=huts(t);
  const EP=t.eigen&&t.park?{start:st,park:t.park}:null;const car=S.car==='auto',pi=t.eigen?null:D.park[st],pu=t.eigen?null:D.park[eh],same=pi&&pu&&Math.hypot((pi.g[0]-pu.g[0])*111,(pi.g[1]-pu.g[1])*76)<.4;
@@ -1239,7 +1241,7 @@ function over(){save();let t=get(S.tour);if(t?.eigen&&!S.tochten.find(T=>'eigen-
  <h2>Wat kost het?</h2><table class="cost"><thead><tr><th></th><th>${S.pers===1?'Totaal':'Totaal, '+S.pers+' personen'}</th><th>Per persoon</th></tr></thead><tbody>${kr(`Hutten, ${N.length} ${N.length===1?'nacht':'nachten'}`,sm(false),sm(true))}${kr(`Eten en drinken, ${i.n} ${i.n===1?'dag':'dagen'}`,food,food)}${kr('Samen ongeveer',sm(false)+food,sm(true)+food)}</tbody></table>
  <p class="mute">Dit zijn richtprijzen, zonder reiskosten en parkeren.${hs.some(n=>D.huts[n].p&&D.huts[n].p[1]!==S.cur)?' '+koers:''}</p>
  <h2>${car?'Parkeren':'Trein en bus'}</h2>${car&&t.eigen?(EP?`<div class="pk"><b>Je parkeerplaats</b><span>${pkTekst(EP)}. De looproute ernaartoe rekenen we nog niet uit.</span><a href="${pkLink(EP)}" target="_blank" rel="noopener">Route met de auto in Google Maps</a></div>`:`<p>Je hebt nog geen parkeerplaats aangegeven.</p><button class="b" style="justify-self:start" data-edit="${t.id.slice(6)}" data-pk="1">Geef hem aan op de kaart</button>`):car?`${pi?pt(st,pi,'in'):`<p>Bij ${esc(H.n)} vonden we geen parkeerplek op loopafstand.</p>`}${same?`<p>Je eindigt weer bij dezelfde parkeerplek.</p>`:pu?`<p>Je eindigt bij een andere parkeerplek. Je moet dus nog terug naar de auto, bijvoorbeeld met de bus of een taxi.</p>${pt(eh,pu,'uit')}`:''}<p class="mute">De parkeerplekken komen uit OpenStreetMap. Controleer zelf of je er met de auto mag komen, of je er meerdere dagen mag staan en wat het kost.</p>`:`<p>Hier komen de dichtstbijzijnde halte en de laatste bus terug. Die gegevens hebben we nog niet, dus we rekenen nu met de looproute vanaf de parkeerplaats.${st!==eh?` Deze tocht eindigt ergens anders, bij ${esc(end.n)}, dus ook de terugreis naar de start hoort hier.`:' Je eindigt weer bij de start.'}</p><a class="b" style="justify-self:start" target="_blank" rel="noopener" href="https://www.google.com/maps/search/bus+station/@${ll},13z">Zoek haltes in de buurt</a>${ovHtml(H,end)}`}
- <h2>Zijn de hutten open?</h2>${(()=>{const u=[...new Set(N)],a=hl,y=u.filter(n=>D.huts[n].oh),z=u.filter(n=>!D.huts[n].oh);return y.map(n=>{const o=D.huts[n].oh;return `<p><b>${a(n)}</b><br>Open: ${esc(o.length>70?o.slice(0,70)+'…':o)}</p>`}).join('')+(z.length?`<p><b>Nog niet bekend:</b> ${z.map(a).join(', ')}.</p>`:'')})()}<p class="mute">De meeste hutten zijn open van half juni tot eind september. Reserveer op tijd.</p>
+ <h2>Zijn de hutten open?</h2>${(()=>{const u=[...new Set(N)],a=hl,y=u.filter(n=>D.huts[n].oh),z=u.filter(n=>!D.huts[n].oh);return y.map(n=>{const o=D.huts[n].oh;return `<div><b>${a(n)}</b><br>Open: ${esc(o.length>70?o.slice(0,70)+'…':o)}${Open.balk(o,S.mon)}</div>`}).join('')+(z.length?`<p><b>Nog niet bekend:</b> ${z.map(a).join(', ')}.</p>`:'')})()}<p class="mute">De rode rand is de maand die je hierboven koos. Controleer altijd bij de hut zelf en reserveer op tijd.</p>
 </div></div>
  <div class="wrap" style="padding-bottom:60px"><h2 style="margin-bottom:16px">Hutten onderweg</h2><div class="hs">${hs.map(n=>`<button data-hut="${esc(n)}">${foto(n)}<b>${esc(D.huts[n].n)}</b><span>${nm(D.huts[n].e)} m, ${prijs(D.huts[n])} per nacht</span></button>`).join('')}</div></div>`;
  maps.m3?.weg();

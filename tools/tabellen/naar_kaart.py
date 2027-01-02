@@ -1,7 +1,7 @@
 """Zet de tabellen van een land om naar info.json voor de kaart. Alleen wat we weten komt mee; leeg blijft leeg.
   python3 tools/tabellen/naar_kaart.py <map met de tabellen> <map van de site> AT
 info.json: {hut-id: {c: soort, o: open, p: overnachting, hp: halfpension, r: [link|mail|telefoon], v: reserveren via,
-  t: opmerking, b: bron, d: nagekeken op, w: website ('' = weg), wr: 1 winterruimte, img/ic/iu: foto}}"""
+  t: opmerking, b: bron, ob: bron van de maanden als die anders is, d: nagekeken op, w: website ('' = weg), wr: 1 winterruimte, img/ic/iu: foto}}"""
 import csv, json, pathlib, re, sys
 T, SITE, LAND = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
 MND = dict(jan='januari', feb='februari', mrt='maart', apr='april', mei='mei', jun='juni', jul='juli', aug='augustus', sep='september', okt='oktober', nov='november', dec='december')
@@ -46,6 +46,8 @@ for f in sorted((T / 'hutten').glob(f'{LAND}-*.csv')):
             if t: x['t'] = t[0].upper() + t[1:]
             b = re.search(r'https?://\S+', r['Bron'].split('foto:')[0])
             if b: x['b'] = b[0]
+            ob = re.search(r'(?:^| · )open: (https?://\S+)', r['Bron'])
+            if ob and r['Open'] and (not b or ob[1] != b[0]): x['ob'] = ob[1]
             if 'heeft een winterruimte' in e['Opmerking'] and h.get('wr') != 'yes': x['wr'] = 1
             x['d'] = r['Nagekeken op']
             if r['Website'] != h.get('w', ''): x['w'] = r['Website']
