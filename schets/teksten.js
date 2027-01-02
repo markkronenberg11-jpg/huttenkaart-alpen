@@ -17,6 +17,8 @@ zoom # | Zoom # | zoom #
 Zoomniveau | Zoomstufe | Zoom level
 Tochtoverzicht | Tourübersicht | Tour overview
 Taal: {} | Sprache: {} | Language: {}
+Land op de kaart tonen | Land auf der Karte zeigen | Show a country on the map
+{} op de kaart | {} auf der Karte | {} on the map
 Kies een taal | Sprache wählen | Choose a language
 Zoek een hut, top of plaats… | Hütte, Gipfel oder Ort suchen… | Search hut, summit or place…
 Zoek een hut, top, stad of dorp | Hütte, Gipfel, Stadt oder Dorf suchen | Search for a hut, summit, town or village
@@ -589,7 +591,6 @@ Verwijderen | Löschen | Delete
 Niet verwijderen | Nicht löschen | Keep it
 Elke dag met hoogteprofiel en liften | Jeder Tag mit Höhenprofil und Liften | Every day with elevation profile and lifts
 Per dag | Tag für Tag | Day by day
-Dag # | Tag # | Day #
 langs {} | vorbei an {} | past {}
 Sneller met de {} naar {}: | Schneller mit: {} nach {}: | Faster by {} to {}:
 in plaats van # | statt # | instead of #
@@ -631,7 +632,6 @@ Staat je hut er niet bij? Klik hem aan op de kaart: ik reken over de paden. Ande
 langer dan je langste wandeldag | länger als dein längster Wandertag | longer than your longest walking day
 langer dan je langste wandeldag (#) | länger als dein längster Wandertag (#) | longer than your longest walking day (#)
 {} (terug naar de start) | {} (zurück zum Start) | {} (back to the start)
-Met de lift | Mit dem Lift | Take the lift
 Terug naar je auto | Zurück zu deinem Auto | Back to your car
 Terug naar de start | Zurück zum Start | Back to the start
 vandaag samen # uur | heute insgesamt # Std. | # h in total today

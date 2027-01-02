@@ -20,58 +20,58 @@ Alleen Oostenrijk is hut voor hut nagekeken. In de andere landen staat wat we al
 | Oostenrijk | [Karinthië](hutten/AT-Karinthie.csv) | 167 | 31 | 68 | 68 | 37% | 41 (29) | 40 (1) | 86 (1) | 0 | 118 | 23 |
 | Oostenrijk | [Neder-Oostenrijk](hutten/AT-Neder-Oostenrijk.csv) | 96 | 31 | 57 | 8 | 70% | 24 (18) | 9 (1) | 63 (12) | 0 | 17 | 4 |
 | Oostenrijk | [Opper-Oostenrijk](hutten/AT-Opper-Oostenrijk.csv) | 69 | 28 | 34 | 7 | 71% | 22 (18) | 18 (1) | 29 (9) | 0 | 16 | 9 |
-| Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 366 | 34 | 182 | 150 | 28% | 45 (31) | 220 (1) | 101 (2) | 0 | 299 | 17 |
+| Oostenrijk | [Salzburg](hutten/AT-Salzburg.csv) | 366 | 34 | 183 | 149 | 28% | 45 (31) | 220 (1) | 101 (2) | 0 | 299 | 17 |
 | Oostenrijk | [Stiermarken](hutten/AT-Stiermarken.csv) | 224 | 38 | 109 | 77 | 41% | 51 (28) | 60 (4) | 113 (6) | 0 | 117 | 25 |
 | Oostenrijk | [Tirol](hutten/AT-Tirol.csv) | 408 | 182 | 179 | 47 | 70% | 165 (147) | 145 (13) | 98 (22) | 0 | 69 | 69 |
 | Oostenrijk | [Vorarlberg](hutten/AT-Vorarlberg.csv) | 49 | 21 | 24 | 4 | 69% | 27 (18) | 0 (0) | 22 (3) | 0 | 12 | 12 |
-| **Oostenrijk** | **samen** | **1379** | **365** | **653** | **361** | **50%** | **375 (289)** | **492 (21)** | **512 (55)** | **0** | **648** | **159** |
+| **Oostenrijk** | **samen** | **1379** | **365** | **654** | **360** | **50%** | **375 (289)** | **492 (21)** | **512 (55)** | **0** | **648** | **159** |
 | Zwitserland | [Appenzell Innerrhoden](hutten/CH-Appenzell-Innerrhoden.csv) | 16 | 0 | 14 | 2 | 48% | 8 (0) | 4 (0) | 0 (0) | 4 | 6 | 0 |
-| Zwitserland | [Bern](hutten/CH-Bern.csv) | 74 | 0 | 61 | 13 | 40% | 49 (0) | 8 (0) | 1 (0) | 16 | 23 | 11 |
-| Zwitserland | [Fribourg](hutten/CH-Fribourg.csv) | 49 | 0 | 18 | 31 | 10% | 4 (0) | 3 (0) | 4 (0) | 38 | 48 | 4 |
+| Zwitserland | [Bern](hutten/CH-Bern.csv) | 74 | 1 | 60 | 13 | 43% | 49 (1) | 8 (0) | 1 (0) | 16 | 23 | 11 |
+| Zwitserland | [Fribourg](hutten/CH-Fribourg.csv) | 49 | 0 | 19 | 30 | 11% | 4 (0) | 3 (0) | 4 (0) | 38 | 48 | 4 |
 | Zwitserland | [Glarus](hutten/CH-Glarus.csv) | 30 | 0 | 16 | 14 | 28% | 12 (0) | 13 (0) | 0 (0) | 5 | 17 | 1 |
-| Zwitserland | [Graubünden](hutten/CH-Graubunden.csv) | 90 | 2 | 55 | 33 | 37% | 52 (2) | 17 (0) | 3 (0) | 18 | 42 | 29 |
+| Zwitserland | [Graubünden](hutten/CH-Graubunden.csv) | 90 | 2 | 56 | 32 | 39% | 52 (2) | 17 (0) | 3 (0) | 18 | 42 | 29 |
 | Zwitserland | [Luzern](hutten/CH-Luzern.csv) | 4 | 0 | 2 | 2 | 19% | 1 (0) | 0 (0) | 0 (0) | 3 | 3 | 1 |
-| Zwitserland | [Nidwalden](hutten/CH-Nidwalden.csv) | 8 | 0 | 3 | 5 | 16% | 2 (0) | 1 (0) | 0 (0) | 5 | 6 | 1 |
-| Zwitserland | [Obwalden](hutten/CH-Obwalden.csv) | 6 | 0 | 3 | 3 | 29% | 3 (0) | 0 (0) | 0 (0) | 3 | 3 | 4 |
+| Zwitserland | [Nidwalden](hutten/CH-Nidwalden.csv) | 8 | 0 | 3 | 5 | 19% | 2 (0) | 1 (0) | 0 (0) | 5 | 6 | 1 |
+| Zwitserland | [Obwalden](hutten/CH-Obwalden.csv) | 6 | 1 | 2 | 3 | 33% | 3 (1) | 0 (0) | 0 (0) | 3 | 3 | 4 |
 | Zwitserland | [Schwyz](hutten/CH-Schwyz.csv) | 12 | 0 | 10 | 2 | 31% | 6 (0) | 1 (0) | 0 (0) | 5 | 6 | 1 |
-| Zwitserland | [St. Gallen](hutten/CH-St-Gallen.csv) | 26 | 0 | 19 | 7 | 33% | 10 (0) | 7 (0) | 0 (0) | 9 | 15 | 2 |
-| Zwitserland | [Ticino](hutten/CH-Ticino.csv) | 75 | 2 | 67 | 6 | 56% | 70 (2) | 1 (0) | 2 (0) | 2 | 13 | 38 |
-| Zwitserland | [Uri](hutten/CH-Uri.csv) | 28 | 0 | 26 | 2 | 57% | 22 (0) | 4 (0) | 1 (0) | 1 | 3 | 5 |
-| Zwitserland | [Vaud](hutten/CH-Vaud.csv) | 21 | 0 | 13 | 8 | 26% | 17 (0) | 0 (0) | 1 (0) | 3 | 9 | 7 |
-| Zwitserland | [Wallis](hutten/CH-Wallis.csv) | 115 | 3 | 102 | 10 | 50% | 98 (3) | 3 (0) | 5 (0) | 9 | 34 | 21 |
-| **Zwitserland** | **samen** | **554** | **7** | **409** | **138** | **40%** | **354 (7)** | **62 (0)** | **17 (0)** | **121** | **228** | **125** |
+| Zwitserland | [St. Gallen](hutten/CH-St-Gallen.csv) | 26 | 0 | 19 | 7 | 34% | 10 (0) | 7 (0) | 0 (0) | 9 | 15 | 2 |
+| Zwitserland | [Ticino](hutten/CH-Ticino.csv) | 75 | 2 | 68 | 5 | 57% | 70 (2) | 1 (0) | 2 (0) | 2 | 13 | 38 |
+| Zwitserland | [Uri](hutten/CH-Uri.csv) | 28 | 0 | 26 | 2 | 60% | 22 (0) | 4 (0) | 1 (0) | 1 | 3 | 5 |
+| Zwitserland | [Vaud](hutten/CH-Vaud.csv) | 21 | 0 | 13 | 8 | 29% | 17 (0) | 0 (0) | 1 (0) | 3 | 9 | 7 |
+| Zwitserland | [Wallis](hutten/CH-Wallis.csv) | 115 | 3 | 103 | 9 | 56% | 98 (3) | 3 (0) | 5 (0) | 9 | 34 | 21 |
+| **Zwitserland** | **samen** | **554** | **9** | **411** | **134** | **42%** | **354 (9)** | **62 (0)** | **17 (0)** | **121** | **228** | **125** |
 | Frankrijk | [Ain](hutten/FR-Ain.csv) | 1 | 0 | 1 | 0 | 25% | 1 (0) | 0 (0) | 0 (0) | 0 | 0 | 2 |
-| Frankrijk | [Alpes-Maritimes](hutten/FR-Alpes-Maritimes.csv) | 22 | 0 | 13 | 9 | 35% | 16 (0) | 0 (0) | 1 (0) | 5 | 11 | 9 |
-| Frankrijk | [Alpes-de-Haute-Provence](hutten/FR-Alpes-de-Haute-Provence.csv) | 17 | 0 | 13 | 4 | 29% | 14 (0) | 0 (0) | 3 (0) | 0 | 5 | 55 |
-| Frankrijk | [Drôme](hutten/FR-Drome.csv) | 7 | 0 | 5 | 2 | 18% | 2 (0) | 0 (0) | 5 (0) | 0 | 3 | 17 |
-| Frankrijk | [Haute-Savoie](hutten/FR-Haute-Savoie.csv) | 93 | 2 | 82 | 9 | 48% | 73 (2) | 0 (0) | 8 (0) | 12 | 37 | 39 |
-| Frankrijk | [Hautes-Alpes](hutten/FR-Hautes-Alpes.csv) | 66 | 0 | 55 | 11 | 45% | 53 (0) | 0 (0) | 8 (0) | 5 | 25 | 36 |
-| Frankrijk | [Isère](hutten/FR-Isere.csv) | 47 | 0 | 31 | 16 | 29% | 37 (0) | 0 (0) | 5 (0) | 5 | 24 | 119 |
-| Frankrijk | [Savoie](hutten/FR-Savoie.csv) | 104 | 1 | 81 | 22 | 44% | 87 (1) | 0 (0) | 3 (0) | 14 | 58 | 91 |
-| **Frankrijk** | **samen** | **357** | **3** | **281** | **73** | **42%** | **283 (3)** | **0 (0)** | **33 (0)** | **41** | **163** | **368** |
-| Italië | [Belluno](hutten/IT-Belluno.csv) | 132 | 2 | 85 | 45 | 31% | 106 (2) | 9 (0) | 4 (0) | 13 | 87 | 91 |
-| Italië | [Bergamo](hutten/IT-Bergamo.csv) | 73 | 1 | 39 | 33 | 26% | 56 (1) | 4 (0) | 2 (0) | 11 | 42 | 27 |
-| Italië | [Biella](hutten/IT-Biella.csv) | 14 | 0 | 9 | 5 | 29% | 14 (0) | 0 (0) | 0 (0) | 0 | 5 | 5 |
-| Italië | [Bolzano (Zuid-Tirol)](hutten/IT-Bolzano-Zuid-Tirol.csv) | 119 | 2 | 108 | 9 | 59% | 98 (2) | 14 (0) | 0 (0) | 7 | 53 | 22 |
-| Italië | [Brescia](hutten/IT-Brescia.csv) | 81 | 0 | 48 | 33 | 24% | 74 (0) | 3 (0) | 0 (0) | 4 | 48 | 58 |
-| Italië | [Como](hutten/IT-Como.csv) | 26 | 0 | 23 | 3 | 38% | 21 (0) | 2 (0) | 2 (0) | 1 | 9 | 18 |
-| Italië | [Cuneo](hutten/IT-Cuneo.csv) | 72 | 1 | 53 | 18 | 34% | 57 (1) | 0 (0) | 5 (0) | 10 | 41 | 18 |
-| Italië | [Imperia](hutten/IT-Imperia.csv) | 4 | 0 | 4 | 0 | 31% | 4 (0) | 0 (0) | 0 (0) | 0 | 2 | 5 |
-| Italië | [Lecco](hutten/IT-Lecco.csv) | 44 | 0 | 39 | 5 | 53% | 41 (0) | 1 (0) | 0 (0) | 2 | 12 | 18 |
-| Italië | [Pordenone](hutten/IT-Pordenone.csv) | 13 | 0 | 9 | 4 | 25% | 9 (0) | 0 (0) | 0 (0) | 4 | 9 | 56 |
-| Italië | [Sondrio](hutten/IT-Sondrio.csv) | 118 | 0 | 80 | 38 | 29% | 93 (0) | 9 (0) | 6 (0) | 10 | 74 | 81 |
-| Italië | [Torino](hutten/IT-Torino.csv) | 81 | 0 | 60 | 21 | 30% | 73 (0) | 0 (0) | 1 (0) | 7 | 46 | 33 |
-| Italië | [Trento](hutten/IT-Trento.csv) | 236 | 0 | 153 | 83 | 30% | 161 (0) | 52 (0) | 5 (0) | 18 | 169 | 150 |
+| Frankrijk | [Alpes-Maritimes](hutten/FR-Alpes-Maritimes.csv) | 22 | 0 | 14 | 8 | 36% | 16 (0) | 0 (0) | 1 (0) | 5 | 11 | 9 |
+| Frankrijk | [Alpes-de-Haute-Provence](hutten/FR-Alpes-de-Haute-Provence.csv) | 17 | 0 | 13 | 4 | 32% | 14 (0) | 0 (0) | 3 (0) | 0 | 5 | 55 |
+| Frankrijk | [Drôme](hutten/FR-Drome.csv) | 7 | 0 | 5 | 2 | 21% | 2 (0) | 0 (0) | 5 (0) | 0 | 3 | 17 |
+| Frankrijk | [Haute-Savoie](hutten/FR-Haute-Savoie.csv) | 93 | 2 | 83 | 8 | 52% | 73 (2) | 0 (0) | 8 (0) | 12 | 37 | 39 |
+| Frankrijk | [Hautes-Alpes](hutten/FR-Hautes-Alpes.csv) | 66 | 0 | 56 | 10 | 46% | 53 (0) | 0 (0) | 8 (0) | 5 | 25 | 36 |
+| Frankrijk | [Isère](hutten/FR-Isere.csv) | 47 | 0 | 33 | 14 | 35% | 37 (0) | 0 (0) | 5 (0) | 5 | 24 | 119 |
+| Frankrijk | [Savoie](hutten/FR-Savoie.csv) | 104 | 1 | 83 | 20 | 49% | 87 (1) | 0 (0) | 3 (0) | 14 | 58 | 91 |
+| **Frankrijk** | **samen** | **357** | **3** | **288** | **66** | **45%** | **283 (3)** | **0 (0)** | **33 (0)** | **41** | **163** | **368** |
+| Italië | [Belluno](hutten/IT-Belluno.csv) | 132 | 4 | 88 | 40 | 37% | 106 (4) | 9 (0) | 4 (0) | 13 | 87 | 91 |
+| Italië | [Bergamo](hutten/IT-Bergamo.csv) | 73 | 1 | 40 | 32 | 29% | 56 (1) | 4 (0) | 2 (0) | 11 | 42 | 27 |
+| Italië | [Biella](hutten/IT-Biella.csv) | 14 | 0 | 11 | 3 | 43% | 14 (0) | 0 (0) | 0 (0) | 0 | 5 | 5 |
+| Italië | [Bolzano (Zuid-Tirol)](hutten/IT-Bolzano-Zuid-Tirol.csv) | 119 | 2 | 108 | 9 | 60% | 98 (2) | 14 (0) | 0 (0) | 7 | 53 | 22 |
+| Italië | [Brescia](hutten/IT-Brescia.csv) | 81 | 0 | 55 | 26 | 27% | 74 (0) | 3 (0) | 0 (0) | 4 | 48 | 58 |
+| Italië | [Como](hutten/IT-Como.csv) | 26 | 0 | 23 | 3 | 41% | 21 (0) | 2 (0) | 2 (0) | 1 | 9 | 18 |
+| Italië | [Cuneo](hutten/IT-Cuneo.csv) | 72 | 1 | 54 | 17 | 41% | 57 (1) | 0 (0) | 5 (0) | 10 | 41 | 18 |
+| Italië | [Imperia](hutten/IT-Imperia.csv) | 4 | 0 | 4 | 0 | 38% | 4 (0) | 0 (0) | 0 (0) | 0 | 2 | 5 |
+| Italië | [Lecco](hutten/IT-Lecco.csv) | 44 | 0 | 39 | 5 | 56% | 41 (0) | 1 (0) | 0 (0) | 2 | 12 | 18 |
+| Italië | [Pordenone](hutten/IT-Pordenone.csv) | 13 | 0 | 10 | 3 | 31% | 9 (0) | 0 (0) | 0 (0) | 4 | 9 | 56 |
+| Italië | [Sondrio](hutten/IT-Sondrio.csv) | 118 | 0 | 86 | 32 | 33% | 93 (0) | 9 (0) | 6 (0) | 10 | 74 | 81 |
+| Italië | [Torino](hutten/IT-Torino.csv) | 81 | 0 | 63 | 18 | 41% | 73 (0) | 0 (0) | 1 (0) | 7 | 46 | 33 |
+| Italië | [Trento](hutten/IT-Trento.csv) | 236 | 1 | 169 | 66 | 36% | 161 (1) | 52 (0) | 5 (0) | 18 | 169 | 150 |
 | Italië | [Treviso](hutten/IT-Treviso.csv) | 8 | 0 | 5 | 3 | 19% | 3 (0) | 1 (0) | 0 (0) | 4 | 8 | 4 |
-| Italië | [Udine](hutten/IT-Udine.csv) | 66 | 1 | 38 | 27 | 25% | 45 (1) | 12 (0) | 2 (0) | 7 | 47 | 106 |
-| Italië | [Valle d'Aosta](hutten/IT-Valle-d-Aosta.csv) | 73 | 2 | 67 | 4 | 55% | 68 (2) | 0 (0) | 1 (0) | 4 | 14 | 37 |
-| Italië | [Varese](hutten/IT-Varese.csv) | 9 | 0 | 4 | 5 | 19% | 6 (0) | 0 (0) | 0 (0) | 3 | 6 | 6 |
-| Italië | [Verbano-Cusio-Ossola](hutten/IT-Verbano-Cusio-Ossola.csv) | 40 | 1 | 28 | 11 | 28% | 39 (1) | 0 (0) | 0 (0) | 1 | 13 | 78 |
-| Italië | [Vercelli](hutten/IT-Vercelli.csv) | 33 | 0 | 25 | 8 | 27% | 31 (0) | 0 (0) | 1 (0) | 1 | 15 | 8 |
-| Italië | [Verona](hutten/IT-Verona.csv) | 23 | 0 | 18 | 5 | 25% | 17 (0) | 3 (0) | 0 (0) | 3 | 22 | 0 |
-| Italië | [Vicenza](hutten/IT-Vicenza.csv) | 35 | 0 | 18 | 17 | 19% | 28 (0) | 4 (0) | 1 (0) | 2 | 32 | 20 |
-| **Italië** | **samen** | **1300** | **10** | **913** | **377** | **34%** | **1044 (10)** | **114 (0)** | **30 (0)** | **112** | **754** | **841** |
-| **Totaal** |  | **3590** | **385** | **2256** | **949** | **42%** | **2056 (309)** | **668 (21)** | **592 (55)** | **274** | **1793** | **1493** |
+| Italië | [Udine](hutten/IT-Udine.csv) | 66 | 1 | 42 | 23 | 29% | 45 (1) | 12 (0) | 2 (0) | 7 | 47 | 106 |
+| Italië | [Valle d'Aosta](hutten/IT-Valle-d-Aosta.csv) | 73 | 3 | 67 | 3 | 61% | 68 (3) | 0 (0) | 1 (0) | 4 | 14 | 37 |
+| Italië | [Varese](hutten/IT-Varese.csv) | 9 | 0 | 5 | 4 | 22% | 6 (0) | 0 (0) | 0 (0) | 3 | 6 | 6 |
+| Italië | [Verbano-Cusio-Ossola](hutten/IT-Verbano-Cusio-Ossola.csv) | 40 | 1 | 34 | 5 | 42% | 39 (1) | 0 (0) | 0 (0) | 1 | 13 | 78 |
+| Italië | [Vercelli](hutten/IT-Vercelli.csv) | 33 | 0 | 28 | 5 | 35% | 31 (0) | 0 (0) | 1 (0) | 1 | 15 | 8 |
+| Italië | [Verona](hutten/IT-Verona.csv) | 23 | 0 | 18 | 5 | 27% | 17 (0) | 3 (0) | 0 (0) | 3 | 22 | 0 |
+| Italië | [Vicenza](hutten/IT-Vicenza.csv) | 35 | 0 | 18 | 17 | 20% | 28 (0) | 4 (0) | 1 (0) | 2 | 32 | 20 |
+| **Italië** | **samen** | **1300** | **14** | **967** | **319** | **39%** | **1044 (14)** | **114 (0)** | **30 (0)** | **112** | **754** | **841** |
+| **Totaal** |  | **3590** | **391** | **2320** | **879** | **44%** | **2056 (315)** | **668 (21)** | **592 (55)** | **274** | **1793** | **1493** |
 <!-- overzicht:eind -->
 
 Hutten uit onze kaart die net over de grens in Duitsland, Slovenië of Liechtenstein liggen, staan apart in [buiten-de-vier-landen.csv](hutten/buiten-de-vier-landen.csv). De hutten in Tirol waarvan we niet weten of je er kunt slapen, staan met reden in [deze lijst](tirol-slapen-onbekend.md).

@@ -870,7 +870,7 @@ w534858990,Gelmerhütte,https://hut-reservation.org/reservation/book-hut/66/wiza
 n4972779619,Gfellalphütte,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w326835393,Glecksteinhütte SAC,https://hut-reservation.org/reservation/book-hut/2/wizard,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w34149567,Grubenberghütte,https://hut-reservation.org/reservation/book-hut/196/wizard,
-n3335142697,Gruebenhütte,https://hut-reservation.org/reservation/book-hut/312/wizard,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+n3335142697,Gruebenhütte,https://hut-reservation.org/reservation/book-hut/312/wizard,"prijslijst gevonden, overnachtingsprijs nog overnemen; Altijd open volgens de bron, misschien niet altijd bemand"
 n502559893,Gspaltenhornhütte SAC,https://hut-reservation.org/reservation/book-hut/44/wizard,
 n502559863,Guggihütte,https://hut-reservation.org/reservation/book-hut/665/wizard,
 n4578044692,Hubelhuus Beatenberg,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
@@ -986,7 +986,7 @@ n6644670562,Capanna Pairolo,https://hut-reservation.org/reservation/book-hut/322
 n3066966225,Capanna Piano delle Creste,https://hut-reservation.org/reservation/book-hut/516/wizard,
 n3406734808,Capanna Piansecco,https://hut-reservation.org/reservation/book-hut/399/wizard,
 w389093964,Capanna Poncione di Braga,https://hut-reservation.org/reservation/book-hut/419/wizard,
-w397752598,Capanna Prodör,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w397752598,Capanna Prodör,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Dicht voor een verbouwing"
 n1349631178,Capanna Quarnei,https://hut-reservation.org/reservation/book-hut/582/wizard,
 n2470070886,Capanna Ribia,https://hut-reservation.org/reservation/book-hut/483/wizard,"Onbemand, deur altijd open"
 w333541371,Capanna Scaletta,https://hut-reservation.org/reservation/book-hut/135/wizard,
@@ -1163,7 +1163,7 @@ w787400598,Refuge Évariste Chancel,,staat mogelijk dubbel
 n1331256236,Rifugio I Re Magi,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w302547403,Refuge de Font-Turbat,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w302547404,Refuge de Font-Turbat (ancien),,"prijslijst gevonden, overnachtingsprijs nog overnemen"
-w34070981,Refuge de la Lavey,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w34070981,Refuge de la Lavey,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Dicht voor een grote verbouwing sinds juli 2025"
 n484896953,Refuge de la Muzelle,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w178452928,Refuge de La Pra,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w35777417,Refuge des 7 Laux,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
@@ -1223,7 +1223,7 @@ w111825720,Rifugio 7° Alpini,,heeft een winterruimte
 w186519265,Rifugio Auronzo,,heeft een winterruimte
 w200335813,Rifugio Averau,,"openingstijd in OpenStreetMap: Jun 15-Oct,Dec-easter open '*Date approssimative. Si consiglia di verificare le date di apertura esatte. '"
 w183203075,Rifugio Bruto Carestiato,,heeft een winterruimte
-w200217396,Rifugio Città di Fiume,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w200217396,Rifugio Città di Fiume,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Ook open in het weekend en in het voorjaar voor skitochten en rond kerst en in de winter, vraag de data na"
 w200785535,Rifugio Fonda Savio,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w165632946,Rifugio Giovanni Angelini,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 w200336118,Rifugio Lagazuoi,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
@@ -1238,7 +1238,7 @@ n1328619899,Baita Carlo Nembrini m.1771,,staat mogelijk dubbel
 w704290669,Baita Case Rosse G.A.C.,,heeft een winterruimte
 w173086106,Baita Monte Alto,,"openingstijd in OpenStreetMap: May-Oct: Sa,Su,PH,PH -1 day"
 w61963968,Rifugio Alberto Grassi,,openingstijd in OpenStreetMap: Jun: 'aperto da giugno'; Jul-Aug: open; Sep 'aperto fino a settembre'; Sa-Su open
-w38221584,Rifugio Alpe Corte,,openingstijd in OpenStreetMap: 'Apertura continuata da Maggio ad Ottobre'
+w38221584,Rifugio Alpe Corte,,"openingstijd in OpenStreetMap: 'Apertura continuata da Maggio ad Ottobre'; Van juli tot half september elke dag, daarbuiten in het weekend"
 w72502050,Rifugio Alpe Grem,,"openingstijd in OpenStreetMap: Jun,Jul,Sep: Sa,Su open; Aug: open || 'by_appointment'"
 w151524218,Rifugio Antonio Baroni al Brunone,,heeft een winterruimte
 w73138332,Rifugio Antonio Curò,,"openingstijd in OpenStreetMap: Jun 01-Sep 20: open; May, Sep 21-Oct 31: Sa-Su open"
@@ -1247,18 +1247,18 @@ w145894471,Rifugio Capanna 2000,,"openingstijd in OpenStreetMap: 'Aperto in modo
 w120595368,Rifugio Carlo Medici ai Cassinelli,,openingstijd in OpenStreetMap: Jun-Aug; Sep: We-Su; May: Sa-Su; Oct: Sa-Su
 w151530029,Rifugio Cesare Benigni,,openingstijd in OpenStreetMap: Jun: 'aperto da giugno'; Jul-Aug: open; Sep: 'aperto fino a settembre'
 w147242317,Rifugio Fratelli Calvi,,openingstijd in OpenStreetMap: 'Aperto in modo continuativo da giugno a settembre. Da maggio a giugno e da settembre a novembre solo nei giorni festivi e prefestivi.'
-w151660093,Rifugio Fratelli Longo,,openingstijd in OpenStreetMap: 'Continuativa da luglio a settembre. Il resto dell'anno solo festivi e prefestivi.'
-w71884381,Rifugio Gherardi,,openingstijd in OpenStreetMap: 'Da metà giugno a metà settembre. Il resto dell'anno solo festivi e prefestivi.'
+w151660093,Rifugio Fratelli Longo,,"openingstijd in OpenStreetMap: 'Continuativa da luglio a settembre. Il resto dell'anno solo festivi e prefestivi.'; Van half juli tot half september elke dag, daarbuiten in het weekend"
+w71884381,Rifugio Gherardi,,"openingstijd in OpenStreetMap: 'Da metà giugno a metà settembre. Il resto dell'anno solo festivi e prefestivi.'; Van half juni tot half september elke dag, daarbuiten in het weekend"
 w236289501,Rifugio il Baitone,,openingstijd in OpenStreetMap: 'by appointment'
 w71261250,Rifugio Laghi Gemelli,,openingstijd in OpenStreetMap: 'Chiuso fino al 1 maggio 2022. Da metà giugno a metà settembre. Il resto dell'anno solo prefestivi e festivi.'; Voor 7 juni en na 19 september alleen in het weekend
 w61840394,Rifugio Luigi Albani,,openingstijd in OpenStreetMap: Jun 10-Sep 10; Sa-Su; PH; PH -1 day
-w73130756,Rifugio Mario Merelli al Coca,,"openingstijd in OpenStreetMap: 'Apertura continuata tra giugno e settembre. Apertura nei fine setttimana da maggio e fino a ottobre. Il locale invernale con dieci posti letto è aperto anche durante il periodo di chiusura del rifugio, ma sprovvisto di energia elettrica e riscaldamento.'"
+w73130756,Rifugio Mario Merelli al Coca,,"openingstijd in OpenStreetMap: 'Apertura continuata tra giugno e settembre. Apertura nei fine setttimana da maggio e fino a ottobre. Il locale invernale con dieci posti letto è aperto anche durante il periodo di chiusura del rifugio, ma sprovvisto di energia elettrica e riscaldamento.'; In juli en augustus elke dag, daarbuiten in het weekend"
 w151754766,Rifugio Nani Tagliaferri,,openingstijd in OpenStreetMap: 'Apertura continuata da giugno a settembre; aperto nei giorni festivi e prefestivi tra maggio e ottobre.'
 w67331924,Rifugio Parafulmine,,openingstijd in OpenStreetMap: Sa-Su; PH; Aug
-w120656176,Rifugio Rino Olmo,,openingstijd in OpenStreetMap: 'Tutti i fine settimana da giugno ad ottobre. Tutti i giorni da luglio ad agosto.'
+w120656176,Rifugio Rino Olmo,,openingstijd in OpenStreetMap: 'Tutti i fine settimana da giugno ad ottobre. Tutti i giorni da luglio ad agosto.'; In juni en september alleen in het weekend
 w125159819,Rifugio Santa Maria di Misma,,openingstijd in OpenStreetMap: 'Aperto nei giorni festivi'
 w118053341,Baita Carlo Nembrini m.1771,,staat mogelijk dubbel
-n5098180156,Rifugio Delfo e Agostino Coda,,heeft een winterruimte
+n5098180156,Rifugio Delfo e Agostino Coda,,heeft een winterruimte; In juni en eind september alleen in het weekend
 w43127930,Becherhaus - Rifugio Gino Biasi al Bicchiere,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 n9917556569,Brixner Hütte - Rifugio Bressanone,,heeft een winterruimte
 w196574945,Büllelejochhütte - Rifugio Pian di Cengia,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
@@ -1325,7 +1325,7 @@ w159744986,Rifugio Valle di Mompiano,,openingstijd in OpenStreetMap: 'occasional
 w76258889,Rifugio Valmalza,,openingstijd in OpenStreetMap: Jun-Sep;May-Oct: Sa-Su; In mei en oktober alleen in het weekend
 w264651054,Capanna Lagoscuro,,"openingstijd in OpenStreetMap: Aug Sa,Su; Sep week 01,02 Sa,Su; PH off; 'on appointment'"
 w233369562,Alpe Brunedo,,openingstijd in OpenStreetMap: 'da maggio: durante i fine settimana - da giugno a settembre: tutti i giorni - il resto dell’anno: su richiesta'
-w79943439,Capanna Mara,,openingstijd in OpenStreetMap: Sa-Su; PH
+w79943439,Capanna Mara,,openingstijd in OpenStreetMap: Sa-Su; PH; Alleen in het weekend en op feestdagen
 w74630139,Rifugio Bugone,,openingstijd in OpenStreetMap: Jul 01-Sep 15; Sa-Su; PH
 w79938781,Rifugio Capanna Falco,,openingstijd in OpenStreetMap: 'by appointment'
 w79934982,Rifugio Croce di Campo,,"openingstijd in OpenStreetMap: 'Il Rifugio è aperto dal 1 Luglio al 30 Agosto e tutti i weekend dell'anno (prenotazione consigliata in estate;obbligatoria in inverno),i ponti di Natale-epifania,Pasqua e le feste in genere'"
@@ -1347,7 +1347,7 @@ w385644333,Rifugio Grongios Martre,,"prijslijst gevonden, overnachtingsprijs nog
 n2355924816,Rifugio l'Arbergh,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w151782419,Rifugio Quintino Sella,,heeft een winterruimte
 w83490821,Rifugio Soria Ellena,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
-w122993300,Rifugio Valasco,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w122993300,Rifugio Valasco,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Daarbuiten in het weekend"
 w133327655,Rifugio Vallanta,,heeft een winterruimte
 w132416702,Rifugio Vitale Giacoletti,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 w380150014,Capanna Scientifica Saracco-Volante,,heeft een winterruimte
@@ -1365,9 +1365,9 @@ w86077164,Rifugio Elisa,,openingstijd in OpenStreetMap: Aug; Sa-Su; Oct-Apr off
 w73140331,Rifugio FALC,,"openingstijd in OpenStreetMap: 'Aperto durante la stagione estiva. In primavera e autunno aperto durante i weekend (tempo permettendo, telefonare prima per assicurarsi dell'apertura'"
 w61970640,Rifugio Giuseppe Buzzoni,,"openingstijd in OpenStreetMap: Jun 12-Sep 12; Sa-Su; PH; prijslijst gevonden, overnachtingsprijs nog overnemen; In juli en augustus elke dag, daarbuiten alleen in het weekend"
 w86351521,Rifugio Gran Baita,,openingstijd in OpenStreetMap: Dec-Mar; Jun-Sep; Sa-Su
-w316844906,Rifugio Griera,,"openingstijd in OpenStreetMap: 'Aperto tutti i giorni da metà giugno a metà settembre. Aperto tutte le settimane, mercoledì e altri giorni festivi. Chiuso in caso di maltempo. Telefonare per verificare l'apertura.'"
+w316844906,Rifugio Griera,,"openingstijd in OpenStreetMap: 'Aperto tutti i giorni da metà giugno a metà settembre. Aperto tutte le settimane, mercoledì e altri giorni festivi. Chiuso in caso di maltempo. Telefonare per verificare l'apertura.'; Vanaf half september alleen in het weekend en op feestdagen"
 w122563319,Rifugio Luigi Azzoni,,openingstijd in OpenStreetMap: Jul-Aug;Sa-Su
-w1312572748,Rifugio Madonna della Neve,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w1312572748,Rifugio Madonna della Neve,,"prijslijst gevonden, overnachtingsprijs nog overnemen; In juli en augustus elke dag, daarbuiten in het weekend en op feestdagen"
 w86463715,Rifugio Marchett,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w86557841,Rifugio Nicola,,openingstijd in OpenStreetMap: Jun 15-Sep 15; Sa-Su; PH
 w86354127,Rifugio Ratti-Cassin,,openingstijd in OpenStreetMap: Jun-Sep; Sa-Su
@@ -1385,7 +1385,7 @@ n12622848996,Malga Alpe Vago,,openingstijd in OpenStreetMap: 10:00-15:00
 w151713751,Rif. Antonio ed Elia Longoni,,openingstijd in OpenStreetMap: 'Aperto da giugno a settembre (in primavera su prenotazione)'; heeft een winterruimte
 w72501779,Rifugio Alpe Granda,,"openingstijd in OpenStreetMap: Jun 15-Nov 01,Dec 22-Jan 06: Sa-Su,PH open"
 w72615290,Rifugio Alpe Piazza,,openingstijd in OpenStreetMap: Jun-Sep; Sa-Su
-n2411897311,Rifugio Alpe Ponte,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+n2411897311,Rifugio Alpe Ponte,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Altijd open volgens de bron, misschien niet altijd bemand"
 w304597255,Rifugio Bonacossa,,openingstijd in OpenStreetMap: 'Aperto tra giugno e settembre tutti i giorni. In caso di previsioni di neve o maltempo suggeriamo di contattare il gestore per verificare l'apertura del Rifugio.'
 w151537260,Rifugio Bosio-Galli,,heeft een winterruimte
 w151537649,Rifugio Cesare Branca,,"openingstijd in OpenStreetMap: 'aperto da marzo a settembre'; prijslijst gevonden, overnachtingsprijs nog overnemen"
@@ -1398,7 +1398,7 @@ w151620600,Rifugio Marco e Rosa,,openingstijd in OpenStreetMap: 'aperto nei mesi
 w146493449,Rifugio Marinelli Bombardieri,,openingstijd in OpenStreetMap: 'Aperto da giugno a settembre'
 w151748682,Rifugio Pizzini-Frattola,,openingstijd in OpenStreetMap: 'Aperto da Marzo a Settembre'
 w146494920,Rifugio Roberto Bignami,,openingstijd in OpenStreetMap: 'Aperto tutti i giorni da metà giugno al 19 settembre'
-w304599161,Rifugio Scotti,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w304599161,Rifugio Scotti,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Daarbuiten op aanvraag"
 w128816020,Rifugio Ventina,,"openingstijd in OpenStreetMap: Apr,May,Oct Sa-Su; Jun-Sep; In april, mei en oktober alleen in het weekend"
 w289759004,Rifugio Viola,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 n2388723295,Bivacco Carlo Valli,,prijslijst op de kaart hoort bij een andere hut
@@ -1411,14 +1411,14 @@ n10951969742,Rifugio Barfè,,openingstijd in OpenStreetMap: Sa 05:45-24:00; Su 0
 w55693706,Rifugio Bartolomeo Gastaldi,,heeft een winterruimte
 w151775928,Rifugio Battaglione Alpini Monte Granero,,heeft een winterruimte
 w204983509,Rifugio Bausano (Rif. San Besso),,openingstijd in OpenStreetMap: Aug 10; Dec 01
-w39674742,Rifugio Ca' d'Asti,,heeft een winterruimte
+w39674742,Rifugio Ca' d'Asti,,heeft een winterruimte; In september alleen op feestdagen
 w151944018,Rifugio Cibrario,,heeft een winterruimte
 w67398403,Rifugio Fontana Mura,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 n7913257696,Rifugio Fornetto,,staat mogelijk dubbel
-w108801928,Rifugio GEAT Val Gravio,,heeft een winterruimte
+w108801928,Rifugio GEAT Val Gravio,,"heeft een winterruimte; Ook open in het weekend, vraag de data na"
 w151778547,Rifugio Lago Verde,,heeft een winterruimte
 w39670282,Rifugio Luigi Vaccarone,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
-w201625351,Rifugio Pontese,,heeft een winterruimte
+w201625351,Rifugio Pontese,,heeft een winterruimte; In het begin en eind van het seizoen alleen in het weekend
 n9019775207,Rifugio Rocca Sella,,openingstijd in OpenStreetMap: 'Opening hours may depend on season/day/events'
 w430219752,Rifugio Tazzetti,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 w205514074,Rifugio Fornetto,,staat mogelijk dubbel
@@ -1431,11 +1431,11 @@ w378750826,Malga Boalon,,staat mogelijk dubbel
 w378750332,Malga Fiamena,,staat mogelijk dubbel
 w435854700,Malga Fiamena,,staat mogelijk dubbel
 w123034735,Malga Preghena di Sotto,,"openingstijd in OpenStreetMap: Jun 01-12,Sep 16-30 Su 11:00-23:00; Jun 13-26 Sa,Su 11:00-23:00; Jun 27-Sep 15 11:00-23:00"
-w36743997,Rifugio Alpe Pozza - Vincenzo Lancia,,heeft een winterruimte
+w36743997,Rifugio Alpe Pozza - Vincenzo Lancia,,heeft een winterruimte; In de winter alleen in het weekend en rond kerst
 w60442163,"Rifugio Altissimo ""Damiano Chiesa""",,heeft een winterruimte
 w74495656,Rifugio Antermoia,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 w118394979,Rifugio Bindesi - Pino Prati,,openingstijd in OpenStreetMap: Tu 17:00-23:00; We-Su 10:30-23:00
-w60888512,"Rifugio Bocca di Trat ""Nino Pernici""",,heeft een winterruimte
+w60888512,"Rifugio Bocca di Trat ""Nino Pernici""",,"heeft een winterruimte; Van eind juni tot half september elke dag, daarbuiten in het weekend als de sneeuw het toelaat"
 n6594064625,Rifugio Boch,,staat mogelijk dubbel
 w168514317,Rifugio Boch,,staat mogelijk dubbel
 w42224521,Rifugio Boé,,heeft een winterruimte
@@ -1449,15 +1449,15 @@ n12389967734,Rifugio Don Zio Pisoni,,heeft een winterruimte
 w363936658,Rifugio Federico Augusto,,"openingstijd in OpenStreetMap: Mo-Su,PH 08:00-22:45"
 n1361631209,"Rifugio Forestale ""Val delle Moneghe""",,staat mogelijk dubbel
 w247223142,"Rifugio Forestale ""Val delle Moneghe""",,staat mogelijk dubbel
-w58507354,Rifugio Fos-Ce,,heeft een winterruimte
+w58507354,Rifugio Fos-Ce,,"heeft een winterruimte; Van juni tot en met september elke dag, daarbuiten in het weekend en op feestdagen"
 w38613134,Rifugio Francis Fox Tuckett,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 n6592652529,Rifugio Giorgio Graffer al Grostè,,heeft een winterruimte
 w228873234,Rifugio Guido Larcher al Cevedale,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 w66296759,Rifugio Mandrone,,heeft een winterruimte
 w76139910,Rifugio Mantova al Vioz,,heeft een winterruimte
-w250271465,Rifugio Monte Lefre,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w250271465,Rifugio Monte Lefre,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Van juni tot half september elke dag, daarbuiten alleen in het weekend"
 w29435994,Rifugio Nambrone,,"openingstijd in OpenStreetMap: PH,Mo-Su 08:00-22:00"
-w487174724,Rifugio Paludei,,"openingstijd in OpenStreetMap: Th-Fr 11:00-15:00,18:00-22:00; Sa-Su 09:00-22:00"
+w487174724,Rifugio Paludei,,"openingstijd in OpenStreetMap: Th-Fr 11:00-15:00,18:00-22:00; Sa-Su 09:00-22:00; Van eind juni tot eind september elke dag, daarbuiten in het weekend"
 n13839363879,Rifugio Passo Lusia,,staat mogelijk dubbel
 w116543951,Rifugio Passo Lusia,,staat mogelijk dubbel
 w96109724,Rifugio Peller,,heeft een winterruimte
@@ -1488,7 +1488,7 @@ w36051557,Rifugio Celso Gilberti,,heeft een winterruimte
 w35951688,Rifugio Eimblatribm,,openingstijd in OpenStreetMap: Jun 15-Sep 15 Mo-Su; Sep 16-Jun 14 Sa-Su
 w35944076,Rifugio Giovanni e Olinto Marinelli (temporarily closed),,"gesloten volgens OpenStreetMap, nakijken"
 w36014914,Rifugio Grauzaria,,heeft een winterruimte
-w141700144,Rifugio Nordio-Deffar,,heeft een winterruimte
+w141700144,Rifugio Nordio-Deffar,,"heeft een winterruimte; Ook open rond kerst, vraag de data na"
 w35984990,Rifugio Tamai,,"openingstijd in OpenStreetMap: PH,Mo-Su 09:30-17:00"
 n9042502502,Casera Tragonia,,heeft een winterruimte
 w136187621,Rifugio Albert Deffeyes,,heeft een winterruimte
@@ -1520,7 +1520,7 @@ n353049844,Rifugio Oratorio di Cuney,,heeft een winterruimte
 n353049783,Rifugio Ottorino Mezzalama,,heeft een winterruimte
 w125530406,Rifugio Perucca-Vuillermoz,,heeft een winterruimte
 n353049825,Rifugio Prarayer,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
-w148212583,Rifugio Torino nuovo,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
+w148212583,Rifugio Torino nuovo,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Ook open in het voorjaar voor skitochten, vraag de data na"
 w58526794,Rifugio Vittorio Emanuele II Nuovo,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
 n1666029174,Rifugio Vittorio Sella,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 w147536904,Rifugio Walter Bonatti,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
@@ -1540,11 +1540,11 @@ n14005977557,Bivacco Serena,,staat mogelijk dubbel
 w490283346,Bivacco Serena,,staat mogelijk dubbel
 n2192973329,Ospizio Sottile,,"prijslijst gevonden, overnachtingsprijs nog overnemen"
 n2119277094,Rifugio Barba Ferrero,,"prijslijst gevonden, overnachtingsprijs nog overnemen; heeft een winterruimte"
-n1437227056,Rifugio Carestia,,heeft een winterruimte
+n1437227056,Rifugio Carestia,,heeft een winterruimte; In juni en september alleen enkele weekenden
 w152019843,Rifugio Crespi-Calderini,,"openingstijd in OpenStreetMap: Jun-Jul,Sep Sa-Su; Aug"
 n12179754462,Rifugio G.P. Majerna,,"openingstijd in OpenStreetMap: Jun-Jul Sa,Su; Aug Mo-Su; heeft een winterruimte"
 w152021994,Rifugio Pastore,,heeft een winterruimte
-n2187349647,Rifugio Santino Ferioli,,heeft een winterruimte
+n2187349647,Rifugio Santino Ferioli,,heeft een winterruimte; In juli en september alleen in het weekend
 n2214726607,Punto Appoggio Alpe Cavaione,,staat mogelijk dubbel
 w211458421,Punto Appoggio Alpe Cavaione,,staat mogelijk dubbel
 w200161559,Rifugio Calzolari-Pona al Telegrafo,,"prijslijst gevonden, overnachtingsprijs nog overnemen; Voor half juni en na half september alleen in het weekend"
@@ -1599,3 +1599,97 @@ w151947378,Rifugio Bruno Piazza,,"Van mei tot en met september elke dag, in maar
 w39670289,Rifugio Levi Molinari,,In mei en oktober alleen in het weekend; in april open als er genoeg sneeuw ligt
 w36008212,Rifugio Pietro Fabiani,,Vanaf oktober alleen van vrijdag tot en met zondag
 w452367192,Planinski dom na Zelenici,,Buiten de zomer alleen in het weekend
+n11061456405,Ammertenhütte,,Open maar niet bemand
+n9101668101,Grathütte,,"In juni, september en oktober alleen in het weekend"
+n11136343328,Cabane de Balavaux,,Daarbuiten op reservering
+n4411041258,Cabane de Susanfe,,Dicht voor een verbouwing tot juni 2028
+n502559748,Refuge des Bouquetins CAS,,"Altijd open, niet altijd bemand"
+w731822899,Les Mangeurs de Lune,,"In de winter alleen voor groepen, op reservering"
+w66914025,Refuge de Bise,,Daarbuiten op reservering
+w248688801,Refuge de Chardonnière,,Daarbuiten op reservering
+w126621147,Refuge de la Golèse,,Daarbuiten op reservering
+w403857461,Refuge de Plan Glacier,,Alleen op reservering
+w216149557,Refuge des Tinderets,,"In de winter van donderdag tot en met zondag, op reservering"
+w34071014,Refuge de l'Alpe du Pin,,In juni en september alleen in het weekend
+w232342877,Refuge de la Fare,,In juni en september alleen in het weekend en op reservering
+w34070977,Refuge du Châtelleret,,Van half april tot half mei in het weekend
+w64025534,Refuge du Crêt du Poulet,,Ook op reservering
+w363687778,Chalet-Refuge de la Thuile,,In juni en september alleen op reservering
+w206364366,Refuge des lacs Merlet,,Alleen in de zomer met huttenwaard
+w140909473,Refuge du Cuchet,,Onbemand
+w825361094,Refuge du lac de la Grande Léchère,,Buiten de zomer alleen op reservering
+w47600502,Refuge du Roc de la Pêche,,Eén korte sluiting per jaar
+w200785544,Rifugio Città di Carpi,,"Ook open in de winter en in het weekend, vraag de data na"
+w199519388,Rifugio Fedaia,,In de winter tot Pasen
+w201452709,Rifugio Padova,,In de winter alleen rond kerst en oud en nieuw
+w200226213,Rifugio Piezza - Da Aurelio,,Ook op feestdagen
+n2384801651,Rifugio Branchino,,"In augustus elke dag, daarbuiten alleen in het weekend"
+w172668489,Rifugio Alpe Pianetti,,"In augustus elke dag, daarbuiten alleen in het weekend"
+w544396494,Rifugio Lago della Vecchia,,In mei en vanaf half september alleen op zondag
+w142208367,Rifugio Mombarone,,Tijdelijk gesloten volgens de vereniging van hutten in Piemonte
+w531224184,Rifugio Monte Barone,,"Alleen in het weekend, in augustus elke dag"
+w193503408,Rifugio De Marie al Volano,,"Van juni tot en met september elke dag, daarbuiten op zondag"
+w73922660,Rifugio Binate,,"Van half juli tot half september elke dag, daarbuiten in het weekend en op feestdagen"
+w37105518,Rifugio Bolettone,,"Van juli tot en met september elke dag, daarbuiten in het weekend"
+n1686383768,Dahu de Sabarnui,,"In de winter alleen van vrijdag tot en met zondag, op feestdagen of op afspraak"
+w152010654,Rifugio Bozano,,Daarbuiten op aanvraag
+w229213868,Rifugio Carbonetto,,Begin juni en eind september alleen in het weekend
+w152014504,Rifugio Guglielmo Migliorero,,"Van juni tot en met september elke dag, daarbuiten in het weekend of op reservering"
+w380137580,Rifugio Piero Garelli,,"Van half juni tot half september elke dag, daarbuiten in het weekend op reservering"
+w63499531,Rifugio Arnaldo Bogani,,"Van juni tot en met september elke dag, daarbuiten op feestdagen als het weer het toelaat"
+w98615065,Rifugio Ca' Runcasch,,Van januari tot maart alleen in het weekend
+w404351368,Rifugio Frasnedo,,Daarbuiten op aanvraag
+w832987115,Rifugio La Baita,,"Van mei tot en met november elke dag, daarbuiten in het weekend of op reservering"
+w116908092,Rifugio Savogno,,In de winter eerst bellen
+w123180212,Rifugio Trona Soliva,,"Van half juni tot half september elke dag, daarbuiten op feestdagen en op reservering"
+w185982920,Capanna Mautino,,In de winter alleen in het weekend
+w76258503,Rifugio Amprimo,,"Ook open in het weekend en in het voorjaar voor skitochten en rond kerst, vraag de data na"
+w253661874,Rifugio Avanzà,,In juli en september alleen in het weekend
+w151773489,Rifugio Balma,,In juni en september alleen in het weekend
+w70215945,Rifugio Città di Ciriè,,In de winter alleen in het weekend en op feestdagen
+w59467218,Rifugio Guglielmo Jervis,,In juni en september alleen in het weekend
+n825250098,Rifugio Guido Muzio,,"Van half juni tot half september elke dag, daarbuiten in het weekend"
+w151781152,Rifugio Guido Rey,,"Van juli tot half september elke dag, daarbuiten in het weekend"
+w198366475,Rifugio Paolo Daviso,,Tot eind juli alleen in het weekend
+w76706584,Rifugio Toesca,,"Ook open in het weekend, vraag de data na"
+w127204302,Capanna Cervino,,In oktober alleen in het weekend
+w59428765,Rifugio Coni Zugna,,Van half oktober tot half juni op maandag en dinsdag dicht
+n455703644,Rifugio Croz dell'Altissimo,,In oktober alleen in het weekend
+n299927723,Rifugio Ghedina,,In oktober op aanvraag
+w121789060,Rifugio La Montanara,,"Van mei tot en met oktober, in de winter in het weekend en rond kerst en Pasen"
+w66403605,Rifugio Laghi di Colbricon,,"Je kunt er eten, maar niet slapen"
+w119917913,Rifugio Lago di Nambino,,In de herfst en het voorjaar alleen in het weekend
+w60208512,Rifugio Malga Campei,,Alleen van vrijdag tot en met zondag
+w320980323,Rifugio Maranza,,"Van juni tot en met september elke dag, daarbuiten vooral in het weekend"
+w107176085,Rifugio Marmolada Castiglioni,,Half januari dicht
+w87793196,Rifugio Passo Pertica,,In de winter alleen rond kerst
+w399458941,Rifugio Refavaie,,In de winter en het voorjaar alleen in het weekend en rond kerst
+w94835545,Rifugio San Giuliano,,In oktober vooral in het weekend
+w36020656,"Casa Alpina ""Julius Kugy""",,"Ook open in de winter, vraag de data na"
+w36051519,Rifugio Divisione Julia,,Tijdelijk gesloten volgens de Italiaanse alpenvereniging CAI
+w36020837,Rifugio Fratelli Grego,,"Ook open in de winter en in het weekend, vraag de data na"
+w36021303,Rifugio Giacomo di Brazzà,,In oktober alleen in het weekend
+w35941913,Rifugio Lambertenghi Romanin,,In oktober alleen in het weekend
+w36021506,Rifugio Luigi Zacchi,,In de winter in het weekend
+n353084580,Rifugio Gabriele Boccalatte e Mario Piolti,,Niet te gebruiken volgens de Italiaanse alpenvereniging CAI
+w254529621,Rifugio Jean-Antoine Carrel,,"Altijd open, onbemand"
+w148212591,Rifugio Torino Vecchio,,"Ook open in het voorjaar voor skitochten, vraag de data na"
+w130763339,Sogno di Berdzé al Péradzà,,In het voorjaar in het weekend
+w83476110,Capanna Legnano,,"Altijd open volgens de bron, misschien niet altijd bemand"
+w151999944,Rifugio Alpe il Laghetto,,In juni en september alleen in het weekend
+n1036987133,Rifugio Alpe Parpinasca,,"Vooral in het weekend en op reservering, in augustus elke dag"
+w152017549,Rifugio Andolla,,In mei en oktober alleen in het weekend
+n831944801,Rifugio Blitz,,"Van juni tot en met september elke dag, daarbuiten in het weekend als er niet te veel sneeuw ligt"
+w152017461,Rifugio Città di Novara,,Ook op feestdagen
+n2928051446,Rifugio il dosso,,"In de zomer elke dag, daarbuiten in het weekend"
+w152004978,Rifugio Pian Cavallone,,"Van eind juli tot eind augustus elke dag, daarbuiten in het weekend"
+w495177449,Rifugio Zum Gora,,"In april, mei en oktober alleen in het weekend"
+w219629221,Capanna Sociale Città di Borgomanero,,Niet elke dag open
+w332878342,Rifugio Massero,,"Alleen in het weekend, in augustus elke dag"
+w219521536,Rifugio Fiori del Baldo,,Overnachten alleen in de zomer
+w1534668022,Rifugio Revolto,,Daarbuiten in het weekend als de weg open is
+w219907556,Rifugio Cesare Battisti,,"Van eind juni tot half september elke dag, daarbuiten in het weekend"
+w1180438204,Dom Petra Skalarja,,"Alleen van vrijdag tot en met zondag, in augustus ook op donderdag"
+w759148988,Frischaufov dom na Okrešlju,,"In januari 2027 ook open volgens de Sloveense alpenvereniging, kijk op pzs.si voor de dagen"
+w1242651928,Koča na Golici,,"Alleen in het weekend en op feestdagen, bij mooi weer"
+w607319820,Planinski dom na Peci,,"Daarbuiten in het weekend. In januari 2027 ook open volgens de Sloveense alpenvereniging, kijk op pzs.si voor de dagen"
