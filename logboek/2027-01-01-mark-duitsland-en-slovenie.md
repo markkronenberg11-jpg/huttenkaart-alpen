@@ -20,6 +20,7 @@
 - **Bronnen:** Duitsland uit het extract van heel Duitsland bij openstreetmap.fr (6 GB, daarna bijgeknipt). Slovenië heeft daar geen extract en komt in 32 stukken van de Overpass-server van private.coffee.
 - De grens van het kaartgebied (`alps_poly.py`) is in Slovenië iets ruimer: Pohorje, Golte en Menina horen er nu bij.
 - `peak_route.py` heeft nu dezelfde regel voor buurhutten als `route2.py`: een bijgebouw binnen 150 m blokkeert geen beklimmingen meer. Dit werkt alleen voor wat nieuw berekend wordt.
+- **Schets:** leest dezelfde hutten, routes en toppen, dus die heeft de nieuwe gebieden ook. De landen Duitsland, Slovenië en Liechtenstein staan nu in de namenlijst, zodat ze in de regiofilter en bij de hut kloppen. Voorgestelde tochten in die landen zijn er nog niet.
 - Scripts: `tools/pipeline/nieuwe-landen/`, begin bij `alles.sh`.
 
 ## Voorstellen en open vragen
@@ -31,6 +32,7 @@
 
 ## Besloten
 - Mark: Duitsland en Slovenië erbij, in een eigen branch zodat de willekeurige tocht er geen last van heeft.
+- Mark (2 januari): live op de echte kaart en in de schets.
 
 ## Voor de volgende keer
 - Foto's voor de nieuwe hutten.

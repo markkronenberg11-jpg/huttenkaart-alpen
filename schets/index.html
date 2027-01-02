@@ -315,7 +315,7 @@ const SC=[,
  ()=>`<rect width="160" height="112" fill="#f6c9a8"/><rect width="160" height="50" fill="#e79a8c" opacity=".55"/>${rond('#fff1d6',34,40,13)}${berg('#b77f8d',56,112,70,46,1)}${vlak('#22282e','M72 112L82 84L92 62L102 34L112 20L122 4L132 18L146 34L160 40V112Z')}${vlak('#3b444d','M92 62L102 34L112 20L122 4L120 30L112 52L104 80Z')}${lijn('#59646f',1.6,[126,40],[134,56],[130,72])}${lijn('#59646f',1.6,[116,92],[124,82])}${vlak('#fff','M122 4L130 15L123 18L117 13Z')}${wolk(-6,106,1.5)}${wolk(34,110,1.3)}${wolk(118,110,1.3)}`
   +`<path d="M52 20q6-6 11 0q5-6 11 0q-7-2-11 3q-4-5-11-3Z" fill="#4e3820"/>`+klim(6,95,60,1.19,'#d62f22')];
 const pic=T=>`<svg viewBox="0 0 160 112" aria-hidden="true">${SC[T]()}</svg>`;
-const CN={AT:'Oostenrijk',CH:'Zwitserland',IT:'Italië',FR:'Frankrijk'};
+const CN={AT:'Oostenrijk',CH:'Zwitserland',IT:'Italië',FR:'Frankrijk',DE:'Duitsland',SI:'Slovenië',LI:'Liechtenstein'};
 const hm=h=>{const m=Math.round(h*12)*5;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
 const nm=(v,d=0)=>v.toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
 const chip=T=>`<span class="t t${T}" style="--c:${TC[T]}">${T?'T'+T:'?'}</span>`;
@@ -1326,7 +1326,7 @@ $('zk').addEventListener('keydown',e=>{const el=$('zkr');if(e.key==='Escape'){el
 $('zkr').addEventListener('mousedown',e=>{const li=e.target.closest('[data-zk]');if(li){e.preventDefault();zkKies(ZR[+li.dataset.zk])}});
 $('zk').addEventListener('blur',()=>setTimeout(()=>{$('zkr').hidden=true},150));
 const box=(t,n,v,l,on,st='')=>`<label${st}><input type="${t}" name="${n}" value="${v}" ${on?'checked':''}><span>${l}</span></label>`;
-$('fc').innerHTML=Object.entries(CN).map(([k,v])=>box('checkbox','c',k,v,S.c.includes(k))).join('');
+$('fc').innerHTML=Object.entries(CN).filter(([k])=>/AT|CH|IT|FR/.test(k)).map(([k,v])=>box('checkbox','c',k,v,S.c.includes(k))).join(''); // alleen landen met voorgestelde tochten
 $('tg').innerHTML=[2,3,4,5,6].map(T=>`<label><input type="radio" name="t" value="${T}" aria-label="Tot en met T${T}, ${TN[T].toLowerCase()}" ${S.T===T?'checked':''}>${pic(T)}<b>T${T}</b>${TN[T]}</label>`).join('');
 $('ex').innerHTML=[1,2,3,4,5,6].map(T=>`<li>${pic(T)}<div><b>T${T} ${TN[T]}</b>${TT[T]}</div><span class="mute">Voorbeeld: ${TE[T]}</span></li>`).join('');
 $('fh').value=S.h;$('fb').value=S.b;$('fg').checked=S.g;$('fv').checked=S.v;
