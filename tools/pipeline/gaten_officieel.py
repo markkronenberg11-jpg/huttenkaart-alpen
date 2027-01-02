@@ -1,5 +1,7 @@
-"""Gaten in paden aanvullen met de officiële Oostenrijkse wegenkaart (GIP via basemap.at, CC BY 4.0).
-python3 -I gaten_gip.py <weg.pkl van doodlopend_kies.py> <extract.osm.pbf> <uit.json> [W,Z,O,N]
+"""Gaten in paden aanvullen met de officiële kaart van een land.
+python3 -I gaten_officieel.py <weg.pkl van doodlopend_kies.py> <extract.osm.pbf> <uit.json> [at|ch|de|fr|<lijnen.json>] [W,Z,O,N]
+Bronnen: at = GIP via basemap.at (CC BY 4.0), ch = swisstopo (ook Liechtenstein), de = basemap.de (CC BY 4.0), fr = IGN BD TOPO (Licence Ouverte 2.0);
+<lijnen.json> = eigen bestand met paden, voor de Italiaanse regio's (zie gaten_italie.py).
 Zoekt bij paden die in OpenStreetMap niet doorlopen het officiële pad op. Alleen het ontbrekende stuk komt erbij, en alleen als
 het aan beide kanten op een bekend pad aansluit en minstens één kant nu doodloopt."""
 import collections,json,math,os,pickle,subprocess,sys,time
@@ -13,24 +15,40 @@ Z=14;n=2**Z;D='/tmp/w/gip';os.makedirs(D,exist_ok=True)
 PAD={'path','footway','steps','bridleway','via_ferrata'}
 def px(lo,la): return (lo+180)/360*n,(1-math.asinh(math.tan(math.radians(la)))/math.pi)/2*n
 def ll(x,y): return x/n*360-180,math.degrees(math.atan(math.sinh(math.pi*(1-2*y/n))))
+LAND=sys.argv[4] if len(sys.argv)>4 else 'at'
+VEC={ # tegelkaart, lagen, en wat daarin een voetpad is
+ 'at':('https://mapsneu.wien.gv.at/basemapv/bmapv/3857/tile/{z}/{y}/{x}.pbf',('GIP_L_GIP_144','GIP_BAUWERK_L_BRÜCKE'),lambda p:p.get('_symbol')==7),
+ 'ch':('https://vectortiles.geo.admin.ch/tiles/ch.swisstopo.base.vt/v1.0.0/{z}/{x}/{y}.pbf',('transportation',),lambda p:p.get('class') in('path','footway','via_ferrata')),
+ 'de':('https://sgx.geodatenzentrum.de/gdz_basemapde_vektor/tiles/v2/bm_web_de_3857/{z}/{x}/{y}.pbf',('Verkehrslinie',),lambda p:p.get('klasse') in('Fußweg','Rad- und Fußweg','(Kletter-)Steig im Gebirge')),
+}
+FR='https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:troncon_de_route&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326&COUNT=3000&PROPERTYNAME=nature,fictif,geometrie&CQL_FILTER=BBOX(geometrie,{b},%27EPSG:4326%27)%20AND%20nature=%27Sentier%27'
+def lijnen(q): return [c for c in getattr(q,'geoms',[q]) if c.geom_type=='LineString' and c.length>0]
+BESTAND=None
+if LAND.endswith('.json'):                              # eigen bestand: lijst van lijnen [[lon,lat],...]
+    _L=[LineString([(a*SX,b*SY) for a,b in l]) for l in json.load(open(LAND)) if len(l)>1];BESTAND=(_L,shapely.STRtree(_L))
 def haal(t):
-    x,y=t;f=f'{D}/{x}_{y}.pbf'
+    x,y=t;w,no=ll(x,y);o_,zu=ll(x+1,y+1);vak=box(w*SX,zu*SY,o_*SX,no*SY)
+    if BESTAND: return t,[c for i in BESTAND[1].query(vak) for c in lijnen(BESTAND[0][i].intersection(vak))]
+    f=f'{D}/{LAND}_{x}_{y}'
+    u=FR.format(b=f'{w},{zu},{o_},{no}') if LAND=='fr' else VEC[LAND][0].format(z=Z,x=x,y=y)
     if not os.path.exists(f):
-        subprocess.run(['curl','-sf','--compressed','-m','20','--retry','2','-A','hut-map-builder/0.1 (personal project)','-o',f,f'https://mapsneu.wien.gv.at/basemapv/bmapv/3857/tile/{Z}/{y}/{x}.pbf'])
-    try: d=mvt.decode(open(f,'rb').read(),default_options={'y_coord_down':True})
+        subprocess.run(['curl','-sf','--compressed','-m','25','--retry','2','-A','hut-map-builder/0.1 (personal project)','-o',f,u])
+    try:
+        if LAND=='fr':
+            L=json.load(open(f))['features'];assert len(L)<3000
+            return t,[c for g in L if g['geometry'] for h in lijnen(shape(g['geometry'])) for c in lijnen(LineString([(a[0]*SX,a[1]*SY) for a in h.coords]).intersection(vak))]
+        d=mvt.decode(open(f,'rb').read(),default_options={'y_coord_down':True})
     except Exception: return t,None
     o=[]
-    for l in ('GIP_L_GIP_144','GIP_BAUWERK_L_BRÜCKE'):
+    for l in VEC[LAND][1]:
         if l not in d: continue
         e=d[l]['extent']
         for g in d[l]['features']:
-            if g['properties'].get('_symbol')!=7: continue
-            q=shape(g['geometry']).intersection(box(0,0,e,e))
-            for c in getattr(q,'geoms',[q]):
-                if c.geom_type=='LineString' and c.length>0:
-                    o.append(LineString([(a*SX,b*SY) for a,b in (ll(x+u/e,y+v/e) for u,v in c.coords)]))
+            if not VEC[LAND][2](g['properties']): continue
+            for c in lijnen(shape(g['geometry']).intersection(box(0,0,e,e))):
+                o.append(LineString([(a*SX,b*SY) for a,b in (ll(x+u/e,y+v/e) for u,v in c.coords)]))
     return t,o
-U=pickle.load(open(sys.argv[1],'rb'));vak=list(map(float,sys.argv[4].split(','))) if len(sys.argv)>4 else None
+U=pickle.load(open(sys.argv[1],'rb'));vak=list(map(float,sys.argv[5].split(','))) if len(sys.argv)>5 else None
 L=[];ids=[];soort=[];deg=collections.Counter()
 for w in osmium.FileProcessor(sys.argv[2]).with_locations().with_filter(osmium.filter.KeyFilter('highway')):
     if not w.is_way() or len(w.nodes)<2: continue

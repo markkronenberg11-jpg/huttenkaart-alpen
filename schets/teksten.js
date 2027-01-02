@@ -398,8 +398,8 @@ Richtprijs per nacht | Richtpreis pro Nacht | Guide price per night
 Hoogstens | Höchstens | At most
 als lid van een alpenvereniging | als Mitglied eines Alpenvereins | as a member of an alpine club
 zonder lidmaatschap | ohne Mitgliedschaft | without membership
-voor leden van een alpenvereniging | für Mitglieder eines Alpenvereins | for members of an alpine club
-zonder lidmaatschap van een alpenvereniging | ohne Mitgliedschaft in einem Alpenverein | without alpine club membership
+voor leden van een alpenvereniging. | für Mitglieder eines Alpenvereins. | for members of an alpine club.
+zonder lidmaatschap van een alpenvereniging. | ohne Mitgliedschaft in einem Alpenverein. | without alpine club membership.
 Te doen bij de hut | Aktivitäten bei der Hütte | Things to do near the hut
 Gletsjer vlakbij | Gletscher in der Nähe | Glacier nearby
 binnen # km, # hutten | im Umkreis von # km, # Hütten | within # km, # huts
@@ -729,7 +729,6 @@ zijn vaak maar een deel van de maand open. | sind oft nur einen Teil des Monats 
 van | von | for
 weten we de openingsmaanden niet. | kennen wir die Öffnungsmonate nicht. | we do not know the opening months.
 en | und | and
-De rode rand is de maand die je hierboven koos. Controleer altijd bij de hut zelf en reserveer op tijd. | Der rote Rand ist der Monat, den du oben gewählt hast. Frag immer bei der Hütte selbst nach und reserviere rechtzeitig. | The red outline is the month you chose above. Always check with the hut itself and book in time.
 
 // ---- weer (weer.js) ----
 Weer op de hut | Wetter auf der Hütte | Weather at the hut
@@ -776,25 +775,15 @@ nulgradengrens rond # m | Nullgradgrenze um # m | freezing level around # m
 windstoten tot # km/u | Böen bis # km/h | gusts up to # km/h
 
 // ---- tab Tochtoverzicht ----
-Tocht | Tour | Tour
-Mijn opgeslagen tochten | Meine gespeicherten Touren | My saved tours
-Voorgestelde tochten | Vorgeschlagene Touren | Suggested tours
 Hoogste punt | Höchster Punkt | Highest point
 Aanpassen op de kaart | Auf der Karte anpassen | Edit on the map
 Opslaan in Mijn tochten | In Meine Touren speichern | Save to My tours
 Link delen | Link teilen | Share link
-Van hut tot hut | Von Hütte zu Hütte | From hut to hut
-Van parkeerplaats tot parkeerplaats | Von Parkplatz zu Parkplatz | From car park to car park
 Past bij je instellingen. | Passt zu deinen Einstellungen. | Matches your settings.
 Past bijna bij je instellingen: {} | Passt fast zu deinen Einstellungen: {} | Almost matches your settings: {}
 Past niet bij je instellingen: {} | Passt nicht zu deinen Einstellungen: {} | Does not match your settings: {}
-Je begint bij | Du startest bei | You start at
-. Looptijden zijn zonder pauzes. | . Gehzeiten sind ohne Pausen. | . Walking times exclude breaks.
-Je begint op de parkeerplaats en loopt # uur omhoog naar | Du startest am Parkplatz und gehst # Std. hinauf nach | You start at the car park and walk # h up to
-, waar je kunt parkeren. Looptijden zijn zonder pauzes. | , wo du parken kannst. Gehzeiten sind ohne Pausen. | , where you can park. Walking times exclude breaks.
 Onderweg langs | Unterwegs vorbei an | On the way you pass
 Met de {}, ongeveer # uur met wachten. Die tijd telt mee in de looptijd. | Mit: {}, etwa # Std. mit Wartezeit. Diese Zeit zählt zur Gehzeit. | By {}, about # h including waiting. That time counts towards the walking time.
-Dag #, extra dag bij | Tag #, zusätzlicher Tag bei | Day #, extra day at
 Let op | Achtung | Please note
 op {}: een stuk is niet ingedeeld in OpenStreetMap. Reken op zwaarder terrein. | {}: Ein Abschnitt ist in OpenStreetMap nicht eingestuft. Rechne mit schwererem Gelände. | {}: one section is not graded in OpenStreetMap. Expect harder terrain.
 op {}: touw, stijgijzers en ervaring of een gids nodig. | {}: Seil, Steigeisen und Erfahrung oder ein Bergführer nötig. | {}: rope, crampons and experience, or a guide, needed.
@@ -807,9 +796,7 @@ Juni: | Juni: | June:
 er kan nog sneeuw liggen op de hoge overgangen, en veel hutten gaan pas halverwege de maand open. | Auf den hohen Übergängen kann noch Schnee liegen, und viele Hütten öffnen erst Mitte des Monats. | there may still be snow on the high passes, and many huts only open halfway through the month.
 Oktober: | Oktober: | October:
 de meeste hutten zijn dan dicht. | Die meisten Hütten sind dann geschlossen. | most huts are closed by then.
-Nog een paar vragen | Noch ein paar Fragen | A few more questions
 Met hoeveel mensen? | Mit wie vielen Personen? | How many people?
-Wanneer? | Wann? | When?
 Eten en drinken per persoon per dag (€) | Essen und Trinken pro Person und Tag (€) | Food and drink per person per day (€)
 Lid van een alpenvereniging | Mitglied in einem Alpenverein | Member of an alpine club
 Hoe kom je er? | Wie kommst du hin? | How will you get there?
@@ -838,16 +825,136 @@ Bij {} vonden we geen parkeerplek op loopafstand. | Bei {} haben wir keinen Park
 Je eindigt weer bij dezelfde parkeerplek. | Du endest wieder am selben Parkplatz. | You finish at the same car park.
 Je eindigt bij een andere parkeerplek. Je moet dus nog terug naar de auto, bijvoorbeeld met de bus of een taxi. | Du endest an einem anderen Parkplatz. Du musst also noch zurück zum Auto, zum Beispiel mit dem Bus oder einem Taxi. | You finish at a different car park, so you still need to get back to the car, for example by bus or taxi.
 De parkeerplekken komen uit OpenStreetMap. Controleer zelf of je er met de auto mag komen, of je er meerdere dagen mag staan en wat het kost. | Die Parkplätze stammen aus OpenStreetMap. Prüfe selbst, ob du mit dem Auto hinfahren darfst, ob du mehrere Tage stehen darfst und was es kostet. | The car parks come from OpenStreetMap. Check for yourself whether you may drive there, whether you may park for several days and what it costs.
-Hier komen de dichtstbijzijnde halte en de laatste bus terug. Die gegevens hebben we nog niet, dus we rekenen nu met de looproute vanaf de parkeerplaats. | Hier erscheinen die nächste Haltestelle und der letzte Bus zurück. Diese Daten haben wir noch nicht, deshalb rechnen wir vorerst mit dem Fußweg ab dem Parkplatz. | The nearest stop and the last bus back will appear here. We do not have that data yet, so for now we use the walk from the car park.
-Hier komen de dichtstbijzijnde halte en de laatste bus terug. Die gegevens hebben we nog niet, dus we rekenen nu met de looproute vanaf de parkeerplaats. {} | Hier erscheinen die nächste Haltestelle und der letzte Bus zurück. Diese Daten haben wir noch nicht, deshalb rechnen wir vorerst mit dem Fußweg ab dem Parkplatz. {} | The nearest stop and the last bus back will appear here. We do not have that data yet, so for now we use the walk from the car park. {}
-Deze tocht eindigt ergens anders, bij {}, dus ook de terugreis naar de start hoort hier. | Diese Tour endet woanders, bei {}, deshalb gehört auch die Rückreise zum Start hierher. | This tour ends somewhere else, at {}, so the journey back to the start belongs here too.
-Je eindigt weer bij de start. | Du endest wieder am Start. | You finish back at the start.
 Zoek haltes in de buurt | Haltestellen in der Nähe suchen | Find stops nearby
-Zijn de hutten open? | Sind die Hütten geöffnet? | Are the huts open?
 De meeste hutten zijn open van half juni tot eind september. Reserveer op tijd. | Die meisten Hütten sind von Mitte Juni bis Ende September geöffnet. Reserviere rechtzeitig. | Most huts are open from mid-June to the end of September. Book in time.
-Hutten onderweg | Hütten unterwegs | Huts along the way
-€ # per nacht | € # pro Nacht | € # per night
-onbekend per nacht | Preis unbekannt | price unknown
+
+officiële paden Oostenrijk | offizielle Wege Österreich | official paths Austria
+// ---- tab Tochtoverzicht: lijst, dagen en Nog te regelen ----
+Kies een tocht om hem voor te bereiden: data, hutten, vervoer en wat je nog moet regelen. | Wähle eine Tour, um sie vorzubereiten: Termine, Hütten, Anreise und was noch zu erledigen ist. | Choose a tour to prepare it: dates, huts, transport and what you still need to arrange.
+Bereid hier je tocht voor: data, hutten, vervoer en wat je nog moet regelen. | Bereite hier deine Tour vor: Termine, Hütten, Anreise und was noch zu erledigen ist. | Prepare your tour here: dates, huts, transport and what you still need to arrange.
+Je hebt nog geen tochten | Du hast noch keine Touren | You have no tours yet
+Kies een tocht die wij voorstellen, of maak er zelf een op de kaart. Sla je hem op, dan staat hij hier. | Wähle eine Tour aus unseren Vorschlägen oder erstelle selbst eine auf der Karte. Wenn du sie speicherst, steht sie hier. | Choose one of our suggested tours, or make your own on the map. Once you save it, it appears here.
+Zelf een tocht maken | Selbst eine Tour erstellen | Make your own tour
+Bekijk een voorbeeld | Beispiel ansehen | View an example
+Laatst bekeken | Zuletzt angesehen | Last viewed
+Deze tocht heb je nog niet opgeslagen. | Diese Tour hast du noch nicht gespeichert. | You have not saved this tour yet.
+Nog # dag | Noch # Tag | # day to go
+Nog # dagen | Noch # Tage | # days to go
+Je bent onderweg | Du bist unterwegs | You are on your way
+Geweest: {} | Vorbei: {} | Done: {}
+Nog geen datum | Noch kein Datum | No date yet
+# van # geregeld | # von # erledigt | # of # arranged
+{}, voorgestelde tocht | {}, vorgeschlagene Tour | {}, suggested tour
+Opgeslagen bij Mijn tochten. | Unter Meine Touren gespeichert. | Saved to My tours.
+De tocht staat niet meer bij Mijn tochten. | Die Tour steht nicht mehr unter Meine Touren. | The tour is no longer in My tours.
+Uit Mijn tochten halen | Aus Meine Touren entfernen | Remove from My tours
+Wanneer vertrek je? | Wann brichst du auf? | When do you leave?
+Terug op {}. | Zurück am {}. | Back on {}.
+Datum wissen | Datum löschen | Clear date
+Nog geen datum? Kies een maand: | Noch kein Datum? Wähle einen Monat: | No date yet? Choose a month:
+Eén persoon minder | Eine Person weniger | One person fewer
+Eén persoon meer | Eine Person mehr | One person more
+Nog te regelen | Noch zu erledigen | Still to arrange
+Alles is geregeld | Alles ist erledigt | Everything is arranged
+Bekijk wat nog moet | Ansehen, was noch fehlt | See what is left
+Kosten | Kosten | Costs
+Heen en terug | Hin und zurück | Getting there and back
+Meenemen en delen | Mitnehmen und teilen | Take along and share
+Kaart verbergen | Karte ausblenden | Hide map
+Kaart tonen | Karte anzeigen | Show map
+Alles openklappen | Alles aufklappen | Expand all
+Alles dichtklappen | Alles zuklappen | Collapse all
+Looptijden zijn zonder pauzes. Controleer altijd bij de hut zelf of hij open is, en reserveer op tijd. | Gehzeiten sind ohne Pausen. Frag immer bei der Hütte selbst nach, ob sie geöffnet ist, und reserviere rechtzeitig. | Walking times exclude breaks. Always check with the hut itself that it is open, and book in time.
+vandaag | heute | today
+extra dag bij {} | zusätzlicher Tag bei {} | extra day at {}
+met de lift | mit dem Lift | by lift
+zware dag | schwerer Tag | hard day
+bivak | Biwak | bivouac
+openingstijd onbekend | Öffnungszeit unbekannt | opening times unknown
+nu gesloten | derzeit geschlossen | currently closed
+misschien dicht | vielleicht geschlossen | may be closed
+dicht in {} | geschlossen im {} | closed in {}
+✓ gereserveerd | ✓ reserviert | ✓ booked
+Van | Von | From
+naar | nach | to
+de parkeerplaats | dem Parkplatz | the car park
+naar de parkeerplaats | zum Parkplatz | to the car park
+Van de parkeerplaats naar | Vom Parkplatz nach | From the car park to
+naar de parkeerplaats. Hoogste stuk {}. | zum Parkplatz. Schwerster Abschnitt: {}. | to the car park. Hardest section: {}.
+. Hoogste stuk {}. | . Schwerster Abschnitt: {}. | . Hardest section: {}.
+Geschat T#: | Geschätzt T#: | Estimated T#:
+een stuk is niet ingedeeld in OpenStreetMap. Reken op zwaarder terrein. | Ein Abschnitt ist in OpenStreetMap nicht eingestuft. Rechne mit schwererem Gelände. | one section is not graded in OpenStreetMap. Expect harder terrain.
+touw, stijgijzers en ervaring of een gids nodig. | Seil, Steigeisen und Erfahrung oder ein Bergführer nötig. | rope, crampons and experience, or a guide, needed.
+neem een klettersteigset en helm mee. | Nimm Klettersteigset und Helm mit. | bring a via ferrata kit and helmet.
+Zware dag: | Schwerer Tag: | Hard day:
+meer dan 8 uur of 1.200 m omhoog. Vertrek vroeg. | mehr als 8 Std. oder 1.200 m Aufstieg. Brich früh auf. | more than 8 h or 1,200 m of ascent. Set off early.
+Hier eindigt je tocht. | Hier endet deine Tour. | Your tour ends here.
+Je slaapt weer in | Du schläfst wieder in: | You sleep again at
+Slapen in | Übernachten: | Sleeping at
+per persoon | pro Person | per person
+Dit is een bivak: er is geen beheerder en reserveren kan meestal niet. Neem zelf eten en een slaapzak mee. | Das ist ein Biwak: Es gibt keinen Hüttenwirt und reservieren geht meist nicht. Nimm Essen und einen Schlafsack mit. | This is a bivouac: there is no warden and booking is usually not possible. Bring your own food and a sleeping bag.
+Vanaf {} zie je hier het weer voor deze dag. | Ab {} siehst du hier das Wetter für diesen Tag. | From {} you can see the weather for this day here.
+Gereserveerd | Reserviert | Booked
+# nacht | # Nacht | # night
+# nachten | # Nächte | # nights
+# persoon | # Person | # person
+# personen | # Personen | # people
+dag # | Tag # | day #
+Kies bovenaan je vertrekdatum, dan staat bij elke hut de juiste dag. | Wähle oben dein Startdatum, dann steht bei jeder Hütte der richtige Tag. | Choose your departure date at the top, then each hut shows the right day.
+{} reserveren | {} reservieren | Book {}
+Bellen | Anrufen | Call
+Parkeerplaats uitzoeken | Parkplatz heraussuchen | Find a car park
+mag je er meerdere dagen staan, en wat kost het? | Darfst du dort mehrere Tage stehen, und was kostet es? | may you park there for several days, and what does it cost?
+Terugreis naar de auto regelen | Rückfahrt zum Auto organisieren | Arrange the trip back to the car
+je eindigt ergens anders dan je begint | du endest woanders, als du startest | you finish somewhere other than where you start
+Trein en bus uitzoeken | Bahn und Bus heraussuchen | Look up trains and buses
+heen en terug, let op de laatste bus | hin und zurück, achte auf den letzten Bus | there and back, mind the last bus
+Gids of gletsjermateriaal regelen | Bergführer oder Gletscherausrüstung organisieren | Arrange a guide or glacier gear
+deze tocht gaat over een gletsjer | diese Tour führt über einen Gletscher | this tour crosses a glacier
+Klettersteigset en helm regelen | Klettersteigset und Helm besorgen | Arrange a via ferrata kit and helmet
+deze tocht heeft een klettersteig | diese Tour hat einen Klettersteig | this tour has a via ferrata
+Reisverzekering nakijken | Reiseversicherung prüfen | Check your travel insurance
+zijn bergsport en redding met een helikopter gedekt? | Sind Bergsport und Hubschrauberrettung abgedeckt? | are mountain sports and helicopter rescue covered?
+Rugzak inpakken | Rucksack packen | Pack your rucksack
+# van # ingepakt | # von # eingepackt | # of # packed
+Weghalen | Entfernen | Remove
+Zelf iets toevoegen | Selbst etwas hinzufügen | Add your own item
+Toevoegen | Hinzufügen | Add
+Lakenzak | Hüttenschlafsack | Sleeping bag liner
+in veel hutten verplicht | in vielen Hütten Pflicht | required in many huts
+Contant geld | Bargeld | Cash
+niet elke hut heeft pin | nicht jede Hütte nimmt Karten | not every hut takes cards
+Identiteitsbewijs en zorgpas | Ausweis und Versichertenkarte | ID and health insurance card
+Ingelopen bergschoenen | Eingelaufene Bergschuhe | Worn-in hiking boots
+Regenjas en warme laag | Regenjacke und warme Schicht | Rain jacket and warm layer
+Zonnebrand, zonnebril en pet | Sonnencreme, Sonnenbrille und Kappe | Sunscreen, sunglasses and cap
+Waterfles en iets te eten | Wasserflasche und etwas zu essen | Water bottle and some food
+Hoofdlamp | Stirnlampe | Head torch
+EHBO-setje en blarenpleisters | Erste-Hilfe-Set und Blasenpflaster | First aid kit and blister plasters
+Route op je telefoon en op papier | Route auf dem Handy und auf Papier | Route on your phone and on paper
+Oplader en powerbank | Ladegerät und Powerbank | Charger and power bank
+Oordopjes | Ohrstöpsel | Earplugs
+Slippers voor in de hut | Hüttenschuhe | Slippers for the hut
+Pas van de alpenvereniging | Alpenvereinsausweis | Alpine club card
+Heen: | Hin: | Out:
+Terug: | Zurück: | Back:
+Vertrektijden kennen we nog niet. De knoppen hieronder openen Google Maps. | Abfahrtszeiten kennen wir noch nicht. Die Links unten öffnen Google Maps. | We do not know departure times yet. The links below open Google Maps.
+De looptijden rekenen we vanaf de parkeerplaats. | Die Gehzeiten rechnen wir ab dem Parkplatz. | Walking times are calculated from the car park.
+Voor je groep. De route, de datum en het aantal mensen gaan mee, je vinkjes niet. | Für deine Gruppe. Route, Datum und Personenzahl sind dabei, deine Häkchen nicht. | For your group. The route, date and number of people are included, your ticks are not.
+GPX downloaden | GPX herunterladen | Download GPX
+Voor je horloge of wandelapp. | Für deine Uhr oder Wander-App. | For your watch or hiking app.
+Printen | Drucken | Print
+Elke dag op papier, met telefoonnummers en wat je nog moet regelen. | Jeder Tag auf Papier, mit Telefonnummern und was noch zu erledigen ist. | Every day on paper, with phone numbers and what you still need to arrange.
+Een bestand om te bewaren of op een ander apparaat te openen. | Eine Datei zum Aufbewahren oder zum Öffnen auf einem anderen Gerät. | A file to keep or to open on another device.
+Dag | Tag | Day
+Slapen | Übernachten | Sleeping
+Parkeerplaats → {} | Parkplatz → {} | Car park → {}
+{} → Parkeerplaats | {} → Parkplatz | {} → car park
+☐ nog reserveren | ☐ noch reservieren | ☐ still to book
+In je rugzak | In deinem Rucksack | In your rucksack
+Noodgeval: | Notfall: | Emergency:
+bel 112, dat werkt in alle Alpenlanden. De bergredding is in Oostenrijk ook 140 en in Zwitserland 1414. | Ruf 112 an, das funktioniert in allen Alpenländern. Die Bergrettung erreichst du in Österreich auch unter 140 und in der Schweiz unter 1414. | call 112, which works in all Alpine countries. Mountain rescue is also 140 in Austria and 1414 in Switzerland.
+Huttenkaart Alpen. Looptijden zijn zonder pauzes. Controleer de gegevens bij de hut. | Hüttenkarte Alpen. Gehzeiten sind ohne Pausen. Prüfe die Angaben bei der Hütte. | Alpine Hut Map. Walking times exclude breaks. Check the details with the hut.
 
 // ---- delen, bestanden en GPX ----
 {} werkt nog niet in deze schets. | {} funktioniert in diesem Entwurf noch nicht. | {} does not work in this draft yet.
