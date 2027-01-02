@@ -262,6 +262,9 @@ Per dag bekijken | Tag für Tag ansehen | View day by day
 Lopen | Gehzeit | Walking
 Omhoog | Aufstieg | Ascent
 Omlaag | Abstieg | Descent
+Looptijd | Gehzeit | Time
+Stijgen | Aufstieg | Ascent
+Moeilijkheid | Schwierigkeit | Difficulty
 vanaf de parkeerplaats | ab dem Parkplatz | from the car park
 Van en naar de parkeerplaats | Vom und zum Parkplatz | From and to the car park
 Terug naar de parkeerplaats | Zurück zum Parkplatz | Back to the car park
@@ -355,14 +358,13 @@ Sneller met de lift | Schneller mit dem Lift | Faster by lift
 naar {} | nach {} | to {}
 Klik om de lift te nemen | Klicken, um den Lift zu nehmen | Click to take the lift
 Klik om deze kant op te gaan | Klicken, um hierhin zu gehen | Click to go this way
-Naar {} | Nach {} | To {}
 via {} | über {} | via {}
 met de lift, # sneller | mit dem Lift, # schneller | by lift, # faster
 Uitstappen | Aussteigen | Get off
 Uitstappen: {} | Aussteigen: {} | Get off: {}
 Hier uitstappen: {} | Hier aussteigen: {} | Get off here: {}
 Halte zonder naam | Haltestelle ohne Namen | Stop without a name
-Waar stap je uit? | Wo steigst du aus? | Where do you get off?
+Ergens anders uitstappen? Klik op de kaart op een halte van de lijn. | Woanders aussteigen? Klicke auf der Karte auf eine Haltestelle der Linie. | Get off somewhere else? Click a stop of the line on the map.
 # haltes | # Haltestellen | # stops
 {} van je auto | {} von deinem Auto | {} from your car
 {} van {} | {} von {} | {} from {}
@@ -560,6 +562,63 @@ Start bij | Start bei | Start at
 Volgende hut | Nächste Hütte | Next hut
 Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
+Laatste etappe | Letzte Etappe | Last stage
+Wijzigen | Ändern | Change
+Met de bus terug | Mit dem Bus zurück | Back by bus
+Met de trein terug | Mit dem Zug zurück | Back by train
+{} terug naar je auto. | {} zurück zu deinem Auto. | {} back to your car.
+{} terug naar {}. | {} zurück nach {}. | {} back to {}.
+Bus of trein | Bus oder Zug | Bus or train
+Vertrektijden in de reisplanner ↗ | Abfahrtszeiten im Reiseplaner ↗ | Departure times in the journey planner ↗
+Je auto staat vlakbij de halte. | Dein Auto steht nahe der Haltestelle. | Your car is close to the stop.
+Buslijn zoeken… | Buslinie suchen… | Looking for the bus line…
+Geen lijn gevonden in OpenStreetMap. | Keine Linie in OpenStreetMap gefunden. | No line found in OpenStreetMap.
+In | Ein | On
+Uit | Aus | Off
+{} naar je auto | {} zu deinem Auto | {} to your car
+{} naar {} | {} nach {} | {} to {}
+Andere halte? Klik hem aan op de kaart. | Andere Haltestelle? Klicke sie auf der Karte an. | Another stop? Click it on the map.
+Vanaf {} | Ab {} | From {}
+Je loopt door bij | Du gehst weiter bei | You keep walking at
+Toch slapen in {} | Doch in {} übernachten | Stay at {} after all
+Naar {} | Nach {} | To {}
+Niet slapen, doorlopen | Nicht übernachten, weitergehen | Don't stay, keep walking
+Je slaapt niet in {}, je loopt door | Du übernachtest nicht in {}, du gehst weiter | You don't stay at {}, you keep walking
+Eind van je tocht verplaatst naar de parkeerplaats. | Ende deiner Tour zum Parkplatz verschoben. | End of your tour moved to the car park.
+Begin en eind van je tocht verplaatst naar de parkeerplaats. | Start und Ende deiner Tour zum Parkplatz verschoben. | Start and end of your tour moved to the car park.
+Dit kun je niet ongedaan maken. | Das lässt sich nicht rückgängig machen. | This cannot be undone.
+Verwijderen | Löschen | Delete
+Niet verwijderen | Nicht löschen | Keep it
+Elke dag met hoogteprofiel en liften | Jeder Tag mit Höhenprofil und Liften | Every day with elevation profile and lifts
+Per dag | Tag für Tag | Day by day
+langs {} | vorbei an {} | past {}
+Sneller met de {} naar {}: | Schneller mit: {} nach {}: | Faster by {} to {}:
+in plaats van # | statt # | instead of #
+Hoogteprofiel van dag # | Höhenprofil von Tag # | Elevation profile of day #
+Lopen of met de lift | Zu Fuß oder mit dem Lift | On foot or by lift
+Met de lift | Mit dem Lift | By lift
+Te voet | Zu Fuß | On foot
+Te voet naar {}. | Zu Fuß nach {}. | On foot to {}.
+Bekijk de opties: lopen, bus of trein. | Sieh dir die Möglichkeiten an: zu Fuß, Bus oder Bahn. | See the options: walk, bus or train.
+Zo teruglopen | So zurückgehen | Walk back this way
+Je tocht | Deine Tour | Your tour
+Terug naar je tocht | Zurück zu deiner Tour | Back to your tour
+Lopen naar {} | Zu Fuß nach {} | Walk to {}
+Vanaf {} naar {}. | Von {} nach {}. | From {} to {}.
+Vanaf {}. | Von {}. | From {}.
+Je tocht eindigt al bij je auto. | Deine Tour endet schon bei deinem Auto. | Your tour already ends at your car.
+Je tocht eindigt al bij de start. | Deine Tour endet schon am Start. | Your tour already ends at the start.
+Looproute uitrekenen… | Fußweg wird berechnet… | Working out the walk…
+Lopen gaat niet goed: {} is # km hemelsbreed hiervandaan. | Zu Fuß geht es schlecht: {} ist # km Luftlinie von hier. | Walking doesn't work well: {} is # km from here as the crow flies.
+Vandaag samen # uur. | Heute zusammen # Std. | Today # h in total.
+Let op: {}. | Achtung: {}. | Note: {}.
+Parkeerplaats verplaatst. | Parkplatz verschoben. | Car park moved.
+Begin van je tocht verplaatst naar de parkeerplaats. | Start deiner Tour zum Parkplatz verschoben. | Start of your tour moved to the car park.
+waar zet je de auto neer? | wo stellst du das Auto ab? | where do you leave the car?
+Een andere hut of plek? Klik hem aan op de kaart. | Eine andere Hütte oder ein anderer Ort? Klicke auf der Karte darauf. | Another hut or place? Click it on the map.
+Hoogteprofiel van de laatste etappe | Höhenprofil der letzten Etappe | Elevation profile of the last stage
+↶ Etappe weghalen | ↶ Etappe entfernen | ↶ Remove stage
+je slaapt hier niet, je loopt door | du übernachtest hier nicht, du gehst weiter | you don't stay here, you walk on
 ↶ {} weghalen | ↶ {} entfernen | ↶ Remove {}
 je tocht | deine Tour | your tour
 kan hierna (wijs aan of klik) | als Nächstes möglich (zeigen oder klicken) | possible next (point or click)
@@ -573,7 +632,6 @@ Staat je hut er niet bij? Klik hem aan op de kaart: ik reken over de paden. Ande
 langer dan je langste wandeldag | länger als dein längster Wandertag | longer than your longest walking day
 langer dan je langste wandeldag (#) | länger als dein längster Wandertag (#) | longer than your longest walking day (#)
 {} (terug naar de start) | {} (zurück zum Start) | {} (back to the start)
-Met de lift | Mit dem Lift | Take the lift
 Terug naar je auto | Zurück zu deinem Auto | Back to your car
 Terug naar de start | Zurück zum Start | Back to the start
 vandaag samen # uur | heute insgesamt # Std. | # h in total today
