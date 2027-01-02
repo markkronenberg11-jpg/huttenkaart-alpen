@@ -474,7 +474,12 @@ const tLagen=m=>{const M=m.map;M.addSource('tops',{type:'geojson',data:{type:'Fe
  M.addLayer({id:'tops-hov',type:'circle',source:'tops',minzoom:9,filter:['==',['get','i'],''],paint:{'circle-radius':Z(9,8,14,12),'circle-color':'rgba(91,58,30,.35)'}});
  M.addLayer({id:'tops-sel',type:'circle',source:'tops',filter:['==',['get','i'],''],paint:{'circle-radius':14,'circle-color':'rgba(91,58,30,.15)','circle-stroke-color':'#5b3a1e','circle-stroke-width':2.5}});
  const go=()=>{if(M.getZoom()>=8.5||TOPP)topLaad().then(()=>tData(m))};M.on('moveend',go);go()};
-const tAt=(m,p)=>m.map.getLayer('tops')&&m.map.getZoom()>=9?m.map.queryRenderedFeatures([[p[0]-7,p[1]-7],[p[0]+7,p[1]+7]],{layers:['tops']})[0]:null;
+/* een top aanwijzen kan alleen waar de achtergrondkaart een ▲ tekent: verborgen toppen (te druk bij deze zoom) reageren niet.
+   queryRenderedFeatures geeft van de laag peak alleen symbolen die echt op de kaart staan. */
+const tAt=(m,p)=>{const M=m.map;if(!M.getLayer('tops')||M.getZoom()<9)return null;
+ const B=M.queryRenderedFeatures([[p[0]-9,p[1]-9],[p[0]+9,p[1]+9]],{layers:['peak']});if(!B.length)return null;
+ for(const b of B){const q=M.project(b.geometry.coordinates),t=M.queryRenderedFeatures([[q.x-6,q.y-6],[q.x+6,q.y+6]],{layers:['tops']});
+  if(t.length)return t.sort((x,y)=>{const a=M.project(x.geometry.coordinates),c=M.project(y.geometry.coordinates);return Math.hypot(a.x-q.x,a.y-q.y)-Math.hypot(c.x-q.x,c.y-q.y)})[0]}return null};
 const topTxt=p=>`<b>▲ ${esc(p.n)}</b><br>${nm(p.e)} m · ${p.c?`${p.c} ${p.c==1?'beklimming':'beklimmingen'}`:'geen route bekend'}`;
 const clOk=r=>(r.k&&!r.j||r.T<=S.kf.T)&&(S.kf.gl||!r.gl)&&(S.kf.vf||!r.vf);
 /* lijn van een beklimming zonder het gat; het skistuk in blauwgroen */
@@ -1375,7 +1380,7 @@ function echt(d,H,R,I,E){const HM={},kort=v=>Math.round(v*1e5)/1e5;
   for(const r of d.routes){r.a=naar[r.a]||r.a;r.b=naar[r.b]||r.b;const k=r.a<r.b?r.a+'|'+r.b:r.b+'|'+r.a;if(r.a===r.b||zag.has(k))r.dub=1;else zag.add(k)}
   d.naar=naar}
  d.dots=[]}
-window.__BASE=ROOT;window.__schets={maps,S,naarHalte:(l,q)=>naarHalte(l,q),maakStart:async ll=>{const [id]=await nieuwPt(ll);begin(id)},get HSP(){return HSP},get TS(){return TS},dalKm:(l,a)=>dalKm(l,a),padLeg:(a,b)=>padLeg(a,b),get BR(){return BR},importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
+window.__BASE=ROOT;window.__schets={maps,S,naarHalte:(l,q)=>naarHalte(l,q),maakStart:async ll=>{const [id]=await nieuwPt(ll);begin(id)},get HSP(){return HSP},get TS(){return TS},get HOVT(){return HOVT},get TOPS(){return TOPS},dalKm:(l,a)=>dalKm(l,a),padLeg:(a,b)=>padLeg(a,b),get BR(){return BR},importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
 Promise.all(['data.json','parkeren.json','doen.json',ROOT+'huts.json',ROOT+'routes.json',ROOT+'est.json'].map(u=>fetch(u).then(r=>r.json())).concat(fetch(ROOT+'info.json').then(r=>r.json()).catch(()=>({})))).then(([d,pk,dn,eh,er,ee,ei])=>{echt(d,eh,er,ei,ee);D=d;D.park=pk;D.doen=dn;D.tours.forEach(t=>{t.R=t.L;t.L=heel(t.R)});D.pd=[];for(let i=0;i<d.dots.length;i+=2)D.pd.push([X(d.dots[i+1]),Y(d.dots[i])]);
  D.routes.forEach((r,i)=>{if(r.dub)return;(ADJ[r.a]??=[]).push([i,1]);(ADJ[r.b]??=[]).push([i,0])});for(const [w,k] of Object.entries(D.naar||{}))ADJ[w]=ADJ[k]||[]; // een opgeslagen tocht die bij de weggelaten dubbele hut eindigt, gaat verder vanaf de andere
  for(const [id,o] of Object.entries(S.pts))addPt(id,o);
