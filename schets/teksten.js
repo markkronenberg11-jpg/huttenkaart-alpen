@@ -562,6 +562,10 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
+Met de bus terug | Mit dem Bus zurück | Back by bus
+Met de trein terug | Mit dem Zug zurück | Back by train
+{} terug naar je auto. | {} zurück zu deinem Auto. | {} back to your car.
+{} terug naar {}. | {} zurück nach {}. | {} back to {}.
 Bus of trein | Bus oder Zug | Bus or train
 Vertrektijden in de reisplanner ↗ | Abfahrtszeiten im Reiseplaner ↗ | Departure times in the journey planner ↗
 Je auto staat vlakbij de halte. | Dein Auto steht nahe der Haltestelle. | Your car is close to the stop.
