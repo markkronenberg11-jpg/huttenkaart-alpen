@@ -563,6 +563,13 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
+Bekijk je tocht per dag | Deine Tour Tag für Tag ansehen | See your tour day by day
+Per dag | Tag für Tag | Day by day
+Dag # | Tag # | Day #
+langs {} | vorbei an {} | past {}
+Sneller met de {} naar {}: | Schneller mit: {} nach {}: | Faster by {} to {}:
+in plaats van # | statt # | instead of #
+Hoogteprofiel van dag # | Höhenprofil von Tag # | Elevation profile of day #
 Lopen of met de lift | Zu Fuß oder mit dem Lift | On foot or by lift
 Met de lift | Mit dem Lift | By lift
 Te voet | Zu Fuß | On foot
