@@ -822,10 +822,16 @@ const zetE=(id,l,eind)=>{const h=D.huts[id];if(h?.pt&&!h.e){h.e=S.pts[id].e=Math
 let VQ=Promise.resolve();
 const bezig=f=>{VQ=VQ.then(async()=>{const tm=setTimeout(()=>toast('Route over de paden berekenen…'),250);try{await f()}catch(e){console.error(e);toast(RERR[e.message]||'De route kon niet berekend worden.')}finally{clearTimeout(tm)}save();ppanel();maps.m2?.paint()});return VQ};
 /* begon je tocht bij de parkeerplaats en verplaats je die, dan gaat het begin mee en rekenen we de eerste wandeling opnieuw uit */
-function startNaarPark(oud){const P=S.own,h=D.huts[P.start];if(!oud||!P.park||!h||!isPt(P.start)||kmd(oud,[h.la,h.lo])>.08)return;
- return bezig(async()=>{const [id]=await nieuwPt({lat:P.park[0],lng:P.park[1]},(P.pkn||'').split(',')[0]||'Parkeerplaats');if(id===P.start)return;P.start=id;
-  if(P.plan.length){const x=P.plan[0],r=ref(x),l=await padLeg(id,r.b,!!r.lift?.length);if(isPt(r.b))zetE(r.b,l,true);P.plan[0]=vl(l,x[2])}
-  TS={k:''};toast('Begin van je tocht verplaatst naar de parkeerplaats.')})}
+function startNaarPark(oud){const P=S.own,h=D.huts[P.start];if(!oud||!P.park||!h)return;const oId=pId(oud[0],oud[1]),o0=P.start;
+ return bezig(async()=>{let msg='';
+  if(isPt(P.start)&&kmd(oud,[h.la,h.lo])<=.08){const [id]=await nieuwPt({lat:P.park[0],lng:P.park[1]},(P.pkn||'').split(',')[0]||'Parkeerplaats');
+   if(id!==P.start){P.start=id;msg='Begin van je tocht verplaatst naar de parkeerplaats.';
+    if(P.plan.length){const x=P.plan[0],r=ref(x),l=await padLeg(id,r.b===o0?id:r.b,!!r.lift?.length);if(isPt(r.b)&&r.b!==o0)zetE(r.b,l,true);P.plan[0]=vl(l,x[2])}}}
+  /* eindigt je tocht bij je auto (de oude start of de oude parkeerplaats), dan eindigt hij nu bij de nieuwe */
+  const n=P.plan.length-1,d=terugDoel(P);if(n>0&&d){const x=P.plan[n],r=ref(x);if((r.b===o0||r.b===oId)&&r.b!==d.id){
+   if(d.id!==P.start&&!S.pts[d.id])addPt(d.id,{n:d.n,la:D.huts[d.id].la,lo:D.huts[d.id].lo,e:0});
+   const l=await padLeg(r.a,d.id,!!r.lift?.length);zetE(d.id,l,true);P.plan[n]=vl(l,x[2]);msg=msg?'Begin en eind van je tocht verplaatst naar de parkeerplaats.':'Eind van je tocht verplaatst naar de parkeerplaats.'}}
+  if(msg){TS={k:''};toast(msg)}})}
 async function nieuwPt(ll,naam,ex){const s=await PathRouter.snap([ll.lng,ll.lat]),id=pId(s.la,s.lo);
  if(D.huts[id]?.pt&&ex){Object.assign(D.huts[id],ex,naam?{n:naam}:{});Object.assign(S.pts[id],ex,naam?{n:naam}:{})}
  if(!D.huts[id]){let n=naam;if(!n){try{const q=await PathRouter.place([s.lo,s.la]);n=q?'Punt bij '+q:''}catch(e){}}addPt(id,{n:n||'Eigen punt',la:+s.la.toFixed(5),lo:+s.lo.toFixed(5),e:0,...(ex||{})})}return [id,s.d]}
@@ -1683,7 +1689,7 @@ function echt(d,H,R,I,E){const HM={},kort=v=>Math.round(v*1e5)/1e5;
  d.dots=[]}
 /* na een wissel van taal: alles opnieuw tekenen (getallen, canvas), op dezelfde plek op de pagina */
 TAAL.opnieuw=()=>{if(!D)return;const y=scrollY;pref();page();scrollTo(0,y);zkLijst();Object.values(maps).forEach(m=>{m.paint();m.zv?.()});if($('hd').open)hut($('hd').dataset.i,1)};TAAL.start();
-window.__BASE=ROOT;window.__schets={maps,S,naarHalte:(l,q)=>naarHalte(l,q),maakStart:async ll=>{const [id]=await nieuwPt(ll);begin(id)},get HSP(){return HSP},get TS(){return TS},get HOVT(){return HOVT},get BSP(){return BSP},get LSO(){return LSO},get TOPS(){return TOPS},dalKm:(l,a)=>dalKm(l,a),padLeg:(a,b)=>padLeg(a,b),get BR(){return BR},importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
+window.__BASE=ROOT;window.__schets={maps,S,startNaarPark:o=>startNaarPark(o),naarHalte:(l,q)=>naarHalte(l,q),maakStart:async ll=>{const [id]=await nieuwPt(ll);begin(id)},get HSP(){return HSP},get TS(){return TS},get HOVT(){return HOVT},get BSP(){return BSP},get LSO(){return LSO},get TOPS(){return TOPS},dalKm:(l,a)=>dalKm(l,a),padLeg:(a,b)=>padLeg(a,b),get BR(){return BR},importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
 Promise.all(['data.json','parkeren.json','doen.json',ROOT+'huts.json',ROOT+'routes.json',ROOT+'est.json'].map(u=>fetch(u).then(r=>r.json())).concat(fetch(ROOT+'info.json').then(r=>r.json()).catch(()=>({})))).then(([d,pk,dn,eh,er,ee,ei])=>{echt(d,eh,er,ei,ee);D=d;D.park=pk;D.doen=dn;D.tours.forEach(t=>{t.R=t.L;t.L=heel(t.R)});D.pd=[];for(let i=0;i<d.dots.length;i+=2)D.pd.push([X(d.dots[i+1]),Y(d.dots[i])]);
  D.routes.forEach((r,i)=>{if(r.dub)return;(ADJ[r.a]??=[]).push([i,1]);(ADJ[r.b]??=[]).push([i,0])});for(const [w,k] of Object.entries(D.naar||{}))ADJ[w]=ADJ[k]||[]; // een opgeslagen tocht die bij de weggelaten dubbele hut eindigt, gaat verder vanaf de andere
  for(const [id,o] of Object.entries(S.pts))addPt(id,o);

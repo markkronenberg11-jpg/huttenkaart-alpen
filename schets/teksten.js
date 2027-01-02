@@ -563,6 +563,8 @@ Eerste hut | Erste Hütte | First hut
 De laatste etappe van je tocht weghalen | Die letzte Etappe deiner Tour entfernen | Remove the last stage of your tour
 Laatste etappe | Letzte Etappe | Last stage
 Wijzigen | Ändern | Change
+Eind van je tocht verplaatst naar de parkeerplaats. | Ende deiner Tour zum Parkplatz verschoben. | End of your tour moved to the car park.
+Begin en eind van je tocht verplaatst naar de parkeerplaats. | Start und Ende deiner Tour zum Parkplatz verschoben. | Start and end of your tour moved to the car park.
 Dit kun je niet ongedaan maken. | Das lässt sich nicht rückgängig machen. | This cannot be undone.
 Verwijderen | Löschen | Delete
 Niet verwijderen | Nicht löschen | Keep it
