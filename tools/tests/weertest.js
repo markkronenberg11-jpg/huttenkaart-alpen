@@ -15,7 +15,7 @@ const goed={daily:{time:dagen,weather_code:[0,2,3,71,75,95,61],temperature_2m_ma
   await p.route('https://api.open-meteo.com/**',r=>{urls.push(r.request().url());return modus==='stuk'?r.fulfill({status:429,json:{error:true}}):r.fulfill({json:goed,headers:{'access-control-allow-origin':'*'}})});
   await p.goto(U+'#'+HUT);
   await p.waitForSelector('#weer',{timeout:90000});
-  if(modus==='stuk'){await p.waitForSelector('#weer .btn');ok('melding bij storing',/niet beschikbaar/.test(await p.innerText('#weer')));modus='goed';await p.click('#weer .btn')}
+  if(modus==='stuk'){await p.waitForSelector('#weer .wo');ok('melding bij storing',/niet beschikbaar/.test(await p.innerText('#weer')));modus='goed';await p.click('#weer .wo')}
   await p.waitForSelector('#weer .wd');
   ok(naam+': 7 dagen',await p.locator('.wd button').count()===7);
   ok(naam+': hoogte van de hut mee',urls[0].includes('elevation=2147'));
@@ -32,7 +32,7 @@ const goed={daily:{time:dagen,weather_code:[0,2,3,71,75,95,61],temperature_2m_ma
   ok(naam+': past in de breedte',await p.evaluate(()=>[...document.querySelectorAll('.wd button')].every(x=>x.scrollWidth<=x.clientWidth)&&document.querySelector('aside').scrollWidth<=document.querySelector('aside').clientWidth));
   await p.locator('.wd button').nth(4).click();
   if(OUT){await p.locator('#weer').scrollIntoViewIfNeeded();await p.screenshot({path:`${OUT}/weer-${naam}.png`})}
-  const n=urls.length;await p.click('#close');await p.fill('#q','Franz-Senn-Hütte');await p.press('#q','Enter');await p.waitForSelector('#weer .wd [aria-pressed=true]:first-child');
+  const n=urls.length;await p.click('#close');await p.fill('#q','Franz-Senn-Hütte');await p.press('#q','Enter');await p.waitForSelector('#weer .wd [aria-pressed=true]');ok(naam+': gekozen dag onthouden',await p.locator('.wd button').nth(4).getAttribute('aria-pressed')==='true');
   ok(naam+': tweede keer uit het geheugen',urls.length===n);
   ok(naam+': geen fouten in de pagina',!errs.length);if(errs.length)console.log(errs);
   await p.close();
