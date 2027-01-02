@@ -43,7 +43,7 @@ async function toonWeer(h,el,kop='<h3>Weer op de hut</h3>'){
  if(!WEER[h.i]?.d)el.innerHTML=kop+'<p class="wm" style="min-height:206px">Weerbericht laden…</p>';
  let d;try{d=await haalWeer(h)}catch(e){
   el.innerHTML=kop+'<p class="wm">Het weerbericht is nu niet beschikbaar.</p><button type="button" class="wo">Opnieuw proberen</button>';el.querySelector('.wo').onclick=()=>toonWeer(h,el,kop);return}
- const dag=(t,o)=>new Date(t+'T12:00').toLocaleDateString('nl-NL',o),getal=v=>v<1?'<1':Math.round(v),sn=x=>x.cm>=.5;
+ const dag=(t,o)=>new Date(t+'T12:00').toLocaleDateString(window.TAAL?.loc||'nl-NL',o),getal=v=>v<1?'<1':Math.round(v),sn=x=>x.cm>=.5;
  const nat=x=>sn(x)?getal(x.cm)+' cm':x.mm>=.1?getal(x.mm)+' mm':'droog';
  el.innerHTML=`${kop}<div class="wd">${d.map(x=>`<button type="button" aria-label="${dag(x.t,{weekday:'long',day:'numeric',month:'long'})}: ${x.w[1]}, ${x.min} tot ${x.max} graden">${dag(x.t,{weekday:'short'})} ${+x.t.slice(8)}${WSVG[x.w[0]]}<b>${x.max}°</b><span>${x.min}°</span><span class="nat">${nat(x).replace('<','&lt;')}</span></button>`).join('')}</div>
  <p class="wtxt" aria-live="polite"></p><div class="wb">Verwachting voor ${h.e} m hoogte · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weergegevens van Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>)</div>`;
