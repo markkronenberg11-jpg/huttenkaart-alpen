@@ -17,6 +17,8 @@ zoom # | Zoom # | zoom #
 Zoomniveau | Zoomstufe | Zoom level
 Tochtoverzicht | Tourübersicht | Tour overview
 Taal: {} | Sprache: {} | Language: {}
+Land op de kaart tonen | Land auf der Karte zeigen | Show a country on the map
+{} op de kaart | {} auf der Karte | {} on the map
 Kies een taal | Sprache wählen | Choose a language
 Zoek een hut, top of plaats… | Hütte, Gipfel oder Ort suchen… | Search hut, summit or place…
 Zoek een hut, top, stad of dorp | Hütte, Gipfel, Stadt oder Dorf suchen | Search for a hut, summit, town or village
