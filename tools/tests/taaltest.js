@@ -34,10 +34,14 @@ const NL=/(^|[^\p{L}])(het|een|naar|niet|geen|uur|je|jij|jouw|zijn|wordt|worden|
    await ev(()=>document.getElementById('psav').click());await kijk('opgeslagen');await ev(()=>document.getElementById('plst').click());await kijk('lijst');
    await ev(()=>{const x=document.createElement('button');x.dataset.hut=__k;document.body.append(x);x.click();x.remove()});await p.waitForTimeout(1500);await ev(()=>document.querySelectorAll('#hd details').forEach(d=>d.open=true));await kijk('hut');await foto('hut');await p.keyboard.press('Escape');
    await p.fill('#zk','Innsbruck');await p.waitForTimeout(1500);await kijk('zoeken');await p.keyboard.press('Enter');await kijk('plaats');
-   for(const t of ['rondje-ratikon','eigen']){await ev(t=>{const s=__schets;if(t==='eigen')s.S.tour='eigen-'+s.S.tochten.at(-1).id;else s.S.tour=t;location.hash='kaart'},t);await p.waitForTimeout(100);await ev(()=>{location.hash='tocht'});await p.waitForTimeout(600);
-    for(const c of ['auto','ov']){await ev(c=>{const r=document.querySelector(`[name=car][value=${c}]`);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))},c);await kijk('overzicht '+t+' '+c)}if(t!=='eigen')await foto('overzicht')}
+   await ev(()=>{location.hash='tocht'});await p.waitForSelector('.tkr');await kijk('overzicht lijst');
+   for(const t of ['rondje-ratikon','eigen']){await ev(t=>{location.hash='tocht/'+(t==='eigen'?'eigen-'+__schets.S.tochten.at(-1).id:t)},t);await p.waitForSelector('#oi .dgb');await ev(()=>document.querySelector('[data-dk=open]')?.click());await ev(()=>{if(!document.querySelector('.pakl'))document.querySelector('[data-pak]').click()});
+    for(const c of ['auto','ov']){await ev(c=>{const r=document.querySelector(`[name=car][value=${c}]`);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))},c);await kijk('overzicht '+t+' '+c)}
+    for(const d of ['2030-07-10','2030-10-28',new Date().toISOString().slice(0,10)]){await p.fill('#rd',d);await kijk('overzicht '+t+' '+d)}await ev(()=>document.querySelector('.dgb [data-vk]').click());await kijk('gereserveerd');
+    await ev(()=>dispatchEvent(new Event('beforeprint')));await kijk('print');await ev(()=>dispatchEvent(new Event('afterprint')));if(t!=='eigen')await foto('overzicht')}
+   await ev(()=>{location.hash='tocht'});await p.waitForSelector('.tkr');await kijk('overzicht lijst met datum');await ev(()=>{location.hash='kaart'});await kijk('lijst op de kaart');await ev(()=>{location.hash='tocht'});await p.waitForTimeout(200);
    const zien=await ev(()=>{const r=document.getElementById('tlk').getBoundingClientRect();return r.width>=40&&r.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth});ok(`${wie} ${taal}: vlaggetje past in beeld, pagina niet te breed`,zien);
    ok(`${wie} ${taal}: alles vertaald`,!mist.size,'\n  '+[...mist].join('\n  '));
-   await ev(()=>{__schets.S.tochten=[];const s=JSON.parse(localStorage.schets3);s.tochten=[];s.actief=s.zien=null;localStorage.schets3=JSON.stringify(s)});await p.goto('about:blank')}
+   await ev(()=>{__schets.S.tochten=[];const s=JSON.parse(localStorage.schets3);s.tochten=[];s.reis=__schets.S.reis={};s.actief=s.zien=null;localStorage.schets3=JSON.stringify(s)});await p.goto('about:blank')}
  }
  await b.close();console.log(fout?fout+' fout':'alles goed');process.exit(fout?1:0)})();
