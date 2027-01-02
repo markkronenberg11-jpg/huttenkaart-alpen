@@ -74,11 +74,27 @@ async function graph(x0,x1,y0,y1,mpu,lift,weg){
   if(src==='o'&&t.path)for(const ft of t.path.features){const s=ft.props.s|0,c=ft.props.c;add(ft.lines,ox,oy,(c==='ferrata'?1.6:c==='steps'?1.1:c==='track'?1.05:1)*SACF[s],s,c)}
   if(src==='b'&&t.transportation)for(const ft of t.transportation.features){const c=ft.props.class,tu=ft.props.brunnel==='tunnel';if(!ROADS[c]||c==='track'||(tu&&!weg))continue;add(ft.lines,ox,oy,weg?ROADW[c]*(tu?TUNW:1):ROADS[c],0,tu?'tunnel':'road')}}
  if(!NX.length)throw new Error('geen');
+ knoop(NX,NY,adj,mpu);
  if(lift)lifts(tiles,x0,x1,y0,y1,mpu,NX,NY,adj);
  // connected parts, so that a loose bit of path is not chosen as start or end
  const comp=new Int32Array(NX.length).fill(-1),size=[];
  for(let i=0;i<NX.length;i++){if(comp[i]>=0)continue;const c=size.length,st=[i];comp[i]=c;let L=0;while(st.length){const u=st.pop();for(const e of adj[u]){L+=e[1]/2;if(comp[e[0]]<0){comp[e[0]]=c;st.push(e[0])}}}size.push(L)}
  return {NX,NY,adj,comp,size,mpu}}
+// Losse eindjes vastknopen: een pad dat ophoudt vlak naast een ander pad of een weg (hoogstens KNOOP m) wordt eraan verbonden.
+// De wegen van OpenFreeMap zijn vereenvoudigd, waardoor het punt waar een pad op de weg uitkomt soms uit de weg verdwenen is;
+// ook in OpenStreetMap zelf sluit een pad soms net niet aan. We verbinden het eindje met beide punten van het dichtstbijzijnde stuk.
+const KNOOP=10;
+function knoop(NX,NY,adj,mpu){const tol=KNOOP/mpu,C=64,grid=new Map(),key=(x,y)=>Math.floor(x/C)+','+Math.floor(y/C);
+ for(let u=0;u<NX.length;u++)for(const e of adj[u]){const v=e[0];if(v<u||e[4]==='lift')continue;
+  const x0=Math.floor((Math.min(NX[u],NX[v])-tol)/C),x1=Math.floor((Math.max(NX[u],NX[v])+tol)/C),y0=Math.floor((Math.min(NY[u],NY[v])-tol)/C),y1=Math.floor((Math.max(NY[u],NY[v])+tol)/C);
+  if((x1-x0+1)*(y1-y0+1)>400)continue;for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const k=x+','+y;let L=grid.get(k);if(!L)grid.set(k,L=[]);L.push([u,e])}}
+ const los=[];for(let p=0;p<NX.length;p++)if(adj[p].length===1)los.push(p);
+ for(const p of los){const px=NX[p],py=NY[p],buur=adj[p][0][0];let best=null,bd=tol;
+  for(const [u,e] of grid.get(key(px,py))||[]){const v=e[0];if(u===p||v===p||u===buur&&v===buur)continue;
+   const dx=NX[v]-NX[u],dy=NY[v]-NY[u],L=dx*dx+dy*dy,f=L?Math.max(0,Math.min(1,((px-NX[u])*dx+(py-NY[u])*dy)/L)):0,d=Math.hypot(NX[u]+f*dx-px,NY[u]+f*dy-py);
+   if(d<bd){bd=d;best=[u,e]}}
+  if(!best)continue;const [u,e]=best;
+  for(const q of [u,e[0]]){if(q===buur)continue;const l=Math.hypot(NX[q]-px,NY[q]-py)*mpu;adj[p].push([q,l,e[2],e[3],e[4]]);adj[q].push([p,l,e[2],e[3],e[4]])}}}
 // Liften toevoegen: de stukken van één lift liggen in verschillende tegels; die worden samengevoegd (zelfde soort en naam,
 // een eindpunt van het ene stuk ligt op het andere). De twee verste punten zijn de stations. Elk station wordt met een
 // kort stuk lopen (hoogstens LLINK m) verbonden met het dichtstbijzijnde pad. Ligt een station aan de rand van het

@@ -829,7 +829,7 @@ function busRit(E,doel,P){const k=brKey(E,doel);if(!BR[k]){BR[k]={st:'laden'};
  if(B.st==='ok'&&P){let j=B.rec;if(P.bu){let bd=.15;B.H.forEach((h,i)=>{const d=kmd([h.la,h.lo],P.bu);if(d<bd){bd=d;j=i}})}if(j!==B.ki){B.ki=j;busZet(B)}if(!B.W[j]&&!B.wl){B.wl=1;busLoop([B.H[j].la,B.H[j].lo],doel).then(w=>{B.W[j]=w;busZet(B)}).finally(()=>{B.wl=0;ppanel();maps.m2?.paint()})}}
  return B}
 /* de wandeling van een halte naar je doel (langs de weg mag) */
-async function busLoop(U,doel){try{const x=await PathRouter.route([U[1],U[0]],[doel.lo,doel.la],{weg:1,snapA:250,snapB:400});const f=await PathRouter.profile(x.g,x.km);return {g:x.g.flat(),km:x.km,up:f.up,dn:f.dn,t:dinT(x.km,f.up,f.dn)}}
+async function busLoop(U,doel){try{const x=await PathRouter.route([U[1],U[0]],[doel.lo,doel.la],{weg:1,snapA:250,snapB:400});const f=await PathRouter.profile(x.g,x.km);return {g:x.g.flat(),km:x.km,up:f.up,dn:f.dn,t:dinT(x.km,f.up,f.dn),T:x.T||1}}
  catch(e){const d=kmd(U,[doel.la,doel.lo]);return {g:[U[0],U[1],doel.la,doel.lo],km:d*1.4,up:0,dn:0,t:d*1.4/4,ruw:1}}}
 /* de gekozen halte uitwerken: het stuk lijn tot daar, en de wandeling */
 function busZet(B){const h=B.H[B.ki];B.uit=h;B.g=B.L.slice(B.a,h.i+1).flat();B.rest=B.L.slice(h.i).flat();B.q=B.rq=B.wq=null;B.w=B.W[B.ki]||null;B.lopen=B.w?B.w.km:null}
@@ -984,7 +984,7 @@ function ovTeken(g,m,P,st,Z){HSP=[];BSP=[];const e=st&&pEnd();
  /* de lijn na je halte licht, tot waar je instapt en uitstapt vol; alle haltes als bolletjes om aan te klikken (alleen bij de tocht die je plant) */
  const kies=T===P&&B.H.length>1,kl=OVC[B.soort];if(kies){B.rq=B.rq||pts(B.rest);m.line(g,B.rq,kl,4,.35)}
  B.q=B.q||pts(B.g);m.line(g,B.q,kl,6,.95,'#fff');
- const u=m.px([X(B.uit.lo),Y(B.uit.la)]);if(B.lopen>.05&&B.w){B.wq=B.wq||pts(B.w.g);g.setLineDash([2,6]);m.line(g,B.wq,'#1467c4',3.5,.95,'#fff');g.setLineDash([])}
+ const u=m.px([X(B.uit.lo),Y(B.uit.la)]);if(B.lopen>.05&&B.w){B.wq=B.wq||pts(B.w.g);m.line(g,B.wq,'#14273b',10,1,'#fff');m.line(g,B.wq,TC[B.w.T||1],5)} // lopen naar je auto: zoals de rest van je tocht, in de kleur van de moeilijkheid
  if(kies)B.H.forEach((h,i)=>{if(i===B.ki)return;const q=m.px([X(h.lo),Y(h.la)]),on=i===BUH;BSP.push([q[0],q[1],i]);g.beginPath();g.arc(q[0],q[1],on?7:5,0,7);g.fillStyle=on?kl:'#fff';g.fill();g.lineWidth=on?3:2.5;g.strokeStyle=on?'#fff':kl;g.stroke();
   if(on){const t=taal('Hier uitstappen: {}').replace('{}',h.n||taal('Halte zonder naam'));g.font='700 13px "Rethink Sans",sans-serif';g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(t,q[0]+12,q[1]+5);g.fillStyle='#12321f';g.fillText(t,q[0]+12,q[1]+5)}});
  const c=OVI[B.soort]||(OVI[B.soort]=(()=>{const im=new Image();im.src=ovU(B.soort);im.onload=()=>m.paint();return im})());if(c.complete)g.drawImage(c,u[0]-11,u[1]-11,22,22);
