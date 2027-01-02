@@ -395,8 +395,8 @@ Richtprijs per nacht | Richtpreis pro Nacht | Guide price per night
 Hoogstens | Höchstens | At most
 als lid van een alpenvereniging | als Mitglied eines Alpenvereins | as a member of an alpine club
 zonder lidmaatschap | ohne Mitgliedschaft | without membership
-voor leden van een alpenvereniging | für Mitglieder eines Alpenvereins | for members of an alpine club
-zonder lidmaatschap van een alpenvereniging | ohne Mitgliedschaft in einem Alpenverein | without alpine club membership
+voor leden van een alpenvereniging. | für Mitglieder eines Alpenvereins. | for members of an alpine club.
+zonder lidmaatschap van een alpenvereniging. | ohne Mitgliedschaft in einem Alpenverein. | without alpine club membership.
 Te doen bij de hut | Aktivitäten bei der Hütte | Things to do near the hut
 Gletsjer vlakbij | Gletscher in der Nähe | Glacier nearby
 binnen # km, # hutten | im Umkreis von # km, # Hütten | within # km, # huts

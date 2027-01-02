@@ -1433,9 +1433,9 @@ function richt(h,E){const c=h.c==='CH'?'CHF':'EUR',o=h.op||''; // dezelfde regel
 const tPrijs=(t,c)=>{const m=/^(€|CHF)\s*([\d.,]+)(?:–([\d.,]+))?/.exec(t||'');if(!m)return null;const n=v=>+v.replace(',','.'),a=n(m[2]),b=m[3]?n(m[3]):a;return ['p',m[1]==='CHF'?'CHF':'EUR',a,a,b,b]};
 function echt(d,H,R,I,E){const HM={},kort=v=>Math.round(v*1e5)/1e5;
  for(const h of H){HM[h.i]=h;const f=I[h.i]||{},o=d.huts[h.i]||(d.huts[h.i]={n:h.n,la:kort(h.la),lo:kort(h.lo),e:h.e,c:h.c,r:h.r,p:richt(h,E)});
-  for(const k of ['beds','oh','w','bk','ph','em','op','wr'])if(h[k])o[k]=h[k];
+  for(const k of ['beds','w','bk','ph','em','op','wr'])if(h[k])o[k]=h[k];
   if(h.k==='b'||f.c==='o')o.k='b';if(f.c==='z'||f.c==='g')o.ns=1; // ns: je kunt er niet slapen
-  if('w' in f){if(f.w)o.w=f.w;else delete o.w}if(f.o)o.oh=f.o;if(f.wr)o.wr='yes';
+  if('w' in f){if(f.w)o.w=f.w;else delete o.w}if(f.o)o.oh=f.o;else delete o.oh;if(f.wr)o.wr='yes';
   const p=tPrijs(f.p,h.c);if(p)o.p=p;if(f.b&&!o.pu&&f.p)o.pu=f.b;
   const im=f.img!==undefined?f.img:h.img;if(im!==undefined&&!o.f){o.f=1;o.fu=ROOT+'img/'+encodeURIComponent(h.i)+(im===2?'.webp':'.jpg');o.ic=f.ic||h.ic;o.iu=f.iu||h.iu}}
  const al=new Set(d.routes.map(r=>r.a+'|'+r.b));

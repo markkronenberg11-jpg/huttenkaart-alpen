@@ -554,7 +554,7 @@ function openHut(id,fly){
  <div class="muted" style="margin-top:8px">${esc(h.r)}${SOORT[f.c]?' · '+SOORT[f.c]:h.k==='b'?' · bivak, onbemand':''}</div>
  <h2>${esc(h.n)}</h2>
  <div class="facts"><span><b>${h.e} m</b> hoogte</span>${h.beds?`<span><b>${esc(h.beds)}</b> slaapplaatsen</span>`:''}${h.wr==='yes'?'<span>Winterruimte</span>':''}${h.op?`<span>${esc(h.op)}</span>`:''}</div>
- ${f.o?(f.o==='gesloten'?'<div><b>Nu gesloten</b></div>':`<div>Open: <b>${f.o==='hele jaar'?'het hele jaar':esc(f.o)}</b></div>`):h.oh?`<div class="muted">Open: ${esc(h.oh)}</div>`:'<div class="muted">Openingsmaanden onbekend. Vraag het na bij de hut.</div>'}
+ ${f.o?(f.o==='gesloten'?'<div><b>Nu gesloten</b></div>':`<div>Open: <b>${f.o==='hele jaar'?'het hele jaar':esc(f.o)}</b></div>`):'<div class="muted">Openingsmaanden onbekend. Vraag het na bij de hut.</div>'}
  ${Open.balk(f.o,new Date().getMonth()+1)}${f.o&&f.o!=='gesloten'?`<div class="credit">De maanden kunnen per jaar verschillen, controleer bij de hut.${f.ob?` <a href="${safeUrl(f.ob)}" target="_blank" rel="noopener">Bron van de maanden</a>`:''}</div>`:''}
  ${f.p?`<div>Overnachting: <b>${esc(f.p)}</b></div>`:f.hp?`<div>Halfpension: <b>${esc(f.hp)}</b></div>`:''}
  ${f.t?`<div class="muted">${esc(f.t)}.</div>`:''}
