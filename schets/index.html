@@ -10,6 +10,7 @@
 <script src="../mlcontour.js"></script>
 <script src="../router.js"></script>
 <script src="../weer.js"></script>
+<script src="../zoek.js"></script>
 <script src="stijl.js"></script>
 <link rel="preload" href="fonts/rethink-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -728,7 +729,7 @@ function npop(){const el=$('npop');if(!el)return;const P=S.own,e=P.start&&pEnd()
   ${weerVak(selH)}
   <div class="acts">${b?`<button class="b p" data-toch="${esc(selH)}">Toch toevoegen</button>`:''}<button class="b" data-pad="${esc(selH)}">Over de paden</button><button class="b" data-start="${esc(selH)}">Nieuwe tocht hier</button><button class="b" data-hut="${esc(selH)}">Gegevens</button></div>`;
  el.hidden=false}
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(selH||selP||selT)&&!$('hd').open){spWeg();selH=selP=null;topWeg();ppanel();maps.m2?.paint()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(selH||selP||selT)&&!$('hd').open){Zoek.speldWeg();selH=selP=null;topWeg();ppanel();maps.m2?.paint()}});
 /* ---- vrije routes, liften en het dal (zoals op de echte kaart, met ../router.js) ----
    Een punt (@lat,lon) is een plek op de kaart, een station van een lift of een dorp in het dal. Punten staan in S.pts en in
    D.huts, maar niet-opsombaar, zodat de lijsten van hutten ze niet zien. Bij een punt slaap je niet: je loopt door.
@@ -991,7 +992,7 @@ function hutAt(m,p,cH=new Set(cands().map(c=>c.b))){let b=null,d=22;
 /* hover: de hut onder de muis wordt donkerder en krijgt zijn naam, een top krijgt een donkere kring (laag tops-hov) */
 let HOVH=null,HOVT=null;
 function zetHov(m,h,t){if(h!==HOVH){HOVH=h;m.paint()}if(t!==HOVT){HOVT=t;m.map.getLayer('tops-hov')&&m.map.setFilter('tops-hov',['==',['get','i'],t||''])}}
-function clickMap(p,m){spWeg();
+function clickMap(p,m){Zoek.speldWeg();
  if(HSP.length&&S.own.start){const h=HSP.find(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<16);if(h){kiesHalte(h[2]);return}}
  if(AM){const k=hitAct(p,m);if(k)pick(k);return}
  if(pMode&&S.own.start&&m.v.s>near){const pa=pAt(m,p);S.own.park=pa?[+pkLL(pa).lat.toFixed(5),+pkLL(pa).lng.toFixed(5)]:unpx(m,p);if(pa)S.own.pkn=(pa.properties.n||'Parkeerplaats')+', '+pkInfo(pa.properties);else delete S.own.pkn;pMode=false;m.c.style.cursor='';save();ppanel();m.paint();toast('Parkeerplaats aangegeven.');return}
@@ -1259,8 +1260,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.xa!==undefined)startAct(+d.xa);else if(d.pick!==undefined)pick(d.pick);else if(b.id==='axb'){AM=null;hovA=null;ppanel();fitT()}
  else if(d.xdel){const [n,j]=d.xdel.split('|').map(Number),l=S.own.x?.[n];if(l){l.splice(j,1);if(!l.length)delete S.own.x[n]}save();ppanel();m2p()}else if(d.start)begin(d.start);
  else if(b.id==='fo'){S.fo=!S.fo;if(S.fo&&smal())S.po=false;save();fpanel();ppanel();$('fo').focus()}else if(b.id==='po'){S.po=!S.po;if(S.po&&smal())S.fo=false;save();ppanel();fpanel();$('po')?.focus()}else if(b.id==='fx'){S.kf={...KF0,grijs:S.kf.grijs,pkt:S.kf.pkt,biv:S.kf.biv,rt:S.kf.rt};save();calc();fpanel();ppanel();maps.m2.paint()}
- else if(b.id==='psx'){spWeg();selH=selP=null;topWeg();ppanel();maps.m2.paint()}
-  else if(b.id==='pvan'){spWeg();const q=selP;selP=null;if(q)bezig(async()=>{const [id]=await nieuwPt({lat:q.la,lng:q.lo},q.ov?q.ov.n:q.pk?(q.pk.n||'Parkeerplaats'):q.pl?q.pl.n:undefined,q.ov?{ov:q.ov.k}:undefined);begin(id);
+ else if(b.id==='psx'){Zoek.speldWeg();selH=selP=null;topWeg();ppanel();maps.m2.paint()}
+  else if(b.id==='pvan'){Zoek.speldWeg();const q=selP;selP=null;if(q)bezig(async()=>{const [id]=await nieuwPt({lat:q.la,lng:q.lo},q.ov?q.ov.n:q.pk?(q.pk.n||'Parkeerplaats'):q.pl?q.pl.n:undefined,q.ov?{ov:q.ov.k}:undefined);begin(id);
    if(q.pk){S.own.park=[+q.la.toFixed(5),+q.lo.toFixed(5)];S.own.pkn=(q.pk.n||'Parkeerplaats')+', '+pkInfo(q.pk);save();ppanel()}})} // begin je bij een P, dan is dat ook de parkeerplaats van de tocht
   else if(d.pad)naarHut(d.pad);else if(b.id==='pdal'){HS=null;dal()}else if(d.lsug!==undefined)metLift(+d.lsug);else if(d.terug)naarStart();
  else if(d.act){pMode=false;AM=null;xAdd=null;selH=null;dOpen=false;const T=S.tochten.find(T=>T.id===d.act);if(T&&!T.ok)bewerk(d.act);else{S.actief=null;S.zien=d.act}save();ppanel();fitT()}else if(b.id==='plst'){pMode=false;AM=null;xAdd=null;S.actief=null;S.zien=null;selH=null;save();ppanel();maps.m2.paint()}
@@ -1358,55 +1359,18 @@ function bewaar(t){if(t.eigen){toast('Deze tocht staat al bij Mijn tochten.');re
 function leesLink(){const h=location.hash.slice(1);if(h.startsWith('deel=')){const q=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search+'#kaart');page();leesCode(q.get('deel')||'',q.get('n')||'',(q.get('d')||'').split(',').filter(Boolean).map(Number));return true}
  if(h.startsWith('voorbeeld=')){const id=decodeURIComponent(h.slice(10));history.replaceState(null,'',location.pathname+location.search+'#tocht');if(get(id))S.tour=id;page();return true}return false}
 addEventListener('hashchange',()=>{if(D&&leesLink())return;page()});
-/* ---- zoeken naar een hut, top of plaats: naar de plek vliegen en hem kiezen ----
-   Eigen keuzelijst in plaats van een datalist: hoofdletters, accenten en kleine tikfouten maken niet uit (Rimpfishhorn vindt de Rimpfischhorn). */
-const zkN=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
-/* kleinste aantal tikfouten tussen q en een stuk van naam n (zoekt q als deel van n) */
-function zkAf(q,n){const m=q.length;let v=new Array(m+1);for(let j=0;j<=m;j++)v[j]=j;let best=m;
- for(let i=1;i<=n.length;i++){const w=[0];for(let j=1;j<=m;j++)w[j]=Math.min(v[j]+1,w[j-1]+1,v[j-1]+(q[j-1]===n[i-1]?0:1));best=Math.min(best,w[m]);v=w}return best}
-/* steden, dorpen, stadsdelen en gehuchten (places.json, tools/pipeline/places.py); pas geladen als je het zoekveld gebruikt */
-let PLA=null,PLP=null;const PLS=['stad','dorp','stadsdeel','gehucht'],PLZ=[12,13.5,14,14.5],SINT=/\b(?:sankt|saint|sint)\b/g;
-function plLaad(){if(!PLP)PLP=fetch(ROOT+'places.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
-  PLA=j.p.map(p=>{const Z=[p[0],...(p[5]?p[5].split('|'):[])].map(zkN);return {k:'p',n:p[0],la:p[1],lo:p[2],s:p[3],l:PLS[p[3]]+' · '+j.r[p[4]],z:Z[0],Z}});
-  zkLijst();if($('zk').value)zkZoek()}).catch(e=>{PLP=null;console.warn('plaatsen',e)});return PLP}
-/* de speld bij een gezochte plaats; hij gaat weg bij de volgende klik op de kaart */
-let SP=null;function spWeg(){SP?.remove();SP=null}
-function speld(m,o){spWeg();const d=document.createElement('div');d.className='speld';d.innerHTML=`<b>${esc(o.n)}</b><svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 1C6.4 1 1 6.3 1 12.8 1 21.500 13 33 13 33s12-11.5 12-20.200C25 6.3 19.600 1 13 1z" fill="#c8321f" stroke="#fff" stroke-width="2"/><circle cx="13" cy="12.5" r="4.5" fill="#fff"/></svg>`;
- SP=new maplibregl.Marker({element:d,anchor:'bottom'}).setLngLat([o.lo,o.la]).addTo(m.map)}
-let ZK=null,ZR=[],ZI=0;function zkLijst(){if(!D||ZK&&(ZK.t||!TOPS)&&(ZK.p||!PLA))return;const L=[];
- for(const [i,h] of Object.entries(D.huts))L.push({k:'h',i,n:h.n,l:'hut · '+h.r,z:zkN(h.n)});if(TOPS)for(const p of Object.values(TOPS))L.push({k:'t',i:p.i,n:p.n,l:'top · '+nm(p.e)+' m',e:p.e,z:zkN(p.n)});if(PLA)L.push(...PLA);
- ZK={L,t:!!TOPS,p:!!PLA};if(!TOPS)topLaad().then(()=>{zkLijst();if($('zk').value)zkZoek()})}
-function zkZoek(){const q=zkN($('zk').value),el=$('zkr');if(!q||!ZK){el.hidden=true;ZR=[];return}
- const fout=q.length<4?0:q.length<8?1:2,qs=q.replace(SINT,'st'),R=[];
- const goed=(q,z)=>z===q?0:z.startsWith(q)||z.includes(' '+q)?1:z.includes(q)?3:9;
- const tik=(q,z)=>{if(!fout||z.length<q.length-fout||z.length>q.length*2+12)return 99;const d=zkAf(q,z);return d>fout?99:3+d};
- for(const o of ZK.L){let sc=9;
-  if(o.k==='p'){for(const z of o.Z){const g=goed(q,z);if(g<2||z===o.z)sc=Math.min(sc,g); // midden in een andere naam telt niet (Insbruck is niet Martinsbruck)
-    if(sc&&(qs!==q||z.startsWith('s')||z.includes(' s')))sc=Math.min(sc,goed(qs,z.replace(SINT,'st')))}
-   if(!sc&&o.s===3)sc=.6;else if(sc===1&&!o.s&&(o.z+' ').startsWith(q+' '))sc=.5} // Chamonix-Mont-Blanc gaat voor het gehucht Chamonix
-  else{sc=goed(q,o.z);if(sc===9)sc=tik(q,o.z)}
-  if(sc<9)R.push([sc,o])}
- if(PLA&&fout&&R.filter(x=>x[0]<3).length<3)for(const o of PLA){const sc=Math.min(...o.Z.map((z,k)=>k&&Math.abs(z.length-q.length)>fout?99:tik(q,z)));if(sc<9&&goed(q,o.z)===9)R.push([sc,o])}
- /* bij gelijke stand: stad, hut, dorp, top, stadsdeel, gehucht */
- const rang=o=>o.k==='h'?1:o.k==='t'?3:[0,2,4,5][o.s];
- R.sort((a,b)=>a[0]-b[0]||rang(a[1])-rang(b[1])||(b[1].e||0)-(a[1].e||0)||(a[1].k==='p'?0:a[1].n.localeCompare(b[1].n)));
- /* hoogstens 4 van de 8 zijn plaatsen zolang er genoeg hutten en toppen gevonden zijn, en andersom */
- {const V=R.map(x=>x[1]),P=V.filter(o=>o.k==='p'),A=V.filter(o=>o.k!=='p'),np=Math.min(P.length,Math.max(4,8-A.length)),in8=new Set([...P.slice(0,np),...A.slice(0,8-np)]);ZR=V.filter(o=>in8.has(o))}ZI=0;
- el.innerHTML=ZR.length?ZR.map((o,k)=>`<li role="option" id="zko${k}" data-zk="${k}" aria-selected="${k===0}">${o.k==='t'?'▲ ':''}<b>${esc(o.n)}</b><small>${esc(o.l)}</small></li>`).join(''):`<li class="geen">${ZK.t&&(ZK.p||!PLP)?'Geen hut, top of plaats gevonden.':'Even laden…'}</li>`;
- el.hidden=false;$('zk').setAttribute('aria-expanded','true')}
-function zkKies(o){const m=maps.m2;$('zk').value='';$('zkr').hidden=true;$('zk').setAttribute('aria-expanded','false');$('zk').blur();if(!o||!m)return;spWeg();
- if(o.k==='p'){topWeg();selH=null;m.want=null;speld(m,o);
+/* ---- zoeken naar een hut, top of plaats (../zoek.js, ook van de echte kaart): naar de plek vliegen en hem kiezen ---- */
+function zkItems(){if(!D)return null;const L=Object.entries(D.huts).map(([i,h])=>({k:'h',i,n:h.n,l:'hut · '+h.r}));
+ if(TOPS)for(const p of Object.values(TOPS))L.push({k:'t',i:p.i,n:p.n,l:'top · '+nm(p.e)+' m',e:p.e});return {L,t:!!TOPS}}
+function zkKies(o){const m=maps.m2;if(!m)return;
+ if(o.k==='p'){topWeg();selH=null;m.want=null;Zoek.speld(m.map,o);
   if(S.own.start)toast('Klik op de kaart om hierheen te lopen.');else{selP={la:o.la,lo:o.lo,pl:{n:o.n,l:o.l}};S.po=true;if(smal()&&S.fo){S.fo=false;fpanel()}}
   save();ppanel();const [l,r,t,b]=padK(),W=m.el.clientWidth,H=m.el.clientHeight; // pas na ppanel(): het paneel telt mee
-  m.map.easeTo({center:[o.lo,o.la],zoom:PLZ[o.s],offset:l+r<W&&t+b<H?[(l-r)/2,(t-b)/2]:[0,0],duration:0});m.paint();return}
+  m.map.easeTo({center:[o.lo,o.la],zoom:Zoek.ZOOM[o.s],offset:l+r<W&&t+b<H?[(l-r)/2,(t-b)/2]:[0,0],duration:0});m.paint();return}
  if(o.k==='h'){const h=D.huts[o.i];topWeg();selP=null;if(!zie(o.i))toast('Deze hut past niet bij je filters, dus hij staat niet op de kaart.');m.map.jumpTo({center:[h.lo,h.la],zoom:13});if(!S.own.start){selH=o.i;S.po=true}save();ppanel();m.paint()}
  else{const p=TOPS[o.i];m.map.jumpTo({center:[p.lo,p.la],zoom:13});if(S.own.start){m.map.setFilter('tops-sel',['==',['get','i'],o.i]);toast('Klik op de top om hem aan je tocht toe te voegen.')}else kiesTop(o.i)}}
-$('zk').addEventListener('focus',plLaad);$('zk').addEventListener('input',()=>{plLaad();zkZoek()});
-$('zk').addEventListener('keydown',e=>{const el=$('zkr');if(e.key==='Escape'){el.hidden=true;return}if(!ZR.length)return;
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ZI=(ZI+(e.key==='ArrowDown'?1:ZR.length-1))%ZR.length;el.querySelectorAll('li').forEach((li,k)=>li.setAttribute('aria-selected',k===ZI));$('zk').setAttribute('aria-activedescendant','zko'+ZI)}
- else if(e.key==='Enter'){e.preventDefault();zkKies(ZR[ZI])}});
-$('zkr').addEventListener('mousedown',e=>{const li=e.target.closest('[data-zk]');if(li){e.preventDefault();zkKies(ZR[+li.dataset.zk])}});
-$('zk').addEventListener('blur',()=>setTimeout(()=>{$('zkr').hidden=true},150));
+const ZK=Zoek.veld({q:$('zk'),lijst:$('zkr'),root:ROOT,items:zkItems,kies:zkKies});
+function zkLijst(){if(!D)return;ZK.vers();if(!TOPS)topLaad().then(()=>ZK.vers())}
 const box=(t,n,v,l,on,st='')=>`<label${st}><input type="${t}" name="${n}" value="${v}" ${on?'checked':''}><span>${l}</span></label>`;
 $('fc').innerHTML=Object.entries(CN).filter(([k])=>/AT|CH|IT|FR/.test(k)).map(([k,v])=>box('checkbox','c',k,v,S.c.includes(k))).join(''); // alleen landen met voorgestelde tochten
 $('tg').innerHTML=[2,3,4,5,6].map(T=>`<label><input type="radio" name="t" value="${T}" aria-label="Tot en met T${T}, ${TN[T].toLowerCase()}" ${S.T===T?'checked':''}>${pic(T)}<b>T${T}</b>${TN[T]}</label>`).join('');
