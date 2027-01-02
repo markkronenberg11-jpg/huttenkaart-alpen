@@ -36,6 +36,8 @@ header{color:#fff;background:var(--night);display:flex;align-items:center;gap:6p
 .sky header{position:absolute;left:0;right:0;top:0;background:none}
 .logo{font-weight:800;font-size:19px;letter-spacing:-.02em;display:flex;gap:10px;align-items:center;white-space:nowrap}
 .logo i{width:24px;height:18px;background:linear-gradient(#d3281e 33%,#fff 33% 67%,#d3281e 67%);border-radius:3px}
+/* vlaggen van de Alpenlanden: klik en de kaart laat dat land zien. Op een telefoon alleen bij de kaart, als eigen rij. */
+.kop{display:grid;gap:1px}.lnd{display:flex;margin-left:-4px}.lnd button{width:28px;height:26px;border:0;padding:0;background:none;border-radius:7px;display:grid;place-items:center}.lnd button:hover{background:#ffffff33}.lnd svg{width:21px;height:14px;border-radius:2.5px;display:block;box-shadow:0 0 0 1px #fff9}@media(min-width:701px){.kop{flex:none}.kop .logo i{display:none}}
 nav{display:flex;gap:4px}
 nav a{color:#fff;text-decoration:none;font-weight:600;padding:9px 15px;border-radius:99px;margin:14px 0}
 nav a:hover{background:#ffffff22}nav a[aria-current]{background:#fff;color:var(--night)}
@@ -45,6 +47,8 @@ header small{margin-left:auto;font-size:14px}
 #tlm{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:#fff;color:#14273b;border-radius:16px;box-shadow:0 6px 24px #14273b55;padding:6px;display:grid;gap:2px;width:max-content}#tlm[hidden]{display:none}#tlm button{display:flex;gap:12px;align-items:center;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:10px;background:none;font-weight:600;text-align:left}#tlm svg{flex:none;box-shadow:0 0 0 1px #14273b33}#tlm button:hover{background:#f4f2ee}#tlm button[aria-pressed=true]{background:#e9e5dc}
 .zkw{margin-left:auto;position:relative}.zkw[hidden]{display:none}#zk{width:min(300px,32vw);min-height:40px;border-radius:99px;border:0;padding:0 16px;font:inherit;font-size:15px;background:#fff;color:#14273b}.zkw:not([hidden])+small{margin-left:0}
 .zkr{position:absolute;right:0;top:calc(100% + 6px);width:max(100%,320px);margin:0;padding:6px;list-style:none;background:#fff;color:#14273b;border-radius:16px;box-shadow:0 6px 24px #14273b55;z-index:30;display:grid;gap:2px}.zkr[hidden]{display:none}.zkr li{padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.zkr li[aria-selected=true],.zkr li:hover{background:var(--soft)}.zkr small{color:var(--mute);font-size:13px;margin-left:auto}.speld{display:grid;justify-items:center;gap:2px;pointer-events:none;z-index:3}.speld b{background:#fff;color:#14273b;border-radius:8px;padding:2px 8px;font-size:14px;box-shadow:0 2px 8px #14273b55;white-space:nowrap}.zkr .geen{color:var(--mute);cursor:default}
+/* tablet: kop smaller, zoekbalk onder de tabbladen */
+@media(min-width:701px) and (max-width:1100px){header{column-gap:14px}nav{flex:none;gap:0}nav a{padding:9px 11px}.zkw{flex:0 1 300px}#zk{width:100%}header small{font-size:12px;line-height:1.25;width:86px;flex:none;text-align:right}.tlw{flex:none}}@media(min-width:701px) and (max-width:999px){header{flex-wrap:wrap;column-gap:8px}nav a{padding:9px 8px}header small{margin-left:auto!important}.zkw{order:5;flex:1 0 100%;margin:0 0 10px}.zkr{width:100%}}
 main{flex:1;min-height:0}
 .b{min-height:46px;padding:8px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s}
 .b:hover{border-color:var(--ink)}
@@ -244,6 +248,7 @@ ol .pf{height:118px}
 }
 @media(max-width:700px){
  header{flex-wrap:wrap;padding-top:12px;gap:0 14px}header small{font-size:12px;line-height:1.25;max-width:86px;text-align:right}.zkw:not([hidden])+small{margin-left:auto}.tlw{margin:-8px -8px -8px -6px}
+ .kop{display:contents}.sky .lnd{display:none}body:not(.sky) .logo i{display:none}.lnd{order:5;width:100%;margin:-4px 0 6px;justify-content:space-between}.lnd button{width:44px;height:40px}.lnd svg{width:30px;height:20px}
  nav{width:100%;order:3;gap:0;justify-content:space-between}.zkw{order:4;width:100%;margin:0 0 10px}#zk{width:100%}.zkr{width:100%}nav a{padding:8px 12px;margin:8px 0 10px;font-size:15px}
  #v .hero{height:470px;padding-top:116px;background-position:center 122px;background-size:1050px auto}#v .hero p{font-size:17px}
  form{padding:22px 18px;margin-top:-140px;grid-template-columns:minmax(0,1fr);gap:24px}form>*,form>.w5,form>.w7{grid-column:auto}
@@ -297,7 +302,7 @@ ol .pf{height:118px}
 </style>
 </head>
 <body class="sky">
-<header><span class="logo"><i></i>Huttenkaart Alpen</span>
+<header><div class="kop"><span class="logo"><i></i>Huttenkaart Alpen</span><div class="lnd" id="lnd" role="group" aria-label="Land op de kaart tonen"></div></div>
 <nav aria-label="Pagina's"><a href="#voorkeuren">Tocht vinden</a><a href="#kaart">Kaart</a><a href="#tocht">Tochtoverzicht</a></nav>
 <div class="zkw" hidden><input id="zk" type="search" placeholder="Zoek een hut, top of plaats…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="zkr" aria-label="Zoek een hut, top, stad of dorp"><ul id="zkr" class="zkr" role="listbox" aria-label="Gevonden hutten, toppen en plaatsen" hidden></ul></div><small>Schets, geen echte site</small><div class="tlw"><button type="button" id="tlk" aria-expanded="false" aria-controls="tlm"></button><div id="tlm" role="group" aria-label="Kies een taal" hidden></div></div></header>
 <main>
@@ -656,6 +661,16 @@ const part=(t,a,n)=>{const id=t.id+'--'+a+'-'+n;if(!DL.has(id)){const R=t.R.slic
 const best=t=>{let b=judge(t);if(!t.cl||t.L.length<=S.d1)return b;for(let k=t.R.length-1;k>=1;k--)for(let a=0;a+k<=t.R.length;a++){const p=part(t,a,k);if(p.L.length>S.d1||p.L.length<S.d0)continue;const j=judge(p);if(j.st>b.st||j.st===b.st&&j.st&&j.q>b.q)b=j}return b};
 const rank=()=>{J=D.tours.map(best).sort((a,b)=>b.q-a.q);JM=Object.fromEntries(J.map(j=>[j.t.id,j]))};
 const all=[5.4,43.9,15.9,48];
+/* de Alpenlanden: vlag (30×20) en kaartvak. Oostenrijk, Zwitserland, Slovenië en Liechtenstein tot aan de landsgrens; van Frankrijk, Italië en Duitsland het deel in de Alpen, want daar liggen de hutten. */
+const LAND={AT:[[9.53,46.37,17.16,49.02],'<path fill="#d3281e" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.67H0z"/>'],
+ CH:[[5.96,45.82,10.49,47.81],'<path fill="#da291c" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M15 4v12M9 10h12"/>'],
+ IT:[[6.6,43.8,13.95,47.1],'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#008c45" d="M0 0h10v20H0z"/><path fill="#cd212a" d="M20 0h10v20H20z"/>'],
+ FR:[[5.3,43.6,7.75,46.45],'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#00267f" d="M0 0h10v20H0z"/><path fill="#e1000f" d="M20 0h10v20H20z"/>'],
+ DE:[[9.9,47.25,13.1,47.85],'<path d="M0 0h30v20H0z"/><path fill="#d00" d="M0 6.67h30V20H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/>'],
+ SI:[[13.37,45.42,16.61,46.88],'<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#005da4" d="M0 6.67h30V20H0z"/><path fill="#ed1c24" d="M0 13.33h30V20H0z"/><path fill="#005da4" stroke="#ed1c24" stroke-width=".7" d="M5.5 3.2h6v5q0 2.800-3 4-3-1.200-3-4z"/><path fill="#fff" d="m6.100 9 1.300-2 .6.800.5-1.800.5 1.800.6-.8 1.300 2q-.8 1.700-2.400 2.400Q6.900 10.700 6.100 9z"/>'],
+ LI:[[9.47,47.04,9.64,47.28],'<path fill="#002780" d="M0 0h30v20H0z"/><path fill="#cf0921" d="M0 10h30v10H0z"/><path fill="#ffd83d" d="M4 8q0-3.500 2.300-3.500Q7.200 3 8 3q.8 0 1.700 1.500Q12 4.500 12 8z"/>']};
+let landNa=null;const naarLand=c=>{if(!D)return;if($('k').hidden){landNa=c;location.hash='kaart'}else maps.m2?.fit(LAND[c][0],padK)};
+$('lnd').innerHTML=Object.keys(LAND).map(c=>`<button type="button" data-land="${c}" title="${CN[c]} op de kaart" aria-label="${CN[c]} op de kaart"><svg viewBox="0 0 30 20" aria-hidden="true">${LAND[c][1]}</svg></button>`).join('');
 const bounds=G=>{let a=[180,90,-180,-90];for(const g of G)for(let i=0;i<g.length;i+=2){a=[Math.min(a[0],g[i+1]),Math.min(a[1],g[i]),Math.max(a[2],g[i+1]),Math.max(a[3],g[i])]}return a};
 
 /* ---- 1 voorkeuren ---- */
@@ -1479,11 +1494,11 @@ addEventListener('afterprint',()=>{document.body.classList.remove('pr');$('prt')
 /* ---- navigatie en knoppen ---- */
 function page(){const h=location.hash.slice(1),p=h==='kaart'?'k':/^tocht(\/|$)/.test(h)?'o':'v';for(const i of 'vko')$(i).hidden=i!==p;$('zk').parentNode.hidden=p!=='k';if(p==='k')zkLijst();document.body.classList.toggle('sky',p!=='k');
  document.querySelectorAll('nav a').forEach((a,i)=>i==='vko'.indexOf(p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(h!=='list')scrollTo(0,0);if(p==='k'){calc();fpanel();ppanel();if(!maps.m2){maps.m2=sleepIn(new Kaart($('m2'),drawMap,clickMap,true,true));const t=own(),h=D.huts[S.own.start];maps.m2.fit(t?bounds(t.L.map(x=>x.g)):h?[h.lo-.22,h.la-.14,h.lo+.22,h.la+.14]:all,padK)}else maps.m2.paint()}if(p==='o'){let id='';try{id=decodeURIComponent(h.slice(6))}catch(e){}const T=id&&get(id);if(T&&(!T.eigen||S.tochten.find(x=>'eigen-'+x.id===id)?.ok)){S.tour=id;over()}else{OT=null;lijst()}}}
+ if(h!=='list')scrollTo(0,0);if(p==='k'){calc();fpanel();ppanel();if(!maps.m2){maps.m2=sleepIn(new Kaart($('m2'),drawMap,clickMap,true,true));const t=own(),h=D.huts[S.own.start];maps.m2.fit(t?bounds(t.L.map(x=>x.g)):h?[h.lo-.22,h.la-.14,h.lo+.22,h.la+.14]:all,padK)}else maps.m2.paint();if(landNa){const c=landNa;landNa=null;naarLand(c)}}if(p==='o'){let id='';try{id=decodeURIComponent(h.slice(6))}catch(e){}const T=id&&get(id);if(T&&(!T.eigen||S.tochten.find(x=>'eigen-'+x.id===id)?.ok)){S.tour=id;over()}else{OT=null;lijst()}}}
 const open=id=>{S.tour=id;save();const h='#tocht/'+encodeURIComponent(id);if(location.hash===h)page();else location.hash=h};
 let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,3500)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.o)open(d.o);else if(d.hut)hut(d.hut);else if(b.id==='hx')$('hd').close();
+ if(d.o)open(d.o);else if(d.land)naarLand(d.land);else if(d.hut)hut(d.hut);else if(b.id==='hx')$('hd').close();
  else if(d.x)toast(d.x+' werkt nog niet in deze schets.');
  else if(d.tx){const t=get(S.tour);if(t)({bewaar,deel,gpx,pin,los,print:()=>print()})[d.tx](t)}
  else if(d.add)voeg(cands().find(c=>c.b===d.add));
@@ -1658,7 +1673,7 @@ function echt(d,H,R,I,E){const HM={},kort=v=>Math.round(v*1e5)/1e5;
  d.dots=[]}
 /* na een wissel van taal: alles opnieuw tekenen (getallen, canvas), op dezelfde plek op de pagina */
 TAAL.opnieuw=()=>{if(!D)return;const y=scrollY;pref();page();scrollTo(0,y);zkLijst();Object.values(maps).forEach(m=>{m.paint();m.zv?.()});if($('hd').open)hut($('hd').dataset.i,1)};TAAL.start();
-window.__BASE=ROOT;window.__schets={maps,S,naarHalte:(l,q)=>naarHalte(l,q),maakStart:async ll=>{const [id]=await nieuwPt(ll);begin(id)},get HSP(){return HSP},get TS(){return TS},get HOVT(){return HOVT},get BSP(){return BSP},get LSO(){return LSO},get TOPS(){return TOPS},dalKm:(l,a)=>dalKm(l,a),padLeg:(a,b)=>padLeg(a,b),get BR(){return BR},importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
+window.__BASE=ROOT;window.__schets={LAND,padK,maps,S,naarHalte:(l,q)=>naarHalte(l,q),maakStart:async ll=>{const [id]=await nieuwPt(ll);begin(id)},get HSP(){return HSP},get TS(){return TS},get HOVT(){return HOVT},get BSP(){return BSP},get LSO(){return LSO},get TOPS(){return TOPS},dalKm:(l,a)=>dalKm(l,a),padLeg:(a,b)=>padLeg(a,b),get BR(){return BR},importeer:t=>importeer(t),expTocht:T=>expTocht(T),viaIn:(k,ll)=>viaIn(k,ll),naarPunt:ll=>naarPunt(ll),tourLift:ll=>tourLift(ll),dal:()=>dal(),get D(){return D},startAct:n=>startAct(n),pick:k=>pick(k),begin:i=>begin(i),cands:()=>cands(),voeg:c=>voeg(c),own:P=>own(P),over:()=>over()}; // voor testen in de console
 Promise.all(['data.json','parkeren.json','doen.json',ROOT+'huts.json',ROOT+'routes.json',ROOT+'est.json'].map(u=>fetch(u).then(r=>r.json())).concat(fetch(ROOT+'info.json').then(r=>r.json()).catch(()=>({})),fetch('bergen.json').then(r=>r.json()).catch(()=>[]))).then(([d,pk,dn,eh,er,ee,ei,bg])=>{d.berg=bg;echt(d,eh,er,ei,ee);D=d;D.park=pk;D.doen=dn;D.tours.forEach(t=>{t.R=t.L;t.L=heel(t.R)});D.pd=[];for(let i=0;i<d.dots.length;i+=2)D.pd.push([X(d.dots[i+1]),Y(d.dots[i])]);
  D.routes.forEach((r,i)=>{if(r.dub)return;(ADJ[r.a]??=[]).push([i,1]);(ADJ[r.b]??=[]).push([i,0])});for(const [w,k] of Object.entries(D.naar||{}))ADJ[w]=ADJ[k]||[]; // een opgeslagen tocht die bij de weggelaten dubbele hut eindigt, gaat verder vanaf de andere
  for(const [id,o] of Object.entries(S.pts))addPt(id,o);
