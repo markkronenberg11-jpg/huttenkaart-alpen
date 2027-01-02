@@ -960,7 +960,7 @@ function terugSug(){const P=S.own;if(!P.start||!P.plan.length)return;const e=pEn
  padLeg(e,d.id).then(l=>{if(TS.k!==k)return;if(S.pts[d.id]||!isPt(d.id))zetE(d.id,l,true);else if(!Z.e)Z.e=Math.round(l.p[l.p.length-1]);const dk=dalKm(l,d.auto);TS={k,l,d,al,dk,d1,lang:al+l.t>LH,ok:d1||(al+l.t<=LH&&dk<=DALMAX)}}).catch(x=>{if(TS.k===k)TS={k,l:null,fout:x.message}}).finally(()=>{if(TS.k===k&&$('pl'))ppanel()})}
 /* de keuze in de lijst Volgende hut */
 function terugHtml(P,e){const d=terugDoel(P);if(!d||d.id===e||!P.plan.length)return '';const o=TS;if(!o.ok||o.d?.id!==d.id||o.l.a!==e||stdTerug(d))return '';const l=o.l;
- return `<button data-terug="1" class="tr"><b>${d.auto?'Terug naar je auto':'Terug naar de start'}</b><span class="kt">${hm(l.t)} uur ${chip(rT(l))}</span><span class="vi">${d.auto?'<i class="pi">P</i> ':''}${esc(d.n)} · ${nm(l.km,1)}&nbsp;km, ↑&nbsp;${nm(l.up)}&nbsp;m, ↓&nbsp;${nm(l.dn)}&nbsp;m${o.al>.01?` · vandaag samen ${hm(o.al+l.t)} uur`:''}</span>${(()=>{const w=[o.lang&&'langer dan je langste wandeldag',o.dk>DALMAX&&nm(o.dk,1)+' km door het dal'].filter(Boolean);return w.length?`<small>${w.join(', ')}</small>`:''})()}</button>`}
+ return `<button data-terug="1" class="tr"><b>${d.auto?'Terug naar je auto':'Terug naar de start'}</b><span class="kt">${hm(l.t)} uur ${chip(rT(l))}</span></button>`}
 function naarStart(){const P=S.own,e=pEnd(),o=TS,d=terugDoel(P);if(!o.ok||!d||o.d.id!==d.id||o.l.a!==e)return;
  if(d.id!==P.start&&!S.pts[d.id])addPt(d.id,{n:d.n,la:D.huts[d.id].la,lo:D.huts[d.id].lo,e:D.huts[d.id].e||0});
  P.plan.push(vl(o.l,0));TS={k:''};selH=null;save();ppanel();maps.m2?.paint();fitT();toast((d.auto?'Terug naar je auto':'Terug naar '+d.n)+': '+hm(o.l.t)+' uur.')}
