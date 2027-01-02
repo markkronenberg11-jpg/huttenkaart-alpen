@@ -15,7 +15,7 @@ const goed={daily:{time:dagen,weather_code:[0,2,3,71,75,95,61],temperature_2m_ma
   await p.route('https://api.open-meteo.com/**',r=>{urls.push(r.request().url());return modus==='stuk'?r.fulfill({status:429,json:{error:true}}):r.fulfill({json:goed,headers:{'access-control-allow-origin':'*'}})});
   await p.goto(U+'#'+HUT);
   await p.waitForSelector('#weer',{timeout:90000});
-  if(modus==='stuk'){await p.waitForSelector('#weer .btn');ok('melding bij storing',/niet beschikbaar/.test(await p.innerText('#weer')));modus='goed';await p.click('#weer .btn')}
+  if(modus==='stuk'){await p.waitForSelector('#weer .wo');ok('melding bij storing',/niet beschikbaar/.test(await p.innerText('#weer')));modus='goed';await p.click('#weer .wo')}
   await p.waitForSelector('#weer .wd');
   ok(naam+': 7 dagen',await p.locator('.wd button').count()===7);
   ok(naam+': hoogte van de hut mee',urls[0].includes('elevation=2147'));
