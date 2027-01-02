@@ -32,7 +32,7 @@ const goed={daily:{time:dagen,weather_code:[0,2,3,71,75,95,61],temperature_2m_ma
   ok(naam+': past in de breedte',await p.evaluate(()=>[...document.querySelectorAll('.wd button')].every(x=>x.scrollWidth<=x.clientWidth)&&document.querySelector('aside').scrollWidth<=document.querySelector('aside').clientWidth));
   await p.locator('.wd button').nth(4).click();
   if(OUT){await p.locator('#weer').scrollIntoViewIfNeeded();await p.screenshot({path:`${OUT}/weer-${naam}.png`})}
-  const n=urls.length;await p.click('#close');await p.fill('#q','Franz-Senn-Hütte');await p.press('#q','Enter');await p.waitForSelector('#weer .wd [aria-pressed=true]:first-child');
+  const n=urls.length;await p.click('#close');await p.fill('#q','Franz-Senn-Hütte');await p.press('#q','Enter');await p.waitForSelector('#weer .wd [aria-pressed=true]');ok(naam+': gekozen dag onthouden',await p.locator('.wd button').nth(4).getAttribute('aria-pressed')==='true');
   ok(naam+': tweede keer uit het geheugen',urls.length===n);
   ok(naam+': geen fouten in de pagina',!errs.length);if(errs.length)console.log(errs);
   await p.close();

@@ -11,6 +11,7 @@ const zoek=async(p,n)=>{for(let i=0;i<30;i++){await p.fill('#zk','');await p.fil
   const p=await (await b.newContext({viewport:vp,colorScheme:schema,deviceScaleFactor:OUT?2:1})).newPage(),urls=[];let stuk=false;
   p.on('pageerror',e=>ok(naam+': geen paginafout',false,e.message));
   await p.route('https://api.open-meteo.com/**',r=>{urls.push(r.request().url());return stuk?r.fulfill({status:429,json:{}}):r.fulfill({json:goed,headers:{'access-control-allow-origin':'*'}})});
+  await p.route('**/prices.json',async r=>{await new Promise(k=>setTimeout(k,1500));await r.continue()}); // traag, zodat het venster opnieuw getekend wordt nadat je een dag koos
   const past=s=>p.evaluate(s=>{const e=document.querySelector(s);return e.scrollWidth<=e.clientWidth+1&&[...e.querySelectorAll('.wd button')].every(x=>x.scrollWidth<=x.clientWidth)},s);
   const foto=x=>OUT?p.screenshot({path:`${OUT}/schets-${naam}-${x}.png`}):0;
   await p.goto(U+'#kaart');await p.waitForSelector('#m2 canvas',{timeout:45000});
@@ -18,7 +19,7 @@ const zoek=async(p,n)=>{for(let i=0;i<30;i++){await p.fill('#zk','');await p.fil
   ok(naam+': weer in het kaartje van de hut',await p.locator('#pl .hk .wd button').count()===7);ok(naam+': kaartje past',await past('#pl'));
   ok(naam+': hoogte mee, één aanvraag',urls.length===1&&/elevation=2147/.test(urls[0]),urls);await foto('kaartje');
   await p.click('#pl [data-hut]');await p.waitForSelector('#hd[open] .wd');ok(naam+': weer in de gegevens',await past('#hd'));
-  await p.locator('#hd .wd button').nth(6).click();ok(naam+': uitleg per dag',/nulgradengrens rond 2900 m/.test(await p.innerText('#hd .wtxt')));
+  await p.locator('#hd .wd button').nth(6).click();await p.waitForSelector('#hd .prl, #hd .dn2');await p.waitForTimeout(2500);ok(naam+': uitleg per dag',/nulgradengrens rond 2900 m/.test(await p.innerText('#hd .wtxt')));
   await foto('gegevens');ok(naam+': niet opnieuw opgehaald',urls.length===1);await p.click('#hx');
   await p.click('#pl [data-start]');await p.waitForSelector('#dwr .wd');ok(naam+': weer bij het bewerken',/Franz-Senn/.test(await p.innerText('#dwr summary')));
   await p.locator('#pl [data-add]').first().click();await p.waitForFunction(()=>!/Franz-Senn/.test(document.querySelector('#dwr summary').innerText)&&document.querySelector('#dwr .wd'));
