@@ -260,6 +260,7 @@ Per dag bekijken | Tag für Tag ansehen | View day by day
 Lopen | Gehzeit | Walking
 Omhoog | Aufstieg | Ascent
 Omlaag | Abstieg | Descent
+Niveau | Grad | Grade
 vanaf de parkeerplaats | ab dem Parkplatz | from the car park
 Van en naar de parkeerplaats | Vom und zum Parkplatz | From and to the car park
 Terug naar de parkeerplaats | Zurück zum Parkplatz | Back to the car park
