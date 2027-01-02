@@ -914,7 +914,7 @@ function tourLift(ll){return bezig(async()=>{const P=S.own,E=D.huts[pEnd()],L=(a
 /* voorstellen: bij elke etappe kijken of het met een lift minstens een kwartier sneller gaat */
 let LSO=[],lsV=0;
 function liftSug(){const P=S.own;if(!$('lsug')||!P.start)return;const v=++lsV,plan=P.plan.slice();
- (async()=>{const out=[];for(let k=0;k<plan.length;k++){const r=ref(plan[k]);if(r.lift)continue;let c;try{c=await padLeg(r.a,r.b,true)}catch(e){continue}if(v!==lsV)return;if(c.lift&&c.t<r.t-.25)out.push({k,c,r})}
+ (async()=>{const out=[];/* alleen voor de laatste etappe: ben je verder geklikt, dan heb je gekozen om te lopen */for(let k=Math.max(0,plan.length-1);k<plan.length;k++){const r=ref(plan[k]);if(r.lift)continue;let c;try{c=await padLeg(r.a,r.b,true)}catch(e){continue}if(v!==lsV)return;if(c.lift&&c.t<r.t-.25)out.push({k,c,r})}
   if(v!==lsV||!$('lsug'))return;LSO=out;LSH=null;maps.m2?.paint();
   $('lsug').innerHTML=out.map(({c,r},j)=>`<div class="tlt" data-lsi="${j}"><span><b>Sneller met de lift</b> naar ${esc(D.huts[r.b].n)}: ${esc(c.lift.map(liftNaam).join(' en '))}. ${hm(c.t)} uur in plaats van ${hm(r.t)}.</span><button type="button" class="b" data-lsug="${j}">Met de lift</button></div>`).join('')})()}
 /* ---- de lift als keuze op de kaart: lopen gestippeld, de lift als kabel, met een label; aanwijzen laat hem oplichten, klikken neemt de lift ---- */
