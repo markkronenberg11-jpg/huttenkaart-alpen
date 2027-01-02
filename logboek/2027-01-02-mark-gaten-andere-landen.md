@@ -14,7 +14,7 @@
 | Liechtenstein | swisstopo | 1 | 0,2 |
 | Zuid-Tirol, Trentino | provincie Bolzano, SAT | 0 | 0 |
 
-  De aantallen per gebied tellen op tot iets meer dan 689, omdat 13 stukken bij een grens dubbel waren.
+  De aantallen per gebied tellen op tot iets meer dan 689, omdat 12 stukken bij een grens dubbel waren.
 - Zuid-Tirol en Trentino: de officiële paden staan al in OpenStreetMap, dus er viel niets aan te vullen.
 - De moeilijkheid van de nieuwe stukken is onbekend. Geen enkel nieuw stuk loopt over een gletsjer.
 - Bronvermelding op de kaart, in de uitleg en in de schets aangevuld.
