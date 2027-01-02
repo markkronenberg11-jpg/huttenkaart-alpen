@@ -979,11 +979,9 @@ function drawMap(g,m){
    else if(st&&D.huts[st]?.pt&&m.v.s>near){const q=m.px(hq(D.huts[st]));g.beginPath();g.arc(q[0],q[1],7,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=3;g.strokeStyle='#14273b';g.stroke()}};
  const tochtX=()=>{if(m.v.s<=near)return;for(const T of S.tochten){if(T.id===S.actief||T.id===S.zien&&!st)continue;const o=own(T);if(o)drawX(g,m,o,.35)}if(mijn&&!AM)drawX(g,m,mijn)};
  g.font='600 14px "Rethink Sans",sans-serif';rStijl(m);
- if(m.v.s<=near){const z=Math.log2(m.v.s/512),r=hutR(m,true),bz=[],vrijB=(p,d)=>!bz.some(q=>Math.abs(q[0]-p[0])<d&&Math.abs(q[1]-p[1])<d);
-  /* uitgezoomd: hutten zonder overlap, zoals de laag huts-lo op de echte kaart (bivakken pas vanaf z10) */
-  for(const i of tH){const p=m.px(hq(D.huts[i]));hutDot(g,p,'#14273b',5);bz.push(p)}
-  if(z>=6.3){g.globalAlpha=Math.min(1,.7+(z-6.3)/3);for(const [i,h] of Object.entries(D.huts)){if(!zie(i)||tH.has(i)||h.k==='b')continue;const p=m.px(hq(h));if(p[0]<-9||p[1]<-9||p[0]>W+9||p[1]>H+9||p[2]>5||!vrijB(p,2*r*1.15+5))continue;bz.push(p);
-   const a=g.globalAlpha;if(!OKH.has(i))g.globalAlpha=a*.3;hutDot(g,p,HROOD,r);g.globalAlpha=a}g.globalAlpha=1}
+ if(m.v.s<=near){
+  /* uitgezoomd (onder z8,8): geen hutten, alleen die van je tocht. Zo blijft het overzicht rustig; klik je, dan zoom je in. */
+  for(const i of tH){const p=m.px(hq(D.huts[i]));hutDot(g,p,'#14273b',5)}
   tocht(3);pk();return}
  const hr=hutR(m);
  /* keuzes: gestippeld (je tocht zelf is een doorgetrokken lijn met een donkere rand); de keuze die oplicht wordt doorgetrokken en dikker */
