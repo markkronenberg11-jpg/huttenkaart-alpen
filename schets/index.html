@@ -469,7 +469,8 @@ async function geo(rs){const need=rs.filter(r=>!r.g);await Promise.all([...new S
 const tData=m=>{const src=m.map.getSource('tops');if(!TOPS||!src||m.tk)return;m.tk=1;src.setData({type:'FeatureCollection',features:Object.values(TOPS).map(p=>({type:'Feature',properties:{i:p.i,n:p.n,e:p.e,c:p.cs.length},geometry:{type:'Point',coordinates:[p.lo,p.la]}}))})};
 const tLagen=m=>{const M=m.map;M.addSource('tops',{type:'geojson',data:{type:'FeatureCollection',features:[]}});M.addSource('climb',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  M.addLayer({id:'c-line',type:'line',source:'climb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','c'],'line-width':LW(1.5,4),'line-dasharray':[2,1.2],'line-opacity':.9}});
- M.addLayer({id:'tops',type:'circle',source:'tops',minzoom:9,paint:{'circle-radius':Z(9,4,14,9),'circle-color':'rgba(255,255,255,.01)','circle-stroke-color':'#5b3a1e','circle-stroke-width':Z(9,1,14,1.8),'circle-stroke-opacity':['case',['==',['get','c'],0],.35,.75]}});
+ /* onzichtbaar: alleen om een top aan te klikken. Het ▲ en de naam komen van de achtergrondkaart; de kringen maakten de kaart te druk. */
+ M.addLayer({id:'tops',type:'circle',source:'tops',minzoom:9,paint:{'circle-radius':Z(9,4,14,9),'circle-color':'rgba(255,255,255,.01)','circle-stroke-width':0}});
  M.addLayer({id:'tops-sel',type:'circle',source:'tops',filter:['==',['get','i'],''],paint:{'circle-radius':14,'circle-color':'rgba(91,58,30,.15)','circle-stroke-color':'#5b3a1e','circle-stroke-width':2.5}});
  const go=()=>{if(M.getZoom()>=8.5||TOPP)topLaad().then(()=>tData(m))};M.on('moveend',go);go()};
 const tAt=(m,p)=>m.map.getLayer('tops')&&m.map.getZoom()>=9?m.map.queryRenderedFeatures([[p[0]-7,p[1]-7],[p[0]+7,p[1]+7]],{layers:['tops']})[0]:null;
