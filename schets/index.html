@@ -1009,7 +1009,7 @@ function terugView(P,dicht){const e=pEnd(),d=terugDoel(P),w=d?.auto?'je auto':'d
  ${lopen}${tvOV(P,e,d)}</div>`}
 /* de kaart Met bus of trein in Terug naar je auto: de lijn, waar je in- en uitstapt, en één link naar de reisplanner */
 function tvOV(P,e,d){const E=D.huts[e],doel=doelVan(P),pl=doel?`<a class="tvr" href="${gmOV(E,doel)}" target="_blank" rel="noopener">Vertrektijden in de reisplanner ↗</a>`:'';
- if(!E?.ov)return `<div class="tvc"><div class="lek"><b>${ovI("bus")} Bus of trein</b></div>${dalHtml(P,e)}${pl}</div>`;
+ if(!E?.ov)return `<div class="tvc"><div class="lek"><b>${ovI("bus")} Bus of trein</b></div>${dalHtml(P,e,1)}</div>`;
  const B=doel&&kmd([E.la,E.lo],[doel.la,doel.lo])>=.3?busRit(E,doel,P):null;
  if(!B||B.st!=='ok')return `<div class="tvc"><div class="lek"><b>${ovI(E.ov)} Bus of trein</b></div><p class="tvx">${!B?'Je auto staat vlakbij de halte.':B.st==='laden'?'Buslijn zoeken…':'Geen lijn gevonden in OpenStreetMap.'}</p>${pl}</div>`;
  const lijn=[B.soort==='trein'?'Trein':'Bus',B.ref].filter(Boolean).join(' '),km=v=>v<1?nm(Math.round(v*100)*10)+' m':nm(v,1)+' km',hn=h=>esc(h.n||'Halte zonder naam');
@@ -1028,12 +1028,12 @@ function dal(){return bezig(async()=>{const P=S.own,e=pEnd(),E=D.huts[e],L=(awai
 /* bus en trein: we rekenen zelf geen dienstregeling uit; de link opent de reisplanner van Google Maps */
 const gmOV=(o,d)=>'https://www.google.com/maps/dir/?api=1'+(o?'&origin='+o.la.toFixed(5)+','+o.lo.toFixed(5):'')+'&destination='+d.la.toFixed(5)+','+d.lo.toFixed(5)+'&travelmode=transit';
 /* terug naar het dal: de haltes die je het snelst bereikt, of het dichtstbijzijnde dorp */
-function dalHtml(P,e){const E=D.huts[e];if(E?.ov){const pk=P.park&&kmd([E.la,E.lo],P.park)<.3;return `<p class="hsk">${ovI(E.ov)} Je tocht eindigt bij ${ovSoort(E.ov).toLowerCase()} <b>${esc(E.n)}</b>.${pk?' Je auto staat vlakbij.':''}</p>${busHtml(E,P)}`}
+function dalHtml(P,e,kort){const E=D.huts[e];if(E?.ov){const pk=P.park&&kmd([E.la,E.lo],P.park)<.3;return `<p class="hsk">${ovI(E.ov)} Je tocht eindigt bij ${ovSoort(E.ov).toLowerCase()} <b>${esc(E.n)}</b>.${pk?' Je auto staat vlakbij.':''}</p>${busHtml(E,P)}`}
  const H=HS&&HS.e===e?HS:null;
  if(H?.bezig)return '<p class="mute" style="margin:0;font-size:14px">Haltes in de buurt zoeken…</p>';
  if(H&&H.L.length)return `<div class="hls">${H.L.map((o,k)=>`<button data-hs="${k}"><i class="hsn">${k+1}</i><span><b>${ovI(o.q.k)} ${esc(o.q.n)}</b><small>${hm(o.l.t)} uur lopen, ${nm(o.l.km,1)} km, ↓ ${nm(o.l.dn)} m${o.l.wg?`, ${nm(o.l.wg,1)} km langs de weg`:''}${o.l.tun?`, ${nm(o.l.tun*1000)} m door een tunnel`:''}</small></span></button>`).join('')}</div><button class="lnk" id="pdal">Liever naar het dichtstbijzijnde dorp</button>`;
  if(isPt(e))return '<p class="mute" style="margin:0;font-size:14px">Je tocht eindigt al op een plek op de kaart.</p>';
- return `<div class="acts"><button class="b p" id="phs">Naar een bushalte of station</button><button class="b" id="pdal">Naar het dorp</button></div><p class="mute" style="margin:0;font-size:13px">Je kunt ook op de kaart op een halte klikken (${ovI('bus')} vanaf zoom 13).</p>`}
+ return `<div class="acts"><button class="b p" id="phs">Naar een bushalte of station</button><button class="b" id="pdal">Naar het dorp</button></div>${kort?'':`<p class="mute" style="margin:0;font-size:13px">Je kunt ook op de kaart op een halte klikken (${ovI('bus')} vanaf zoom 13).</p>`}`}
 const ovHtml=(a,b,P)=>{const pk=P?.park&&{la:P.park[0],lo:P.park[1],n:'je auto'},doel=pk||a,ov=b?.ov;return `<div class="tov"><h3>Met bus of trein</h3><ul>${ov&&kmd([b.la,b.lo],[doel.la,doel.lo])>.3?`<li><a href="${gmOV(b,doel)}" target="_blank" rel="noopener"><b>Van ${esc(b.n)} terug naar ${pk?'je auto':esc(a.n)}</b></a></li>`:''}<li><a href="${gmOV(null,a)}" target="_blank" rel="noopener">Naar het begin: ${esc(a.n)}</a></li>${!ov&&kmd([a.la,a.lo],[b.la,b.lo])>.3?`<li><a href="${gmOV(b,doel)}" target="_blank" rel="noopener">Terug van ${esc(b.n)} naar ${pk?'je auto':esc(a.n)}</a></li>`:''}</ul><p class="mute" style="font-size:13px">Opent de reisplanner van Google Maps. Kijk ook of de liften en bussen rijden: veel rijden alleen in het seizoen.</p></div>`};
 /* slepen aan de lijn van je tocht (met de muis): een nieuw punt, de route gaat daarlangs */
 let DRAG=null;
