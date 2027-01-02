@@ -182,7 +182,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
    </div>
    <div class="sec note">
     <details><summary>Over deze kaart</summary>
-    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata (in de Alpen meestal 1 tot 10 meter nauwkeurig, op de kaart vereenvoudigd tot ongeveer 20 meter): gebruik hem als hulpmiddel, niet als lawinebeoordeling. Skitochten naar toppen (winter) komen van swisstopo, gemaakt met de SAC (©swisstopo). Parkeerplaatsen komen ook uit OpenStreetMap; privéterreinen zijn weggelaten, maar controleer ter plekke of je er mag staan en wat het kost. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapterhorn, met bronnen per land: zie mapterhorn.com/attribution).</p>
+    <p>Hutten, paden, moeilijkheid (sac_scale), liften, gletsjers en klettersteigen komen uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL), stand 23 december 2026. De achtergrondkaart komt van OpenFreeMap, de luchtfoto's van Esri World Imagery. De hellingshoek wordt in je browser berekend uit hoogtedata (in de Alpen meestal 1 tot 10 meter nauwkeurig, op de kaart vereenvoudigd tot ongeveer 20 meter): gebruik hem als hulpmiddel, niet als lawinebeoordeling. Skitochten naar toppen (winter) komen van swisstopo, gemaakt met de SAC (©swisstopo). Parkeerplaatsen komen ook uit OpenStreetMap; privéterreinen zijn weggelaten, maar controleer ter plekke of je er mag staan en wat het kost. Het weerbericht komt van Open-Meteo (CC BY 4.0); de plek van de hut die je opent, wordt daarvoor naar Open-Meteo gestuurd. Foto's van Wikimedia Commons, met maker en licentie bij elke foto. Reliëf, hoogtelijnen en hoogteprofielen worden berekend uit open hoogtedata (Mapterhorn, met bronnen per land: zie mapterhorn.com/attribution).</p>
     <p>Huttenroutes zijn automatisch berekend als kortste wandelverbinding tussen buurhutten. De moeilijkheid is het zwaarste stuk van minstens 40 meter. Looptijden volgen de DIN-regel (4 km/u, 300 m stijgen of 500 m dalen per uur), zonder pauzes. Controleer een tocht altijd met een actuele wandelkaart, het weer en de hut zelf.</p>
     <p>Gletsjers: beweeg of tik op een gletsjer om te zien in welk jaar hij voor het laatst in OpenStreetMap is bewerkt. Dat zegt wanneer iemand er iets aan veranderde, niet altijd dat de hele omtrek opnieuw is nagetekend. De meeste gletsjers zijn tussen 2021 en 2026 bijgewerkt, een deel is ouder.</p>
     <p>Wat je eenmaal bekeken hebt, blijft werken zonder bereik zolang het tabblad open blijft.</p>
@@ -194,6 +194,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <script src="maplibre-gl.js"></script>
 <script src="mlcontour.js"></script>
 <script src="router.js"></script>
+<script src="weer.js"></script>
 <script>
 {
 const SKC='#0a8794'; // skitochten (winter)
@@ -547,11 +548,13 @@ function openHut(id,fly){
  <div class="links">${h.w?`<a href="${safeUrl(h.w)}" target="_blank" rel="noopener">Website</a>`:''}${book&&book!==h.w?`<a href="${safeUrl(book)}" target="_blank" rel="noopener">${f.v?'Reservering aanvragen':'Reserveren'}</a>`:''}${!h.w?`<a class="alt" href="https://www.google.com/search?q=${encodeURIComponent(h.n)}" target="_blank" rel="noopener">Zoek website</a>`:''}<a class="alt" href="https://www.openstreetmap.org/${({n:'node',w:'way',r:'relation'})[h.i[0]]}/${h.i.slice(1)}" target="_blank" rel="noopener">OSM</a></div>
  <div class="tbar" style="margin-top:0"><button type="button" class="pri" id="tstart">Plan een tocht vanaf deze hut</button>${pkind(h)?`<button type="button" id="pbtn" aria-expanded="false">Richtprijs</button>`:''}</div>
  ${pkind(h)?'<div id="pl" hidden></div>':`<p class="muted" style="margin:0 0 6px">${nietSlapen(h)?'Je kunt hier niet slapen.':'Geen richtprijs bekend.'}</p>`}
+ <div id="weer" class="weer" style="margin:12px 0 4px"></div>
  <h3 style="font-size:22px;margin-top:12px">Routes naar buurhutten (${rs.length})</h3>
  ${rs.length?`<ul class="rl">${rs.map(x=>`<li><button data-r="${x.r.id}"><span class="tg" style="background:${TC[x.r.T]}">${x.r.T?'T'+x.r.T:'?'}</span><span class="to">${esc(x.o.n)}${x.r.gl?'<span class="flag fg">gletsjer</span>':''}${x.r.vf?'<span class="flag fv">klettersteig</span>':''}</span><span class="tm">${fmtT(x.t)}</span><span class="meta">${x.r.km.toFixed(1)} km · ↑ ${x.up} m · ↓ ${x.dn} m · naar ${x.o.e} m</span></button></li>`).join('')}</ul>`:'<p class="muted">Geen routes binnen de huidige filters.</p>'}
  ${cs.length?`<h3 style="font-size:22px;margin-top:12px">Toppen vanaf deze hut (${cs.length})</h3><ul class="rl">${cs.map(x=>`<li><button data-r="${x.id}">${tagT(x)}<span class="to">▲ ${esc(PM[x.b].n)}${skiFlag(x)}${x.gl?'<span class="flag fg">gletsjer</span>':''}${x.vf?'<span class="flag fv">klettersteig</span>':''}${gapFlag(x.x)}</span><span class="tm">${fmtT(x.tab)}</span><span class="meta">${PM[x.b].e} m · ${x.km.toFixed(1)} km · ↑ ${x.up} m${x.k?'':' · terug '+fmtT(x.tba)}</span></button></li>`).join('')}</ul>`:''}
  <div id="prof"></div>`;
  openPanel('hut');side.scrollTop=0;
+ toonWeer(h,$('weer'));
  showClimbs(cs);
  if(h.img!==undefined){const im=$('hp');if(im)im.src='img/'+encodeURIComponent(h.i)+(h.img===2?'.webp':'.jpg')}
  $('hut').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>showRoute(+b.dataset.r,true));
