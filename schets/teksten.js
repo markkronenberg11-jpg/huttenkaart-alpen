@@ -363,7 +363,7 @@ Uitstappen | Aussteigen | Get off
 Uitstappen: {} | Aussteigen: {} | Get off: {}
 Hier uitstappen: {} | Hier aussteigen: {} | Get off here: {}
 Halte zonder naam | Haltestelle ohne Namen | Stop without a name
-Waar stap je uit? | Wo steigst du aus? | Where do you get off?
+Ergens anders uitstappen? Klik op de kaart op een halte van de lijn. | Woanders aussteigen? Klicke auf der Karte auf eine Haltestelle der Linie. | Get off somewhere else? Click a stop of the line on the map.
 # haltes | # Haltestellen | # stops
 {} van je auto | {} von deinem Auto | {} from your car
 {} van {} | {} von {} | {} from {}
