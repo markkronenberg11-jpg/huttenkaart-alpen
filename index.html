@@ -564,7 +564,9 @@ async function toonWeer(h,el){
  const nat=x=>sn(x)?getal(x.cm)+' cm':x.mm>=.1?getal(x.mm)+' mm':'droog';
  el.innerHTML=`${kop}<div class="wd">${d.map(x=>`<button type="button" aria-label="${dag(x.t,{weekday:'long',day:'numeric',month:'long'})}: ${x.w[1]}, ${x.min} tot ${x.max} graden">${dag(x.t,{weekday:'short'})} ${+x.t.slice(8)}${WSVG[x.w[0]]}<b>${x.max}°</b><span>${x.min}°</span><span class="nat">${nat(x).replace('<','&lt;')}</span></button>`).join('')}</div>
  <p class="wtxt" aria-live="polite"></p><div class="credit">Verwachting voor ${h.e} m hoogte · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weergegevens van Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>)</div>`;
- const bs=[...el.querySelectorAll('.wd button')],kies=k=>{const x=d[k],n=x.nul==null?'':`nulgradengrens rond ${Math.round(x.nul/100)*100} m`;
+ const bs=[...el.querySelectorAll('.wd button')],kies=k=>{const x=d[k],
+  // Ligt de nulgradengrens onder de grond van het weermodel, dan geeft Open-Meteo de hoogte van die grond. Daarom alleen tonen als hij duidelijk boven de hut ligt.
+  n=x.max<0?'de hele dag vorst':x.nul!=null&&x.nul>h.e+200?`nulgradengrens rond ${Math.round(x.nul/100)*100} m`:'';
   bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
   const s=[x.w[1],sn(x)?`${nat(x)} verse sneeuw`:x.mm>=.1?`${nat(x)} neerslag`:'',x.kans!=null&&(x.mm>=.1||x.kans>=20)?`${x.kans}% kans op neerslag`:'',x.wind!=null?`windstoten tot ${x.wind} km/u`:'',n].filter(Boolean).join(', ');
   const q=el.querySelector('.wtxt');q.textContent=` ${s}.`;const b=document.createElement('b');b.textContent=dag(x.t,{weekday:'long',day:'numeric',month:'long'})+':';q.prepend(b)};
