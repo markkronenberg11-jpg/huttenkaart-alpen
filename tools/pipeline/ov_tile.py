@@ -51,6 +51,7 @@ def bucket(key):
     return key,n
 if __name__=='__main__':
     keys=sorted({os.path.basename(f).split('__')[0] for f in glob.glob('/tmp/w/ov/*.pkl')})
+    if len(sys.argv)>1: keys=[k for k in keys if k in sys.argv[1:]] # alleen deze z8-vakken
     print(len(keys),'buckets',flush=True)
     with Pool(3,maxtasksperchild=4) as pool:
         for k,n in pool.imap_unordered(bucket,keys): print(k,n,flush=True)
