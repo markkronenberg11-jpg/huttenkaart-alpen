@@ -6,7 +6,7 @@ const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swi
 let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'FOUT',n,x)};
 const NEU=[11.3085,47.1105],HUT=[11.31083,47.04324];
 const open=async o=>{const c=await b.newContext(o),pg=await c.newPage();pg.on('pageerror',e=>ok('geen paginafout',false,e.message));
- await pg.goto(url);await pg.waitForFunction(()=>window.__map&&/hutten/i.test(document.getElementById('stat').textContent)&&document.querySelectorAll('#names option').length>1000,null,{timeout:60000});return pg};
+ await pg.goto(url);await pg.waitForFunction(()=>window.__map&&/hutten/i.test(document.getElementById('stat').textContent)&&document.getElementById('q').dataset.klaar,null,{timeout:60000});return pg};
 const view=async(pg,c,z)=>{await pg.evaluate(([c,z])=>{__map.jumpTo({center:c,zoom:z,pitch:0,bearing:0})},[c,z]);await pg.waitForTimeout(3500)};
 const at=async(pg,ll)=>pg.evaluate(ll=>{const p=__map.project(ll),r=__map.getCanvas().getBoundingClientRect();return [p.x+r.left,p.y+r.top]},ll);
 const code=pg=>pg.evaluate(()=>decodeURIComponent(location.hash.replace('#tocht=','')).split('|').filter(x=>x));

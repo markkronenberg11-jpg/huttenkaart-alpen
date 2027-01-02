@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),fs=require('fs');
 const RIM='p26864448',BRIT='Britanniahütte';
 const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
 const c=await b.newContext(wie==='telefoon'?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1100,height:800}}),pg=await c.newPage();pg.on('pageerror',e=>ok('geen paginafout',false,e.message));
-const klaar=()=>pg.waitForFunction(()=>window.__map&&document.querySelectorAll('#names option').length>1000,null,{timeout:60000});
+const klaar=()=>pg.waitForFunction(()=>window.__map&&document.getElementById('q').dataset.klaar,null,{timeout:60000});
 const shot=x=>dir?pg.screenshot({path:`${dir}/t-${wie}-${x}.png`}):0,hash=async h=>{await pg.evaluate(h=>{location.hash=h},h);await pg.waitForTimeout(1500)};
 await pg.goto(url+'#'+RIM);await klaar();await pg.waitForSelector('#peak [data-r]');
 const t=await pg.locator('#peak').innerText();ok('Rimpfischhorn staat op de kaart',/Rimpfischhorn/.test(t)&&t.includes(BRIT)&&!/pad stopt/.test(t));

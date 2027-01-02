@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 (async()=>{const url=process.argv[2]||'http://localhost:8765/',dir=process.argv[3];let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok  ':'FOUT',n,x)};
 const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
 const run=async(naam,o)=>{const pg=await (await b.newContext(o)).newPage();let geladen=0;pg.on('pageerror',e=>ok(naam+' geen paginafout',false,e.message));pg.on('crash',()=>ok(naam+' pagina vastgelopen',false));pg.on('request',r=>{if(r.url().includes('parking.json'))geladen++});
- await pg.goto(url);await pg.waitForFunction(()=>window.__map&&document.querySelectorAll('#names option').length>1000,null,{timeout:60000});
+ await pg.goto(url);await pg.waitForFunction(()=>window.__map&&document.getElementById('q').dataset.klaar,null,{timeout:60000});
  ok(naam+' nog niet geladen bij de start',geladen===0);
  const view=async(z,c=[11.325,47.108])=>{await pg.evaluate(([c,z])=>{__map.jumpTo({center:c,zoom:z})},[c,z]);for(let i=0;i<25;i++){await pg.waitForTimeout(1000);if(await n()>0)break}await pg.waitForTimeout(1500)};
  const n=()=>pg.evaluate(()=>__map.queryRenderedFeatures({layers:['pkg','pkg-r']}).length);const shot=x=>dir?pg.screenshot({path:`${dir}/p-${naam}-${x}.png`}):0;
