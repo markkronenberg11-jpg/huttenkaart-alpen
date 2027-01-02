@@ -1,51 +1,51 @@
 Land,Provincie,Soort,Hutten,Compleet,Deels,Leeg,Gevuld (%),Met openingsmaanden,Met prijs of streepje,Met contact,Met foto,Berghutten,Berghutten compleet,Almen,Almen compleet,Anders,Anders compleet,Type onbekend,Slapen onbekend,Geen slaapplaats,Onbemand (telt niet mee),Bestand
-Oostenrijk,Karinthië,deelstaat,167,30,68,69,37,63,35,89,58,41,28,40,1,86,1,0,118,1,23,hutten/AT-Karinthie.csv
-Oostenrijk,Neder-Oostenrijk,deelstaat,96,30,58,8,70,72,41,85,69,24,17,9,1,63,12,0,17,12,4,hutten/AT-Neder-Oostenrijk.csv
+Oostenrijk,Karinthië,deelstaat,167,31,68,68,37,65,35,89,58,41,29,40,1,86,1,0,118,1,23,hutten/AT-Karinthie.csv
+Oostenrijk,Neder-Oostenrijk,deelstaat,96,31,57,8,70,73,41,85,69,24,18,9,1,63,12,0,17,12,4,hutten/AT-Neder-Oostenrijk.csv
 Oostenrijk,Opper-Oostenrijk,deelstaat,69,28,34,7,71,60,36,62,37,22,18,18,1,29,9,0,16,5,9,hutten/AT-Opper-Oostenrijk.csv
-Oostenrijk,Salzburg,deelstaat,366,34,182,150,28,68,48,172,117,45,31,220,1,101,2,0,299,1,17,hutten/AT-Salzburg.csv
+Oostenrijk,Salzburg,deelstaat,366,34,182,150,28,72,48,172,117,45,31,220,1,101,2,0,299,1,17,hutten/AT-Salzburg.csv
 Oostenrijk,Stiermarken,deelstaat,224,38,109,77,41,100,50,139,75,51,28,60,4,113,6,0,117,8,25,hutten/AT-Stiermarken.csv
-Oostenrijk,Tirol,deelstaat,408,176,185,47,68,274,260,343,234,165,145,145,11,98,20,0,69,73,69,hutten/AT-Tirol.csv
-Oostenrijk,Vorarlberg,deelstaat,49,20,25,4,68,29,25,44,36,27,17,0,0,22,3,0,12,0,12,hutten/AT-Vorarlberg.csv
-Zwitserland,Appenzell Innerrhoden,kanton,16,0,14,2,44,6,1,14,7,8,0,4,0,0,0,4,6,0,0,hutten/CH-Appenzell-Innerrhoden.csv
-Zwitserland,Bern,kanton,74,0,60,14,31,4,1,59,29,49,0,8,0,1,0,16,23,0,11,hutten/CH-Bern.csv
-Zwitserland,Fribourg,kanton,49,0,18,31,9,1,0,17,0,4,0,3,0,4,0,38,48,0,4,hutten/CH-Fribourg.csv
-Zwitserland,Glarus,kanton,30,0,16,14,26,7,0,16,8,12,0,13,0,0,0,5,17,0,1,hutten/CH-Glarus.csv
-Zwitserland,Graubünden,kanton,90,1,55,34,29,10,2,55,38,52,1,17,0,3,0,18,42,0,29,hutten/CH-Graubunden.csv
+Oostenrijk,Tirol,deelstaat,408,182,179,47,70,302,260,343,234,165,147,145,13,98,22,0,69,73,69,hutten/AT-Tirol.csv
+Oostenrijk,Vorarlberg,deelstaat,49,21,24,4,69,31,25,44,36,27,18,0,0,22,3,0,12,0,12,hutten/AT-Vorarlberg.csv
+Zwitserland,Appenzell Innerrhoden,kanton,16,0,14,2,48,9,1,14,7,8,0,4,0,0,0,4,6,0,0,hutten/CH-Appenzell-Innerrhoden.csv
+Zwitserland,Bern,kanton,74,0,61,13,40,29,1,59,29,49,0,8,0,1,0,16,23,0,11,hutten/CH-Bern.csv
+Zwitserland,Fribourg,kanton,49,0,18,31,10,3,0,17,0,4,0,3,0,4,0,38,48,0,4,hutten/CH-Fribourg.csv
+Zwitserland,Glarus,kanton,30,0,16,14,28,10,0,16,8,12,0,13,0,0,0,5,17,0,1,hutten/CH-Glarus.csv
+Zwitserland,Graubünden,kanton,90,2,55,33,37,39,2,55,38,52,2,17,0,3,0,18,42,0,29,hutten/CH-Graubunden.csv
 Zwitserland,Luzern,kanton,4,0,2,2,19,0,0,2,1,1,0,0,0,0,0,3,3,0,1,hutten/CH-Luzern.csv
 Zwitserland,Nidwalden,kanton,8,0,3,5,16,0,0,3,2,2,0,1,0,0,0,5,6,0,1,hutten/CH-Nidwalden.csv
-Zwitserland,Obwalden,kanton,6,0,3,3,25,0,1,3,2,3,0,0,0,0,0,3,3,0,4,hutten/CH-Obwalden.csv
-Zwitserland,Schwyz,kanton,12,0,10,2,27,2,0,10,1,6,0,1,0,0,0,5,6,0,1,hutten/CH-Schwyz.csv
-Zwitserland,St. Gallen,kanton,26,0,19,7,28,7,1,18,3,10,0,7,0,0,0,9,15,0,2,hutten/CH-St-Gallen.csv
-Zwitserland,Ticino,kanton,75,0,65,10,39,5,2,65,44,70,0,1,0,2,0,2,13,0,38,hutten/CH-Ticino.csv
-Zwitserland,Uri,kanton,28,0,26,2,40,1,0,26,18,22,0,4,0,1,0,1,3,0,5,hutten/CH-Uri.csv
-Zwitserland,Vaud,kanton,21,0,13,8,19,1,0,13,2,17,0,0,0,1,0,3,9,0,7,hutten/CH-Vaud.csv
-Zwitserland,Wallis,kanton,115,0,104,11,37,3,4,103,60,98,0,3,0,5,0,9,34,0,21,hutten/CH-Wallis.csv
+Zwitserland,Obwalden,kanton,6,0,3,3,29,1,1,3,2,3,0,0,0,0,0,3,3,0,4,hutten/CH-Obwalden.csv
+Zwitserland,Schwyz,kanton,12,0,10,2,31,4,0,10,1,6,0,1,0,0,0,5,6,0,1,hutten/CH-Schwyz.csv
+Zwitserland,St. Gallen,kanton,26,0,19,7,33,12,1,18,3,10,0,7,0,0,0,9,15,0,2,hutten/CH-St-Gallen.csv
+Zwitserland,Ticino,kanton,75,2,67,6,56,56,2,65,44,70,2,1,0,2,0,2,13,0,38,hutten/CH-Ticino.csv
+Zwitserland,Uri,kanton,28,0,26,2,57,20,0,26,18,22,0,4,0,1,0,1,3,0,5,hutten/CH-Uri.csv
+Zwitserland,Vaud,kanton,21,0,13,8,26,7,0,13,2,17,0,0,0,1,0,3,9,0,7,hutten/CH-Vaud.csv
+Zwitserland,Wallis,kanton,115,3,102,10,50,63,4,103,60,98,3,3,0,5,0,9,34,0,21,hutten/CH-Wallis.csv
 Frankrijk,Ain,departement,1,0,1,0,25,0,0,1,0,1,0,0,0,0,0,0,0,0,2,hutten/FR-Ain.csv
-Frankrijk,Alpes-Maritimes,departement,22,0,13,9,24,1,0,13,7,16,0,0,0,1,0,5,11,0,9,hutten/FR-Alpes-Maritimes.csv
-Frankrijk,Alpes-de-Haute-Provence,departement,17,0,13,4,22,1,1,13,0,14,0,0,0,3,0,0,5,0,55,hutten/FR-Alpes-de-Haute-Provence.csv
+Frankrijk,Alpes-Maritimes,departement,22,0,13,9,35,11,0,13,7,16,0,0,0,1,0,5,11,0,9,hutten/FR-Alpes-Maritimes.csv
+Frankrijk,Alpes-de-Haute-Provence,departement,17,0,13,4,29,6,1,13,0,14,0,0,0,3,0,0,5,0,55,hutten/FR-Alpes-de-Haute-Provence.csv
 Frankrijk,Drôme,departement,7,0,5,2,18,0,0,5,0,2,0,0,0,5,0,0,3,0,17,hutten/FR-Drome.csv
-Frankrijk,Haute-Savoie,departement,93,0,84,9,38,13,4,76,49,73,0,0,0,8,0,12,37,0,39,hutten/FR-Haute-Savoie.csv
-Frankrijk,Hautes-Alpes,departement,66,0,54,12,30,0,3,54,22,53,0,0,0,8,0,5,25,0,36,hutten/FR-Hautes-Alpes.csv
-Frankrijk,Isère,departement,47,0,31,16,24,3,0,30,13,37,0,0,0,5,0,5,24,0,119,hutten/FR-Isere.csv
-Frankrijk,Savoie,departement,104,0,82,22,34,5,1,80,55,87,0,0,0,3,0,14,58,0,91,hutten/FR-Savoie.csv
-Italië,Belluno,provincie,132,0,87,45,26,4,5,84,42,106,0,9,0,4,0,13,87,0,91,hutten/IT-Belluno.csv
-Italië,Bergamo,provincie,73,1,39,33,24,12,1,37,21,56,1,4,0,2,0,11,42,0,27,hutten/IT-Bergamo.csv
-Italië,Biella,provincie,14,0,9,5,27,1,0,9,5,14,0,0,0,0,0,0,5,0,5,hutten/IT-Biella.csv
-Italië,Bolzano (Zuid-Tirol),provincie,119,0,110,9,45,24,4,106,79,98,0,14,0,0,0,7,53,0,22,hutten/IT-Bolzano-Zuid-Tirol.csv
-Italië,Brescia,provincie,81,0,48,33,22,14,1,42,14,74,0,3,0,0,0,4,48,0,58,hutten/IT-Brescia.csv
-Italië,Como,provincie,26,0,22,4,34,6,1,20,8,21,0,2,0,2,0,1,9,0,18,hutten/IT-Como.csv
-Italië,Cuneo,provincie,72,1,53,18,29,2,5,54,22,57,1,0,0,5,0,10,41,0,18,hutten/IT-Cuneo.csv
+Frankrijk,Haute-Savoie,departement,93,2,82,9,48,51,4,76,49,73,2,0,0,8,0,12,37,0,39,hutten/FR-Haute-Savoie.csv
+Frankrijk,Hautes-Alpes,departement,66,0,55,11,45,40,3,54,22,53,0,0,0,8,0,5,25,0,36,hutten/FR-Hautes-Alpes.csv
+Frankrijk,Isère,departement,47,0,31,16,29,12,0,30,13,37,0,0,0,5,0,5,24,0,119,hutten/FR-Isere.csv
+Frankrijk,Savoie,departement,104,1,81,22,44,49,1,80,55,87,1,0,0,3,0,14,58,0,91,hutten/FR-Savoie.csv
+Italië,Belluno,provincie,132,2,85,45,31,35,5,84,42,106,2,9,0,4,0,13,87,0,91,hutten/IT-Belluno.csv
+Italië,Bergamo,provincie,73,1,39,33,26,16,1,37,21,56,1,4,0,2,0,11,42,0,27,hutten/IT-Bergamo.csv
+Italië,Biella,provincie,14,0,9,5,29,2,0,9,5,14,0,0,0,0,0,0,5,0,5,hutten/IT-Biella.csv
+Italië,Bolzano (Zuid-Tirol),provincie,119,2,108,9,59,92,4,106,79,98,2,14,0,0,0,7,53,0,22,hutten/IT-Bolzano-Zuid-Tirol.csv
+Italië,Brescia,provincie,81,0,48,33,24,21,1,42,14,74,0,3,0,0,0,4,48,0,58,hutten/IT-Brescia.csv
+Italië,Como,provincie,26,0,23,3,38,11,1,20,8,21,0,2,0,2,0,1,9,0,18,hutten/IT-Como.csv
+Italië,Cuneo,provincie,72,1,53,18,34,17,5,54,22,57,1,0,0,5,0,10,41,0,18,hutten/IT-Cuneo.csv
 Italië,Imperia,provincie,4,0,4,0,31,0,0,4,1,4,0,0,0,0,0,0,2,0,5,hutten/IT-Imperia.csv
-Italië,Lecco,provincie,44,0,39,5,49,22,1,38,26,41,0,1,0,0,0,2,12,0,18,hutten/IT-Lecco.csv
-Italië,Pordenone,provincie,13,0,9,4,23,1,0,9,2,9,0,0,0,0,0,4,9,0,56,hutten/IT-Pordenone.csv
-Italië,Sondrio,provincie,118,0,76,42,23,12,0,73,25,93,0,9,0,6,0,10,74,0,81,hutten/IT-Sondrio.csv
-Italië,Torino,provincie,81,0,60,21,27,2,1,59,27,73,0,0,0,1,0,7,46,0,33,hutten/IT-Torino.csv
-Italië,Trento,provincie,236,0,152,84,27,35,4,140,75,161,0,52,0,5,0,18,169,0,150,hutten/IT-Trento.csv
-Italië,Treviso,provincie,8,0,5,3,16,0,0,5,0,3,0,1,0,0,0,4,8,0,4,hutten/IT-Treviso.csv
-Italië,Udine,provincie,66,1,35,30,20,7,1,29,16,45,1,12,0,2,0,7,47,0,106,hutten/IT-Udine.csv
-Italië,Valle d'Aosta,provincie,73,0,68,5,42,2,3,65,52,68,0,0,0,1,0,4,14,0,37,hutten/IT-Valle-d-Aosta.csv
+Italië,Lecco,provincie,44,0,39,5,53,29,1,38,26,41,0,1,0,0,0,2,12,0,18,hutten/IT-Lecco.csv
+Italië,Pordenone,provincie,13,0,9,4,25,2,0,9,2,9,0,0,0,0,0,4,9,0,56,hutten/IT-Pordenone.csv
+Italië,Sondrio,provincie,118,0,80,38,29,39,0,73,25,93,0,9,0,6,0,10,74,0,81,hutten/IT-Sondrio.csv
+Italië,Torino,provincie,81,0,60,21,30,11,1,59,27,73,0,0,0,1,0,7,46,0,33,hutten/IT-Torino.csv
+Italië,Trento,provincie,236,0,153,83,30,62,4,140,75,161,0,52,0,5,0,18,169,0,150,hutten/IT-Trento.csv
+Italië,Treviso,provincie,8,0,5,3,19,1,0,5,0,3,0,1,0,0,0,4,8,0,4,hutten/IT-Treviso.csv
+Italië,Udine,provincie,66,1,38,27,25,21,1,29,16,45,1,12,0,2,0,7,47,0,106,hutten/IT-Udine.csv
+Italië,Valle d'Aosta,provincie,73,2,67,4,55,42,3,65,52,68,2,0,0,1,0,4,14,0,37,hutten/IT-Valle-d-Aosta.csv
 Italië,Varese,provincie,9,0,4,5,19,3,0,4,0,6,0,0,0,0,0,3,6,0,6,hutten/IT-Varese.csv
-Italië,Verbano-Cusio-Ossola,provincie,40,0,29,11,24,1,1,29,8,39,0,0,0,0,0,1,13,0,78,hutten/IT-Verbano-Cusio-Ossola.csv
-Italië,Vercelli,provincie,33,0,25,8,24,2,0,23,7,31,0,0,0,1,0,1,15,0,8,hutten/IT-Vercelli.csv
-Italië,Verona,provincie,23,0,18,5,23,0,0,17,4,17,0,3,0,0,0,3,22,0,0,hutten/IT-Verona.csv
-Italië,Vicenza,provincie,35,0,18,17,16,1,0,18,4,28,0,4,0,1,0,2,32,0,20,hutten/IT-Vicenza.csv
+Italië,Verbano-Cusio-Ossola,provincie,40,1,28,11,28,6,1,29,8,39,1,0,0,0,0,1,13,0,78,hutten/IT-Verbano-Cusio-Ossola.csv
+Italië,Vercelli,provincie,33,0,25,8,27,5,0,23,7,31,0,0,0,1,0,1,15,0,8,hutten/IT-Vercelli.csv
+Italië,Verona,provincie,23,0,18,5,25,2,0,17,4,17,0,3,0,0,0,3,22,0,0,hutten/IT-Verona.csv
+Italië,Vicenza,provincie,35,0,18,17,19,5,0,18,4,28,0,4,0,1,0,2,32,0,20,hutten/IT-Vicenza.csv
